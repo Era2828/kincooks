@@ -7,6 +7,7 @@
      SPAM, CONTACT, RUDE, UNSAFE   Never allowed, whatever the AI thinks.
      FOODS, STEPS, OTHER           Words found in real ingredients and real steps.
      SAYS                          Dish words that point to a section.
+     SWEET, SAVORY                 Ingredients that tell a dessert from a dinner, for recipes AI isn’t sure about.
      PLACES                        Words that point to a country.
      The AI (gte-small) reads the name, ingredients and steps. What it learned from KinCooks’ own
      recipes is in the “ai_models” table.
@@ -49,6 +50,11 @@ const SAYS: Record<string, [RegExp, number]> = {
   dinners: [/\b(chicken|beef|pork|roast|curry|adobo|meatloaf|ribs|brisket|meatballs?|fish|salmon|shrimp|lamb|steak|turkey|ham|masala|kebabs?|schnitzel|barbacoa|carnitas|birria|bbq|burgers?|sausages?|joes?|tagine)\b/, 1.2],
   sweets: [/\b(puddings?|candy|fudge|ice cream|flan|mochi|custard|do(ugh)?nuts?|jell-?o|truffles?|caramels?|baklava|halva|dessert|panna cotta|pralines?|churros?|pavlova|tiramisu|kheer|gulab jamun|trifle|crepes?|arroz con leche|crisp|marshmallows?|popsicles?)\b/, 3]
 };
+/* When AI isn’t sure, a recipe goes in one general section only. These ingredients help it choose. */
+const SWEET =
+  /\b(sugar|chocolate|cocoa|vanilla|marshmallows?|cool whip|whipped cream|whipped topping|raisins?|honey|syrup|sprinkles|frosting|icing|jell-?o|gelatin|pudding mix|condensed milk|caramel|jam|jelly|candy|oreos?|graham crackers?|peanut butter|berries|strawberr\w+|blueberr\w+|bananas?|apples?|dates|cinnamon|azucar|sucre|zucchero|zucker|acucar|gula|asukal|miel)\b/g;
+const SAVORY =
+  /\b(onions?|garlic|beef|pork|chicken|turkey|lamb|ham|bacon|sausages?|fish|shrimp|crab|broth|stock|soy sauce|fish sauce|cumin|chil[ie]s?|tomato(es)?|potato(es)?|cabbage|beans?|lentils?|noodles?|pasta|macaroni|rice|cheese|mushrooms?|bell peppers?|mayonnaise|mustard|vinegar|cebolla|ajo|carne|pollo|oignons?|ail|poulet|cipolla|aglio|zwiebeln?|bawang)\b/g;
 const MEALS = ['breakfast', 'lunch', 'dinner', 'appetizers', 'dessert', 'holiday', 'potluck', 'kids'];
 
 /* Words that point to a country on the site. Only used when the cook wrote one of them. */
@@ -65,7 +71,7 @@ const PLACES: [RegExp, string][] = [
 ];
 
 type Line = { w: number[]; b: number };
-let learned: { food: Line; cat: Record<string, Line>; meal: Record<string, Line> } | null = null;
+let learned: { food: Line; cat: Record<string, Line>; meal: Record<string, Line>; iffy?: { least: number; gap: number } } | null = null;
 
 const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').replace(/[’‘]/g, "'").toLowerCase();
 const read = async (s: string) => (await ai.run(s.replace(/\s+/g, ' ').slice(0, 220), { mean_pool: true, normalize: true })) as number[];
@@ -121,13 +127,21 @@ export default {
       const place = (k: string) => rank.findIndex(x => x.k === k);
       const picked = s('category');
       const fits = (k: string) => place(k) >= 0 && (!readable || place(k) < 5 || rank[place(k)].hit);
-      const category = fits(picked) ? picked : readable ? rank[0].k : 'dinners';
-      const also = [...new Set([...words(q.also).filter(fits), ...rank.filter(x => x.n > 1.2 && (x.hit || x.n > 2)).map(x => x.k)])].filter(k => k !== category).slice(0, 5);
-      const meals = [...new Set([...words(q.meals).filter(k => MEALS.includes(k)), ...(readable ? Object.keys(learned!.meal).filter(k => sure(learned!.meal[k], v) > 0.65) : [])])].slice(0, 8);
+      /* Not sure? No dish word, and either a weak guess or a close call. Then it goes in one general section. */
+      const { least, gap } = learned!.iffy || { least: 0.5, gap: 0.7 };
+      const iffy = !rank[0].hit && (!readable || rank[0].n < least || rank[0].n - rank[1].n < gap);
+      const stuff = plain(title + ' ' + ing);
+      const sweet = (stuff.match(SWEET)?.length || 0) - (stuff.match(SAVORY)?.length || 0);
+      const lean = ['sweets', 'cakes', 'cookies', 'pies'].includes(rank[0].k) ? 0.5 : -0.5;
+      const general = sweet + lean > 0 ? 'sweets' : 'dinners';
+      const ok = (k: string) => fits(k) || (iffy && place(k) >= 0);
+      const category = ok(picked) ? picked : iffy ? general : rank[0].k;
+      const also = [...new Set([...words(q.also).filter(ok), ...(iffy ? [] : rank.filter(x => x.n > 1.2 && (x.hit || x.n > 2)).map(x => x.k))])].filter(k => k !== category).slice(0, 5);
+      const meals = [...new Set([...words(q.meals).filter(k => MEALS.includes(k)), ...(iffy ? [] : Object.keys(learned!.meal).filter(k => sure(learned!.meal[k], v) > 0.65))])].slice(0, 8);
       const where = plain(title + ' ' + s('place'));
       const countries = words(q.countries).length ? words(q.countries).slice(0, 3) : PLACES.filter(([r]) => r.test(where)).map(x => x[1]).slice(0, 3);
       const sections = { category, also, meals, countries };
-      if (test === true) return Response.json({ ok: true, sections, score: Math.round(score * 100) / 100 });
+      if (test === true) return Response.json({ ok: true, sections, iffy, score: Math.round(score * 100) / 100, top: rank.slice(0, 3).map(x => [x.k, Math.round(x.n * 10) / 10, x.hit]) });
 
       /* 4. Posted already? */
       const { data: twin, error: e1 } = await db.from('recipes').select('id').ilike('title', title.replace(/[\\%_]/g, '\\$&')).eq('ingredients', ing).limit(1);
