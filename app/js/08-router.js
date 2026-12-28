@@ -55,14 +55,6 @@ function go(keep) {
     ['cm', 'cn', 'cf', 'ct'].forEach(x => ($('#' + x).oninput = calc));
     ['kg', 'kr'].forEach(x => ($('#' + x).oninput = guess));
   }
-  if (n === 'same') {
-    same();
-    $('#gn').oninput = e => {
-      guests = Math.max(1, +e.target.value || 1);
-      save('guests', guests);
-      same();
-    };
-  }
   afterGo(n);
   if (n === 'hands') jobs();
   if (n === 'timers') {

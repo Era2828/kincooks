@@ -165,7 +165,7 @@ document.addEventListener('click', e => {
       [0, 4, 8],
       [2, 4, 6]
     ].some(l => l.every(x => o[x]))
-      ? 'Bingo! The last dumpling is yours.'
+      ? 'Bingo! The last bite is yours.'
       : '';
   } else if (d.fest) {
     fest.id = d.fest;
@@ -216,10 +216,6 @@ document.addEventListener('change', e => {
     flt[d.f] = t.value;
     shown = 48;
     list();
-  } else if (d.sel) {
-    sel = $$('[data-sel]:checked').map(x => x.dataset.sel);
-    save('sel', sel);
-    same();
   } else if (d.ok) {
     crew.jobs[d.ok].ok = t.checked ? 1 : 0;
     save('crew', crew);

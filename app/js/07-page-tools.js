@@ -9,7 +9,6 @@
      rz      Waits for resizing to finish.
      calc    Her Handful: turns handfuls into grams for any crowd.
      guess   The kids’ weight guessing game.
-     same    Dumpling night: how many to make.
      jobs    Draws the job list.
      assign  Shares out the jobs. Kids get the safe ones.
      start   Works out when to start cooking.
@@ -145,16 +144,6 @@ function guess() {
       : d <= b * 0.1
         ? `Only ${Math.round(d)} g off. Superb science.`
         : `${Math.round(d)} g off. Good guess. Try again!`;
-}
-
-/* Dumpling night: how many to make. */
-function same() {
-  const k = Math.max(1, sel.length),
-    per = Math.ceil(9 / k);
-  $('#sameN').textContent = sel.length ? per * guests + ' of each' : '';
-  $('#sameT').textContent = sel.length
-    ? `That gives everyone about ${per * k} dumplings: ${per} from each of ${k} ${k > 1 ? 'cooks' : 'cook'}. Hungry crowd? Make a few more.`
-    : 'Pick at least one dumpling.';
 }
 
 /* Draws the job list. */

@@ -20,7 +20,7 @@
 const CATS = {
   handful: ['Her Handful', 'For the recipes nobody ever measured.', 'chapati'],
   pass: ['Pass the Spoon', 'One recipe, handed from home to home.', 'sutlac'],
-  same: ['Same but Different', 'One food, made a hundred ways.', 'momo'],
+  same: ['Culture Night', 'Plan a dinner with dishes from anywhere.', 'momo'],
   hands: ['Many Hands', 'Big cooking days with a job for everyone.', 'pierogi'],
   festival: ['Festival Table', 'The dishes that make a day a holiday.', 'maamoul']
 };
@@ -2694,14 +2694,14 @@ R.forEach(r => {
 
 /*
  * Which recipes belong to each of the five ways to cook together.
- * Her Handful: breads. Pass the Spoon: rice, starting with rice pudding. Same but Different: dumplings.
+ * Her Handful: breads. Pass the Spoon: rice, starting with rice pudding. Culture Night: one or two from every country.
  * Many Hands: wraps to fill together. Festival Table: holiday dishes from around the world.
  */
 const FESTIVE = new Set(N3.filter(a => a[5].includes('holiday')).map(a => a[0] + '-' + a[1]));
 const WAYS = {
   handful: r => r.f === 'bread',
   pass: r => r.f === 'rice' || /rice-pudding/.test(r.id),
-  same: r => r.f === 'dumplings',
+  same: r => r.cs[0] && R.filter(x => x.cs[0] === r.cs[0]).indexOf(r) < 1,
   hands: r => r.f === 'wraps',
   festival: r => FESTIVE.has(r.id)
 };

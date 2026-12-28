@@ -72,9 +72,8 @@ let kids = load('kids', false),
   serv = {},
   us = load('us', true),
   fest = load('fest', { id: 'diwali', date: '' }),
-  draft = load('draft', {}),
-  sel = load('sel', ['jiaozi', 'momo', 'pierogi-ruskie']),
-  guests = load('guests', 6);
+  draft = load('draft', {});
+
 
 /* Every cook’s posts, including yours. “posted” holds family recipes from the shared database. */
 const all = () => {

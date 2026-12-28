@@ -2042,3 +2042,39 @@ span.gup {
 .bxin .rc .art {
   aspect-ratio: 3 / 2;
 }
+/* ---- Culture Night ---- */
+.cnf {
+  display: grid;
+  gap: 14px;
+  align-items: end;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+.cnl {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.cnl li {
+  display: grid;
+  gap: 8px 18px;
+  align-items: center;
+  grid-template-columns: 1.4fr 1.1fr 1.2fr auto;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cnl .small {
+  display: block;
+}
+.cnq {
+  font-weight: 700;
+  color: var(--redt);
+}
+@media (max-width: 760px) {
+  .cnl li {
+    grid-template-columns: 1fr auto;
+  }
+  .cnl li > div,
+  .cnl .cnq {
+    grid-column: 1 / -1;
+  }
+}
