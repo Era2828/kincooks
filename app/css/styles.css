@@ -2093,6 +2093,64 @@ span.gup {
   gap: 10px 16px;
   align-items: center;
 }
+.fshots,
+.fmore {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fshots:empty,
+.fmore:empty {
+  display: none;
+}
+.fmore {
+  margin-top: 10px;
+}
+.fshots li {
+  position: relative;
+  width: 84px;
+  height: 84px;
+}
+.fshots img,
+.fmore img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+.fshots button {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  line-height: 1;
+}
+.fshots span {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  padding: 1px 7px;
+  border-radius: 8px;
+  background: #fff;
+  color: #222;
+  font-size: 0.75rem;
+}
+.fmore button {
+  width: 72px;
+  height: 72px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
 .cnplay {
   width: min(100%, 560px);
   aspect-ratio: 16 / 9;

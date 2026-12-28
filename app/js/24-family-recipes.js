@@ -10,6 +10,10 @@
      hasPic    Does it have a photo?
      famPic    Its photo, or a drawing.
      famPics   Loads database photos as they scroll into view.
+     famFiles  The photos picked for the form, up to 10.
+     famShots  Small previews of those photos.
+     famMore   The rest of a recipe’s photos.
+     VID_NO    What to say when a video can’t be added.
      famNote   The message shown after you add a recipe.
      countryPick  The country menu.
    ============================================================================ */
@@ -62,6 +66,50 @@ const seen =
     : null;
 const famPics = () => seen && $$('[data-fph]').forEach(t => seen.observe(t));
 
+/* The photos picked for the form, up to 10. The first one is the cover. */
+const FAM_MAX = 10;
+let famFiles = [];
+
+/* Small previews of those photos. */
+const famShots = m => {
+  const b = $('#fShots');
+  if (!b) return;
+  b.innerHTML = famFiles
+    .map(
+      (x, n) =>
+        `<li><img src="${x.u}" alt="Photo ${n + 1}"><button type="button" data-fdrop="${n}" aria-label="Take out photo ${n + 1}">×</button>${n ? '' : '<span>Cover</span>'}</li>`
+    )
+    .join('');
+  $('#fCount').textContent = m || (famFiles.length ? `${famFiles.length} of ${FAM_MAX} photos` : '');
+};
+
+/* The rest of a recipe’s photos. Tap one to see it big. */
+const famMore = async x => {
+  const b = $('#fMore');
+  if (!b) return;
+  const a = (x.imgs || []).map(okPic).filter(Boolean);
+  if (!a.length && x.rid && x.pn > 1) a.push(...(await dbMore(x.rid)));
+  if (!a.length || !b.isConnected) return;
+  b.innerHTML = a
+    .slice(0, FAM_MAX - 1)
+    .map(
+      (s, n) =>
+        `<button type="button" data-fbig aria-label="See photo ${n + 2} of ${esc(x.t)} big"><img src="${s}" alt=""></button>`
+    )
+    .join('');
+};
+
+/* What to say when a video can’t be added. */
+const VID_NO = {
+  link: 'That doesn’t look like a YouTube video link. Copy it from the Share button and try again.',
+  notfood:
+    'That video doesn’t look like it’s about food, so we can’t add it. Try another one, or leave it out.',
+  missing: 'We couldn’t find that video. Make sure it’s public, or leave it out.',
+  untitled:
+    'We can’t tell what that video is about, so we can’t add it. TikTok doesn’t share that with us. Try a YouTube link, or leave it out.',
+  busy: 'We couldn’t check that video right now. Try again in a minute, or leave it out and add your recipe without it.'
+};
+
 /* The message shown after you add a recipe. */
 let famNote = '';
 
@@ -91,6 +139,7 @@ Object.assign(V, {
   box() {
     const vr = rec(ver),
       a = famIn({});
+    setTimeout(() => famFiles.length && famShots());
     return `<div class="w sec"><h1>The family recipe box</h1><p>The stained card in the drawer. The one your uncle won’t write down. Put it here, so it’s never lost and somebody new gets to love it.</p>${a.length ? `<h2 style="margin-top:26px">In the box</h2><div class="cards grid" style="margin-top:14px">${a.map(fam).join('')}</div>` : ''}<div class="g two" style="margin-top:26px;align-items:start"><form class="card g" id="fForm"><h2>Add your recipe</h2>${vr ? `<p class="small">This is your family’s version of <b>${vr.t}</b>.</p>` : ''}<label>What’s it called?<input id="ft" name="t" required minlength="2" maxlength="70" placeholder="Nana’s Sunday beans" value="${vr ? esc('Our ' + vr.t.toLowerCase()) : ''}"></label><label>Main category<select id="fk" name="k" required><option value="">Choose one</option>${Object.entries(
       FOOD
     )
@@ -102,7 +151,7 @@ Object.assign(V, {
       'm',
       Object.entries(MEAL).map(([k, v]) => [k, v[0]]),
       vr ? vr.m : []
-    )}</fieldset><label>Which country’s table does it belong to?${countryPick(vr?.cs?.[0])}</label><p class="small" id="fWhere" role="status"></p><div class="row nw"><label>Your name or family name<input id="fn" name="n" required maxlength="40"></label><label>Serves<input name="sv" maxlength="12" placeholder="6"></label></div><label>Where’s it from?<input id="fw" name="w" maxlength="50" placeholder="Oaxaca, by way of Ohio"></label><label>What goes in it?<textarea id="fi" name="i" rows="6" required maxlength="1500" placeholder="One line for each ingredient. Handfuls and pinches are fine."></textarea></label><label>How do you make it?<textarea id="fs" name="s" rows="6" required maxlength="3000" placeholder="One line for each step"></textarea></label><label>Contains (allergens)<input name="al" maxlength="120" placeholder="Wheat, milk, eggs, nuts"></label><label>What’s the story?<textarea id="fy" name="y" rows="2" maxlength="500" placeholder="Who made it, and when?"></textarea></label><label>Got a photo?<input id="fp" name="file" type="file" accept="image/*"></label><label class="hpot" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label><label class="row ck"><input type="checkbox" name="ok" required> I’m 18 or older. This is my family’s recipe in our own words, the photo is mine, and there are no children’s faces or last names in it. I agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>.</label><button class="pri">Add it to the table</button><span id="fMsg" role="status" class="small"></span><p class="small">${db || dbOn() ? 'Other cooks will be able to see this recipe. You can take it down from this device any time.' : 'For now, recipes are saved on your own device, and only you can see them.'}</p></form><section class="g" style="align-content:start"><div class="card mint"><h2>Where will it go?</h2><p>Straight into the category you choose, plus any others that fit. It gets its own page and a recipe card you can print.</p></div>${a.length ? '' : '<div class="card"><h3>The box is empty, for now</h3><p>Every good recipe box starts with one card.</p></div>'}<div class="card"><h2>Does it say “a dollop”?</h2><p>Write it just the way she says it. Your recipe page will show the real amounts too.</p><div class="row" style="margin-top:12px"><a class="btn" href="#words">Grandma’s words</a><button class="man" data-share="app">Invite your family</button></div></div></section></div></div>`;
+    )}</fieldset><label>Which country’s table does it belong to?${countryPick(vr?.cs?.[0])}</label><p class="small" id="fWhere" role="status"></p><div class="row nw"><label>Your name or family name<input id="fn" name="n" required maxlength="40"></label><label>Serves<input name="sv" maxlength="12" placeholder="6"></label></div><label>Where’s it from?<input id="fw" name="w" maxlength="50" placeholder="Oaxaca, by way of Ohio"></label><label>What goes in it?<textarea id="fi" name="i" rows="6" required maxlength="1500" placeholder="One line for each ingredient. Handfuls and pinches are fine."></textarea></label><label>How do you make it?<textarea id="fs" name="s" rows="6" required maxlength="3000" placeholder="One line for each step"></textarea></label><label>Contains (allergens)<input name="al" maxlength="120" placeholder="Wheat, milk, eggs, nuts"></label><label>What’s the story?<textarea id="fy" name="y" rows="2" maxlength="500" placeholder="Who made it, and when?"></textarea></label><label>Got photos? Add up to ${assets ? 'one' : FAM_MAX}<input id="fp" name="file" type="file" accept="image/*" ${assets ? '' : 'multiple'}></label><ul class="fshots" id="fShots"></ul><p class="small" id="fCount" role="status"></p>${dbOn() ? `<label>Got a video of it? Paste a YouTube link<input id="fv" name="v" inputmode="url" maxlength="300" placeholder="https://www.youtube.com/…"></label><p class="small">We send the link to YouTube to get its title, and AI checks that it’s about food before it’s added. TikTok doesn’t let us check, so we can’t take those here.</p>` : ''}<label class="hpot" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label><label class="row ck"><input type="checkbox" name="ok" required> I’m 18 or older. This is my family’s recipe in our own words, the photos are mine, and there are no children’s faces or last names in them. I agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>.</label><button class="pri">Add it to the table</button><span id="fMsg" role="status" class="small"></span><p class="small">${db || dbOn() ? 'Other cooks will be able to see this recipe. You can take it down from this device any time.' : 'For now, recipes are saved on your own device, and only you can see them.'}</p></form><section class="g" style="align-content:start"><div class="card mint"><h2>Where will it go?</h2><p>Straight into the category you choose, plus any others that fit. It gets its own page and a recipe card you can print.</p></div>${a.length ? '' : '<div class="card"><h3>The box is empty, for now</h3><p>Every good recipe box starts with one card.</p></div>'}<div class="card"><h2>Does it say “a dollop”?</h2><p>Write it just the way she says it. Your recipe page will show the real amounts too.</p><div class="row" style="margin-top:12px"><a class="btn" href="#words">Grandma’s words</a><button class="man" data-share="app">Invite your family</button></div></div></section></div></div>`;
   },
 
   /* ---- One family recipe (#family) ---- */
@@ -120,7 +169,8 @@ Object.assign(V, {
       old = rec(x.of);
     const note = famNote;
     famNote = '';
-    return `<div class="w sec">${crumbs('box', 'The family recipe box')}${note ? `<p class="card mint" role="status" style="margin-top:14px"><b>${esc(note)}</b></p>` : ''}<div class="rec" style="margin-top:14px"><div class="g"><div>${x.v && okId(x.a) ? media(x, 'art') : famPic(x)}</div><div><h1>${esc(x.t)}</h1><p class="small">${esc(['From ' + (x.n || 'a KinCook'), x.w, x.sv && 'Serves ' + x.sv].filter(Boolean).join(' · '))}</p>${x.y ? `<p style="margin-top:10px">${esc(x.y)}</p>` : ''}${old ? `<p class="small" style="margin-top:8px">Their version of <a href="#recipe-${old.id}">${old.t}</a>.</p>` : ''}<p class="small" style="margin-top:10px">Find it in: ${famPlaces(
+    setTimeout(() => famMore(x));
+    return `<div class="w sec">${crumbs('box', 'The family recipe box')}${note ? `<p class="card mint" role="status" style="margin-top:14px"><b>${esc(note)}</b></p>` : ''}<div class="rec" style="margin-top:14px"><div class="g"><div><div id="fBig">${x.v && okId(x.a) ? media(x, 'art') : famPic(x)}</div><div class="fmore" id="fMore"></div>${vidBox({ v: x.vid }, x.t)}</div><div><h1>${esc(x.t)}</h1><p class="small">${esc(['From ' + (x.n || 'a KinCook'), x.w, x.sv && 'Serves ' + x.sv].filter(Boolean).join(' · '))}</p>${x.y ? `<p style="margin-top:10px">${esc(x.y)}</p>` : ''}${old ? `<p class="small" style="margin-top:8px">Their version of <a href="#recipe-${old.id}">${old.t}</a>.</p>` : ''}<p class="small" style="margin-top:10px">Find it in: ${famPlaces(
       x
     )
       .map(([h, t]) => `<a href="#${h}">${t}</a>`)
@@ -158,6 +208,32 @@ const famWhere = f => {
 document.addEventListener('change', e => {
   const f = e.target.closest?.('#fForm');
   if (f) famWhere(f);
+  if (e.target.id === 'fp' && !assets) {
+    const a = [...e.target.files].filter(x => x.type.startsWith('image/')),
+      room = FAM_MAX - famFiles.length;
+    famFiles.push(...a.slice(0, room).map(x => ({ f: x, u: URL.createObjectURL(x) })));
+    e.target.value = '';
+    famShots(
+      a.length > room
+        ? `${FAM_MAX} photos is the most a recipe can have, so we kept the first ${FAM_MAX}.`
+        : ''
+    );
+  }
+});
+
+/* Taking a photo out of the form, and seeing one big on a recipe’s page. */
+document.addEventListener('click', e => {
+  const d = e.target.closest('[data-fdrop]'),
+    g = e.target.closest('[data-fbig]');
+  if (d) {
+    famFiles.splice(+d.dataset.fdrop, 1).forEach(x => URL.revokeObjectURL(x.u));
+    famShots();
+    $('#fp')?.focus();
+  } else if (g) {
+    const a = $('#fBig img'),
+      b = $('img', g);
+    if (a) [a.src, b.src] = [b.src, a.src];
+  }
 });
 
 /* Adding a family recipe. */
@@ -194,11 +270,20 @@ document.addEventListener('submit', async e => {
     at: Date.now()
   };
   try {
-    if (v.file?.size)
-      Object.assign(x, assets ? await send(v.file) : { img: await pack2(v.file, 1000, 240000) });
+    if (assets && v.file?.size) Object.assign(x, await send(v.file));
+    else if (!assets && famFiles.length) {
+      const a = [];
+      for (const [n, y] of famFiles.slice(0, FAM_MAX).entries()) {
+        m.textContent = `Getting photo ${n + 1} of ${famFiles.length} ready…`;
+        a.push(await pack2(y.f, n ? 900 : 1000, n ? 110000 : 240000));
+      }
+      x.img = a[0];
+      if (a[1]) x.imgs = a.slice(1);
+      x.pn = a.length;
+    }
   } catch (z) {
     b.disabled = false;
-    m.textContent = z?.message || 'We couldn’t read that photo. Try another one, or leave it out.';
+    m.textContent = z?.message || 'We couldn’t read one of those photos. Take it out, or try another one.';
     return;
   }
   /* Web links are how spam gets in, so the shared table turns them away. */
@@ -212,15 +297,40 @@ document.addEventListener('submit', async e => {
     m.textContent = 'Please take out any web links, then try again.';
     return;
   }
+  /* A video has to be about food. Our server checks, and the database won’t take one it hasn’t checked. */
+  if (dbOn() && v.v?.trim()) {
+    let r;
+    m.textContent = 'Checking your video…';
+    try {
+      r = vidOf(v.v) ? await dbVideo(vidOf(v.v).u) : { reason: 'link' };
+    } catch {
+      r = { reason: 'busy' };
+    }
+    if (!r.ok) {
+      b.disabled = false;
+      m.textContent = VID_NO[r.reason] || VID_NO.busy;
+      return;
+    }
+    x.vid = r.url;
+  }
   let note = '';
   if (dbOn()) {
+    m.textContent = 'Saving…';
     try {
       const r = await dbSend(x);
       Object.assign(x, { rid: r.rid, key: r.key });
+      /* The database has the extra photos now, so this device doesn’t need its own copies. */
+      if (x.imgs) dbMores[r.rid] = Promise.resolve(x.imgs);
+      delete x.imgs;
       note = r.live
         ? 'It’s on the table! Everyone can see your recipe now.'
         : 'Thank you! It’s saved here, and everyone will see it once we’ve had a quick look.';
-    } catch {
+    } catch (z) {
+      if (/photos|food check|busy/.test(z?.message)) {
+        b.disabled = false;
+        m.textContent = z.message;
+        return;
+      }
       note = 'It’s saved on this device. We couldn’t reach the shared table, so nobody else can see it yet.';
     }
   }
@@ -228,9 +338,13 @@ document.addEventListener('submit', async e => {
   mine.f = [...before, x].slice(db ? -12 : -80);
   const ok = await pushMine();
   if (!db && !load('mine', {}).f?.some(y => y.at === x.at)) {
-    /* This browser’s storage is full, so try again without the photo. */
-    delete x.img;
+    /* This browser’s storage is full, so try again with one photo, then with none. */
+    delete x.imgs;
     save('mine', mine);
+    if (!load('mine', {}).f?.some(y => y.at === x.at)) {
+      delete x.img;
+      save('mine', mine);
+    }
     if (!load('mine', {}).f?.some(y => y.at === x.at)) {
       mine.f = before;
       save('mine', mine);
@@ -238,8 +352,10 @@ document.addEventListener('submit', async e => {
       m.textContent = 'This device is out of room for more recipes. Remove an old one, then try again.';
       return;
     }
-    note = note || 'It’s saved on this device, without the photo, because storage is full.';
+    note = note || 'It’s saved on this device, but storage is full, so we had to leave photos out.';
   }
+  famFiles.forEach(y => URL.revokeObjectURL(y.u));
+  famFiles = [];
   ver = '';
   famNote = note || (ok ? 'It’s on the table for everyone. Thank you!' : 'Added! It’s saved on this device.');
   document.activeElement?.blur();

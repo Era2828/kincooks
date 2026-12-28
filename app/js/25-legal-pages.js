@@ -54,7 +54,7 @@ Object.assign(V, {
         [
           'What you choose to share',
           dbOn()
-            ? '<p>When you add a family recipe, we store what you type (the recipe, your name or family name, where it’s from, the story and allergens) and your photo in a database run by Supabase. Shared recipes are public, and anyone can read them. Please leave out last names, addresses and children’s faces.</p>'
+            ? '<p>When you add a family recipe, we store what you type (the recipe, your name or family name, where it’s from, the story and allergens), your photos and any video link in a database run by Supabase. If you add a video link, our server asks YouTube or TikTok for the video’s title and channel name, and AI running on Supabase checks that it’s about food. We keep the link, title, channel name and answer. Shared recipes are public, and anyone can read them. Please leave out last names, addresses and children’s faces.</p>'
             : '<p>Right now, family recipes you add are saved on your own device and nobody else can see them. If we turn on public sharing, the form will tell you before you post, and what you submit would be stored in a database run by Supabase and shown to everyone.</p>'
         ],
         [
@@ -63,7 +63,7 @@ Object.assign(V, {
         ],
         [
           'Other companies that help the site work',
-          `<p>To send you a page, these companies receive your internet address and basic browser details:</p>${bul([`${ext('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub')} hosts the site and keeps security logs`, `${ext('https://policies.google.com/privacy', 'Google')} supplies the fonts`, `${ext('https://foundation.wikimedia.org/wiki/Policy:Privacy_policy', 'Wikimedia')} and ${ext('https://www.pexels.com/privacy-policy/', 'Pexels')} supply the photos`, ...(dbOn() ? [`${ext('https://supabase.com/privacy', 'Supabase')} stores shared recipes`] : [])])}<p>Links and share buttons go to other sites only when you tap them. Those sites have their own policies.</p>`
+          `<p>To send you a page, these companies receive your internet address and basic browser details:</p>${bul([`${ext('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub')} hosts the site and keeps security logs`, `${ext('https://policies.google.com/privacy', 'Google')} supplies the fonts`, `${ext('https://foundation.wikimedia.org/wiki/Policy:Privacy_policy', 'Wikimedia')} and ${ext('https://www.pexels.com/privacy-policy/', 'Pexels')} supply the photos`, ...(dbOn() ? [`${ext('https://supabase.com/privacy', 'Supabase')} stores shared recipes and checks that videos are about food`] : [])])}<p>Links and share buttons go to other sites only when you tap them. Those sites have their own policies.</p>`
         ],
         [
           'Cookies, tracking and ads',

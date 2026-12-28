@@ -11,6 +11,8 @@
      dbSend   Adds a recipe. Says if it’s live or waiting for approval.
      dbDrop   Takes down your own recipe, using the private key saved on this device.
      dbPhoto  Loads one recipe’s photo when it’s needed.
+     dbMore   Loads photos 2 to 10 when someone opens the recipe.
+     dbVideo  Asks our server if a video is about food.
    ============================================================================ */
 
 /* Is a database set up? A secret key is refused, because everyone can read this file. */
@@ -27,7 +29,7 @@ const dbAsk = async (path, body) => {
       ...(body ? { 'Content-Type': 'application/json' } : {})
     },
     body: body ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout?.(20000)
+    signal: AbortSignal.timeout?.(body ? 60000 : 20000)
   });
   const t = await r.text(),
     j = t ? JSON.parse(t) : null;
@@ -52,7 +54,9 @@ const fromRow = x => ({
   y: clip(x.story, 500),
   al: clip(x.allergens, 120),
   of: clip(x.version_of, 120),
-  hp: !!x.has_photo
+  hp: !!x.has_photo,
+  pn: Math.min(10, +x.photo_count || 0),
+  vid: vidOf(x.video || '')?.u || ''
 });
 
 /* Reads the live recipes. */
@@ -60,7 +64,7 @@ const dbLoad = async () => {
   if (!dbOn()) return;
   try {
     const a = await dbAsk(
-      'recipes?select=id,created_at,title,category,also,meals,countries,cook,place,serves,ingredients,method,story,allergens,version_of,has_photo&approved=is.true&order=created_at.desc&limit=1000'
+      'recipes?select=id,created_at,title,category,also,meals,countries,cook,place,serves,ingredients,method,story,allergens,version_of,has_photo,photo_count,video&approved=is.true&order=created_at.desc&limit=1000'
     );
     posted = a.map(fromRow).filter(x => x.rid && x.t);
     refresh();
@@ -88,7 +92,9 @@ const dbSend = async x => {
       allergens: x.al,
       version_of: x.of || '',
       agreed: x.ok || '',
-      photo: x.img || ''
+      photo: x.img || '',
+      photos: x.imgs || [],
+      video: x.vid || ''
     },
     remove_key: key
   });
@@ -104,3 +110,27 @@ const dbPics = {},
     (dbPics[id] ??= dbAsk(`recipes?select=photo&id=eq.${encodeURIComponent(id)}`)
       .then(a => okPic(a?.[0]?.photo))
       .catch(() => ''));
+
+/* Loads photos 2 to 10 when someone opens the recipe. */
+const dbMores = {},
+  dbMore = id =>
+    (dbMores[id] ??= dbAsk(
+      `recipe_photos?select=photo&recipe_id=eq.${encodeURIComponent(id)}&order=n&limit=9`
+    )
+      .then(a => a.map(x => okPic(x.photo)).filter(Boolean))
+      .catch(() => {
+        delete dbMores[id];
+        return [];
+      }));
+
+/* Asks our server if a video is about food. The database checks the answer again, so nobody can skip this. */
+const dbVideo = async url => {
+  const r = await fetch(DB_URL.replace(/\/$/, '') + '/functions/v1/check-video', {
+    method: 'POST',
+    headers: { apikey: DB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url }),
+    signal: AbortSignal.timeout?.(30000)
+  });
+  if (!r.ok) throw new Error();
+  return r.json();
+};

@@ -30,7 +30,32 @@ create table if not exists public.recipes (
 -- The date of the terms the cook agreed to.
 alter table public.recipes add column if not exists agreed text not null default '' check (char_length(agreed) <= 20);
 
+-- A YouTube or TikTok video, if there’s one. Only videos the food check said yes to get in.
+alter table public.recipes add column if not exists video text not null default '' check (video ~ '^(https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}|https://www\.tiktok\.com/@[A-Za-z0-9_.-]{1,40}/video/[0-9]{8,25})?$');
+
+-- How many photos it has. Never more than 10.
+alter table public.recipes add column if not exists photo_count int not null default 0 check (photo_count between 0 and 10);
+update public.recipes set photo_count = 1 where photo is not null and photo_count = 0;
+
 create index if not exists recipes_live on public.recipes (created_at desc) where approved;
+
+-- Photos 2 to 10. The first photo stays with the recipe.
+create table if not exists public.recipe_photos (
+  recipe_id uuid not null references public.recipes on delete cascade,
+  n int not null check (n between 2 and 10),
+  photo text not null check (char_length(photo) <= 150000 and photo ~ '^data:image/jpeg;base64,[A-Za-z0-9+/]+=*$'),
+  primary key (recipe_id, n)
+);
+
+-- Videos the food check has looked at. Only the “check-video” function can write here.
+create table if not exists public.checked_videos (
+  url text primary key,
+  ok boolean not null,
+  score real,
+  title text not null default '',
+  channel text not null default '',
+  checked_at timestamptz not null default now()
+);
 
 -- Scrambled copies of the private keys that let people take down their own recipes. Nobody can read this table.
 create table if not exists public.recipe_keys (
@@ -51,12 +76,19 @@ insert into public.site_settings (id) values (true) on conflict do nothing;
 alter table public.recipes enable row level security;
 alter table public.recipe_keys enable row level security;
 alter table public.site_settings enable row level security;
-revoke all on public.recipes, public.recipe_keys, public.site_settings from anon, authenticated;
-grant select on public.recipes to anon, authenticated;
+alter table public.recipe_photos enable row level security;
+alter table public.checked_videos enable row level security;
+revoke all on public.recipes, public.recipe_keys, public.site_settings, public.recipe_photos, public.checked_videos from anon, authenticated;
+grant select on public.recipes, public.recipe_photos to anon, authenticated;
+grant select, insert, update on public.checked_videos to service_role;
 
 drop policy if exists "Everyone can read approved recipes" on public.recipes;
 create policy "Everyone can read approved recipes" on public.recipes
   for select to anon, authenticated using (approved);
+
+drop policy if exists "Everyone can see photos of approved recipes" on public.recipe_photos;
+create policy "Everyone can see photos of approved recipes" on public.recipe_photos
+  for select to anon, authenticated using (exists (select 1 from public.recipes r where r.id = recipe_id and r.approved));
 
 -- Adding a recipe. This is the only way in, and visitors can’t approve their own.
 create or replace function public.submit_recipe(p jsonb, remove_key text)
@@ -65,6 +97,8 @@ declare
   new_id uuid;
   live boolean;
   pic text := nullif(p->>'photo', '');
+  more jsonb := case when jsonb_typeof(p->'photos') = 'array' then p->'photos' else '[]'::jsonb end;
+  vid text := coalesce(p->>'video', '');
   words text := concat_ws(' ', p->>'title', p->>'cook', p->>'place', p->>'serves', p->>'ingredients', p->>'method', p->>'story', p->>'allergens');
 begin
   if char_length(coalesce(remove_key, '')) not between 32 and 128 then
@@ -74,13 +108,25 @@ begin
   if words ~* '(https?:|www\.|\.(com|net|org|ru|info|xyz|shop)\y|<[a-z/])' then
     raise exception 'Please take out any web links, then try again.';
   end if;
+  -- At most 10 photos: the first one, and 9 more.
+  if jsonb_array_length(more) > 9 or (pic is null and jsonb_array_length(more) > 0) then
+    raise exception 'A recipe can have up to 10 photos.';
+  end if;
+  -- The free database holds 500 MB. Stop taking photos before it’s full, so recipes still fit.
+  if pic is not null and pg_catalog.pg_database_size(pg_catalog.current_database()) > 400000000 then
+    raise exception 'We’re out of room for photos right now. Please leave them out and try again.';
+  end if;
+  -- A video needs a yes from the food check first.
+  if vid <> '' and not exists (select 1 from public.checked_videos v where v.url = vid and v.ok) then
+    raise exception 'That video hasn’t passed our food check.';
+  end if;
   -- A brake on spam: at most 40 new recipes an hour, and 500 waiting, across the whole site.
   if (select count(*) from public.recipes where created_at > now() - interval '1 hour') >= 40
      or (select count(*) from public.recipes where not approved) >= 500 then
     raise exception 'The recipe box is busy right now. Please try again later.';
   end if;
   select s.auto_publish into live from public.site_settings s;
-  insert into public.recipes (approved, title, category, also, meals, countries, cook, place, serves, ingredients, method, story, allergens, version_of, agreed, photo)
+  insert into public.recipes (approved, title, category, also, meals, countries, cook, place, serves, ingredients, method, story, allergens, version_of, agreed, photo, photo_count, video)
   values (
     coalesce(live, false),
     btrim(p->>'title'),
@@ -90,8 +136,11 @@ begin
     coalesce(array(select jsonb_array_elements_text(p->'countries')), '{}'),
     coalesce(p->>'cook', ''), coalesce(p->>'place', ''), coalesce(p->>'serves', ''),
     btrim(p->>'ingredients'), btrim(p->>'method'),
-    coalesce(p->>'story', ''), coalesce(p->>'allergens', ''), coalesce(p->>'version_of', ''), coalesce(p->>'agreed', ''), pic
+    coalesce(p->>'story', ''), coalesce(p->>'allergens', ''), coalesce(p->>'version_of', ''), coalesce(p->>'agreed', ''), pic,
+    case when pic is null then 0 else 1 + jsonb_array_length(more) end, vid
   ) returning id into new_id;
+  insert into public.recipe_photos (recipe_id, n, photo)
+    select new_id, (x.ord + 1)::int, x.v from jsonb_array_elements_text(more) with ordinality as x(v, ord);
   insert into public.recipe_keys values (new_id, sha256(convert_to(remove_key, 'UTF8')));
   return jsonb_build_object('id', new_id, 'approved', coalesce(live, false));
 end $$;
