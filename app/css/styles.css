@@ -2132,6 +2132,11 @@ span.gup {
   padding: 0;
   border-radius: 50%;
   line-height: 1;
+  background: #fff;
+  color: #222;
+}
+.fmore + .cnv {
+  margin-top: 14px;
 }
 .fshots span {
   position: absolute;
