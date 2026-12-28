@@ -134,7 +134,7 @@ Object.assign(V, {
       })
       .join(
         ''
-      )}</ul>${x.al ? `<p class="small" style="margin-top:10px"><b>Contains:</b> ${esc(x.al)}. Always check your labels.</p>` : '<p class="small" style="margin-top:10px">The cook didn’t list allergens. Check every ingredient yourself.</p>'}</section><section class="card"><h2>Here’s how</h2><ol class="steps">${st.map(l => `<li><div>${esc(inText(l.replace(/^\d+[.)]\s*/, '')))}</div></li>`).join('')}</ol></section><p class="small">A home cook shared this one, and we haven’t tested it. Cook meat, poultry, fish and eggs all the way through.</p></div></div></div>`;
+      )}</ul>${x.al ? `<p class="small" style="margin-top:10px"><b>Contains:</b> ${esc(x.al)}. Always check your labels.</p>` : '<p class="small" style="margin-top:10px">The cook didn’t list allergens. Check every ingredient yourself.</p>'}</section><section class="card"><h2>Here’s how</h2><ol class="steps">${st.map(l => `<li><div>${esc(inText(l.replace(/^\d+[.)]\s*/, '')))}</div></li>`).join('')}</ol></section><p class="small">A home cook shared this one, and we haven’t tested it. Cook meat, poultry, fish and eggs all the way through. ${x.me ? '' : ext(CONTACT, 'Report a problem with this recipe')}</p></div></div></div>`;
   }
 });
 
@@ -199,6 +199,17 @@ document.addEventListener('submit', async e => {
   } catch (z) {
     b.disabled = false;
     m.textContent = z?.message || 'We couldn’t read that photo. Try another one, or leave it out.';
+    return;
+  }
+  /* Web links are how spam gets in, so the shared table turns them away. */
+  if (
+    dbOn() &&
+    /https?:|www\.|\.(com|net|org|ru|info|xyz|shop)\b|<[a-z/]/i.test(
+      [x.t, x.n, x.w, x.sv, x.i, x.s, x.y, x.al].join(' ')
+    )
+  ) {
+    b.disabled = false;
+    m.textContent = 'Please take out any web links, then try again.';
     return;
   }
   let note = '';

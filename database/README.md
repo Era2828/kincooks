@@ -13,9 +13,8 @@ The publishable key is meant to be seen, so it's fine in a public file. **Never 
 
 ## Running it
 
-- **Approve a recipe:** Table Editor → `recipes` → tick `approved`.
 - **Take one down:** untick `approved`, or delete the row.
-- **What goes live by itself:** recipes with no photo and no links. Photos and links always wait for you. To check every recipe first, open `site_settings` and set `auto_publish` to `false`.
+- **Every recipe goes live by itself,** photos included. Recipes with web links are turned away, because that's how spam gets in. To check each one first, open `site_settings` and set `auto_publish` to `false`, then tick `approved` on the ones you like.
 - **People can remove their own recipe** from the device they posted it on.
 
 ## What visitors can't do

@@ -54,7 +54,7 @@ Object.assign(V, {
         [
           'What you choose to share',
           dbOn()
-            ? '<p>When you add a family recipe, we store what you type (the recipe, your name or family name, where it’s from, the story and allergens) and your photo in a database run by Supabase. Approved recipes are public, and anyone can read them. Please leave out last names, addresses and children’s faces.</p>'
+            ? '<p>When you add a family recipe, we store what you type (the recipe, your name or family name, where it’s from, the story and allergens) and your photo in a database run by Supabase. Shared recipes are public, and anyone can read them. Please leave out last names, addresses and children’s faces.</p>'
             : '<p>Right now, family recipes you add are saved on your own device and nobody else can see them. If we turn on public sharing, the form will tell you before you post, and what you submit would be stored in a database run by Supabase and shown to everyone.</p>'
         ],
         [

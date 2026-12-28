@@ -39,9 +39,8 @@ create table if not exists public.recipe_keys (
 );
 
 -- Your choices.
---   auto_publish  true: recipes without a photo or a link go live right away.
+--   auto_publish  true: every recipe goes live right away, photos included.
 --                 false: every recipe waits until you tick “approved.”
---   Recipes with a photo or a link always wait for you, so nothing nasty can appear on a family site.
 create table if not exists public.site_settings (
   id boolean primary key default true check (id),
   auto_publish boolean not null default true
@@ -66,18 +65,21 @@ declare
   new_id uuid;
   live boolean;
   pic text := nullif(p->>'photo', '');
-  words text := concat_ws(' ', p->>'title', p->>'cook', p->>'place', p->>'ingredients', p->>'method', p->>'story', p->>'allergens');
+  words text := concat_ws(' ', p->>'title', p->>'cook', p->>'place', p->>'serves', p->>'ingredients', p->>'method', p->>'story', p->>'allergens');
 begin
   if char_length(coalesce(remove_key, '')) not between 32 and 128 then
     raise exception 'Please try again from the recipe form.';
+  end if;
+  -- Web links are how spam gets in, so they’re turned away.
+  if words ~* '(https?:|www\.|\.(com|net|org|ru|info|xyz|shop)\y|<[a-z/])' then
+    raise exception 'Please take out any web links, then try again.';
   end if;
   -- A brake on spam: at most 40 new recipes an hour, and 500 waiting, across the whole site.
   if (select count(*) from public.recipes where created_at > now() - interval '1 hour') >= 40
      or (select count(*) from public.recipes where not approved) >= 500 then
     raise exception 'The recipe box is busy right now. Please try again later.';
   end if;
-  select s.auto_publish and pic is null and words !~* '(https?:|www\.|\.(com|net|org|ru|info|xyz|shop)\y|<[a-z/])'
-    into live from public.site_settings s;
+  select s.auto_publish into live from public.site_settings s;
   insert into public.recipes (approved, title, category, also, meals, countries, cook, place, serves, ingredients, method, story, allergens, version_of, agreed, photo)
   values (
     coalesce(live, false),
