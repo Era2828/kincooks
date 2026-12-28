@@ -8,7 +8,7 @@
      FOODS, STEPS, OTHER           Words found in real ingredients and real steps.
      SAYS                          Dish words that point to a section.
      SWEET, SAVORY                 Ingredients that tell a dessert from a dinner, for recipes AI isn’t sure about.
-     PLACES                        Words that point to a country.
+     PLACES, DISHES                Place names, and dishes, that point to a country.
      The AI (gte-small) reads the name, ingredients and steps. What it learned from KinCooks’ own
      recipes is in the “ai_models” table.
    ============================================================================ */
@@ -57,7 +57,7 @@ const SAVORY =
   /\b(onions?|garlic|beef|pork|chicken|turkey|lamb|ham|bacon|sausages?|fish|shrimp|crab|broth|stock|soy sauce|fish sauce|cumin|chil[ie]s?|tomato(es)?|potato(es)?|cabbage|beans?|lentils?|noodles?|pasta|macaroni|rice|cheese|mushrooms?|bell peppers?|mayonnaise|mustard|vinegar|cebolla|ajo|carne|pollo|oignons?|ail|poulet|cipolla|aglio|zwiebeln?|bawang)\b/g;
 const MEALS = ['breakfast', 'lunch', 'dinner', 'appetizers', 'dessert', 'holiday', 'potluck', 'kids'];
 
-/* Words that point to a country on the site. Only used when the cook wrote one of them. */
+/* Place names that point to a country on the site. */
 const PLACES: [RegExp, string][] = [
   [/\bmexic|oaxaca|jalisco|yucatan|puebla/, 'Mexico'], [/\bital(y|ian)|sicil|napoli|naples|tuscan/, 'Italy'], [/\bgree(k|ce)\b|crete/, 'Greece'],
   [/\bspain|spanish|catal|valencia/, 'Spain'], [/\bportug/, 'Portugal'], [/\bturk(ey is|ish|iye)/, 'Türkiye'], [/\bfrance|french(?! (toast|fries))/, 'France'],
@@ -70,10 +70,60 @@ const PLACES: [RegExp, string][] = [
   [/\bcuba/, 'Cuba'], [/\bjamaica/, 'Jamaica'], [/\bsalvador/, 'El Salvador'], [/\baustralia|aussie/, 'Australia'], [/\bcajun|louisiana|texas|southern style|new england/, 'United States']
 ];
 
+/* Dishes that come from a country on the site. Several can share one, like jollof. Written without accents. */
+const DISHES: [RegExp, string][] = [
+  [/\b(tamales?|pozole|enchiladas?|mole poblano|mole|chilaquiles|carnitas|barbacoa|birria|tacos?|quesadillas?|elotes?|esquites|menudo|salsa verde|guacamole|huevos rancheros|tostadas?|tres leches|champurrado|cochinita|sopes?|tlayudas?|chiles? rellenos?|chiles en nogada|conchas?|pan de muerto|capirotada|horchata)\b/, 'Mexico'],
+  [/\b(lasagn[ae]|risotto|carbonara|tiramisu|gnocchi|focaccia|cannoli|panna cotta|ravioli|osso buco|minestrone|arancini|bolognese|cacio e pepe|ribollita|panettone|biscotti|caponata|saltimbocca|polenta|pasta alla \w+|cioppino|bruschetta|struffoli|zeppole|pizzelle|braciole|baccala)\b/, 'Italy'],
+  [/\b(moussaka|spanakopita|pastitsio|tzatziki|souvlaki|gyros?|avgolemono|keftedes|dolmades|saganaki|kleftiko|koulourakia|skordalia|galaktoboureko|melomakarona|kourabiedes)\b/, 'Greece'],
+  [/\b(paella|gazpacho|salmorejo|patatas bravas|tortilla espanola|croquetas|pan con tomate|gambas al ajillo|escalivada|turron|fabada|crema catalana)\b/, 'Spain'],
+  [/\b(pasteis? de nata|pastel de nata|caldo verde|bacalhau|francesinha|feijoada a transmontana|bifana|piri piri)\b/, 'Portugal'],
+  [/\b(menemen|lahmacun|manti|borek|iskender|kofte|simit|imam bayildi|lokum|cilbir|pide)\b/, 'Türkiye'],
+  [/\b(ratatouille|coq au vin|bourguignon|cassoulet|bouillabaisse|quiche|clafoutis|tarte tatin|gougeres?|madeleines?|macarons?|croque (monsieur|madame)|crepes?|gratin dauphinois|buche de noel|croissants?|gateau \w+|salade nicoise|vichyssoise|blanquette)\b/, 'France'],
+  [/\b(sauerbraten|spatzle|spaetzle|schnitzel|rouladen|stollen|lebkuchen|kartoffelsalat|bratwurst|bienenstich|pfeffernusse|sauerkraut|kartoffelpuffer|black forest cake)\b/, 'Germany'],
+  [/\b(colcannon|boxty|soda bread|irish stew|barmbrack|champ|coddle)\b/, 'Ireland'],
+  [/\b(shepherd'?s pie|cottage pie|yorkshire pudding|cornish past(y|ies)|bangers and mash|toad in the hole|kedgeree|sticky toffee pudding|bakewell|eton mess|scotch eggs?|welsh rarebit|cullen skink|victoria sponge|bubble and squeak|mince pies|haggis|cranachan|beef wellington)\b/, 'United Kingdom'],
+  [/\b(smorrebrod|aebleskiver|frikadeller|risalamande|kanelsnegle|flaeskesteg|wienerbrod)\b/, 'Denmark'],
+  [/\b(pierogi(es)?|bigos|golabki|zurek|placki|paczki|kielbasa|kluski|makowiec|rosol|golonka|chrusciki|sernik)\b/, 'Poland'],
+  [/\b(goulash|gulyas|paprikash|paprikas|langos|dobos|halaszle|chicken paprika|kurtoskalacs|lecso|beigli)\b/, 'Hungary'],
+  [/\b(pelmeni|stroganoff|okroshka|blini|solyanka|kulebyaka|pryaniki|shchi|pirozhki|piroshki|medovik|rassolnik|sharlotka)\b/, 'Russia'],
+  [/\b(borscht?|vareniki|varenyky|holubtsi|chicken kiev|chicken kyiv|syrniki|deruny|paska|kutia|salo|banosh|kapusnyak)\b/, 'Ukraine'],
+  [/\b(mapo|kung pao|dan dan|xiao long bao|siu mai|shumai|char siu|chow mein|lo mein|congee|jiaozi|zongzi|scallion pancakes?|hot and sour soup|peking duck|mooncakes?|wontons?|egg foo young|tanghulu|biang biang|bao buns?|egg tarts?|tomato egg|nian gao|you ?tiao)\b/, 'China'],
+  [/\b(ramen|sushi|onigiri|okonomiyaki|takoyaki|tempura|katsu\w*|tonkatsu|miso soup|gyoza|udon|soba|mochi|yakitori|teriyaki|oyakodon|gyudon|tamagoyaki|sukiyaki|shabu shabu|donburi|chawanmushi|dorayaki|karaage|nikujaga|dango|ozoni)\b/, 'Japan'],
+  [/\b(kimchi|bibimbap|bulgogi|japchae|tteokbokki|galbi|kimbap|gimbap|jjigae|samgyeopsal|sundubu|hotteok|mandu|tteokguk|dakgalbi|bindaetteok|samgyetang|jajangmyeon|pajeon|kalbi|banchan)\b/, 'South Korea'],
+  [/\b(pad (thai|see ew|kra pao|krapow|woon sen)|tom (yum|kha)|som tam|massaman|panang|khao (soi|pad|man gai)|larb|mango sticky rice|satay chicken|green curry)\b/, 'Thailand'],
+  [/\b(pho|banh (mi|xeo|chung|cuon|bao)|bun (cha|bo hue|rieu|thit nuong)|goi cuon|ca kho to|thit kho|com tam|cha gio|che ba mau|nuoc cham)\b/, 'Vietnam'],
+  [/\b(nasi (goreng|uduk|padang)|mie goreng|mi goreng|rendang|gado gado|soto ayam|tempeh|sate ayam|bakso|martabak|klepon|sambal goreng|rawon|opor ayam)\b/, 'Indonesia'],
+  [/\b(laksa|nasi lemak|roti canai|char k(way|uey) teow|kuih \w+|ondeh ondeh|ayam percik|rendang)\b/, 'Malaysia'],
+  [/\b(biryani|masala|korma|vindaloo|rogan josh|samosas?|dal|daal|dosas?|idli|paneer|naan|chapati|rotis?|parathas?|aloo|chole|chana|rajma|pakoras?|gulab jamun|kheer|jalebi|pav bhaji|sambar|rasam|palak|bhature|raita|ladd(u|oo)|barfi|khichdi|poha|upma|vada|bhindi|baingan|tandoori|butter chicken|halwa|payasam|dhokla|thepla|puran poli)\b/, 'India'],
+  [/\b(momos?|dal bhat|sel roti|gundruk|thukpa|chatamari|yomari)\b/, 'Nepal'],
+  [/\b(bolani|mantu|aushak|kabuli p(u|a)lao|qabuli|ashak|borani banjan|chapli)\b/, 'Afghanistan'],
+  [/\b(ghormeh sabzi|fesenjan|tahdig|kuku (sabzi|sibzamini|paka)|joojeh|khoresh\w*|zereshk|ash reshteh|kashk\w*|gheymeh|koobideh|mirza ghasemi|sholeh zard|tahchin|dizi|abgoosht)\b/, 'Iran'],
+  [/\b(mujadd?a?ra|fattoush|tabbouleh|tabouli|kibbeh|manakish|manaeesh|baba gh?ann?ou[sj]h?|shish tawook|toum|labneh|kafta|warak enab|sfeeha|sfiha|maamoul|ma'amoul|fatteh|lahm bi ajin|knafeh|moghrabieh|muhammara)\b/, 'Lebanon'],
+  [/\b(koshari|kushari|molokhia|mulukhiyah|ful mud?dam\w+|ful medames|taameya|hawawshi|umm ali|om ali|basbousa|mahshi|feteer|fattah|bamia)\b/, 'Egypt'],
+  [/\b(tagine|tajine|harira|bastilla|pastilla|zaalouk|msemen|rfissa|chebakia|baghrir|mechoui|chermoula|sellou|tanjia|seffa|taktouka)\b/, 'Morocco'],
+  [/\b(shakshou?ka|brik|lablabi|ojja|mechouia|bambalouni|makroudh?|kafteji)\b/, 'Tunisia'],
+  [/\b(injera|(doro|misir|shiro|key|kik) ?w[ae]t|shiro|kitfo|tibs|berbere|gomen|firfir|dabo|atakilt|ayib|genfo)\b/, 'Ethiopia'],
+  [/\b(waakye|kelewele|red red|banku|kenkey|fufu|kontomire|jollof|hausa koko|chichinga|groundnut soup|bofrot|palava sauce|tuo zaafi|light soup)\b/, 'Ghana'],
+  [/\b(egusi|suya|jollof|moin ?moin|akara|puff puff|chin chin|efo riro|ogbono|ofada|ewa agoyin|pepper soup|pounded yam|ofe \w+|asaro|edikang ikong|banga soup|okpa)\b/, 'Nigeria'],
+  [/\b(githeri|sukuma wiki|mandazi|nyama choma|ugali|mukimo|irio|kachumbari|kuku paka|matoke|pilau|mutura|chapo)\b/, 'Kenya'],
+  [/\b(thieboudienn?e|thiebou\w*|ceebu\w*|yassa|maafe|mafe|jollof|thiakry|fataya|bissap|ndambe|caldou)\b/, 'Senegal'],
+  [/\b(bobotie|bunny chow|koeksisters?|malva|melktert|milk tart|biltong|boerewors|potjiekos|chakalaka|vetkoek|braai\w*|pap en vleis|gatsby|frikkadels?|umngqusho|samp and beans|mieliepap)\b/, 'South Africa'],
+  [/\b(matapa|peri ?peri|galinha a zambeziana|xima|camaroes?|mucapata)\b/, 'Mozambique'],
+  [/\b(chimichurri|alfajores|locro|milanesas?|asado|choripan|provoleta|empanadas mendocinas|matambre|humita|carbonada|chocotorta|dulce de leche)\b/, 'Argentina'],
+  [/\b(feijoada|moqueca|pao de queijo|brigadeiros?|coxinhas?|farofa|vatapa|acaraje|bobo de camarao|picanha|quindim|bolo de \w+|beijinhos?|cuscuz paulista|acai|baiao de dois)\b/, 'Brazil'],
+  [/\b(pastel de choclo|cazuela|curanto|sopaipillas?|pebre|completos?|empanadas de pino|charquican|mote con huesillo|leche asada|calzones rotos|porotos granados|caldillo)\b/, 'Chile'],
+  [/\b(ropa vieja|picadillo|mojo|moros y cristianos|vaca frita|cubano|tostones|yuca con mojo|arroz congri|congri|lechon asado|croquetas de jamon|platanos maduros|medianoche|boliche)\b/, 'Cuba'],
+  [/\b(pupusas?|curtido|yuca frita|semita|quesadilla salvadorena|atol de elote|panes con pavo|sopa de pata|nuegados|riguas)\b/, 'El Salvador'],
+  [/\b(jerk|ackee|callaloo|escovitch|rice and peas|bammy|oxtail stew|mannish water|rundown|beef patties|bulla|gizzada|curry goat)\b/, 'Jamaica'],
+  [/\b(lomo saltado|aji de gallina|anticuchos?|causa|papa a la huancaina|pollo a la brasa|rocoto relleno|tacu tacu|suspiro|picarones|arroz con pollo peruano|chupe de camarones|leche de tigre|mazamorra morada|tallarines? \w+)\b/, 'Peru'],
+  [/\b(gumbo|jambalaya|etouffee|cornbread|biscuits and gravy|clam chowder|sloppy joes?|buffalo wings|meatloaf|po ?boys?|grits|pecan pie|pumpkin pie|tater tot \w+|green bean casserole|smores|s'mores|hush puppies|brunswick stew|collard greens|snickerdoodles?|key lime pie|hotdish|funeral potatoes|banana pudding|peach cobbler|chicken and waffles|johnnycakes?|fry bread|succotash|corn dogs?|deviled eggs|monkey bread|watergate salad|ants on a \w+|puppy chow|jell-?o salad|cowboy caviar|chicken fried steak|red velvet|whoopie pies?|cobb salad|cioppino|lobster rolls?|philly \w+|poke cake|dirt cake)\b/, 'United States'],
+  [/\b(lamingtons?|pavlova|anzac biscuits?|fairy bread|damper|sausage sizzle|sausage rolls?|vegemite|party pies|pikelets?|rissoles?|golden syrup dumplings|barramundi|chicken parm[ai]|tim tam \w+)\b/, 'Australia']
+];
+
 type Line = { w: number[]; b: number };
 let learned: { food: Line; cat: Record<string, Line>; meal: Record<string, Line>; iffy?: { least: number; gap: number } } | null = null;
 
-const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').replace(/[’‘]/g, "'").toLowerCase();
+const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').replace(/[’‘]/g, "'").toLowerCase().replace(/ł/g, 'l').replace(/ı/g, 'i').replace(/ø/g, 'o').replace(/đ/g, 'd').replace(/æ/g, 'ae').replace(/ß/g, 'ss');
 const read = async (s: string) => (await ai.run(s.replace(/\s+/g, ' ').slice(0, 220), { mean_pool: true, normalize: true })) as number[];
 const raw = (m: Line, v: number[]) => m.b + v.reduce((s, x, i) => s + x * m.w[i], 0);
 const sure = (m: Line, v: number[]) => 1 / (1 + Math.exp(-raw(m, v)));
@@ -139,7 +189,9 @@ export default {
       const also = [...new Set([...words(q.also).filter(ok), ...(iffy ? [] : rank.filter(x => x.n > 1.2 && (x.hit || x.n > 2)).map(x => x.k))])].filter(k => k !== category).slice(0, 5);
       const meals = [...new Set([...words(q.meals).filter(k => MEALS.includes(k)), ...(iffy ? [] : Object.keys(learned!.meal).filter(k => sure(learned!.meal[k], v) > 0.65))])].slice(0, 8);
       const where = plain(title + ' ' + s('place'));
-      const countries = words(q.countries).length ? words(q.countries).slice(0, 3) : PLACES.filter(([r]) => r.test(where)).map(x => x[1]).slice(0, 3);
+      /* Countries: the cook’s pick, or else the places and dishes in the name. A named place comes first. */
+      const guess = [...PLACES.filter(([r]) => r.test(where)), ...DISHES.filter(([r]) => r.test(name))].map(x => x[1]);
+      const countries = (words(q.countries).length ? words(q.countries) : [...new Set(guess)]).slice(0, 3);
       const sections = { category, also, meals, countries };
       if (test === true) return Response.json({ ok: true, sections, iffy, score: Math.round(score * 100) / 100, top: rank.slice(0, 3).map(x => [x.k, Math.round(x.n * 10) / 10, x.hit]) });
 
