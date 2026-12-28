@@ -8,7 +8,7 @@ Sixteen recipes were posted on Food.com by home cooks. Each one names the cook, 
 
 ## Photos
 
-All 526 photos load from Wikimedia Commons or Pexels. Each is used under the license shown, and the pages crop them to fit. Cropped versions of share-alike photos carry the same license. Photos show the dish, or a close relative of it, and not the exact recipe we link to. Where the photo shows something a little different, the recipe page says so.
+All 528 photos load from Wikimedia Commons or Pexels. Each is used under the license shown, and the pages crop them to fit. Cropped versions of share-alike photos carry the same license. Photos show the dish, or a close relative of it, and not the exact recipe we link to. Where the photo shows something a little different, the recipe page says so.
 
 | Recipe | Photo | Photographer | License |
 | --- | --- | --- | --- |
@@ -511,7 +511,8 @@ All 526 photos load from Wikimedia Commons or Pexels. Each is used under the lic
 | Tzatziki, Greek cucumber yogurt sauce | [Tzatiki (3656301454)](https://commons.wikimedia.org/wiki/File:Tzatiki_%283656301454%29.jpg) | Vegan Feast Catering | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Kids’ how-to: wash | [Child washes hands under running water in modern kitchen sink](https://commons.wikimedia.org/wiki/File:Child_washes_hands_under_running_water_in_modern_kitchen_sink.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Kids’ how-to: wash | [Hands washing with soap at a sink in a bright bathroom](https://commons.wikimedia.org/wiki/File:Hands_washing_with_soap_at_a_sink_in_a_bright_bathroom.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
-| Kids’ how-to: produce | [Preparing fresh sweet potatoes by washing them in the kitchen sink with running water](https://commons.wikimedia.org/wiki/File:Preparing_fresh_sweet_potatoes_by_washing_them_in_the_kitchen_sink_with_running_water.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: produce | [Washing apples with water in a sink (15042552883)](https://commons.wikimedia.org/wiki/File:Washing_apples_with_water_in_a_sink_%2815042552883%29.jpg) | Personal Creations | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: produce | [Washing peas and carrots](https://commons.wikimedia.org/wiki/File:Washing_peas_and_carrots.jpg) | William A. O’Brien, U.S. Air Force | Public domain |
 | Kids’ how-to: measure | [Hands pour oats from a jar into a blue bowl on a kitchen counter while cooking food in a cozy space with various ingredients nearby](https://commons.wikimedia.org/wiki/File:Hands_pour_oats_from_a_jar_into_a_blue_bowl_on_a_kitchen_counter_while_cooking_food_in_a_cozy_space_with_various_ingredients_nearby.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Kids’ how-to: measure | [Flour and milk](https://commons.wikimedia.org/wiki/File:Flour_and_milk.JPG) | pfctdayelise | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) |
 | Kids’ how-to: stir | [Child mixes yellow batter in a bowl at a kitchen table during baking](https://commons.wikimedia.org/wiki/File:Child_mixes_yellow_batter_in_a_bowl_at_a_kitchen_table_during_baking.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
@@ -528,7 +529,8 @@ All 526 photos load from Wikimedia Commons or Pexels. Each is used under the lic
 | Kids’ how-to: tear | [Fresh Green Lettuce Leaves on a Plate](https://commons.wikimedia.org/wiki/File:Fresh_Green_Lettuce_Leaves_on_a_Plate.jpg) | Uthman salma | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Kids’ how-to: mash | [Mashed banana in a bowl (15279725312)](https://commons.wikimedia.org/wiki/File:Mashed_banana_in_a_bowl_%2815279725312%29.jpg) | Personal Creations | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Kids’ how-to: mash | [Kartoffelstampfer 2015](https://commons.wikimedia.org/wiki/File:Kartoffelstampfer_2015.jpg) | Superbass | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Kids’ how-to: fold | [Pierogi, Gniezno, Polonia1](https://commons.wikimedia.org/wiki/File:Pierogi%2C_Gniezno%2C_Polonia1.jpg) | Diego Delso | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Kids’ how-to: fold | [Ravioli füllen](https://commons.wikimedia.org/wiki/File:Ravioli_f%C3%BCllen.JPG) | Benreis | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| Kids’ how-to: fold | [Pierogi z mięsem](https://commons.wikimedia.org/wiki/File:Pierogi_z_mi%C4%99sem.jpg) | Ewkaa | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Kids’ how-to: decorate | [Biscuiteers Polka Dot Heart Product](https://commons.wikimedia.org/wiki/File:Biscuiteers_Polka_Dot_Heart_Product.jpg) | Merlinmerton | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Kids’ how-to: decorate | [Chocolate chip cookies with sprinkles, 2007](https://commons.wikimedia.org/wiki/File:Chocolate_chip_cookies_with_sprinkles%2C_2007.jpg) | Simon Law | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | Kids’ how-to: table | [Elegant table setting with vintage china and golden cutlery at a dining occasion](https://commons.wikimedia.org/wiki/File:Elegant_table_setting_with_vintage_china_and_golden_cutlery_at_a_dining_occasion.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |

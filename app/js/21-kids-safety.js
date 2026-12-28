@@ -123,7 +123,7 @@ const SKILLS = {
     age: 5,
     ic: 'bowl',
     d: 'Even things you’re going to peel need a rinse.',
-    ph: [['sk-produce', 'Hands rinsing a vegetable under running water in a kitchen sink']],
+    ph: [['sk-produce', 'Apples in a colander under the kitchen tap'], ['sk-produce2', 'Carrots and peas being rinsed with water']],
     ask: [
       'a colander. That’s the bowl with holes',
       'cold water at a gentle trickle',
@@ -391,7 +391,7 @@ const SKILLS = {
     age: 5,
     ic: 'dump',
     d: 'Wet it, fold it, pinch it shut.',
-    ph: [['sk-fold', 'Hands folding fresh pierogi on a wooden board']],
+    ph: [['sk-fold', 'Hands hold a circle of dough and add a spoonful of filling'], ['sk-fold2', 'Circles of dough, each with a spoonful of filling, ready to fold']],
     ask: [
       'wrappers or circles of dough, under a damp towel',
       'cool filling with no raw meat in it',
