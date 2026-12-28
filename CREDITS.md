@@ -8,7 +8,7 @@ Sixteen recipes were posted on Food.com by home cooks. Each one names the cook, 
 
 ## Photos
 
-All 528 photos load from Wikimedia Commons or Pexels. Each is used under the license shown, and the pages crop them to fit. Cropped versions of share-alike photos carry the same license. Photos show the dish, or a close relative of it, and not the exact recipe we link to. Where the photo shows something a little different, the recipe page says so.
+All 547 photos load from Wikimedia Commons or Pexels. Each is used under the license shown, and the pages crop them to fit. Cropped versions of share-alike photos carry the same license. Photos show the dish, or a close relative of it, and not the exact recipe we link to. Where the photo shows something a little different, the recipe page says so.
 
 | Recipe | Photo | Photographer | License |
 | --- | --- | --- | --- |
@@ -493,6 +493,25 @@ All 528 photos load from Wikimedia Commons or Pexels. Each is used under the lic
 | Pavlova bombs | [Australian pavlova](https://commons.wikimedia.org/wiki/File:Australian_pavlova.jpg) | Leonie Bourke | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | Prawn, mango and avocado salad | [Shrimp and Avocado Salad](https://commons.wikimedia.org/wiki/File:Shrimp_and_Avocado_Salad.jpg) | Paul Lowry | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Creamy garlic prawns | [Garlic prawns at Southport Surf Life Saving Club](https://commons.wikimedia.org/wiki/File:Garlic_prawns_at_Southport_Surf_Life_Saving_Club.jpg) | Kgbo | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Patatas bravas | [Patatas Bravas - Terraza](https://commons.wikimedia.org/wiki/File:Patatas_Bravas_-_Terraza.JPG) | Tamorlan | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Spanish garlic mushrooms | [Champiñones al ajillo (Madrid)](https://commons.wikimedia.org/wiki/File:Champi%C3%B1ones_al_ajillo_%28Madrid%29.jpg) | Tamorlan | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| Pan con tomate | [, pan con tomate , - Flickr - arquera](https://commons.wikimedia.org/wiki/File:%2C_pan_con_tomate_%2C_-_Flickr_-_arquera.jpg) | Emi Yañez | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Gambas al ajillo, Spanish garlic shrimp | [Gambas Al Ajillo (Spanish Garlic Shrimp)](https://commons.wikimedia.org/wiki/File:Gambas_Al_Ajillo_%28Spanish_Garlic_Shrimp%29.jpg) | Banej | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Escalivada, Catalan roasted vegetables | [Escalivada - 8564805343](https://commons.wikimedia.org/wiki/File:Escalivada_-_8564805343.jpg) | Sílvia Martín | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Salmorejo, chilled tomato soup | [Salmorejo cordouan](https://commons.wikimedia.org/wiki/File:Salmorejo_cordouan.JPG) | P.Lechien | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Spanish beef empanadillas | [Empanadillas](https://commons.wikimedia.org/wiki/File:Empanadillas.jpg) | Fernand0 | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| Lamb kleftiko | [Kleftiko](https://commons.wikimedia.org/wiki/File:Kleftiko.JPG) | Lord Mountbatten | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Fried oysters | [Fried Oysters & Collards at Drago's Restaurant, Metairie, Louisiana](https://commons.wikimedia.org/wiki/File:Fried_Oysters_%26_Collards_at_Drago's_Restaurant%2C_Metairie%2C_Louisiana.jpg) | leighklotz | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Chinese deep-fried oysters | [Fried oyster (2354518364)](https://commons.wikimedia.org/wiki/File:Fried_oyster_%282354518364%29.jpg) | pelican | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| Oysters with mignonette sauce | [Oysters served on ice, with lemon and parsley](https://commons.wikimedia.org/wiki/File:Oysters_served_on_ice%2C_with_lemon_and_parsley.jpg) | David | Public domain |
+| Oysters with three sauces | [Oysters - Auckland, New Zealand](https://commons.wikimedia.org/wiki/File:Oysters_-_Auckland%2C_New_Zealand.jpg) | Daderot | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Seafood platter | [Seafood platter in Paris](https://commons.wikimedia.org/wiki/File:Seafood_platter_in_Paris.jpg) | 林高志 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Shrimp po’ boys | [Po Boy (27825806001)](https://commons.wikimedia.org/wiki/File:Po_Boy_%2827825806001%29.jpg) | Sam Howzit | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Cioppino seafood stew | [Cioppino at Tadich Grill, San Francisco, California](https://commons.wikimedia.org/wiki/File:Cioppino_at_Tadich_Grill%2C_San_Francisco%2C_California.jpg) | Zheng Zhou | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Roast turkey | [Roast turkey from fall season](https://commons.wikimedia.org/wiki/File:Roast_turkey_from_fall_season.jpg) | Jim, the Photographer | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Cranberry sauce | [Cranberry sauce (4070500120)](https://commons.wikimedia.org/wiki/File:Cranberry_sauce_%284070500120%29.jpg) | Karen and Brad Emerson | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Potato latkes | [00 Potato Latkes](https://commons.wikimedia.org/wiki/File:00_Potato_Latkes.jpg) | Mark Mitchell | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Pozole rojo | [Pozole rojo flickr](https://commons.wikimedia.org/wiki/File:Pozole_rojo_flickr.jpg) | Martha Silva | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | Creamy Cajun chicken pasta | [Pasta chicken with cream sauce (2382791628)](https://commons.wikimedia.org/wiki/File:Pasta_chicken_with_cream_sauce_%282382791628%29.jpg) | Glen Edelson | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Bourbon chicken | [Asian glazed chicken on fried rice (6107408438)](https://commons.wikimedia.org/wiki/File:Asian_glazed_chicken_on_fried_rice_%286107408438%29.jpg) | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Jo Mama’s world famous spaghetti | [Spaghetti with Meat Sauce in Plastic Container](https://commons.wikimedia.org/wiki/File:Spaghetti_with_Meat_Sauce_in_Plastic_Container.jpg) | Kyu3 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |

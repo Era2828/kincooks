@@ -36,7 +36,7 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 - **Recipe cards:** a printable 3 × 5 card on every recipe
 - **Grandma’s words:** turns pinches, dollops and glugs into real amounts, for one line or a whole recipe
 - **Kids’ how-to guides:** safe jobs by age, with photos and steps
-- 497 recipes by country, meal and food, each with a photo, plus job lists and holiday plans
+- 516 recipes by country, meal and food, each with a photo, plus job lists and holiday plans
 
 ## Find your way around the code
 
