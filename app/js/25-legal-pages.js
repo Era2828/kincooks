@@ -49,7 +49,7 @@ Object.assign(V, {
       [
         [
           'What stays on your device',
-          `<p>Your browser stores these for you, and we can’t see them:</p>${bul(['your cookbook, lists, notes, saved conversions and family measures', 'kids’ profiles, jobs and badges', 'reviews, photos, timers and settings'])}<p>Clearing your browser’s data for this site erases them.</p>`
+          `<p>Your browser stores these for you, and we can’t see them:</p>${bul(['your cookbook, lists, notes, saved conversions and family measures', 'kids’ profiles, jobs and badges', 'reviews, photos, timers and settings', 'Culture Night plans, with any photos you add to them'])}<p>Clearing your browser’s data for this site erases them.</p>`
         ],
         [
           'What you choose to share',
@@ -67,7 +67,7 @@ Object.assign(V, {
         ],
         [
           'Cookies, tracking and ads',
-          '<p>KinCooks doesn’t set cookies, use analytics or show ads. We don’t follow you to other sites, and we don’t let other companies do that through ours. “Do Not Track” and similar signals don’t change anything, because there’s no tracking to turn off. We don’t sell or share personal information.</p>'
+          '<p>KinCooks doesn’t set cookies, use analytics or show ads. We don’t follow you to other sites, and we don’t let other companies do that through ours, with one exception: if you press play on a YouTube or TikTok video someone linked, that company loads it and may use its own cookies. Nothing loads from them until you press play. “Do Not Track” and similar signals don’t change anything, because there’s no tracking to turn off. We don’t sell or share personal information.</p>'
         ],
         [
           'Children under 13',
@@ -145,7 +145,7 @@ Object.assign(V, {
         ],
         [
           'Cook it through',
-          `<p>Use a food thermometer. The US government’s ${ext('https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures', 'safe temperature chart')} lists the right number for each food. Don’t taste raw dough or batter, since raw flour and raw eggs can make you sick.</p>`
+          `<p>Use a food thermometer. The US government’s ${ext('https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures', 'safe temperature chart')} lists the right number for each food. Don’t taste raw dough or batter, since raw flour and raw eggs can make you sick. Raw oysters and other shellfish carry the same kind of risk, so serve them cooked to anyone who gets sick easily.</p>`
         ],
         [
           'Canning and preserving',

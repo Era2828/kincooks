@@ -9,6 +9,10 @@
      IDEAS      Ready-made themes for the “Start with an idea” menu.
      NIGHTS     Cuisine nights and themed cooking nights, with what goes on each menu.
      nightMenu  Picks the dishes for one of those nights.
+     MORE       More kinds of food for the dropdown: tapas, seafood, oysters, snacks and holiday dishes.
+     cnPlace    The place chosen or typed in.
+     cnPhoto    Adds your own photo to a dish. It stays on this device.
+     vidOf      Checks a YouTube or TikTok link.
      QUESTIONS  Table questions, for any dish and for certain kinds.
      dishOf     A dish’s name, kind and home, wherever it came from.
      howMuch    How much of a dish to make for this crowd.
@@ -55,6 +59,46 @@ const PORTION = {
   cookies: [3, 'cookie', 'cookies', 'sweet'],
   sweets: [1, 'serving', 'servings', 'sweet']
 };
+
+/*
+ * More kinds of food for the dropdown: [name, does this recipe fit?, how much for one person,
+ * the nearest everyday kind].
+ */
+const MORE = {
+  tapas: [
+    'Tapas & small plates',
+    r =>
+      (r.cs.includes('Spain') && ['apps', 'wraps', 'casseroles'].includes(r.f)) ||
+      /saganaki|keftedes|skordalia|stuffed mushrooms|whipped feta|zucchini tots|tostones|chimichurri shrimp|garlic prawns/i.test(
+        r.t
+      ),
+    [3, 'small plate', 'small plates', 'starter'],
+    'apps'
+  ],
+  seafood: [
+    'Seafood',
+    r =>
+      meatIn(r.t).startsWith('sea') ||
+      /moqueca|ceviche|paella|kedgeree|thieboudienne|chowder|cioppino|gambas/i.test(r.t),
+    [1, 'serving', 'servings', 'main'],
+    'dinners'
+  ],
+  oysters: ['Oysters', r => /oysters?/i.test(r.t), [6, 'oyster', 'oysters', 'starter'], 'apps'],
+  snacks: [
+    'Mid-day snacks',
+    r =>
+      ['apps', 'cookies'].includes(r.f) ||
+      /muffin|scone|empanad|samosa|piroshki|party pies|hand pies|banana bread|rice paper|pikelets|egg bites|spring rolls/i.test(
+        r.t
+      ),
+    [2, 'piece', 'pieces', 'starter'],
+    'apps'
+  ],
+  holiday: ['Holiday dishes', r => r.m.includes('holiday'), [1, 'serving', 'servings', 'main'], 'dinners']
+};
+
+/* A kind of food in words. */
+const kindName = k => MORE[k]?.[0] || FOOD[k]?.[0] || '';
 
 /* Ready-made themes. */
 const IDEAS = {
@@ -540,11 +584,171 @@ const NIGHTS = {
       /minestrone|vegetable beef/i,
       /bread and butter pudding|strata/i
     ]
+  ],
+
+  /* Holiday spreads. The “h” at the end puts them in their own group. */
+  thanksgiving: [
+    'Thanksgiving in the United States',
+    'Start the turkey early, and let everyone else bring a side.',
+    ['United States'],
+    [
+      /roast turkey/i,
+      /cranberry/i,
+      /green bean/i,
+      /sweet potato|scalloped/i,
+      /cornbread|corn casserole/i,
+      /pumpkin pie|pecan pie/i
+    ],
+    'h'
+  ],
+  july4: [
+    'Fourth of July cookout',
+    'Keep the cold things on ice until it’s time to eat.',
+    ['United States'],
+    [
+      /7-layer/i,
+      /mac and cheese/i,
+      /corn casserole/i,
+      /chili/i,
+      /blueberry cobbler|blackberry pie|shortcake/i
+    ],
+    'h'
+  ],
+  xmasuk: [
+    'Christmas dinner in the United Kingdom',
+    'Paper crowns are not optional.',
+    ['United Kingdom'],
+    [/wellington/i, /pea and ham/i, /christmas fruit cake/i, /shortbread/i, /sticky date|bread and butter/i],
+    'h'
+  ],
+  xmasfr: [
+    'Le réveillon, Christmas Eve in France',
+    'A long, late dinner that ends with a log-shaped cake.',
+    ['France'],
+    [/mignonette/i, /leek and potato/i, /cassoulet/i, /bûche/i],
+    'h'
+  ],
+  xmasit: [
+    'Christmas in Italy',
+    'Soup first, then pasta, then more. Pace yourself.',
+    ['Italy'],
+    [/wedding soup/i, /lasagna/i, /focaccia/i, /ricciarelli/i, /tiramis|panna cotta/i],
+    'h'
+  ],
+  xmases: [
+    'Christmas Eve in Spain',
+    'Small plates and shellfish, late into the night.',
+    ['Spain'],
+    [/gambas/i, /escalivada|mushrooms/i, /paella/i, /cheesecake/i],
+    'h'
+  ],
+  xmasau: [
+    'Christmas in Australia',
+    'It’s summer there, so think cold seafood and a pavlova.',
+    ['Australia'],
+    [/seafood platter|oysters/i, /prawn/i, /roast lamb/i, /potato bake/i, /pavlova/i],
+    'h'
+  ],
+  xmaspl: [
+    'Christmas Eve in Poland and Ukraine',
+    'Many families keep this dinner meatless, so choose meat-free fillings if yours does.',
+    ['Poland', 'Ukraine'],
+    [
+      /^borscht$|kapusnyak/i,
+      /pierogi/i,
+      /cherry vareniki/i,
+      /cabbage rolls/i,
+      /honey cake|kyiv cake|syrniki/i
+    ],
+    'h'
+  ],
+  nochebuena: [
+    'Nochebuena, Christmas Eve in Mexico',
+    'Make the tamales the day before, with everybody at the table.',
+    ['Mexico'],
+    [
+      /pork tamales|beef tamales|chicken tamales/i,
+      /pozole/i,
+      /sweet tamales|pineapple tamales/i,
+      /wedding cookies/i,
+      /arroz|tres leches/i
+    ],
+    'h'
+  ],
+  muertos: [
+    'Día de los Muertos in Mexico',
+    'Set out a photo, a candle and the dish they loved best.',
+    ['Mexico'],
+    [/pan de muerto/i, /mole/i, /^tamales$|huastecos/i, /pumpkin empanadas/i, /arroz/i],
+    'h'
+  ],
+  lunar: [
+    'Lunar New Year in China',
+    'Fold dumplings together the night before. Don’t cut the noodles.',
+    ['China'],
+    [/family jiaozi|potstickers/i, /longevity/i, /spring rolls/i, /oysters/i, /zongzi|ham sui gok/i],
+    'h'
+  ],
+  seollal: [
+    'Holiday table in South Korea',
+    'Savory pancakes disappear first, so make extra.',
+    ['South Korea'],
+    [/pancakes/i, /japchae/i, /galbi/i, /bibimbap/i],
+    'h'
+  ],
+  diwali: [
+    'Diwali in India',
+    'Fill small boxes with sweets for the neighbors.',
+    ['India'],
+    [/samosas|pakora/i, /paneer|chana|quick chickpea/i, /naan|paratha/i, /ladoo|coconut sweets/i, /kheer/i],
+    'h'
+  ],
+  eid: [
+    'Eid in the Middle East and North Africa',
+    'Keep a plate of cookies by the door for visitors.',
+    ['Lebanon', 'Egypt', 'Morocco', 'Tunisia'],
+    [/tagine/i, /middle eastern rice|koshari/i, /fattoush/i, /ma’amoul/i, /basbousa|umm ali/i],
+    'h'
+  ],
+  nowruz: [
+    'Nowruz, the Persian new year',
+    'Green herbs on the table for a fresh start.',
+    ['Iran'],
+    [/kuku sabzi/i, /jewelled|tahdig/i, /fesenjan/i, /ghormeh/i],
+    'h'
+  ],
+  eastergr: [
+    'Greek Easter',
+    'Lamb in the oven all morning, and cousins in the yard.',
+    ['Greece'],
+    [/kleftiko/i, /spanakopita/i, /tzatziki|skordalia/i, /zucchini|feta/i, /almond cookies/i],
+    'h'
+  ],
+  easterua: [
+    'Easter in Ukraine',
+    'Pack a basket with bread to share.',
+    ['Ukraine'],
+    [/paska/i, /holubtsi/i, /olivier/i, /green borscht/i, /syrniki|kyiv cake/i],
+    'h'
+  ],
+  genna: [
+    'Holiday table in Ethiopia',
+    'Lay the injera down first and serve everything on top.',
+    ['Ethiopia'],
+    [/injera/i, /doro wat/i, /berbere/i],
+    'h'
+  ],
+  naija: [
+    'Holiday party in Nigeria',
+    'If there’s no jollof, it’s only a meeting.',
+    ['Nigeria'],
+    [/jollof/i, /suya/i, /moin moin/i, /puff puff/i, /chin chin/i],
+    'h'
   ]
 };
 
-/* Which of those are about a cuisine. The rest are ways to cook. */
-const byCuisine = k => !!NIGHTS[k][2];
+/* Which group a night belongs to: a holiday spread, a cuisine, or a way to cook. */
+const groupOf = k => (NIGHTS[k][4] ? 'holiday' : NIGHTS[k][2] ? 'cuisine' : 'cook');
 
 /* Picks one dish for each part of a night, without repeats, and from new countries when it can. */
 const nightMenu = k => {
@@ -609,7 +813,16 @@ const QUESTIONS = {
 const dishOf = d => {
   const k = String(d.k || ''),
     id = k.slice(2);
-  if (k.startsWith('x:')) return { t: d.t, f: FOOD[d.f] ? d.f : 'mains', w: d.w || '' };
+  if (k.startsWith('x:')) {
+    const m = MORE[d.f];
+    return {
+      t: d.t,
+      f: m ? m[3] : FOOD[d.f] ? d.f : 'mains',
+      w: d.w || '',
+      kl: d.fl || kindName(d.f),
+      po: m?.[2]
+    };
+  }
   if (k.startsWith('f:')) {
     const x = famBy(id);
     return x && { t: x.t, f: x.k, w: (x.cs || [])[0] || x.w || '', h: '#family-' + famId(x) };
@@ -619,52 +832,189 @@ const dishOf = d => {
     return c && { t: c.t, f: FOOD[c.k] ? c.k : 'mains', w: c.w || '', h: '#card-' + id };
   }
   const r = rec(id);
-  return r && { t: r.t, f: r.f, w: r.w || '', h: '#recipe-' + r.id };
+  return (
+    r && {
+      t: r.t,
+      f: r.f,
+      w: r.w || '',
+      h: '#recipe-' + r.id,
+      po:
+        r.f !== 'apps'
+          ? 0
+          : MORE.oysters[1](r)
+            ? MORE.oysters[2]
+            : fileUnder(r.t, r.f) === 'apps/dips'
+              ? [0.25, 'cup', 'cups', 'starter']
+              : 0
+    }
+  );
 };
 
 /* Is it a dessert? Some pies aren’t. */
 const isSweet = r => fileUnder(r.t, r.f).startsWith('desserts');
 
 /* Which part of the meal a dish belongs to. */
-const courseOf = x => (x.f === 'pies' && !isSweet(x) ? 'main' : (PORTION[x.f] || PORTION.mains)[3]);
+const courseOf = x =>
+  x.po ? x.po[3] : x.f === 'pies' && !isSweet(x) ? 'main' : (PORTION[x.f] || PORTION.mains)[3];
 
 /* The menu, leaving out anything that’s been deleted. */
 const cnDishes = () => cn.d.map((d, n) => ({ d, n, x: dishOf(d) })).filter(y => y.x);
 
 /* How much of a dish to make. When there are several mains, everyone takes a little of each. */
 const howMuch = x => {
-  const [a, one, many, , cut, whole] = PORTION[x.f] || PORTION.mains,
+  const [a, one, many, , cut, whole] = x.po || PORTION[x.f] || PORTION.mains,
     course = courseOf(x),
     same = cnDishes().filter(y => courseOf(y.x) === course).length || 1,
-    share = same === 1 ? 1 : 1.3 / same,
+    share = Math.min(1, 1.8 / same),
     n = Math.max(1, Math.ceil(a * share * cn.g * cn.h - 0.01)),
     w = whole && Math.ceil(n / cut);
   return `${n} ${n === 1 ? one : many}${whole ? `, about ${w} ${whole}${w > 1 ? 's' : ''}` : ''}`;
 };
 
-/* Is this dish from that place? “@” means a whole region. */
-const fromPlace = (cs, p) =>
-  !p || (p[0] === '@' ? cs.some(c => (WORLD[p.slice(1)] || []).includes(c)) : cs.includes(p));
+/* Other names people type for a country. */
+const ALSO = {
+  usa: 'United States',
+  us: 'United States',
+  america: 'United States',
+  'the united states': 'United States',
+  uk: 'United Kingdom',
+  england: 'United Kingdom',
+  britain: 'United Kingdom',
+  'great britain': 'United Kingdom',
+  scotland: 'United Kingdom',
+  wales: 'United Kingdom',
+  turkey: 'Türkiye',
+  turkiye: 'Türkiye',
+  korea: 'South Korea',
+  persia: 'Iran',
+  hawaii: 'United States'
+};
+
+/* The place chosen or typed in. A typed country we know works just like the dropdown. */
+const cnPlace = () => {
+  if (cn.place !== '~') return cn.place;
+  const t = String(cn.placeT || '')
+    .trim()
+    .toLowerCase();
+  return t
+    ? ALSO[t] ||
+        Object.values(WORLD)
+          .flat()
+          .find(c => c.toLowerCase() === t) ||
+        '~' + t
+    : '';
+};
+
+/* Is this dish from that place? “@” means a region, and “~” means words they typed. */
+const fromPlace = (r, p) =>
+  !p ||
+  (p[0] === '@'
+    ? r.cs.some(c => (WORLD[p.slice(1)] || []).includes(c))
+    : p[0] === '~'
+      ? [r.w, ...r.cs, ...r.cs.map(cuisine)].join(' ').toLowerCase().includes(p.slice(1))
+      : r.cs.includes(p));
+
+/* Is it that kind of food? Typed words look through names, kinds and meals. */
+const fitsKind = r => {
+  if (!cn.food) return true;
+  if (cn.food !== '~')
+    return MORE[cn.food] ? MORE[cn.food][1](r) : [r.f, ...(r.also || [])].includes(cn.food);
+  const w = String(cn.foodT || '')
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map(x => (x.length > 3 ? x.replace(/s$/, '') : x)),
+    all = [r.t, FOOD[r.f]?.[0], ...r.m.map(m => MEAL[m]?.[0])].join(' ').toLowerCase();
+  return w.every(x => all.includes(x));
+};
+
+/* Does a recipe match everything chosen? */
+const cnOk = r => fromPlace(r, cnPlace()) && fitsKind(r) && (!cn.meal || r.m.includes(cn.meal));
+
+/* A family recipe or one of your own, in the same shape as the rest. */
+const asR = x => ({
+  t: x.t,
+  f: FOOD[x.k] ? x.k : 'mains',
+  also: x.also || [],
+  cs: x.cs || [],
+  m: Array.isArray(x.m) && typeof x.m[0] === 'string' ? x.m : [],
+  w: x.w || ''
+});
 
 /* Dishes that match the place, kind and meal chosen. */
 const cnFound = () => {
-  const has = new Set(cn.d.map(d => d.k)),
-    ok = (cs, f, m) =>
-      fromPlace(cs, cn.place) && (!cn.food || f.includes(cn.food)) && (!cn.meal || m.includes(cn.meal));
+  const has = new Set(cn.d.map(d => d.k));
   return [
     ...from('f')
-      .filter(x => ok(x.cs || [], famFoods(x), x.m || []))
+      .filter(x => cnOk(asR(x)))
       .map(x => ({ k: 'f:' + famId(x), t: x.t, w: (x.cs || [])[0] || '', g: 'Family recipes' })),
     ...Object.values(st().cards)
-      .filter(c => !cn.place && !cn.meal && (!cn.food || c.k === cn.food))
+      .filter(c => cnOk(asR(c)))
       .map(c => ({ k: 'c:' + c.id, t: c.t, w: c.w || '', g: 'From my cookbook' })),
-    ...R.filter(r => ok(r.cs, [r.f], r.m)).map(r => ({
-      k: 'r:' + r.id,
-      t: r.t,
-      w: r.w || '',
-      g: FOOD[r.f][0]
-    }))
+    ...R.filter(cnOk).map(r => ({ k: 'r:' + r.id, t: r.t, w: r.w || '', g: FOOD[r.f][0] }))
   ].filter(x => !has.has(x.k));
+};
+
+/* Every country in the world, for the boxes people type in. */
+const NATIONS = (() => {
+  const c =
+    'AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG KP MK NO OM PK PW PS PA PG PY PE PH PL PT PR QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA KR SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VE VN YE ZM ZW'.split(
+      ' '
+    );
+  try {
+    const n = new Intl.DisplayNames(['en'], { type: 'region' });
+    return c.map(x => n.of(x)).sort((a, b) => a.localeCompare(b));
+  } catch {
+    return Object.values(WORLD).flat();
+  }
+})();
+
+/* Photos people add to a plan. They stay on this device. */
+let cnPix = load('culturepics', {});
+
+/* Saves the photos. Returns false when this browser is out of room. */
+const pixSave = () => {
+  const keep = new Set([...cn.d, ...(cn.old || [])].map(d => d.k));
+  for (const k in cnPix) if (!keep.has(k)) delete cnPix[k];
+  save('culturepics', cnPix);
+  return Object.keys(load('culturepics', {})).length === Object.keys(cnPix).length;
+};
+
+/* Reads a YouTube or TikTok link. Anything else is turned away. */
+const vidOf = v => {
+  let u;
+  try {
+    u = new URL(/^https?:\/\//i.test(v) ? v.trim() : 'https://' + v.trim());
+  } catch {
+    return null;
+  }
+  const h = u.hostname.toLowerCase().replace(/^(www|m|music)\./, ''),
+    y =
+      h === 'youtu.be'
+        ? u.pathname.slice(1)
+        : h === 'youtube.com'
+          ? u.searchParams.get('v') || u.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]+)/)?.[1]
+          : '';
+  if (/^[\w-]{11}$/.test(y || '')) return { s: 'YouTube', id: y, u: 'https://www.youtube.com/watch?v=' + y };
+  if (h === 'tiktok.com') {
+    const m = u.pathname.match(/^\/(@[\w.-]+)\/video\/(\d{8,25})/);
+    if (m) return { s: 'TikTok', id: m[2], u: `https://www.tiktok.com/${m[1]}/video/${m[2]}` };
+    const t = u.pathname.match(/^\/t\/([\w-]{5,20})/);
+    if (t) return { s: 'TikTok', id: '', u: `https://www.tiktok.com/t/${t[1]}/` };
+  }
+  if (['vm.tiktok.com', 'vt.tiktok.com'].includes(h)) {
+    const t = u.pathname.match(/^\/([\w-]{5,20})/);
+    if (t) return { s: 'TikTok', id: '', u: `https://${h}/${t[1]}/` };
+  }
+  return null;
+};
+
+/* The video part of a dish. Nothing loads from YouTube or TikTok until someone presses play. */
+const vidBox = (d, t) => {
+  const v = d.v && vidOf(d.v);
+  return v
+    ? `<div class="cnv">${v.id ? `<button type="button" data-cn="play" data-v="${esc(v.s + ':' + v.id)}" aria-label="Play the ${v.s} video for ${esc(t)}">▶ Play the ${v.s} video</button>` : ''}<a href="${esc(v.u)}" target="_blank" rel="noopener">${v.id ? 'Open' : 'Watch'} it on ${v.s}</a></div>`
+    : '';
 };
 
 /* Mixes up a list. */
@@ -786,11 +1136,20 @@ const placeOpts = (v, pre = '') =>
     )
     .join('');
 
+/* Kinds of food for a menu: the popular picks first, then everything. */
+const kindOpts = v =>
+  `<optgroup label="Popular picks">${opts([['apps', 'Appetizers'], ...Object.entries(MORE).map(([k, m]) => [k, m[0]])], v)}</optgroup><optgroup label="All kinds of food">${opts(
+    Object.entries(FOOD)
+      .filter(([k]) => k !== 'apps')
+      .map(([k, x]) => [k, x[0]]),
+    v
+  )}</optgroup>`;
+
 /* The themed nights for the menu, in A to Z order. */
 const nightOpts = c =>
   opts(
     Object.keys(NIGHTS)
-      .filter(k => byCuisine(k) === c)
+      .filter(k => groupOf(k) === c)
       .map(k => [k, NIGHTS[k][0]])
       .sort((a, b) => a[1].localeCompare(b[1])),
     cn.idea
@@ -814,8 +1173,22 @@ const cnPicker = () => {
         )
         .join(
           ''
-        )}</select></label><div class="row"><button type="button" class="pri" data-cn="add">Add it to the table</button><button type="button" data-cn="lucky">Surprise me</button></div>`
-    : `<p>Nothing matches all of that yet. Try a wider choice, or type in your own dish below.</p>`;
+        )}</select></label><div class="row"><button type="button" class="pri" data-cn="add">Add it to the table</button><button type="button" data-cn="lucky">Surprise me</button></div>${cn.food === 'oysters' ? '<p class="gup">Raw oysters can make people very sick. Serve cooked ones to anyone who’s pregnant, older, very young or gets sick easily.</p>' : ''}`
+    : `<p><b>Nothing matches all of that yet.</b> Try a wider choice, or add your own dish below and be the first.</p>`;
+};
+
+/* The small picture beside a dish: yours if you added one, or the recipe’s. */
+const cnThumb = (d, x) => {
+  const p = okPic(cnPix[d.k]),
+    r = d.k.startsWith('r:') && rec(d.k.slice(2)),
+    fx = d.k.startsWith('f:') && famBy(d.k.slice(2));
+  return p
+    ? `<img class="cnth" src="${p}" alt="Your photo of ${esc(x.t)}">`
+    : r && P[r.p]
+      ? art(r.p, '', 'cnth')
+      : fx
+        ? famPic(fx, 'cnth')
+        : drawn(x.f, 'cnth');
 };
 
 /* The menu, with who’s bringing what. */
@@ -823,10 +1196,10 @@ const cnMenu = () => {
   const a = cnDishes();
   return a.length
     ? `<ul class="cnl">${a
-        .map(
-          ({ d, n, x }) =>
-            `<li><div><b>${x.h ? `<a href="${x.h}">${esc(x.t)}</a>` : esc(x.t)}</b><span class="small">${esc([x.w, FOOD[x.f][0]].filter(Boolean).join(' · '))}</span></div><p class="cnq">Make ${howMuch(x)}</p><label><span class="sr">Who’s bringing ${esc(x.t)}?</span><input data-cnw="${n}" maxlength="40" value="${esc(d.who || '')}" placeholder="Who’s bringing it?"></label><button type="button" data-cn="del" data-v="${n}" aria-label="Take ${esc(x.t)} off the table">Remove</button></li>`
-        )
+        .map(({ d, n, x }) => {
+          const t = esc(x.t);
+          return `<li>${cnThumb(d, x)}<div class="cnd"><b>${x.h ? `<a href="${x.h}">${t}</a>` : t}</b><span class="small">${esc([x.w, x.kl || FOOD[x.f][0]].filter(Boolean).join(' · '))}</span></div><p class="cnq">Make ${howMuch(x)}</p><label class="cnwho"><span class="sr">Who’s bringing ${t}?</span><input data-cnw="${n}" maxlength="40" value="${esc(d.who || '')}" placeholder="Who’s bringing it?"></label><button type="button" data-cn="del" data-v="${n}" aria-label="Take ${t} off the table">Remove</button><div class="cnm">${vidBox(d, x.t)}<details><summary>${cnPix[d.k] || d.v ? 'Change the photo or video' : 'Add your photo or a video'}</summary><div class="g" style="margin-top:12px"><label>Your photo of ${t}<input type="file" accept="image/*" data-cnp="${n}"></label>${cnPix[d.k] ? `<button type="button" data-cn="nopic" data-v="${n}" style="justify-self:start">Take my photo off</button>` : ''}<label>YouTube or TikTok link<input type="url" inputmode="url" data-cnv="${n}" maxlength="300" value="${esc(d.v || '')}" placeholder="https://www.youtube.com/…"></label><p class="small" role="status" data-cnx="${n}"></p></div></details></div></li>`;
+        })
         .join(
           ''
         )}</ul><p class="small">These are friendly guesses for ${cn.g} ${cn.g === 1 ? 'person' : 'people'}, with everyone trying a bit of everything. Check what each recipe makes before you shop.</p>`
@@ -835,20 +1208,20 @@ const cnMenu = () => {
 
 /* Recipe photos that match the choices above, from as many countries as possible. */
 const cnSee = () => {
-  const a = R.filter(
-      r => fromPlace(r.cs, cn.place) && (!cn.food || r.f === cn.food) && (!cn.meal || r.m.includes(cn.meal))
-    ),
+  const a = R.filter(cnOk),
     n = {},
     turn = a
       .map(r => [(n[r.cs[0] || '?'] = (n[r.cs[0] || '?'] || 0) + 1), r])
       .sort((x, y) => x[0] - y[0])
       .map(x => x[1]),
     at = ((cn.see || 0) * 8) % Math.max(1, turn.length),
-    what = [cn.place.replace('@', ''), cn.food && FOOD[cn.food][0], cn.meal && MEAL[cn.meal][0]].filter(
-      Boolean
-    );
+    what = [
+      cnPlace() === cn.place ? cn.place.replace('@', '') : cn.placeT,
+      cn.food === '~' ? cn.foodT : kindName(cn.food),
+      cn.meal && MEAL[cn.meal][0]
+    ].filter(Boolean);
   return turn.length
-    ? `<div class="row" style="justify-content:space-between"><h2>${what.length ? 'Explore: ' + what.join(', ') : 'Explore dishes from everywhere'}</h2>${turn.length > 8 ? '<button type="button" data-cn="see">Show me others</button>' : ''}</div><div class="cards grid sk" style="margin-top:14px">${turn
+    ? `<div class="row" style="justify-content:space-between"><h2>${what.length ? 'Explore: ' + esc(what.join(', ')) : 'Explore dishes from everywhere'}</h2>${turn.length > 8 ? '<button type="button" data-cn="see">Show me others</button>' : ''}</div><div class="cards grid sk" style="margin-top:14px">${turn
         .slice(at, at + 8)
         .map(card)
         .join('')}</div>`
@@ -869,7 +1242,7 @@ const cnText = () =>
   `${cn.n || 'Culture Night'}\nFor ${cn.g} ${cn.g === 1 ? 'person' : 'people'}\n\n${cnDishes()
     .map(
       ({ d, x }) =>
-        `• ${x.t}${x.w ? ` (${x.w})` : ''}: ${howMuch(x)}${d.who ? `, from ${d.who}` : ', who wants this one?'}${x.h?.startsWith('#recipe') ? `\n  ${APP}${x.h}` : ''}`
+        `• ${x.t}${x.w ? ` (${x.w})` : ''}: ${howMuch(x)}${d.who ? `, from ${d.who}` : ', who wants this one?'}${x.h?.startsWith('#recipe') ? `\n  ${APP}${x.h}` : ''}${d.v && vidOf(d.v) ? `\n  Video: ${vidOf(d.v).u}` : ''}`
     )
     .join('\n')}\n\nBring your dish and the story behind it. Tell us about any food allergies, too.`;
 
@@ -881,7 +1254,7 @@ Object.assign(V, {
 <section class="card g" style="margin-top:22px"><h2>Start with an idea</h2><div class="cnf"><label>Theme<select id="cnIdea"><option value="">Choose a theme</option><optgroup label="Mix it up">${opts(
       Object.entries(IDEAS),
       cn.idea
-    )}</optgroup><optgroup label="Themed cooking nights">${nightOpts(false)}</optgroup><optgroup label="Cuisine nights">${nightOpts(true)}</optgroup><optgroup label="By part of the world">${opts(
+    )}</optgroup><optgroup label="Themed cooking nights">${nightOpts('cook')}</optgroup><optgroup label="Cuisine nights">${nightOpts('cuisine')}</optgroup><optgroup label="Holiday spreads">${nightOpts('holiday')}</optgroup><optgroup label="By part of the world">${opts(
       Object.keys(WORLD)
         .filter(g => WORLD[g].length > 1)
         .map(g => ['area:' + g, g + ' night']),
@@ -892,16 +1265,12 @@ Object.assign(V, {
         .map(([f, v]) => ['same:' + f, v[0] + ' from everywhere']),
       cn.idea
     )}</optgroup>${placeOpts(cn.idea, 'trip:')}</select></label><div class="row"><button type="button" class="pri" data-cn="fill">Fill my table</button><button type="button" data-cn="back" ${cn.old ? '' : 'hidden'}>Put my old menu back</button></div></div><p id="cnTip" class="cntip" role="status">${esc(ideaTip(cn.idea))}</p><p class="small">Tap it again for different dishes. This replaces the menu below, and you can put your old one back.</p></section>
-<div class="g two" style="margin-top:20px;align-items:start"><section class="card g"><h2>Add a dish</h2><div class="cnf"><label>Where’s it from?<select data-cnf="place"><option value="">Anywhere in the world</option>${placeOpts(cn.place)}</select></label><label>What kind of food?<select data-cnf="food"><option value="">Any kind</option>${opts(
-      Object.entries(FOOD).map(([k, v]) => [k, v[0]]),
-      cn.food
-    )}</select></label><label>For which meal?<select data-cnf="meal"><option value="">Any meal</option>${opts(
+<div class="g two" style="margin-top:20px;align-items:start"><section class="card g"><h2>Add a dish</h2><div class="cnf"><div class="g cnt"><label>Where’s it from?<select data-cnf="place"><option value="">Anywhere in the world</option><option value="~" ${cn.place === '~' ? 'selected' : ''}>Type a country or place…</option>${placeOpts(cn.place)}</select></label><label data-typed="place" ${cn.place === '~' ? '' : 'hidden'}>Type the country or place<input data-cnt="placeT" list="cnNations" maxlength="40" value="${esc(cn.placeT || '')}" placeholder="The Philippines" autocomplete="off"></label></div><div class="g cnt"><label>What kind of food?<select data-cnf="food"><option value="">Any kind</option><option value="~" ${cn.food === '~' ? 'selected' : ''}>Type a kind of food…</option>${kindOpts(cn.food)}</select></label><label data-typed="food" ${cn.food === '~' ? '' : 'hidden'}>Type the kind of food<input data-cnt="foodT" maxlength="40" value="${esc(cn.foodT || '')}" placeholder="Noodles, pancakes, street food" autocomplete="off"></label></div><label>For which meal?<select data-cnf="meal"><option value="">Any meal</option>${opts(
       Object.entries(MEAL).map(([k, v]) => [k, v[0]]),
       cn.meal
-    )}</select></label></div><div id="cnPick" class="g">${cnPicker()}</div><details><summary><b>Making something that isn’t listed?</b></summary><form id="cnOwn" class="g" style="margin-top:12px"><label>What’s the dish?<input name="t" required maxlength="70" placeholder="Auntie’s pancit"></label><label>What kind of food?<select name="f">${opts(
-      Object.entries(FOOD).map(([k, v]) => [k, v[0]]),
-      'mains'
-    )}</select></label><label>Where’s it from?<input name="w" maxlength="40" placeholder="The Philippines"></label><button>Add my dish</button></form></details></section>
+    )}</select></label></div><div id="cnPick" class="g">${cnPicker()}</div>
+<div class="cnh g"><h3>Or add a whole holiday spread</h3><div class="cnf"><label>Which holiday?<select id="cnHol"><option value="">Choose a holiday table</option>${nightOpts('holiday')}</select></label><button type="button" data-cn="spread">Add the whole spread</button></div><p class="small" id="cnHolMsg" role="status"></p></div>
+<form id="cnOwn" class="cnh g"><h3>Add your own dish</h3><label>What’s the dish?<input name="t" required maxlength="70" placeholder="Auntie’s pancit"></label><div class="cnf"><label>Where’s it from?<input name="w" list="cnNations" maxlength="40" value="${cn.place === '~' ? esc(cn.placeT || '') : ''}" placeholder="Type any country" autocomplete="off"></label><label>What kind of food?<select name="f">${kindOpts('mains')}<option value="~">Type a kind of food…</option></select></label><label hidden data-typed="own">Type the kind of food<input name="fl" maxlength="40" placeholder="Street food"></label></div><label>Got a photo?<input name="file" type="file" accept="image/*"></label><label>YouTube or TikTok video<input name="v" type="url" inputmode="url" maxlength="300" placeholder="Paste a link, if there is one"></label><button class="pri">Add my dish</button><p class="small" role="status" id="cnOwnMsg"></p><p class="small">Your photos stay on this device. Use your own, and leave children’s faces out. Want everyone to have the recipe? <a href="#box">Share it in the family recipe box</a>.</p></form><datalist id="cnNations">${NATIONS.map(c => `<option value="${esc(c)}"></option>`).join('')}</datalist></section>
 <section class="card mint g"><h2>Stories to pass around</h2><div id="cnAsk">${cnAsk()}</div><div class="row"><button type="button" data-cn="ask">Different questions</button></div></section></div>
 <section class="card g" style="margin-top:20px"><h2>Tonight’s table</h2><div class="cnf"><label>What are you calling it?<input id="cnName" maxlength="60" value="${esc(cn.n)}" placeholder="Our Culture Night"></label><label>How many are coming?<input id="gn" type="number" min="1" max="200" value="${cn.g}"></label><label>How hungry?<select id="cnHun">${opts(
       [
@@ -922,6 +1291,7 @@ const cnDraw = () => {
   if (cur !== 'same') return;
   $('#cnMenu').innerHTML = cnMenu();
   $('#cnPick').innerHTML = cnPicker();
+  famPics();
   $('#cnAsk').innerHTML = cnAsk();
   $('#cnName').value = cn.n;
   $('[data-cn=back]').hidden = !cn.old;
@@ -950,8 +1320,41 @@ document.addEventListener('click', e => {
   } else if (a === 'lucky') {
     const l = cnFound();
     if (l.length) add(l[Math.floor(Math.random() * l.length)].k);
-  } else if (a === 'del') cn.d.splice(+b.dataset.v, 1);
-  else if (a === 'clear') {
+  } else if (a === 'spread') {
+    const v = $('#cnHol').value,
+      m = $('#cnHolMsg');
+    if (!v) return $('#cnHol').focus();
+    const has = new Set(cn.d.map(d => d.k)),
+      l = nightMenu(v).filter(r => !has.has('r:' + r.id)),
+      room = 20 - cn.d.length;
+    l.slice(0, room).forEach(r => add('r:' + r.id));
+    if (!cn.n) cn.n = NIGHTS[v][0];
+    m.textContent = l.length
+      ? room < l.length
+        ? 'Your table holds 20 dishes, so we added what fit.'
+        : `Added ${l.length} dishes to your table. ${NIGHTS[v][1]}`
+      : 'Those are already on your table.';
+  } else if (a === 'play') {
+    const [site, id] = b.dataset.v.split(':'),
+      f = document.createElement('iframe');
+    f.className = site === 'TikTok' ? 'cnplay tall' : 'cnplay';
+    f.src =
+      site === 'TikTok'
+        ? 'https://www.tiktok.com/player/v1/' + id
+        : `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+    f.title = `${site} video`;
+    f.allow = 'encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    b.replaceWith(f);
+    return;
+  } else if (a === 'nopic') {
+    delete cnPix[cn.d[+b.dataset.v]?.k];
+    pixSave();
+  } else if (a === 'del') {
+    cn.d.splice(+b.dataset.v, 1);
+    pixSave();
+  } else if (a === 'clear') {
     if (!cn.d.length) return;
     cn.old = cn.d;
     cn.oldN = cn.n;
@@ -971,10 +1374,33 @@ document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.cnf) {
     cn[t.dataset.cnf] = t.value;
+    const typed = $(`[data-typed="${t.dataset.cnf}"]`);
+    if (typed) {
+      typed.hidden = t.value !== '~';
+      if (t.value === '~') $('input', typed).focus();
+    }
     cn.see = 0;
     $('#cnSee').innerHTML = cnSee();
     cnSave();
     $('#cnPick').innerHTML = cnPicker();
+  } else if (t.form?.id === 'cnOwn' && t.name === 'f') {
+    const x = $('[data-typed=own]');
+    x.hidden = t.value !== '~';
+    if (!x.hidden) $('input', x).focus();
+  } else if (t.dataset.cnp !== undefined && t.files?.[0])
+    cnPhoto(cn.d[+t.dataset.cnp], t.files[0], $(`[data-cnx="${t.dataset.cnp}"]`)).then(ok => ok && cnDraw());
+  else if (t.dataset.cnv !== undefined) {
+    const d = cn.d[+t.dataset.cnv],
+      m = $(`[data-cnx="${t.dataset.cnv}"]`),
+      v = t.value.trim() && vidOf(t.value);
+    if (t.value.trim() && !v) {
+      m.textContent =
+        'That doesn’t look like a YouTube or TikTok video link. Copy it from the Share button and try again.';
+      return;
+    }
+    if (v) d.v = v.u;
+    else delete d.v;
+    cnDraw();
   } else if (t.id === 'cnIdea') $('#cnTip').textContent = ideaTip(t.value);
   else if (t.id === 'cnHun') {
     cn.h = +t.value || 1;
@@ -988,7 +1414,13 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (cur !== 'same') return;
   if (t.dataset.cnw !== undefined && cn.d[+t.dataset.cnw]) cn.d[+t.dataset.cnw].who = t.value;
-  else if (t.id === 'cnName') cn.n = t.value;
+  else if (t.dataset.cnt) {
+    cn[t.dataset.cnt] = t.value;
+    cn.see = 0;
+    $('#cnPick').innerHTML = cnPicker();
+    $('#cnSee').innerHTML = cnSee();
+    if (t.dataset.cnt === 'placeT') $('#cnOwn [name=w]').value = t.value;
+  } else if (t.id === 'cnName') cn.n = t.value;
   else if (t.id === 'gn') {
     cn.g = Math.min(200, Math.max(1, Math.round(+t.value) || 1));
     $('#cnMenu').innerHTML = cnMenu();
@@ -996,14 +1428,59 @@ document.addEventListener('input', e => {
   cnSave();
 });
 
+/* Adds a photo to a dish. Returns false, and says why, if it can’t. */
+const cnPhoto = async (d, file, m) => {
+  if (!d) return false;
+  m.textContent = 'Getting your photo ready…';
+  const was = cnPix[d.k];
+  try {
+    cnPix[d.k] = await pack2(file, 700, 110000);
+  } catch (e) {
+    m.textContent = e?.message || 'We couldn’t read that photo. Try another one.';
+    return false;
+  }
+  if (pixSave()) return true;
+  if (was) cnPix[d.k] = was;
+  else delete cnPix[d.k];
+  pixSave();
+  m.textContent = 'This device is out of room for photos. Take one off another dish, then try again.';
+  return false;
+};
+
 /* Adding a dish that isn’t on KinCooks. */
-document.addEventListener('submit', e => {
+document.addEventListener('submit', async e => {
   const f = e.target;
   if (f.id !== 'cnOwn') return;
   e.preventDefault();
-  const v = Object.fromEntries(new FormData(f));
-  if (!v.t.trim() || cn.d.length >= 20) return;
-  cn.d.push({ k: 'x:' + nid(), t: clip(v.t, 70), f: v.f, w: clip(v.w, 40), who: '' });
+  const v = Object.fromEntries(new FormData(f)),
+    m = $('#cnOwnMsg'),
+    vid = v.v.trim() && vidOf(v.v);
+  if (!v.t.trim()) return;
+  if (cn.d.length >= 20) {
+    m.textContent = 'Your table holds 20 dishes. Take one off first.';
+    return;
+  }
+  if (v.v.trim() && !vid) {
+    m.textContent =
+      'That doesn’t look like a YouTube or TikTok video link. Copy it from the Share button and try again.';
+    return;
+  }
+  const d = {
+    k: 'x:' + nid(),
+    t: clip(v.t, 70),
+    f: v.f === '~' ? 'mains' : v.f,
+    ...(v.f === '~' && v.fl.trim() ? { fl: clip(v.fl, 40) } : {}),
+    w: clip(v.w, 40),
+    ...(vid ? { v: vid.u } : {}),
+    who: ''
+  };
+  cn.d.push(d);
+  if (v.file?.size && !(await cnPhoto(d, v.file, m))) {
+    cn.d = cn.d.filter(x => x !== d);
+    return;
+  }
   f.reset();
+  $('[data-typed=own]').hidden = true;
   cnDraw();
+  m.textContent = `${d.t} is on your table.`;
 });

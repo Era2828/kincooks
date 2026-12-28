@@ -232,7 +232,7 @@ const fileUnder = (title, food, ing = '') => {
   if (food === 'eggs') return 'breakfast/eggs';
   if (/\b(granola|oatmeal|porridge|overnight oats|hash browns?|muesli)\b/i.test(t)) return 'breakfast/more';
   if (food === 'apps')
-    return /\b(dip|hummus|spread|tzatziki|baba ganoush|skordalia|guacamole|salsa|zaalouk|ful|pâté|p[aâ]t[eé]|queso)\b/i.test(
+    return /\b(dip|hummus|spread|tzatziki|baba ganoush|skordalia|guacamole|salsa|zaalouk|ful|cranberry sauce|pâté|p[aâ]t[eé]|queso)\b/i.test(
       t
     )
       ? 'apps/dips'

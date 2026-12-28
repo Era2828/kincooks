@@ -40,7 +40,7 @@ const RISKS = [
     'machines'
   ],
   [
-    /\b(raw (?:meat|chicken|beef|pork|fish|turkey|seafood)|chicken|beef|pork|turkey|lamb|meat|meatballs?|sausages?|bacon|shrimp|prawns?|fish|salmon|seafood|steaks?)\b/i,
+    /\b(raw (?:meat|chicken|beef|pork|fish|turkey|seafood)|chicken|beef|pork|turkey|lamb|meat|meatballs?|sausages?|bacon|shrimp|prawns?|fish|salmon|seafood|oysters?|clams?|mussels|crab|lobster|steaks?)\b/i,
     'raw meat or fish'
   ],
   [

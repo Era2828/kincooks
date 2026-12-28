@@ -2561,7 +2561,29 @@ const NH = {
 };
 
 /* Fill in the details each recipe needs. */
-N.push(...N2, ...N3);
+/* Tapas, oysters, seafood and holiday dishes, in the same order. */
+const N4 = [
+  ['d', 'patatas-bravas', 'apps', 'Patatas bravas', 'Spain', ['appetizers']],
+  ['d', 'spanish-sauteed-mushrooms-champinones-al-ajillo', 'apps', 'Spanish garlic mushrooms', 'Spain', ['appetizers']],
+  ['d', 'pan-con-tomate', 'apps', 'Pan con tomate', 'Spain', ['breakfast', 'lunch', 'appetizers']],
+  ['d', 'gambas-al-ajillo-spanish-shrimp', 'apps', 'Gambas al ajillo, Spanish garlic shrimp', 'Spain', ['appetizers', 'dinner', 'holiday']],
+  ['d', 'escalivada-recipe', 'apps', 'Escalivada, Catalan roasted vegetables', 'Spain', ['lunch', 'appetizers']],
+  ['d', 'salmorejo-spanish-chilled-tomato-soup', 'soups', 'Salmorejo, chilled tomato soup', 'Spain', ['lunch']],
+  ['d', 'empanadillas', 'wraps', 'Spanish beef empanadillas', 'Spain', ['lunch', 'appetizers']],
+  ['d', 'kleftiko-greek-lamb-in-parchment', 'dinners', 'Lamb kleftiko', 'Greece', ['dinner', 'holiday']],
+  ['i', 'fried-oysters', 'apps', 'Fried oysters', 'United States', ['lunch', 'dinner', 'appetizers']],
+  ['w', 'chinese-deep-fried-oysters', 'apps', 'Chinese deep-fried oysters', 'China', ['appetizers', 'holiday']],
+  ['r', 'mignonette-sauce-for-oysters', 'apps', 'Oysters with mignonette sauce', 'France', ['appetizers', 'holiday']],
+  ['r', 'favourite-sauce-for-oysters', 'apps', 'Oysters with three sauces', 'Australia', ['appetizers', 'holiday']],
+  ['r', 'seafood-platter', 'dinners', 'Seafood platter', 'Australia', ['lunch', 'dinner', 'holiday']],
+  ['r', 'shrimp-po-boys-prawns', 'wraps', 'Shrimp po’ boys', 'United States', ['lunch', 'dinner']],
+  ['F', 'cioppino-recipe', 'soups', 'Cioppino seafood stew', 'United States', ['dinner', 'holiday']],
+  ['r', 'genius-easy-juicy-roast-turkey-dry-brined', 'dinners', 'Roast turkey', 'United States', ['dinner', 'holiday']],
+  ['r', 'easy-classic-cranberry-sauce', 'apps', 'Cranberry sauce', 'United States', ['dinner', 'holiday']],
+  ['n', 'potato-latkes', 'apps', 'Potato latkes', '', ['breakfast', 'appetizers', 'holiday']],
+  ['m', 'red-pozole-rojo', 'soups', 'Pozole rojo', 'Mexico', ['dinner', 'holiday']]
+];
+N.push(...N2, ...N3, ...N4);
 
 /* Fill in the details each recipe needs. */
 R.push(
@@ -2622,6 +2644,13 @@ R.push(
     x: 1
   }))
 );
+
+/* A word of care for oysters served raw. */
+R.forEach(r => {
+  if (/^Oysters with/.test(r.t) || r.t === 'Seafood platter')
+    r.d =
+      'Raw oysters can make people very sick. Buy from a seller you trust and keep them on ice. Serve cooked ones to anyone who’s pregnant, older, very young, or has liver trouble, diabetes or a weak immune system.';
+});
 
 /* Which stock photo goes with which recipe. */
 const PX = {
