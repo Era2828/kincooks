@@ -66,6 +66,7 @@ let kids = load('kids', false),
   meas = load('meas', [{ who: 'Grandma', tool: 'handful', what: 'flour', g: 42, sample: 1 }]),
   mine = load('mine', { r: {}, p: [] }),
   others = [],
+  posted = [],
   db = null,
   uid = null,
   serv = {},
@@ -75,8 +76,12 @@ let kids = load('kids', false),
   sel = load('sel', ['jiaozi', 'momo', 'pierogi-ruskie']),
   guests = load('guests', 6);
 
-/* Every cook’s posts, including yours. */
-const all = () => [...others, { id: uid || 'me', ...mine }];
+/* Every cook’s posts, including yours. “posted” holds family recipes from the shared database. */
+const all = () => {
+  const own = new Set((mine.f || []).map(x => x.rid).filter(Boolean)),
+    f = posted.filter(x => !own.has(x.rid));
+  return [...others, ...(f.length ? [{ id: 'posted', f }] : []), { id: uid || 'me', ...mine }];
+};
 
 /* Reviews for one recipe. */
 const revs = id =>
@@ -114,12 +119,14 @@ const pics = id =>
 /* A recipe card, as seen in every grid. */
 const card = r => {
   const u = pics(r.id).length;
-  return `<article class="rc"><a class="go" href="#recipe-${r.id}">${pic(r)}<div class="in"><h3>${r.t}</h3>${r.w ? `<p class="small">${r.w}</p>` : ''}</div></a><p class="by small">${r.url ? `${r.b ? 'Photo and recipe' : 'Recipe'}: <a href="${r.url}" target="_blank" rel="noopener">${r.by}</a>` : 'A KinCooks starter'}</p><div class="row"><a class="yours" href="#recipe-${r.id}" data-to="yours">${u ? u + (u === 1 ? ' family photo' : ' family photos') : 'Add your photo'}</a><span class="row" style="padding:0;flex-wrap:nowrap">${keepBtn('r:' + r.id)}<button data-share="${r.id}" aria-label="Share ${esc(r.t)}">Share</button></span></div></article>`;
+  return `<article class="rc"><a class="go" href="#recipe-${r.id}">${pic(r)}<div class="in"><h3>${r.t}</h3>${r.w ? `<p class="small">${r.w}</p>` : ''}</div></a><p class="by small">${r.url ? r.who
+          ? `Recipe: <a href="${r.prof}" target="_blank" rel="noopener">${r.who}</a> on <a href="${r.url}" target="_blank" rel="noopener">Food.com</a>`
+          : `${r.b ? 'Photo and recipe' : 'Recipe'}: <a href="${r.url}" target="_blank" rel="noopener">${r.by}</a>` : 'A KinCooks starter'}</p><div class="row"><a class="yours" href="#recipe-${r.id}" data-to="yours">${u ? u + (u === 1 ? ' family photo' : ' family photos') : 'Add your photo'}</a><span class="row" style="padding:0;flex-wrap:nowrap">${keepBtn('r:' + r.id)}<button data-share="${r.id}" aria-label="Share ${esc(r.t)}">Share</button></span></div></article>`;
 };
 
 /* A card for a recipe from the family recipe box. */
 const fam = x =>
-  `<article class="rc fam"><a class="go" href="#box">${okId(x.a) && !x.v ? media(x, 'art') : drawn(FOOD[x.k] ? x.k : 'sweets')}<div class="in"><h3>${esc(x.t)}</h3><p class="small">${esc(x.n)}${x.w ? ', ' + esc(x.w) : ''}</p></div></a><p class="by small">From the family recipe box</p></article>`;
+  `<article class="rc fam"><a class="go" href="#family-${famId(x)}">${famPic(x)}<div class="in"><h3>${esc(x.t)}</h3><p class="small">${esc(x.n)}${x.w ? ', ' + esc(x.w) : ''}</p></div></a><p class="by small">From the family recipe box${x.me ? ', added by you' : ''}</p></article>`;
 
 /* The recipe page: search box, filters and grid. */
 const browse = (h, p, o = {}) => {
@@ -148,7 +155,8 @@ const browse = (h, p, o = {}) => {
     [
       ['', 'All recipes'],
       ['photo', 'With a photo'],
-      ['family', 'Family recipes']
+      ['family', 'Family recipes'],
+      ['cooks', 'From home cooks on Food.com']
     ],
     flt.only
   )}</select></label></div><p id="cnt" role="status" class="cnt"></p><div class="cards grid" id="list"></div><div style="text-align:center;margin-top:26px"><button id="more" class="pri" data-more hidden>Show more recipes</button></div>${o.after || ''}</div>`;
@@ -227,5 +235,5 @@ const reviews = id => {
 const yours = r => {
   const v = pics(r.id),
     f = from('f').filter(x => x.of === r.id);
-  return `<section class="card mint" id="yours"><h2>Your turn. Show us yours.</h2><p>Burnt edges welcome. Add a photo or a short video of your ${r.t.toLowerCase().startsWith('jb') ? 'version' : 'version'}, and tell us what your family does differently.</p>${v.length ? `<div class="gal">${v.map(x => `<figure>${media(x)}<figcaption><b>${esc(x.n || 'A KinCook')}</b>${x.c ? `<br>${esc(x.c)}` : ''}${x.me ? `<br><button data-delph="${+x.at}">Remove mine</button>` : ''}</figcaption></figure>`).join('')}</div>` : ''}<form id="phForm" data-id="${r.id}" class="g" style="margin-top:14px"><label>Photo or video<input id="phf" name="file" type="file" accept="image/*,video/mp4,video/quicktime,video/webm" required></label><label>Your name or family name<input id="phn" name="n" maxlength="40" placeholder="The Rivera kitchen"></label><label>What did you change?<input id="phc" name="c" maxlength="160" placeholder="Extra garlic, no regrets"></label><p class="small">Only share photos and videos you took yourself, and keep children’s faces and last names out. Videos can be up to 30 MB.</p><div class="row"><button class="pri">Share it</button><a class="btn" href="#box" data-ver="${r.id}">Write up your own version</a></div><span id="phMsg" role="status" class="small"></span></form>${f.length ? `<h3 style="margin-top:18px">Family versions</h3><ul>${f.map(x => `<li><a href="#box">${esc(x.t)}</a> by ${esc(x.n)}</li>`).join('')}</ul>` : ''}</section><section class="card nomc"><h2>Does someone in your family make this best?</h2><p>Mom, Dad, Grandpa, the cousin with the secret ingredient. Nominate them for a day in the best seat at our table.</p><div class="row" style="margin-top:12px"><button class="pri" data-nom="" data-dish="${esc(r.t)}">Nominate them</button></div></section>`;
+  return `<section class="card mint" id="yours"><h2>Your turn. Show us yours.</h2><p>Burnt edges welcome. Add a photo or a short video of your ${r.t.toLowerCase().startsWith('jb') ? 'version' : 'version'}, and tell us what your family does differently.</p>${v.length ? `<div class="gal">${v.map(x => `<figure>${media(x)}<figcaption><b>${esc(x.n || 'A KinCook')}</b>${x.c ? `<br>${esc(x.c)}` : ''}${x.me ? `<br><button data-delph="${+x.at}">Remove mine</button>` : ''}</figcaption></figure>`).join('')}</div>` : ''}<form id="phForm" data-id="${r.id}" class="g" style="margin-top:14px"><label>Photo or video<input id="phf" name="file" type="file" accept="image/*,video/mp4,video/quicktime,video/webm" required></label><label>Your name or family name<input id="phn" name="n" maxlength="40" placeholder="The Rivera kitchen"></label><label>What did you change?<input id="phc" name="c" maxlength="160" placeholder="Extra garlic, no regrets"></label><p class="small">Only share photos and videos you took yourself, and keep children’s faces and last names out. Videos can be up to 30 MB.</p><div class="row"><button class="pri">Share it</button><a class="btn" href="#box" data-ver="${r.id}">Write up your own version</a></div><span id="phMsg" role="status" class="small"></span></form>${f.length ? `<h3 style="margin-top:18px">Family versions</h3><ul>${f.map(x => `<li><a href="#family-${famId(x)}">${esc(x.t)}</a> by ${esc(x.n)}</li>`).join('')}</ul>` : ''}</section><section class="card nomc"><h2>Does someone in your family make this best?</h2><p>Mom, Dad, Grandpa, the cousin with the secret ingredient. Nominate them for a day in the best seat at our table.</p><div class="row" style="margin-top:12px"><button class="pri" data-nom="" data-dish="${esc(r.t)}">Nominate them</button></div></section>`;
 };

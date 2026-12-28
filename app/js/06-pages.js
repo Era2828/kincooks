@@ -95,7 +95,7 @@ const V = {
     if (!c) return V.world();
     const g = cuisine(c),
       n = WORLD[g].filter(x => x !== c);
-    return `<div class="w sec"><a href="#world">All countries</a><h1 style="margin-top:12px">${c}</h1><p>${g} cooking. Open a dish to read where it came from.</p><div class="cards" style="margin-top:24px">${inC(c).map(card).join('')}</div>${n.length ? `<h2 style="margin-top:40px">Nearby kitchens</h2><div class="ctry">${n.map(x => `<a href="#country-${slug(x)}">${tile(inC(x))}<b>${x}</b></a>`).join('')}</div>` : ''}</div>`;
+    return `<div class="w sec"><a href="#world">All countries</a><h1 style="margin-top:12px">${c}</h1><p>${g} cooking. Open a dish to read where it came from.</p><div class="cards" style="margin-top:24px">${[...famIn({ country: c }).map(fam), ...inC(c).map(card)].join('')}</div>${n.length ? `<h2 style="margin-top:40px">Nearby kitchens</h2><div class="ctry">${n.map(x => `<a href="#country-${slug(x)}">${tile(inC(x))}<b>${x}</b></a>`).join('')}</div>` : ''}</div>`;
   },
 
   /* ---- Thank-yous and photo credits (#credits) ---- */
@@ -148,30 +148,13 @@ const V = {
       .map(c => ` · <a href="#country-${slug(c)}">More from ${c}</a>`)
       .join(
         ''
-      )}${r.e ? ' · ' + EFF[r.e] : ''}${r.time ? ', ' + r.time : ''}</p>${r.d ? `<p style="margin-top:10px">${r.d}</p>` : ''}${kids ? '' : `<p class="stars" style="margin-top:8px">${avg(id)}</p>`}<div class="row" style="margin-top:14px">${keepBtn('r:' + id, 1)}${r.ing ? `<button data-p="shop" data-v="r:${id}">Add to a shopping list</button>` : ''}</div></div>${r.url ? `<a class="btn pri" href="${r.url}" target="_blank" rel="noopener">Get the recipe at ${r.by}</a><p class="small">Recipe credit: ${r.by}, <a href="${r.home || r.url}" target="_blank" rel="noopener">${new URL(r.url).hostname.replace('www.', '')}</a>.${r.pop ? ` Home cooks there gave it ${r.pop[0]} out of 5 across ${r.pop[1]} votes when we looked in December 2026.` : ''}</p>` : '<p class="small">Recipe credit: the KinCooks kitchen.</p>'}${kids ? '' : `<div class="card mint"><h3>Send it to someone you love</h3><div class="share" data-sid="${id}">${shareSet(id).html}</div></div>`}</div>
+      )}${r.e ? ' · ' + EFF[r.e] : ''}${r.time ? ', ' + r.time : ''}</p>${r.d ? `<p style="margin-top:10px">${r.d}</p>` : ''}${kids ? '' : `<p class="stars" style="margin-top:8px">${avg(id)}</p>`}<div class="row" style="margin-top:14px">${keepBtn('r:' + id, 1)}${r.ing ? `<button data-p="shop" data-v="r:${id}">Add to a shopping list</button>` : ''}</div></div>${r.url ? `<a class="btn pri" href="${r.url}" target="_blank" rel="noopener">Get the recipe ${r.who ? 'from' : 'at'} ${r.by}</a><p class="small">Recipe credit: ${r.who ? `<a href="${r.prof}" target="_blank" rel="noopener">${r.who}</a>, a home cook on Food.com` : r.by}, <a href="${r.home || r.url}" target="_blank" rel="noopener">${new URL(r.url).hostname.replace('www.', '')}</a>.${r.pop ? ` Home cooks there gave it ${r.pop[0]} out of 5 across ${r.pop[1]} votes when we looked in December 2026.` : ''}${r.rv ? ` It had ${r.rv.toLocaleString('en-US')} reviews there when we looked in December 2026.` : ''}</p>` : '<p class="small">Recipe credit: the KinCooks kitchen.</p>'}${cardBox('r:' + id)}${kids ? '' : `<div class="card mint"><h3>Send it to someone you love</h3><div class="share" data-sid="${id}">${shareSet(id).html}</div></div>`}</div>
 <div class="g"><section class="card" style="border-color:var(--mango)"><h2>${r.h ? 'A little history' : 'Know the story?'}</h2><p>${r.h || 'Who taught you this dish, and where did it come from? Tell us when you share your version, and we’ll all learn something.'}</p></section>${kids ? '' : yours(r)}${
       r.ing
         ? `<section class="card"><div class="row" style="justify-content:space-between"><h2>What you’ll need</h2><button data-us>${us ? 'Show grams' : 'Show cups'}</button></div><div class="row" style="margin-top:8px"><button data-sv="-1" aria-label="Fewer">−</button><b>${n} ${r.un}</b><button data-sv="1" aria-label="More">+</button>${m !== 1 ? '<button data-sv="0">Reset</button>' : ''}</div><ul class="ing">${r.ing.map(x => `<li><b>${amt(x, m)}</b><span>${x.x}</span></li>`).join('')}</ul><p class="small" style="margin-top:10px"><b>Contains:</b> ${r.al}. Always check your labels.${m > 2 ? ' For big batches, cook in more than one pan and go by how it looks, not only the clock.' : ''}</p></section>
-<section class="card"><h2>Here’s how</h2><ol class="steps">${r.st.map(([t, mn, k], x) => `<li><div>${t}${mn ? `<br><button data-timer="${mn}" data-label="${esc(r.t)}, step ${x + 1}">Start ${mn} min timer</button>` : ''}${k ? '<div class="kid" style="padding:8px 14px 5px;margin-top:8px;border-radius:12px"><b>Kid job</b></div>' : kids ? '<p class="small"><b>Grown-up job</b></p>' : ''}</div></li>`).join('')}</ol><div class="row" style="margin-top:18px">${kids ? '' : `<button class="man" data-divvy="${id}">Divvy up these jobs</button>`}</div></section>`
-        : `<section class="card"><h2>Before you head over</h2><p>This recipe belongs to ${r.by}, so the full version lives on their site. Read it all the way through first, then come back for a timer and a helper or two.</p><div class="row" style="margin-top:14px"><a class="btn" href="#timers">Open timers</a><a class="btn" href="#hands">Divvy up jobs</a></div></section>`
+<section class="card"><h2>Here’s how</h2><ol class="steps">${r.st.map(([t, mn, k], x) => `<li><div>${t}${mn ? `<br><button data-timer="${mn}" data-label="${esc(r.t)}, step ${x + 1}">Start ${mn} min timer</button>` : ''}${kidTag(k, t)}</div></li>`).join('')}</ol><div class="row" style="margin-top:18px">${kids ? '' : `<button class="man" data-divvy="${id}">Divvy up these jobs</button>`}</div></section>`
+        : `<section class="card"><h2>Before you head over</h2><p>This recipe belongs to ${r.who || r.by}, so the full version lives on ${r.who ? 'Food.com' : 'their site'}. Read it all the way through first, then come back for a timer and a helper or two.</p><div class="row" style="margin-top:14px"><a class="btn" href="#timers">Open timers</a><a class="btn" href="#hands">Divvy up jobs</a></div></section>`
     }${kids ? '' : reviews(id)}</div></div></div>`;
-  },
-
-  /* ---- The family recipe box (#box) ---- */
-  box() {
-    const vr = rec(ver);
-    const a = all()
-      .flatMap(u => (u.f || []).map(x => ({ ...x, me: u.id === (uid || 'me') })))
-      .sort((a, b) => (+b.at || 0) - (+a.at || 0));
-    return `<div class="w sec"><h1>The family recipe box</h1><p>The stained card in the drawer. The one your uncle won’t write down. Put it here, so it’s never lost and somebody new gets to love it.</p><div class="g two" style="margin-top:22px"><form class="card g" id="fForm"><h2>Add your recipe</h2>${vr ? `<p class="small">This is your family’s version of <b>${vr.t}</b>.</p>` : ''}<label>What’s it called?<input id="ft" name="t" required maxlength="70" placeholder="Nana’s Sunday beans" value="${vr ? esc('Our ' + vr.t.toLowerCase()) : ''}"></label><label>What kind of food is it?<select id="fk" name="k">${Object.entries(
-      FOOD
-    )
-      .map(
-        ([k, v]) => `<option value="${k}" ${(vr ? vr.f : 'mains') === k ? 'selected' : ''}>${v[0]}</option>`
-      )
-      .join(
-        ''
-      )}</select></label><label>Your name or family name<input id="fn" name="n" required maxlength="40"></label><label>Where’s it from?<input id="fw" name="w" maxlength="50" placeholder="Oaxaca, by way of Ohio"></label><label>What goes in it?<textarea id="fi" name="i" rows="4" required maxlength="1200" placeholder="One line for each ingredient"></textarea></label><label>How do you make it?<textarea id="fs" name="s" rows="5" required maxlength="2500"></textarea></label><label>What’s the story?<textarea id="fy" name="y" rows="2" maxlength="500" placeholder="Who made it, and when?"></textarea></label><label>Got a photo or a video?<input id="fp" name="file" type="file" accept="image/*,video/mp4,video/quicktime,video/webm"></label><p class="small">Please share your own recipe and photo, in your own words, and mention common allergens like nuts, milk, eggs or wheat.</p><button class="pri">Put it in the box</button><span id="fMsg" role="status" class="small"></span></form><section><h2>In the box</h2><div class="chain">${a.map(x => `<details class="card"><summary style="cursor:pointer"><b>${esc(x.t)}</b> <span class="small">${esc(x.n)}${x.w ? ', ' + esc(x.w) : ''}</span></summary><div style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px">${media(x, 'fmed')}${x.y ? `<p>${esc(x.y)}</p><br>` : ''}<b>You’ll need</b>\n${esc(x.i)}\n\n<b>Here’s how</b>\n${esc(x.s)}</div><button data-p="grabbox" data-v="${+x.at}" style="margin-top:12px">Save to my cookbook</button> ${x.me ? `<button data-delf="${+x.at}" style="margin-top:12px">Remove mine</button>` : ''}</details>`).join('') || '<div class="card mint"><h3>It’s empty, for now</h3><p>Every good recipe box starts with one card.</p></div>'}</div><div class="row" style="margin-top:14px"><button class="man" data-share="app">Invite your family</button></div></section></div></div>`;
   },
 
   /* ---- Nominate a family cook (#today) ---- */
@@ -191,10 +174,10 @@ const V = {
 
   /* ---- Her Handful (#handful) ---- */
   handful() {
-    return `<div class="w sec"><h1>Her Handful</h1><p>“How much flour?” “Oh, a handful.” Weigh her handful, her cup or her ladle once, and you’ll have it forever.</p><div class="g two" style="margin-top:22px"><form class="card g" id="mForm"><h2>Weigh it once</h2><label>Whose is it?<input id="mw" name="who" required maxlength="30" placeholder="Grandma"></label><label>What do they measure with?<select id="mt" name="tool"><option>handful</option><option>pinch</option><option>favorite cup</option><option>ladle</option><option>big spoon</option></select></label><label>What’s in it?<input id="mi" name="what" required maxlength="30" placeholder="flour"></label><label>Weigh it three times, in grams<div class="row" style="flex-wrap:nowrap"><input id="g1" name="g1" type="number" min="0.1" max="5000" step="0.1" required aria-label="First try"><input id="g2" name="g2" type="number" min="0.1" max="5000" step="0.1" aria-label="Second try"><input id="g3" name="g3" type="number" min="0.1" max="5000" step="0.1" aria-label="Third try"></div></label><p class="small">Nobody’s handful is the same twice. We’ll use the average.</p><button class="pri">Save this measure</button><a class="btn" href="#measure">Open the measuring calculator</a></form>
+    return `<div class="w sec"><h1>Her Handful</h1><p>“How much flour?” “Oh, a handful.” Weigh her handful, her cup or her ladle once, and you’ll have it forever.</p><section class="card mint" style="margin-top:22px"><h2>How to turn a handful into a real amount</h2><ol class="steps" style="margin-top:8px"><li><div>Put an empty bowl on a kitchen scale and press “tare” or “zero.” No scale? Get out your measuring cups.</div></li><li><div>Ask her to grab a handful the way she always does. Don’t let her measure it, just let her cook.</div></li><li><div>Drop it in the bowl and write down the number. With cups, scoop it into a cup and level it off.</div></li><li><div>Do it two more times. We’ll use the average.</div></li><li><div>Save it below. From then on, every “handful” in her recipes turns into her own real amount.</div></li></ol><p>Can’t ask her? The converter uses a common average, and it knows pinches, dollops and glugs too. <a href="#words">See what every word means.</a></p></section><div class="g two" style="margin-top:22px"><form class="card g" id="mForm"><h2>Weigh it once</h2><label>Whose is it?<input id="mw" name="who" required maxlength="30" placeholder="Grandma"></label><label>What do they measure with?<select id="mt" name="tool"><option>handful</option><option>pinch</option><option>dollop</option><option>glug</option><option>knob</option><option>teacup</option><option>glass</option><option>ladle</option><option>big spoon</option><option>favorite cup</option></select></label><label>What’s in it?<input id="mi" name="what" required maxlength="30" placeholder="flour"></label><label>Measured in<select name="gu"><option value="g">Grams, on a scale</option><option value="cup">Cups</option><option value="tbsp">Tablespoons</option><option value="tsp">Teaspoons</option></select></label><label>Measure it three times<div class="row" style="flex-wrap:nowrap"><input id="g1" name="g1" type="number" min="0.1" max="5000" step="0.1" required aria-label="First try"><input id="g2" name="g2" type="number" min="0.1" max="5000" step="0.1" aria-label="Second try"><input id="g3" name="g3" type="number" min="0.1" max="5000" step="0.1" aria-label="Third try"></div></label><p class="small">Nobody’s handful is the same twice. We’ll use the average.</p><button class="pri">Save this measure</button><p class="small" role="status" id="mMsg"></p><a class="btn" href="#measure">Open the measuring calculator</a></form>
 <div class="g"><section class="card mint"><h2>Turn it into a recipe</h2><div class="g" style="margin-top:8px"><label>Measure<select id="cm">${meas.map((m, x) => `<option value="${x}">${esc(m.who)}’s ${esc(m.tool)} of ${esc(m.what)}, ${+m.g} g${m.sample ? ' (example)' : ''}</option>`).join('')}</select></label><div class="row" style="flex-wrap:nowrap"><label>How many?<input id="cn" type="number" min="0.25" step="0.25" value="3"></label><label>Feeds<input id="cf" type="number" min="1" value="4"></label><label>Now for<input id="ct" type="number" min="1" value="40"></label></div></div><p class="big" id="cr" style="margin-top:14px"></p><p id="cs"></p></section>
 <section class="kid"><h2>Measuring scientist</h2><p>Grab a handful of something dry. Guess what it weighs, then put it on the scale.</p><div class="row" style="flex-wrap:nowrap;margin-top:10px"><label>My guess (g)<input id="kg" type="number" min="0"></label><label>The scale says<input id="kr" type="number" min="0"></label></div><p id="ko" role="status" style="margin-top:10px;font-weight:700"></p></section>
-<section class="card"><h3>Your family measures</h3>${meas.map((m, x) => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span>${esc(m.who)}’s ${esc(m.tool)} of ${esc(m.what)}: <b>${+m.g} g</b>${m.sample ? ' (example)' : ''}</span><button data-delm="${x}" aria-label="Remove">Remove</button></div>`).join('') || '<p class="small">Nothing saved yet.</p>'}</section></div></div>${more('handful')}</div>`;
+<section class="card"><h3>Your family measures</h3>${meas.map((m, x) => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span>${esc(m.who)}’s ${esc(m.tool)} of ${esc(m.what)}: <b>${+m.g} g</b>${m.sample ? ' (example)' : ''}</span><button data-delm="${x}" aria-label="Remove">Remove</button></div>`).join('') || '<p class="small">Nothing saved yet.</p>'}</section></div></div><div style="margin-top:20px">${gwBox('me', 'Now convert her whole recipe', 'Paste it in the way she wrote it. Your saved family measures are used first.')}</div>${more('handful')}</div>`;
   },
 
   /* ---- Pass the Spoon (#pass) ---- */
@@ -263,26 +246,27 @@ const PLANS = {
   tamales: [
     'Tamales',
     [
-      ['Soak and dry the corn husks', 1],
+      ['Soak the corn husks in hot water', 0],
+      ['Pat the cooled husks dry with a towel', 1],
       ['Cook the filling', 0],
-      ['Beat the masa until it’s fluffy', 0],
+      ['Beat the masa with the mixer until it’s fluffy', 0],
       ['Spread masa on the husks', 1],
-      ['Spoon in the filling', 1],
-      ['Fold and tie', 0],
-      ['Load and watch the steamer', 0],
+      ['Spoon in the filling, once it has cooled', 1],
+      ['Fold and tie them', 0],
+      ['Load the steamer and watch the heat', 0],
       ['Official tamale counter', 1],
-      ['Wash up the first round of bowls', 0]
+      ['Wash up the first round, knives too', 0]
     ]
   ],
   pierogi: [
     'Pierogi',
     [
       ['Boil and drain the potatoes', 0],
-      ['Mash the potatoes', 1],
+      ['Mash the potatoes, once they’re cool to touch', 1],
       ['Fry the onions', 0],
       ['Mix and rest the dough', 0],
       ['Roll the dough thin', 0],
-      ['Cut circles with a glass', 1],
+      ['Press out circles with a cookie cutter', 1],
       ['Fill and pinch', 1],
       ['Boil in batches', 0],
       ['Line up trays for the freezer', 1]
@@ -291,27 +275,28 @@ const PLANS = {
   cookies: [
     'Decorated cookies',
     [
-      ['Mix the dough', 0],
-      ['Roll it out', 0],
-      ['Cut the shapes', 1],
+      ['Beat the butter and sugar with the mixer', 0],
+      ['Stir in the flour', 1],
+      ['Roll it out', 1],
+      ['Press out shapes with cookie cutters', 1],
       ['Run the oven', 0],
-      ['Mix icing colors', 1],
-      ['Decorate', 1],
+      ['Stir the icing colors', 1],
+      ['Decorate, once they’re cool', 1],
       ['Sprinkle boss', 1],
-      ['Pack the boxes', 0]
+      ['Pack the boxes', 1]
     ]
   ],
   dinner: [
     'A regular weeknight dinner',
     [
       ['Wash the vegetables', 1],
-      ['Chop', 0],
+      ['Chop with the sharp knife', 0],
       ['Cook the main dish', 0],
-      ['Stir and taste', 0],
+      ['Stir the hot pan and taste', 0],
       ['Set the table', 1],
-      ['Pour the water', 1],
+      ['Pour the cold water', 1],
       ['Clear the plates', 1],
-      ['Wash up', 0]
+      ['Wash the knives and hot pans', 0]
     ]
   ]
 };

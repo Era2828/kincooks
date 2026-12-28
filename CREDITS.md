@@ -4,9 +4,11 @@
 
 Linked recipes belong to the cooks and sites that wrote them. The app links to each original and does not copy the recipe. The full list is on the app’s thank-you page (`#credits`).
 
+Sixteen recipes were posted on Food.com by home cooks. Each one names the cook, links to their profile and links to their recipe.
+
 ## Photos
 
-All 481 photos load from Wikimedia Commons or Pexels. Each is used under the license shown, and the pages crop them to fit. Cropped versions of share-alike photos carry the same license. Photos show the dish, or a close relative of it, and not the exact recipe we link to. Where the photo shows something a little different, the recipe page says so.
+All 526 photos load from Wikimedia Commons or Pexels. Each is used under the license shown, and the pages crop them to fit. Cropped versions of share-alike photos carry the same license. Photos show the dish, or a close relative of it, and not the exact recipe we link to. Where the photo shows something a little different, the recipe page says so.
 
 | Recipe | Photo | Photographer | License |
 | --- | --- | --- | --- |
@@ -491,7 +493,56 @@ All 481 photos load from Wikimedia Commons or Pexels. Each is used under the lic
 | Pavlova bombs | [Australian pavlova](https://commons.wikimedia.org/wiki/File:Australian_pavlova.jpg) | Leonie Bourke | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | Prawn, mango and avocado salad | [Shrimp and Avocado Salad](https://commons.wikimedia.org/wiki/File:Shrimp_and_Avocado_Salad.jpg) | Paul Lowry | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Creamy garlic prawns | [Garlic prawns at Southport Surf Life Saving Club](https://commons.wikimedia.org/wiki/File:Garlic_prawns_at_Southport_Surf_Life_Saving_Club.jpg) | Kgbo | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Creamy Cajun chicken pasta | [Pasta chicken with cream sauce (2382791628)](https://commons.wikimedia.org/wiki/File:Pasta_chicken_with_cream_sauce_%282382791628%29.jpg) | Glen Edelson | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Bourbon chicken | [Asian glazed chicken on fried rice (6107408438)](https://commons.wikimedia.org/wiki/File:Asian_glazed_chicken_on_fried_rice_%286107408438%29.jpg) | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Jo Mama’s world famous spaghetti | [Spaghetti with Meat Sauce in Plastic Container](https://commons.wikimedia.org/wiki/File:Spaghetti_with_Meat_Sauce_in_Plastic_Container.jpg) | Kyu3 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Yes, Virginia, there is a great meatloaf | [Meatloaf (1)](https://commons.wikimedia.org/wiki/File:Meatloaf_%281%29.jpg) | Renee Comet | Public domain |
+| Japanese Mum’s chicken | [Bankrueed fried chicken wings](https://commons.wikimedia.org/wiki/File:Bankrueed_fried_chicken_wings.jpg) | Vee Satayamas | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Best ever banana cake with cream cheese frosting | [Vegan Cream Cheese Frosting cake (5644396833)](https://commons.wikimedia.org/wiki/File:Vegan_Cream_Cheese_Frosting_cake_%285644396833%29.jpg) | Veganbaking.net | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| Best banana bread | [Banana bread loaf, October 2008](https://commons.wikimedia.org/wiki/File:Banana_bread_loaf%2C_October_2008.jpg) | Whitney | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Easy beef and broccoli stir-fry | [Beef and broccoli stir fry](https://commons.wikimedia.org/wiki/File:Beef_and_broccoli_stir_fry.jpg) | Joy | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Soft snickerdoodle cookies | [Pile of snickerdoodles](https://commons.wikimedia.org/wiki/File:Pile_of_snickerdoodles.jpg) | jim Winstead | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Scalloped potatoes | [Potato gratin (7620845914)](https://commons.wikimedia.org/wiki/File:Potato_gratin_%287620845914%29.jpg) | pelican | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| Award winning chili | [Chili con carne (4431800858)](https://commons.wikimedia.org/wiki/File:Chili_con_carne_%284431800858%29.jpg) | cyclonebill | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| Pete’s scratch pancakes | [Pancake stack with honey](https://commons.wikimedia.org/wiki/File:Pancake_stack_with_honey.jpg) | Shisma | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Old-fashioned vegetable beef soup | [Mmm... vegetable beef soup with oven fresh rolls (7639323188) (2)](https://commons.wikimedia.org/wiki/File:Mmm..._vegetable_beef_soup_with_oven_fresh_rolls_%287639323188%29_%282%29.jpg) | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| The most wonderful gingerbread cookies | [Gingerbread men](https://commons.wikimedia.org/wiki/File:Gingerbread_men.jpg) | Gaetan Lee | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Amazing chicken tortilla soup | [Tortilla Soup](https://commons.wikimedia.org/wiki/File:Tortilla_Soup.jpg) | Wikiwrimo | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Tzatziki, Greek cucumber yogurt sauce | [Tzatiki (3656301454)](https://commons.wikimedia.org/wiki/File:Tzatiki_%283656301454%29.jpg) | Vegan Feast Catering | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: wash | [Child washes hands under running water in modern kitchen sink](https://commons.wikimedia.org/wiki/File:Child_washes_hands_under_running_water_in_modern_kitchen_sink.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: wash | [Hands washing with soap at a sink in a bright bathroom](https://commons.wikimedia.org/wiki/File:Hands_washing_with_soap_at_a_sink_in_a_bright_bathroom.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: produce | [Preparing fresh sweet potatoes by washing them in the kitchen sink with running water](https://commons.wikimedia.org/wiki/File:Preparing_fresh_sweet_potatoes_by_washing_them_in_the_kitchen_sink_with_running_water.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: measure | [Hands pour oats from a jar into a blue bowl on a kitchen counter while cooking food in a cozy space with various ingredients nearby](https://commons.wikimedia.org/wiki/File:Hands_pour_oats_from_a_jar_into_a_blue_bowl_on_a_kitchen_counter_while_cooking_food_in_a_cozy_space_with_various_ingredients_nearby.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: measure | [Flour and milk](https://commons.wikimedia.org/wiki/File:Flour_and_milk.JPG) | pfctdayelise | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) |
+| Kids’ how-to: stir | [Child mixes yellow batter in a bowl at a kitchen table during baking](https://commons.wikimedia.org/wiki/File:Child_mixes_yellow_batter_in_a_bowl_at_a_kitchen_table_during_baking.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: stir | [Adult and child whisking yellow batter together in a kitchen](https://commons.wikimedia.org/wiki/File:Adult_and_child_whisking_yellow_batter_together_in_a_kitchen.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: sift | [A woman sieving corn flour in a metal sieve](https://commons.wikimedia.org/wiki/File:A_woman_sieving_corn_flour_in_a_metal_sieve.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: knead | [Baker woman's hands kneading bread dough](https://commons.wikimedia.org/wiki/File:Baker_woman's_hands_kneading_bread_dough.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: knead | [Closeup of female hand. hands in flour](https://commons.wikimedia.org/wiki/File:Closeup_of_female_hand._hands_in_flour.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: roll | [Boy in a christmas sweater rolling the dough with a rolling pin](https://commons.wikimedia.org/wiki/File:Boy_in_a_christmas_sweater_rolling_the_dough_with_a_rolling_pin.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: roll | [Adult putting some flour on the kids board](https://commons.wikimedia.org/wiki/File:Adult_putting_some_flour_on_the_kids_board.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: cutter | [Young boy baking cookies in kitchen with equipment (49170453707)](https://commons.wikimedia.org/wiki/File:Young_boy_baking_cookies_in_kitchen_with_equipment_%2849170453707%29.jpg) | Nenad Stojkovic | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: cutter | [Making holiday cookie dough in a cozy kitchen with festive decorations and colorful cookie cutters](https://commons.wikimedia.org/wiki/File:Making_holiday_cookie_dough_in_a_cozy_kitchen_with_festive_decorations_and_colorful_cookie_cutters.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: balls | [Balls of lefse dough](https://commons.wikimedia.org/wiki/File:Balls_of_lefse_dough.jpg) | Lance Fisher | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| Kids’ how-to: balls | [Dough balls on the baking paper](https://commons.wikimedia.org/wiki/File:Dough_balls_on_the_baking_paper.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: tear | [Fresh Green Lettuce Leaves on a Plate](https://commons.wikimedia.org/wiki/File:Fresh_Green_Lettuce_Leaves_on_a_Plate.jpg) | Uthman salma | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Kids’ how-to: mash | [Mashed banana in a bowl (15279725312)](https://commons.wikimedia.org/wiki/File:Mashed_banana_in_a_bowl_%2815279725312%29.jpg) | Personal Creations | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: mash | [Kartoffelstampfer 2015](https://commons.wikimedia.org/wiki/File:Kartoffelstampfer_2015.jpg) | Superbass | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Kids’ how-to: fold | [Pierogi, Gniezno, Polonia1](https://commons.wikimedia.org/wiki/File:Pierogi%2C_Gniezno%2C_Polonia1.jpg) | Diego Delso | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Kids’ how-to: decorate | [Biscuiteers Polka Dot Heart Product](https://commons.wikimedia.org/wiki/File:Biscuiteers_Polka_Dot_Heart_Product.jpg) | Merlinmerton | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Kids’ how-to: decorate | [Chocolate chip cookies with sprinkles, 2007](https://commons.wikimedia.org/wiki/File:Chocolate_chip_cookies_with_sprinkles%2C_2007.jpg) | Simon Law | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| Kids’ how-to: table | [Elegant table setting with vintage china and golden cutlery at a dining occasion](https://commons.wikimedia.org/wiki/File:Elegant_table_setting_with_vintage_china_and_golden_cutlery_at_a_dining_occasion.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: wipe | [Vaatdoek](https://commons.wikimedia.org/wiki/File:Vaatdoek.jpg) | M.Minderhoud | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Kids’ how-to: egg | [Woman preparing food in a kitchen while cracking an egg into a bowl](https://commons.wikimedia.org/wiki/File:Woman_preparing_food_in_a_kitchen_while_cracking_an_egg_into_a_bowl.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: egg | [Hands crack an egg in a kitchen setting](https://commons.wikimedia.org/wiki/File:Hands_crack_an_egg_in_a_kitchen_setting.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: spread | [Preparing sandwiches with butter and cream cheese on brown bread at home during daytime](https://commons.wikimedia.org/wiki/File:Preparing_sandwiches_with_butter_and_cream_cheese_on_brown_bread_at_home_during_daytime.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| Kids’ how-to: citrus | [Orange-lemon squeezer](https://commons.wikimedia.org/wiki/File:Orange-lemon_squeezer.jpg) | Susan Slater | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Kids’ how-to: citrus | [Lemon juice](https://commons.wikimedia.org/wiki/File:Lemon_juice.jpg) | David Goehring | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 
 ## Fonts
 
 Pacifico and Raleway load from Google Fonts, under the SIL Open Font License.
+
+## Code
+
+The QR codes on recipe cards are made with [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase, MIT License. “QR Code” is a registered trademark of DENSO WAVE INCORPORATED.

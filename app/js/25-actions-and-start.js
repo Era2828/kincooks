@@ -139,10 +139,6 @@ document.addEventListener('click', e => {
     mine[d.dela] = (mine[d.dela] || []).filter(x => String(x.at) !== d.at);
     pushMine();
     go(1);
-  } else if (d.delf) {
-    mine.f = (mine.f || []).filter(x => String(x.at) !== d.delf);
-    pushMine();
-    go(1);
   } else if ('spin' in d)
     $('#spin').textContent = [
       'Orange peel!',
@@ -301,43 +297,6 @@ document.addEventListener('submit', async e => {
       b.disabled = false;
       m.textContent = x?.message || 'That didn’t upload. Please try again.';
     }
-  } else if (f.id === 'fForm') {
-    let u = {};
-    if (v.file?.size) {
-      const m = $('#fMsg'),
-        b = $('button.pri', f);
-      b.disabled = true;
-      m.textContent = 'Uploading…';
-      try {
-        u = await send(v.file);
-      } catch (x) {
-        b.disabled = false;
-        m.textContent = x?.message || 'The photo didn’t upload. Try again, or leave it out.';
-        return;
-      }
-    }
-    const vv = ver;
-    ver = '';
-    mine.f = [
-      ...(mine.f || []),
-      {
-        ...(u.a ? { a: u.a, v: u.v } : {}),
-        k: FOOD[v.k] ? v.k : 'mains',
-        ...(vv ? { of: vv } : {}),
-        t: v.t.trim(),
-        n: v.n.trim(),
-        w: v.w.trim(),
-        i: v.i.trim(),
-        s: v.s.trim(),
-        y: v.y.trim(),
-        at: Date.now()
-      }
-    ].slice(-12);
-    const ok = await pushMine();
-    go(1);
-    $('#fMsg').textContent = ok
-      ? 'It’s in the box. Thank you for sharing it.'
-      : 'Saved on this device for now.';
   } else if (f.id === 'nForm') {
     mine.nm = [
       ...(mine.nm || []),
@@ -364,8 +323,16 @@ document.addEventListener('submit', async e => {
     go(1);
     $('#wlMsg').textContent = ok ? 'It’s on the wall. Thank you!' : 'Saved on this device for now.';
   } else if (f.id === 'mForm') {
-    const g = [v.g1, v.g2, v.g3].map(Number).filter(x => x > 0);
+    let g = [v.g1, v.g2, v.g3].map(Number).filter(x => x > 0);
     if (!g.length) return;
+    if (v.gu && v.gu !== 'g') {
+      const d = denOf(v.what);
+      if (!d) {
+        $('#mMsg').textContent = `We don’t know what a cup of ${v.what.trim()} weighs yet. Try grams, or a plainer name like “flour” or “rice.”`;
+        return;
+      }
+      g = g.map(x => x * UN[v.gu][0] * d[1]);
+    }
     meas = meas.filter(m => !m.sample);
     meas.push({
       who: v.who.trim(),
@@ -405,6 +372,9 @@ go();
 tick();
 
 startLang();
+
+/* Family recipes from the shared database, if one is set up. */
+dbLoad();
 
 /* Photo uploads, when the app runs inside Claude. */
 (async () => {

@@ -52,11 +52,11 @@ const R = [
     ],
     st: [
       ['Heat the oven to 425°F / 220°C. Dust a baking tray with flour.', 0, 0],
-      ['Stir the flour, baking soda and salt together in your biggest bowl.', 0, 1],
+      ['Stir the flour, baking soda and salt together in your biggest bowl.', 0, 'stir'],
       [
         'Make a well, pour in most of the buttermilk and mix with one hand until it’s shaggy. Add the rest if it’s dry.',
         0,
-        1
+        'knead'
       ],
       [
         'Tip it out and pat into a round about 1½ inches (4 cm) high. Don’t knead it. Cut a deep cross on top.',
@@ -104,7 +104,8 @@ const R = [
       ],
       ['Take it off the heat while it’s still a bit loose. Stir in the vanilla.', 0, 0],
       ['Rest for 10 minutes. It thickens as it sits.', 10, 0],
-      ['Spoon into bowls and shake cinnamon on top.', 0, 1]
+      ['Spoon into bowls and let it cool until it’s only just warm.', 0, 0],
+      ['Shake cinnamon on top.', 0, 'decorate']
     ]
   },
   {
@@ -131,16 +132,22 @@ const R = [
       i(1, 'tsp', 'grated ginger')
     ],
     st: [
-      ['Mix the cabbage, green onions, soy sauce, sesame oil and ginger. Split between two bowls.', 0, 1],
+      ['Mix the cabbage, green onions, soy sauce, sesame oil and ginger. Split between two bowls.', 0, 'stir'],
       ['Stir the pork into one bowl and the tofu into the other. Wash your hands after the pork.', 0, 0],
-      ['Mix the potato and cheddar in a third bowl.', 0, 1],
-      ['Put a teaspoon of filling on each wrapper. Wet the edge, fold and press it shut.', 0, 1],
+      ['Mix the cooled potato and cheddar in a third bowl.', 0, 'mash'],
+      ['Fill the pork dumplings. Raw pork is for grown-up hands, so wash up right after.', 0, 0],
+      [
+        'Put a teaspoon of tofu or potato filling on each wrapper. Wet the edge, fold and press it shut.',
+        0,
+        'fold'
+      ],
       [
         'Steam in batches on parchment for 10 minutes. The pork ones are done at 165°F / 74°C in the middle.',
         10,
         0
       ],
-      ['Serve hot with extra soy sauce. Guess the filling before you bite.', 0, 1]
+      ['Lift the dumplings out onto a plate and let the steam settle.', 0, 0],
+      ['Set out the plates and the soy sauce. Guess each filling before you bite.', 0, 'table']
     ]
   },
   {
@@ -168,15 +175,16 @@ const R = [
     st: [
       ['Beat the butter and sugar until fluffy. Beat in the egg and vanilla.', 0, 0],
       [
-        'Stir in the flour, baking powder and salt to make a soft dough. No tasting yet: it has raw egg and flour in it.',
+        'Stir in the flour, baking powder and salt to make a soft dough. No tasting yet: it has raw egg and flour in it. Wash your hands when you’re done.',
         0,
-        1
+        'stir'
       ],
       ['Flatten into two discs, wrap and chill for 1 hour.', 60, 0],
-      ['Heat the oven to 350°F / 175°C. Roll the dough ¼ inch (6 mm) thick and cut out shapes.', 0, 1],
+      ['Heat the oven to 350°F / 175°C.', 0, 0],
+      ['Roll the dough ¼ inch (6 mm) thick and press out shapes with cookie cutters.', 0, 'cutter'],
       ['Bake 9 to 11 minutes, until the edges just start to color.', 10, 0],
       ['Cool completely, about 30 minutes.', 30, 0],
-      ['Whisk the powdered sugar and milk into icing. Decorate like nobody’s judging.', 0, 1]
+      ['Whisk the powdered sugar and milk into icing. Decorate like nobody’s judging.', 0, 'decorate']
     ]
   },
   {
@@ -198,10 +206,10 @@ const R = [
       i(50, 'g', 'more coconut, for rolling', 0.5, 'cup')
     ],
     st: [
-      ['Stir the coconut, condensed milk, cardamom and salt until it holds together.', 0, 1],
+      ['Stir the coconut, condensed milk, cardamom and salt until it holds together.', 0, 'stir'],
       ['Chill for 20 minutes so it’s easier to roll.', 20, 0],
-      ['Roll spoonfuls into balls. Damp hands help.', 0, 1],
-      ['Roll each ball in the extra coconut.', 0, 1],
+      ['Roll spoonfuls into balls. Damp hands help.', 0, 'balls'],
+      ['Roll each ball in the extra coconut.', 0, 'balls'],
       ['Chill 30 minutes, then share. Keep them in the fridge and eat within 4 days.', 30, 0]
     ]
   },
@@ -2570,6 +2578,47 @@ R.push(
     b,
     bw,
     bh,
+    x: 1
+  }))
+);
+
+/*
+ * Recipes that home cooks posted on Food.com, picked one at a time.
+ * We only link to them. The cook’s name goes to their profile and the title goes to their recipe.
+ * [recipe number, address, dish, kind, country, meals, cook, cook’s profile number, reviews in December 2026]
+ */
+const HOME = [
+  [39087, "creamy-cajun-chicken-pasta", "Creamy Cajun chicken pasta", "mains", "United States", ["dinner"], "Lorac", 30534, 1610],
+  [45809, "bourbon-chicken", "Bourbon chicken", "dinners", "", ["dinner"], "LinMarie", 58278, 3108],
+  [22782, "jo-mamas-world-famous-spaghetti", "Jo Mama’s world famous spaghetti", "mains", "Italy", ["dinner"], "Sharlene~W", 25455, 1379],
+  [54257, "yes-virginia-there-is-a-great-meatloaf", "Yes, Virginia, there is a great meatloaf", "dinners", "United States", ["dinner"], "Nita Holleman", 24670, 1413],
+  [68955, "japanese-mums-chicken", "Japanese Mum’s chicken", "dinners", "Japan", ["dinner"], "JustJanS", 29196, 976],
+  [67256, "best-ever-banana-cake-with-cream-cheese-frosting", "Best ever banana cake with cream cheese frosting", "cakes", "United States", ["dessert", "potluck"], "Rhonda J", 82367, 1439],
+  [2886, "best-banana-bread", "Best banana bread", "bread", "United States", ["breakfast"], "lkadlec", 1762, 2358],
+  [99476, "the-best-easy-beef-and-broccoli-stir-fry", "Easy beef and broccoli stir-fry", "dinners", "China", ["dinner"], "Chris from Kansas", 103876, 854],
+  [97496, "soft-snickerdoodle-cookies", "Soft snickerdoodle cookies", "cookies", "United States", ["dessert"], "Juju Bee", 156653, 784],
+  [85629, "scalloped-potatoes", "Scalloped potatoes", "casseroles", "United States", ["dinner", "holiday"], "Vicki G.", 60575, 872],
+  [105865, "award-winning-chili", "Award winning chili", "soups", "United States", ["dinner", "potluck"], "KelBel", 141293, 465],
+  [5170, "petes-scratch-pancakes", "Pete’s scratch pancakes", "eggs", "United States", ["breakfast", "kids"], "Bill Hilbrich", 1634, 770],
+  [58901, "old-fashioned-vegetable-beef-soup", "Old-fashioned vegetable beef soup", "soups", "United States", ["lunch", "dinner"], "Marla Swoffer", 63128, 106],
+  [80156, "the-most-wonderful-gingerbread-cookies", "The most wonderful gingerbread cookies", "cookies", "", ["dessert", "holiday"], "gingerkitten D", 72483, 569],
+  [108231, "amazing-chicken-tortilla-soup", "Amazing chicken tortilla soup", "soups", "Mexico", ["lunch", "dinner"], "Valerie Marie", 180567, 276],
+  [304166, "tzatziki-sauce-greek-cucumber-yogurt-sauce", "Tzatziki, Greek cucumber yogurt sauce", "apps", "Greece", ["appetizers"], "Miracle Miriam", 392215, 23],
+];
+R.push(
+  ...HOME.map(([n, sl, t, f, co, m, who, u, rv]) => ({
+    id: 'o-' + n,
+    f,
+    t,
+    w: co,
+    cs: co ? [co] : [],
+    m,
+    by: who + ' on Food.com',
+    who,
+    prof: 'https://www.food.com/user/' + u,
+    home: 'https://www.food.com/',
+    url: `https://www.food.com/recipe/${sl}-${n}`,
+    rv,
     x: 1
   }))
 );

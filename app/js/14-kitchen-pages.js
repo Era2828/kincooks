@@ -58,7 +58,9 @@ const crumbs = (a, b) => `<a href="#${a}">${b}</a>`;
 const TOOLS = () =>
     kids
       ? [
+          ['words', 'Grandma’s Words', 'What’s a smidgen? What’s a glug? Find out.', 'loaf'],
           ['measure', 'Measuring Lab', 'See what cups and spoons turn into.', 'rice'],
+          ['skills', 'Show Me How', 'Step-by-step pictures for kitchen jobs.', 'cookie'],
           ['timers', 'Timers', 'Set one, or lots.', 'egg']
         ]
       : [
@@ -68,8 +70,10 @@ const TOOLS = () =>
             'Cups to grams, handfuls to spoons, and oven temperatures.',
             'rice'
           ],
+          ['words', 'Grandma’s Words', 'Pinches, dollops and glugs in real amounts, for a whole recipe.', 'pie'],
           ['write', 'Recipe Translator', 'Turn “a handful” into amounts anyone can follow.', 'loaf'],
           ['handful', 'Her Handful', 'Weigh Grandma’s handful once and keep it for good.', 'bowl'],
+          ['skills', 'Kids’ How-To Guides', 'Safe jobs by age, with photos of every one.', 'cookie'],
           ['timers', 'Timers', 'One for the oven, one for the rice, all at once.', 'egg']
         ],
   kTabs = () =>
@@ -109,7 +113,7 @@ ${
     : ''
 }
 ${ktab === 'all' ? `<div class="cards grid">${ev.map(x => tileOf(x)).join('') || `<div class="card mint"><h3>It’s quiet in here</h3><p>Tap the heart on a recipe, or <a href="#write">write your own</a>.</p></div>`}</div>` : ''}
-${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? famTab() : ''}${kidsCard()}${printCard()}</div>`;
+${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? famTab() : ''}<div style="margin-top:26px">${gwBox()}</div>${kidsCard()}${printCard()}</div>`;
   },
 
   /* ---- One library (#lib) ---- */
@@ -126,7 +130,7 @@ ${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? f
   card(id) {
     const c = st().cards[id];
     if (!c) return V.kitchen();
-    return `<div class="w sec">${crumbs('kitchen', 'My Cookbook')}<div class="rec" style="margin-top:14px"><div class="g"><div>${drawn(FOOD[c.k] ? c.k : 'mains')}</div><div><h1>${esc(c.t)}</h1><p class="small">${esc([c.n && 'From ' + c.n, c.w, c.sv && 'Serves ' + c.sv].filter(Boolean).join(' · '))}</p>${c.y ? `<p style="margin-top:10px">${esc(c.y)}</p>` : ''}</div><div class="row">${keepBtn('c:' + id, 1)}<button data-p="shop" data-v="c:${id}">Add to a shopping list</button></div></div><div class="g"><section class="card"><h2>What you’ll need</h2>${c.m?.length ? `<ul class="ing">${c.m.map(x => `<li><b>${esc(x.v || 'to taste')}${x.g ? `<br><span class="small">${x.g} g</span>` : ''}</b><span>${esc(x.o)}${x.note ? `<br><span class="small">${esc(x.note)}</span>` : ''}</span></li>`).join('')}</ul>` : `<p style="white-space:pre-wrap;margin-top:10px">${esc(c.i)}</p>`}${c.al ? `<p class="small" style="margin-top:10px"><b>Contains:</b> ${esc(c.al)}. Always check your labels.</p>` : ''}</section><section class="card"><h2>Here’s how</h2><p style="white-space:pre-wrap;margin-top:10px;overflow-wrap:anywhere">${esc(c.s)}</p></section>${kids ? '' : `<section class="card mint"><h3>Not sure about the amounts?</h3><p>Ask cooks who’ve made this dish to weigh in.</p><div class="row" style="margin-top:12px"><button data-p="askcooks" data-v="${id}">Ask the cooks</button></div></section>`}<button data-p="delcard" data-v="${id}" style="justify-self:start">Delete this recipe</button></div></div></div>`;
+    return `<div class="w sec">${crumbs('kitchen', 'My Cookbook')}<div class="rec" style="margin-top:14px"><div class="g"><div>${drawn(FOOD[c.k] ? c.k : 'mains')}</div><div><h1>${esc(c.t)}</h1><p class="small">${esc([c.n && 'From ' + c.n, c.w, c.sv && 'Serves ' + c.sv].filter(Boolean).join(' · '))}</p>${c.y ? `<p style="margin-top:10px">${esc(c.y)}</p>` : ''}</div><div class="row">${keepBtn('c:' + id, 1)}<button data-p="shop" data-v="c:${id}">Add to a shopping list</button></div>${cardBox('c:' + id)}</div><div class="g"><section class="card"><h2>What you’ll need</h2>${c.m?.length ? `<ul class="ing">${c.m.map(x => `<li><b>${esc(x.v || 'to taste')}${x.g ? `<br><span class="small">${x.g} g</span>` : ''}</b><span>${esc(x.o)}${x.note ? `<br><span class="small">${esc(x.note)}</span>` : ''}</span></li>`).join('')}</ul>` : `<p style="white-space:pre-wrap;margin-top:10px">${esc(c.i)}</p>`}${c.al ? `<p class="small" style="margin-top:10px"><b>Contains:</b> ${esc(c.al)}. Always check your labels.</p>` : ''}</section><section class="card"><h2>Here’s how</h2><p style="white-space:pre-wrap;margin-top:10px;overflow-wrap:anywhere">${kids ? String(c.s || '').split('\n').map(kidLine).join('\n') : esc(c.s)}</p></section>${kids ? '' : `<section class="card mint"><h3>Not sure about the amounts?</h3><p>Ask cooks who’ve made this dish to weigh in.</p><div class="row" style="margin-top:12px"><button data-p="askcooks" data-v="${id}">Ask the cooks</button></div></section>`}<button data-p="delcard" data-v="${id}" style="justify-self:start">Delete this recipe</button></div></div></div>`;
   },
 
   /* ---- Kitchen Tools (#tools) ---- */
@@ -152,7 +156,7 @@ ${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? f
       .join(
         ''
       )}${meas.filter(m => !m.sample).length && !kids ? `<optgroup label="Your family measures">${meas.map((m, x) => (m.sample ? '' : `<option value="m:${x}" ${u === 'm:' + x ? 'selected' : ''}>${esc(m.who)}’s ${esc(m.tool)} (${+m.g} g)</option>`)).join('')}</optgroup>` : ''}</select></label></div><p class="small">Cup weights change with how you scoop. Spoon flour into the cup and level it off for the closest match.</p></section><section class="card mint" aria-live="polite" id="xo"></section></div>
-<div class="g two" style="margin-top:20px;align-items:start"><section class="card"><h2>Oven temperature</h2><label style="margin-top:8px">Degrees Fahrenheit<input id="tf" type="number" min="100" max="600" step="5" value="350"></label><p class="big" id="to" style="font-size:clamp(28px,5vw,40px);margin-top:12px" aria-live="polite"></p>${kids ? '<p class="small">Ovens are a grown-up job. You read the number, they turn the knob.</p>' : ''}</section><section class="card" style="border-color:var(--mango)"><h2>${kids ? 'Write your own recipe' : 'Got a whole recipe to measure?'}</h2><p>${kids ? 'Tell us what goes in it, and we’ll help you find the real amounts.' : 'Type it the way you’d say it, “a handful of this, a glug of that,” and get real amounts back.'}</p><div class="row" style="margin-top:14px"><a class="btn pri" href="#write">${kids ? 'Write it down' : 'Translate a recipe'}</a>${kids ? '<a class="btn" href="#games">Play the guessing game</a>' : '<a class="btn" href="#handful">Weigh a handful</a><a class="btn" href="#weigh">Ask the cooks</a>'}</div></section></div></div>`;
+<div class="g two" style="margin-top:20px;align-items:start"><section class="card"><h2>Oven temperature</h2><label style="margin-top:8px">Degrees Fahrenheit<input id="tf" type="number" min="100" max="600" step="5" value="350"></label><p class="big" id="to" style="font-size:clamp(28px,5vw,40px);margin-top:12px" aria-live="polite"></p>${kids ? '<p class="small">Ovens are a grown-up job. You read the number, they turn the knob.</p>' : ''}</section><section class="card" style="border-color:var(--mango)"><h2>${kids ? 'Write your own recipe' : 'Got a whole recipe to measure?'}</h2><p>${kids ? 'Tell us what goes in it, and we’ll help you find the real amounts.' : 'Type it the way you’d say it, “a handful of this, a glug of that,” and get real amounts back.'}</p><div class="row" style="margin-top:14px"><a class="btn pri" href="#write">${kids ? 'Write it down' : 'Translate a recipe'}</a>${kids ? '<a class="btn" href="#games">Play the guessing game</a><a class="btn" href="#words">What’s a dollop?</a>' : '<a class="btn" href="#words">Grandma’s words</a>' + '<a class="btn" href="#handful">Weigh a handful</a><a class="btn" href="#weigh">Ask the cooks</a>'}</div></section></div></div>`;
   },
 
   /* ---- Recipe Translator (#write) ---- */
@@ -184,6 +188,8 @@ ${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? f
       ['kitchen', 'cookie', 'My Cookbook'],
       ['write', 'loaf', 'Write a recipe'],
       ['tools', 'rice', 'Kitchen Tools'],
+      ['words', 'soup', 'What’s a dollop?'],
+      ['skills', 'dump', 'Show me how'],
       ['games', 'ball', 'Play a game'],
       [
         'jobs',
@@ -220,6 +226,6 @@ ${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? f
 
   /* ---- Kids’ games (#games) ---- */
   games() {
-    return `<div class="w sec"><h1>Games</h1><div class="g" style="margin-top:18px"><section class="kid"><h2>Measuring scientist</h2><p>Grab a handful of something dry. Guess what it weighs, then put it on the scale.</p><div class="row nw" style="margin-top:10px"><label>My guess (g)<input id="kg" type="number" min="0"></label><label>The scale says<input id="kr" type="number" min="0"></label></div><p id="ko" role="status" style="margin-top:10px;font-weight:700"></p></section><section class="kid"><h2>You choose the change</h2><p>Spin for an idea to add to rice pudding.</p><div class="row" style="margin-top:10px"><button data-spin>Give me an idea</button><b id="spin" role="status"></b></div></section><section class="kid"><h2>Tasting bingo</h2><p>Tap a square when you’ve done it. Three in a row wins.</p><div class="bingo">${['I tried a new one', 'I washed my hands', 'I asked for a story', 'I liked a surprise', 'I said thank you to the cook', 'I found it on a map', 'I helped set the table', 'I stirred all by myself', 'I’d eat it again'].map(t => `<button aria-pressed="false" data-bingo>${t}</button>`).join('')}</div><p id="bingoMsg" role="status" style="font-weight:700;margin-top:10px"></p></section></div></div>`;
+    return `<div class="w sec"><h1>Games</h1><div class="g" style="margin-top:18px"><section class="kid"><h2>Measuring scientist</h2><p>Grab a handful of something dry. Guess what it weighs, then put it on the scale.</p><div class="row nw" style="margin-top:10px"><label>My guess (g)<input id="kg" type="number" min="0"></label><label>The scale says<input id="kr" type="number" min="0"></label></div><p id="ko" role="status" style="margin-top:10px;font-weight:700"></p></section><section class="kid"><h2>You choose the change</h2><p>Spin for an idea to add to rice pudding.</p><div class="row" style="margin-top:10px"><button data-spin>Give me an idea</button><b id="spin" role="status"></b></div></section><section class="kid"><h2>Tasting bingo</h2><p>Tap a square when you’ve done it. Three in a row wins.</p><div class="bingo">${['I tried a new one', 'I washed my hands', 'I asked for a story', 'I liked a surprise', 'I said thank you to the cook', 'I found it on a map', 'I helped set the table', 'I stirred the cold batter', 'I’d eat it again'].map(t => `<button aria-pressed="false" data-bingo>${t}</button>`).join('')}</div><p id="bingoMsg" role="status" style="font-weight:700;margin-top:10px"></p></section></div></div>`;
   }
 });

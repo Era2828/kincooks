@@ -1738,3 +1738,199 @@ footer #langBtn {
   padding: 22px 18px !important;
   align-content: start;
 }
+
+/* ---- Recipe cards on every recipe ---- */
+.icv {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: zoom-in;
+  text-align: center;
+}
+.icv canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 6px 18px #12352a26;
+}
+.icv span {
+  display: block;
+  padding-top: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.icp {
+  flex: 1 1 220px;
+}
+#dlgCard {
+  width: min(1040px, 96vw);
+  max-width: none;
+  max-height: 94vh;
+  overflow: auto;
+  padding: 0 20px 20px;
+}
+.icbar {
+  position: sticky;
+  top: 0;
+  padding: 16px 0 12px;
+  justify-content: space-between;
+  background: var(--card);
+}
+.icall {
+  display: grid;
+  gap: 18px;
+}
+.icall canvas {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+/* ---- Grandma’s words ---- */
+.wt > div {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 4px 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.wt > div:last-child {
+  border: 0;
+}
+.gwl li {
+  align-items: start;
+}
+.convs details {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.convs summary {
+  cursor: pointer;
+}
+.convs button {
+  margin-top: 8px;
+}
+.plainl {
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+.plainl li {
+  margin-bottom: 6px;
+}
+/* ---- Family recipe form ---- */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.pills label {
+  position: relative;
+  display: block;
+}
+.pills label[hidden] {
+  display: none;
+}
+.pills input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pills span {
+  display: block;
+  padding: 9px 16px;
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  font-weight: 600;
+}
+.pills input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.pills input:disabled + span {
+  opacity: 0.5;
+}
+.pills input:focus-visible + span {
+  outline: 3px solid var(--mango);
+  outline-offset: 2px;
+}
+.hpot {
+  position: absolute !important;
+  left: -9999px;
+}
+.fph {
+  display: block;
+}
+/* ---- Kids: safe jobs and how-to guides ---- */
+.gup {
+  padding: 10px 14px;
+  border-left: 5px solid var(--red);
+  border-radius: 8px;
+  background: #d6382b14;
+}
+span.gup {
+  display: block;
+}
+.kid.kt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-radius: 12px;
+}
+.kid.askb {
+  display: block;
+}
+.askb ul {
+  margin: 8px 0 0;
+  padding-left: 22px;
+}
+.askb li {
+  margin-bottom: 6px;
+}
+.kid .how {
+  border-color: #12352a;
+  color: #12352a;
+}
+.how {
+  min-height: 40px;
+  padding: 5px 14px;
+  font-size: 16px;
+}
+.jsr {
+  margin-bottom: 10px;
+}
+.kst li {
+  font-size: 1.12em;
+}
+.stopb {
+  border-color: var(--red);
+}
+.skp {
+  margin: 0;
+}
+.skp figcaption {
+  padding-top: 8px;
+  font-weight: 600;
+}
+.wt > div > .small:nth-child(3) {
+  grid-column: 2;
+}
+.wt > div > .small:empty {
+  display: none;
+}

@@ -39,6 +39,7 @@ function list() {
           r =>
             (!flt.meal || r.m.includes(flt.meal)) &&
             (!flt.food || r.f === flt.food) &&
+            (flt.only !== 'cooks' || r.who) &&
             (flt.only !== 'photo' || r.b || P[r.p] || pics(r.id).some(x => !x.v)) &&
             (!c ||
               (c[0] === '@' ? r.cs.some(x => (WORLD[c.slice(1)] || []).includes(x)) : r.cs.includes(c))) &&
@@ -57,13 +58,14 @@ function list() {
             )
         ).sort((x, y) => (y.b ? 1 : 0) - (x.b ? 1 : 0) || (P[y.p] ? 1 : 0) - (P[x.p] ? 1 : 0));
   const fm =
-    flt.meal || c
+    flt.only === 'cooks'
       ? []
-      : from('f').filter(
+      : famIn({ food: flt.food, meal: flt.meal, country: c }).filter(
           x =>
-            (!flt.food || x.k === flt.food) &&
-            (flt.only !== 'photo' || (okId(x.a) && !x.v)) &&
-            hit([x.t, x.n, x.w, x.y, 'family'].join(' '))
+            (flt.only !== 'photo' || hasPic(x)) &&
+            hit(
+              [x.t, x.n, x.w, x.y, 'family', ...famFoods(x).map(k => FOOD[k][0]), ...(x.m || []), ...(x.cs || [])].join(' ')
+            )
         );
   const n = a.length + fm.length;
   $('#cnt').textContent = n + (n === 1 ? ' recipe' : ' recipes');
@@ -75,6 +77,7 @@ function list() {
     all2.slice(0, cut).join('') ||
     '<p>Nothing like that yet. Try another word, or be the one who adds it.</p>';
   $('#more').hidden = cut >= all2.length;
+  famPics();
   fill();
 }
 
@@ -85,7 +88,7 @@ function cols(e) {
 
 /* Fills empty spots at the end of a grid. */
 function fill() {
-  $$('.cards').forEach(e => {
+  $$('.cards:not(.sk)').forEach(e => {
     if (!e.offsetParent) return;
     $('.fill', e)?.remove();
     const c = cols(e),
@@ -158,7 +161,7 @@ function same() {
 function jobs() {
   const j = crew.jobs;
   $('#jobs').innerHTML = j.length
-    ? `<h2>Who’s doing what</h2><p class="small">Tap a name to swap. Kid jobs go to kids first, and grown-ups get the heat and the knives.</p>${j.map((x, n) => `<div class="job ${x.ok ? 'ok' : ''}"><input type="checkbox" data-ok="${n}" ${x.ok ? 'checked' : ''} aria-label="Done"><span>${esc(x.t)}</span><select data-who="${n}" aria-label="Who">${crew.who.map(p => `<option ${p.n === x.w ? 'selected' : ''}>${esc(p.n)}</option>`).join('')}</select></div>`).join('')}<p style="margin-top:14px;font-weight:700" id="jd"></p>`
+    ? `<h2>Who’s doing what</h2><p class="small">Tap a name to swap. Kid jobs go to kids first. Heat, knives, raw meat and machines stay with grown-ups.</p>${j.map((x, n) => `<div class="job ${x.ok ? 'ok' : ''}"><input type="checkbox" data-ok="${n}" ${x.ok ? 'checked' : ''} aria-label="Done"><span>${esc(x.t)}</span><select data-who="${n}" aria-label="Who">${crew.who.map(p => `<option ${p.n === x.w ? 'selected' : ''} ${p.k && risks(x.t).length ? 'disabled' : ''}>${esc(p.n)}</option>`).join('')}</select></div>`).join('')}<p style="margin-top:14px;font-weight:700" id="jd"></p>`
     : '<h2>Who’s doing what</h2><p>Your job list will show up here. Add your helpers, pick a dish and tap “Divvy it up.”</p>';
   if (j.length)
     $('#jd').textContent = j.every(x => x.ok)
@@ -174,7 +177,7 @@ function assign() {
   let a = 0,
     k = 0;
   crew.jobs = p[1].map(([t, kid]) => {
-    const L = kid && K.length ? K : A.length ? A : null;
+    const L = kid && K.length && !risks(t).length ? K : A.length ? A : null;
     return { t, w: L ? (L === K ? L[k++ % L.length].n : L[a++ % L.length].n) : '', ok: 0 };
   });
   save('crew', crew);

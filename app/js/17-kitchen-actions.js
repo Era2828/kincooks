@@ -211,7 +211,7 @@ document.addEventListener('click', async e => {
       .flatMap(u => u.f || [])
       .find(y => String(y.at) === v);
     if (x) {
-      const c = tidy(x, 'box');
+      const c = tidy({ ...x, m: [] }, 'box');
       putCard(c);
       keepPop('c:' + c.id, 'Saved to your cookbook. Where should it live?');
     }
@@ -576,6 +576,8 @@ document.addEventListener('submit', async e => {
 
 /* Sets up a page once it’s drawn. */
 const afterGo = n => {
+  drawCard();
+  famPics();
   afterBook(n);
   if (n === 'measure') {
     conv();

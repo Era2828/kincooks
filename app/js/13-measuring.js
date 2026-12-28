@@ -11,7 +11,6 @@
      conv       Runs the measuring calculator.
      temp       Fahrenheit to Celsius and gas mark.
      FR, WN     Fractions and number words.
-     rough      Measures one ingredient line from the chart, with no AI.
      aiMeasure  Asks Claude to measure a whole recipe, then checks the answer before using it.
    ============================================================================ */
 
@@ -35,6 +34,10 @@ const DEN = {
   'Water or broth': [237, 'water|broth|stock|juice|vinegar|wine'],
   Milk: [240, 'milk|buttermilk'],
   Cream: [232, 'cream'],
+  'Cream cheese': [232, 'cream cheese'],
+  Mayonnaise: [220, 'mayo'],
+  'Peanut butter': [258, 'peanut butter'],
+  Breadcrumbs: [108, 'breadcrumb|bread crumb'],
   'Yogurt or sour cream': [230, 'yogurt|yoghurt|sour cream|crema'],
   'Rice, uncooked': [190, 'rice'],
   'Rolled oats': [90, 'oats|oatmeal'],
@@ -51,7 +54,7 @@ const DEN = {
   'Table salt': [288, 'salt'],
   'Baking soda': [220, 'baking soda|bicarb'],
   'Baking powder': [192, 'baking powder'],
-  'Ground spices': [110, 'cinnamon|cumin|paprika|spice|turmeric|chili|cardamom|ginger|nutmeg|oregano|thyme']
+  'Ground spices': [110, 'black pepper|white pepper|cayenne|allspice|pepper flakes|cloves|cinnamon|cumin|paprika|spice|turmeric|chili|cardamom|ginger|nutmeg|oregano|thyme']
 };
 
 /* Kitchen units, as a share of one cup. */
@@ -121,7 +124,7 @@ function conv() {
   save('conv', [n, ing, u]);
   $('#xo').innerHTML =
     n > 0
-      ? `<p class="big">${g >= 10 ? Math.round(g) : g.toFixed(1)} g</p><dl class="cv"><div><dt>Cups</dt><dd>${nice(c)}</dd></div><div><dt>Tablespoons</dt><dd>${nice(c * 16)}</dd></div><div><dt>Teaspoons</dt><dd>${nice(c * 48)}</dd></div><div><dt>Ounces</dt><dd>${(g / 28.3495).toFixed(1)}</dd></div><div><dt>Milliliters</dt><dd>${Math.round(c * 236.588)}</dd></div></dl><p style="margin-top:12px"><b>${kids ? 'Your scoops' : 'Reach for'}:</b> ${scoops(c)}</p>`
+      ? `<p class="big">${g >= 10 ? Math.round(g) : g.toFixed(1)} g</p><dl class="cv"><div><dt>Cups</dt><dd>${nice(c)}</dd></div><div><dt>Tablespoons</dt><dd>${nice(c * 16)}</dd></div><div><dt>Teaspoons</dt><dd>${nice(c * 48)}</dd></div><div><dt>Ounces</dt><dd>${(g / 28.3495).toFixed(1)}</dd></div><div><dt>Milliliters</dt><dd>${Math.round(c * 236.588)}</dd></div></dl><p style="margin-top:12px"><b>${kids ? 'Your scoops' : 'Reach for'}:</b> ${realAmt(c)}</p>`
       : '<p class="small">Type an amount to see it every way.</p>';
 }
 
@@ -159,54 +162,6 @@ const FR = {
     few: 3,
     some: 1
   };
-
-/* Measures one ingredient line from the chart, with no AI. */
-function rough(line) {
-  const o = line.trim(),
-    t = o.toLowerCase();
-  let n = null,
-    m = t.match(/^(?:about |around )?(\d+(?:\.\d+)?)?\s*(?:(\d)\s*\/\s*(\d)|([¼½¾⅓⅔⅛⅜⅝⅞]))?/);
-  if (m && (m[1] || m[2] || m[4]))
-    n =
-      (m[2] && m[1] && /^\d+\s+\d/.test(t) ? +m[1] : m[1] && !m[2] ? +m[1] : 0) +
-      (m[2] ? +m[2] / +m[3] : 0) +
-      (m[4] ? FR[m[4]] : 0);
-  if (n == null) {
-    const w = t.match(/^(?:about |around )?(a|an|one|two|three|four|five|six|half|couple|few|some)\b/);
-    n = w ? WN[w[1]] : 1;
-  }
-  const us = [
-      ['handful', 'handful'],
-      ['fistful', 'handful'],
-      ['tablespoon|tbsp|big spoon|soup spoon', 'tbsp'],
-      ['teaspoon|tsp|little spoon', 'tsp'],
-      ['pinch', 'pinch'],
-      ['dash|splash', 'dash'],
-      ['knob', 'knob'],
-      ['cup|glass|mug', 'cup'],
-      ['ounce|\\boz\\b', 'oz'],
-      ['gram|\\d\\s?g\\b', 'g'],
-      ['\\bml\\b|milliliter', 'ml']
-    ].find(([r]) => new RegExp(r).test(t)),
-    d = denOf(t);
-  if (!us || !d)
-    return { o, v: '', g: 0, note: 'We couldn’t measure this one. Fill it in if you know.', sure: 'low' };
-  const mm = meas.find(
-    x => !x.sample && x.tool === 'handful' && us[1] === 'handful' && t.includes(x.what.toLowerCase())
-  );
-  const g = mm ? n * mm.g : us[1] === 'g' ? n : us[1] === 'oz' ? n * 28.35 : n * UN[us[1]][0] * d[1];
-  return {
-    o,
-    v: scoops(g / d[1]),
-    g: g >= 10 ? Math.round(g) : Math.round(g * 10) / 10,
-    note: mm
-      ? `Based on ${mm.who}’s handful.`
-      : ['handful', 'knob', 'pinch', 'dash'].includes(us[1])
-        ? 'A best guess. Weigh yours to be sure.'
-        : '',
-    sure: mm ? 'high' : 'medium'
-  };
-}
 
 /* Asks Claude to measure a whole recipe, then checks the answer before using it. */
 async function aiMeasure(v) {

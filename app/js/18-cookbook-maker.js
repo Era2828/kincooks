@@ -742,6 +742,11 @@ const FIXED = [
   'Notes',
   'the KinCooks kitchen',
   'Front cover',
+  'Recipe by',
+  'Find the full recipe here:',
+  'Scan to open it',
+  'How we make it',
+  'What to buy',
   'Back cover',
   'Page'
 ];
@@ -767,7 +772,7 @@ const textsOf = l => [
 ];
 
 /* Lays recipes out on 3 x 5 cards. */
-function cardFaces(list, theme) {
+function cardFaces(list, theme, tight) {
   const m = sheet(10, 10, 72).x,
     W = 360,
     H = 216,
@@ -800,7 +805,7 @@ function cardFaces(list, theme) {
       if (!r.length) break;
       parts.push(r.splice(0, per));
     }
-    if (parts.length % 2) parts.push([]);
+    if (!tight && parts.length % 2) parts.push([]);
     parts.forEach((p, i) =>
       faces.push(async x => {
         x.fillStyle = '#fff';

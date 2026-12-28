@@ -21,7 +21,7 @@ let cur = '',
 function go(keep) {
   const prev = cur,
     h = location.hash.slice(1) || 'home',
-    g = h.match(/^(recipe|food|country|meal|wall|lib|card)-(.+)$/);
+    g = h.match(/^(recipe|food|country|meal|wall|lib|card|family|skill)-(.+)$/);
   let [n, id] = g ? [g[1], g[2]] : [h, ''];
   if (kids && !(KOK.has(n) && (n !== 'recipe' || rec(id)?.ing))) {
     n = 'kids';
@@ -74,7 +74,7 @@ function go(keep) {
     const on =
       a.hash ===
       '#' +
-        (['recipe', 'box', 'meal', 'food'].includes(n)
+        (['recipe', 'box', 'meal', 'food', 'family'].includes(n)
           ? kids
             ? 'krec'
             : 'recipes'
@@ -82,9 +82,11 @@ function go(keep) {
             ? 'world'
             : ['lib', 'card', 'mykids', 'linkkid', 'memories', 'cards', 'books', 'book', 'movein'].includes(n)
               ? 'kitchen'
-              : ['measure', 'handful', 'timers'].includes(n) || (n === 'write' && !kids)
+              : ['measure', 'handful', 'timers', 'words'].includes(n) || (!kids && ['skills', 'skill'].includes(n)) || (n === 'write' && !kids)
                 ? 'tools'
-                : n);
+                : n === 'skill'
+                  ? 'skills'
+                  : n);
     a.classList.toggle('on', on);
     on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
     if (on && a.parentNode.classList.contains('top') && a.offsetParent) {
@@ -196,6 +198,7 @@ const refresh = () => {
       'recipe',
       'pass',
       'box',
+      'family',
       'today',
       'wall',
       'weigh',

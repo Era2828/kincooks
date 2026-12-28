@@ -32,7 +32,11 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 - **Kitchen Tools:** a measuring calculator, a recipe translator that turns "a handful of flour" into real measurements, Her Handful, and kitchen timers
 - **Weigh in:** cooks who have made a dish help fine-tune the amounts
 - **Little KinCooks in Training:** a separate kids' space, set up by a parent and locked with a PIN
-- 481 recipes by country, meal and food, each with a photo, plus job lists and holiday plans
+- **Family recipes:** a form that files each recipe under every category, meal and country it fits
+- **Recipe cards:** a printable 3 × 5 card on every recipe
+- **Grandma’s words:** turns pinches, dollops and glugs into real amounts, for one line or a whole recipe
+- **Kids’ how-to guides:** safe jobs by age, with photos and steps
+- 497 recipes by country, meal and food, each with a photo, plus job lists and holiday plans
 
 ## Find your way around the code
 
@@ -61,7 +65,13 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/17-kitchen-actions.js` | Taps and forms in My Cookbook and Kids Mode |
 | `app/js/18-cookbook-maker.js` | Memories, growing up, recipe cards and printed books |
 | `app/js/19-languages.js` | The language button and translations |
-| `app/js/20-actions-and-start.js` | Everything else, and start-up |
+| `app/js/20-grandmas-words.js` | The word converter and guide |
+| `app/js/21-kids-safety.js` | Safe jobs by age, and the how-to guides |
+| `app/js/22-recipe-cards.js` | The index card on every recipe |
+| `app/js/23-database.js` | The shared recipe database (settings are in `00-database-settings.js`) |
+| `app/js/24-family-recipes.js` | The family recipe form and pages |
+| `app/js/25-actions-and-start.js` | Taps, forms and start-up |
+| `database/` | Database setup, with a [10-minute guide](database/README.md) |
 
 ## Run it
 
