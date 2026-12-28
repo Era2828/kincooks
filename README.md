@@ -1,2 +1,80 @@
-# kincooks
-KinCooks connects cultures and generations through recipes and providing helpful tools and a portal to make cooking with your kid easier, passing the traditions on!
+# KinCooks
+
+A family recipe app and website: swap the recipes your family really makes, measure Grandma's handful, and keep it all in your own cookbook.
+
+KinCooks connects cultures and generations through recipes. Its tools and parent portal make cooking with your kid easier, so the traditions get passed on.
+
+**[Open the app](https://era2828.github.io/kincooks/)**
+
+Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
+
+![The KinCooks app on a computer and two phones](screenshots/KinCooks_App_Screens.jpg)
+
+## Look around
+
+| What | Where |
+| --- | --- |
+| Brand kit (PDF) | [brand/KinCooks_Brand_Kit.pdf](brand/KinCooks_Brand_Kit.pdf) |
+| Logos and profile pictures | [brand/logo](brand/logo) |
+| Marketing campaign | [PDF](marketing/KinCooks_Marketing_Campaign.pdf) and [PowerPoint](marketing/KinCooks_Marketing_Campaign.pptx) |
+| Recipe video | [marketing/KinCooks_Soda_Bread_Reel.mp4](marketing/KinCooks_Soda_Bread_Reel.mp4) (AI-generated animation) |
+| Social media graphics | [social-graphics](social-graphics) |
+| App screens | [screenshots](screenshots) |
+| App code | [app](app) |
+
+## What the app does
+
+- **My Cookbook:** personal recipe libraries, favorites, lists and private family circles
+- **My kids:** link a child's profile, share recipes with them, and give them tasks, projects and cooking assignments to finish and hand in
+- **Growing up:** at 18, a child can stay linked or move their whole cookbook into their own account
+- **Printing:** 3 x 5 recipe cards, and 6 x 9 softcover or hardcover books with family memories, gift notes, themes and your own cover photo. The PDFs follow Lulu's print sizes
+- **44 languages:** the button is at the bottom of every page
+- **Kitchen Tools:** a measuring calculator, a recipe translator that turns "a handful of flour" into real measurements, Her Handful, and kitchen timers
+- **Weigh in:** cooks who have made a dish help fine-tune the amounts
+- **Little KinCooks in Training:** a separate kids' space, set up by a parent and locked with a PIN
+- Recipes by country, meal and food, plus job lists and holiday plans
+
+## Find your way around the code
+
+Every file opens with a short description and a list of what's inside. Files load in number order.
+
+| File | What's in it |
+| --- | --- |
+| `app/index.html` | Header, menus, home page and footer |
+| `app/css/styles.css` | All styles, in four numbered sections |
+| `app/js/01-helpers.js` | Shortcuts used everywhere |
+| `app/js/02-photos-and-drawings.js` | Photo credits and the illustrated plates |
+| `app/js/03-recipes.js` | Every recipe |
+| `app/js/04-categories.js` | Foods, meals and countries |
+| `app/js/05-state-and-cards.js` | Saved data, recipe cards, sharing and reviews |
+| `app/js/06-pages.js` | The main pages |
+| `app/js/07-page-tools.js` | Search, calculator, jobs and timers |
+| `app/js/08-router.js` | Moving between pages |
+| `app/js/09-kitchen-data.js` | Libraries, lists and kids' profiles |
+| `app/js/10-family-circles.js` | Encrypted family sharing |
+| `app/js/11-kitchen-items.js` | Account syncing and saved recipes |
+| `app/js/12-popups.js` | Organize window, grown-up check and PIN |
+| `app/js/13-measuring.js` | Measuring calculator and recipe translator |
+| `app/js/14-kitchen-pages.js` | My Cookbook, Kitchen Tools and Kids Mode pages |
+| `app/js/15-kids-setup.js` | Kids Mode setup and permission |
+| `app/js/16-kids-jobs.js` | Linked kids' profiles, shared recipes and jobs |
+| `app/js/17-kitchen-actions.js` | Taps and forms in My Cookbook and Kids Mode |
+| `app/js/18-cookbook-maker.js` | Memories, growing up, recipe cards and printed books |
+| `app/js/19-languages.js` | The language button and translations |
+| `app/js/20-actions-and-start.js` | Everything else, and start-up |
+
+## Run it
+
+Open `app/index.html` in a browser. There's nothing to install.
+
+To work on it in GitHub Codespaces, press **Code**, then **Codespaces**, then **Create**. The app starts by itself on port 8000. If it doesn't, run `python3 -m http.server 8000` and open port 8000 from the Ports tab.
+
+To share it, use the public address above. A codespace is a private workspace that goes to sleep, so its link only works for the person who made it.
+
+Accounts, syncing between devices, family circles, photo uploads and the AI translator need the version hosted in Claude. In this copy, libraries, lists, jobs and Kids Mode save in the browser, and the recipe translator uses its measuring chart. The menus are translated into every language, and Google Translate or the browser does the rest of each page.
+
+Kids Mode is a parental gate. It does not verify anyone's identity or age. Anyone launching it to the public should have a lawyer review children's privacy rules, such as COPPA in the United States, first.
+
+## Credits
+
+See [CREDITS.md](CREDITS.md). Photos and linked recipes belong to their owners. Brand, artwork and code © 2026 Emily Andres, 910 Design Co. All rights reserved.
