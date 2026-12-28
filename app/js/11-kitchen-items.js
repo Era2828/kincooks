@@ -132,7 +132,7 @@ const heart = on =>
 /* The save button on every recipe. */
 const keepBtn = (k, big) => {
   const s = st(),
-    on = s.fav[k] || (s.put[k] || []).length;
+    on = s.fav[k] || s.box?.[k] || (s.put[k] || []).length;
   return `<button data-p="keep" data-v="${esc(k)}" class="${big ? 'man' : 'hb'}" aria-label="Save ${esc(item(k)?.t || 'this recipe')} to my cookbook">${heart(on)}${big ? (on ? 'Saved. Organize it' : 'Save to my cookbook') : ''}</button>`;
 };
 
@@ -147,6 +147,7 @@ const everything = () => {
     ...new Set([
       ...Object.keys(s.cards).map(x => 'c:' + x),
       ...Object.keys(s.fav).filter(k => s.fav[k]),
+      ...Object.keys(s.box || {}),
       ...Object.keys(s.put).filter(k => s.put[k].length)
     ])
   ]

@@ -71,7 +71,8 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/23-database.js` | The shared recipe database (settings are in `00-database-settings.js`) |
 | `app/js/24-family-recipes.js` | The family recipe form and pages |
 | `app/js/25-legal-pages.js` | Privacy, terms, food safety, copyright and accessibility |
-| `app/js/26-actions-and-start.js` | Taps, forms and start-up |
+| `app/js/26-recipe-box.js` | Files saved recipes behind the right divider |
+| `app/js/27-actions-and-start.js` | Taps, forms and start-up |
 | `database/` | Database setup, with a [10-minute guide](database/README.md) |
 
 ## Run it

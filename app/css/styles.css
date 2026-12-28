@@ -1991,3 +1991,54 @@ span.gup {
     grid-column: 1 / -1;
   }
 }
+/* ---- The recipe box ---- */
+.bxtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 24px;
+}
+.bxtabs button {
+  border-color: var(--c);
+  border-width: 2px;
+}
+.bxtabs button[aria-pressed='true'] {
+  background: var(--c);
+  color: #fff;
+}
+.bxtabs span {
+  margin-left: 6px;
+  opacity: 0.8;
+}
+.bxs {
+  margin-bottom: 30px;
+}
+.bxs h2 {
+  display: inline-block;
+  margin: 0 0 0 18px;
+  padding: 9px 24px 7px;
+  border-radius: 14px 14px 0 0;
+  background: var(--c);
+  color: #fff;
+  font-size: 26px;
+}
+.bxin {
+  padding: 4px 20px 22px;
+  border: 2px solid var(--c);
+  border-radius: 14px;
+  background: var(--card);
+}
+.bxin h3 {
+  margin: 20px 0 12px;
+}
+.bxp {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+}
+.bxp button {
+  justify-self: start;
+}
+.bxin .rc .art {
+  aspect-ratio: 3 / 2;
+}

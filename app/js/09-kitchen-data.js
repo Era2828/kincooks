@@ -26,7 +26,7 @@
    ============================================================================ */
 
 /* An empty kitchen. */
-const blank = () => ({ libs: [], put: {}, fav: {}, lists: [], circles: [], badges: {}, cards: {}, at: 0 });
+const blank = () => ({ libs: [], put: {}, fav: {}, lists: [], circles: [], badges: {}, cards: {}, box: {}, at: 0 });
 
 /* Saved kitchens: “me” for the grown-up, “k-…” for each child. */
 const ST = { me: { ...blank(), ...load('st-me', {}) } };
@@ -39,7 +39,7 @@ let kp = load('kp', { list: [], pin: '', salt: '', share: 0, at: 0 }),
   famRaw = [],
   famMine = load('fammine', []),
   kstep = { s: 1 },
-  ktab = 'libs',
+  ktab = 'box',
   ask = null,
   tr = null;
 

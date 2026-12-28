@@ -43,7 +43,7 @@ const kidsOff = async () => {
   kids = false;
   setK();
   kstep = { s: 1 };
-  ktab = 'libs';
+  ktab = 'box';
   tr = null;
   location.hash === '#home' ? go() : (location.hash = 'home');
 };

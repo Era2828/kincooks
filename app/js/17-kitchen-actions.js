@@ -74,8 +74,14 @@ document.addEventListener('click', async e => {
     s = st();
   if (p === 'popx') {
     D2().close();
-  } else if (p === 'keep') keepPop(v);
-  else if (p === 'fav') {
+  } else if (p === 'keep') {
+    const isNew = autoKeep(v);
+    keepPop(v, isNew ? 'Saved to your cookbook!' : '');
+    if (isNew)
+      $$('[data-p=keep]').forEach(
+        q => q.dataset.v === v && (q.outerHTML = keepBtn(v, q.classList.contains('man')))
+      );
+  } else if (p === 'fav') {
     s.fav[v] ? delete s.fav[v] : (s.fav[v] = 1);
     badge('save');
     keepSt();
@@ -220,7 +226,7 @@ document.addEventListener('click', async e => {
     save('kcur', kcur);
     kids = true;
     setK();
-    ktab = 'libs';
+    ktab = 'box';
     tr = null;
     location.hash === '#kids' ? go() : (location.hash = 'kids');
   } else if (p === 'addkid') {
