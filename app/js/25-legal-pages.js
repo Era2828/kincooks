@@ -1,0 +1,206 @@
+/* ============================================================================
+   KINCOOKS  |  LEGAL PAGES
+   Privacy, terms, food safety, copyright and accessibility, linked from the bottom of every page.
+   ============================================================================
+   In this file:
+     CONTACT     Where people can reach you.
+     legal       The layout every legal page shares.
+
+   These describe what the site really does. If you add analytics, ads, accounts or a mailing
+   list, change the privacy page first, then TERMS_DATE below. Have a lawyer in your state review all of them.
+   ============================================================================ */
+
+/* When the privacy policy and terms last changed. It’s saved with each recipe people post. */
+const TERMS_DATE = '2026-12-28';
+
+/* Where people can reach you. */
+const CONTACT = 'https://910designco.wordpress.com/contact/';
+
+/* The layout every legal page shares: title, introduction and [heading, text] sections. */
+const legal = (id, t, intro, parts) =>
+  `<div class="w sec legal"><nav class="chips" aria-label="Legal pages">${[
+    ['privacy', 'Privacy'],
+    ['terms', 'Terms'],
+    ['safety', 'Kids’ safety'],
+    ['foodsafety', 'Food safety'],
+    ['copyright', 'Copyright'],
+    ['access', 'Accessibility']
+  ]
+    .filter(([k]) => !kids || KOK.has(k))
+    .map(([k, n]) => `<a class="btn" href="#${k}" ${k === id ? 'aria-current="page"' : ''}>${n}</a>`)
+    .join(
+      ''
+    )}</nav><h1>${t}</h1><p class="small">In effect from ${new Date(TERMS_DATE + 'T12:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p><p>${intro}</p>${parts.map(([h, b]) => `<section><h2>${h}</h2>${b}</section>`).join('')}</div>`;
+
+/* A bulleted list. */
+const bul = a => `<ul class="plainl">${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+
+/* A link that opens in a new tab. */
+const ext = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+
+/* More pages, added to V from 06-pages.js. */
+Object.assign(V, {
+  /* ---- Privacy policy (#privacy) ---- */
+  privacy() {
+    return legal(
+      'privacy',
+      'Privacy policy',
+      'KinCooks is run by Emily Andres, 910 Design Co. (“we”). The short version: no ads, no tracking, no selling your information. Most of what you save never leaves your device.',
+      [
+        [
+          'What stays on your device',
+          `<p>Your browser stores these for you, and we can’t see them:</p>${bul(['your cookbook, lists, notes, saved conversions and family measures', 'kids’ profiles, jobs and badges', 'reviews, photos, timers and settings'])}<p>Clearing your browser’s data for this site erases them.</p>`
+        ],
+        [
+          'What you choose to share',
+          dbOn()
+            ? '<p>When you add a family recipe, we store what you type (the recipe, your name or family name, where it’s from, the story and allergens) and your photo in a database run by Supabase. Approved recipes are public, and anyone can read them. Please leave out last names, addresses and children’s faces.</p>'
+            : '<p>Right now, family recipes you add are saved on your own device and nobody else can see them. If we turn on public sharing, the form will tell you before you post, and what you submit would be stored in a database run by Supabase and shown to everyone.</p>'
+        ],
+        [
+          'If you open KinCooks inside Claude',
+          `<p>There, your cookbook and kids’ profiles are saved to your private storage in that app, and reviews, photos and recipes you post are shown to other people who use KinCooks there. The Recipe Translator sends the recipe to Claude, and it asks you first. ${ext('https://www.anthropic.com/legal/privacy', 'Anthropic’s privacy policy')} covers that service.</p>`
+        ],
+        [
+          'Other companies that help the site work',
+          `<p>To send you a page, these companies receive your internet address and basic browser details:</p>${bul([`${ext('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub')} hosts the site and keeps security logs`, `${ext('https://policies.google.com/privacy', 'Google')} supplies the fonts`, `${ext('https://foundation.wikimedia.org/wiki/Policy:Privacy_policy', 'Wikimedia')} and ${ext('https://www.pexels.com/privacy-policy/', 'Pexels')} supply the photos`, ...(dbOn() ? [`${ext('https://supabase.com/privacy', 'Supabase')} stores shared recipes`] : [])])}<p>Links and share buttons go to other sites only when you tap them. Those sites have their own policies.</p>`
+        ],
+        [
+          'Cookies, tracking and ads',
+          '<p>KinCooks doesn’t set cookies, use analytics or show ads. We don’t follow you to other sites, and we don’t let other companies do that through ours. “Do Not Track” and similar signals don’t change anything, because there’s no tracking to turn off. We don’t sell or share personal information.</p>'
+        ],
+        [
+          'Children under 13',
+          `<p>Kids Mode is set up by a parent or guardian. It stores a nickname, an age group, saved recipes, badges and jobs on your device (or in your private storage, inside Claude). We don’t receive them on this website. Kids Mode can’t post recipes, photos or reviews, and it asks for the grown-up’s PIN before opening another site.</p><p>We don’t knowingly collect personal information from children under 13. Parents can see or erase a child’s profile in Kids Mode under Grown-up settings. If you think a child sent us something, ${ext(CONTACT, 'tell us')} and we’ll delete it.</p>`
+        ],
+        [
+          'Your choices',
+          `${bul(['Take down a recipe you added: open it on the device you used and choose “Remove mine.”', `Lost that device, or want to see, fix or delete something? ${ext(CONTACT, 'Contact us')} and tell us which recipe.`, 'Erase everything saved here by clearing your browser’s data for this site.'])}<p>We keep a shared recipe until you or we take it down. We may need to keep or hand over information if the law requires it.</p>`
+        ],
+        [
+          'Safety and changes',
+          '<p>We use encrypted connections and limit who can change shared recipes, but no website is perfectly secure. The site is run from the United States. If this policy changes, we’ll post the new one here with a new date, and we’ll put a notice on the site for any big change.</p>'
+        ]
+      ]
+    );
+  },
+
+  /* ---- Terms of use (#terms) ---- */
+  terms() {
+    return legal(
+      'terms',
+      'Terms of use',
+      'These are the rules for using KinCooks, run by Emily Andres, 910 Design Co. (“we”). By using the site, you agree to them. If you don’t agree, please don’t use it.',
+      [
+        [
+          'Who can use it',
+          '<p>You must be 18 or older to post anything. Children may use Kids Mode only when a parent or guardian has set it up and is supervising them. The parent or guardian accepts these terms for the child.</p>'
+        ],
+        [
+          'Cooking is at your own risk',
+          `<p>Kitchens have heat, blades, allergens and germs. You’re responsible for your cooking, your kitchen, the people you feed and the children you supervise. Recipes, amounts, conversions, timers, translations and age suggestions are general information, not professional, medical or nutrition advice. We don’t test family recipes or recipes on other sites. Please read <a href="#foodsafety">food safety and allergies</a> and <a href="#safety">kids’ safety</a> before you cook.</p>`
+        ],
+        [
+          'What you post',
+          `<p>You keep your rights to what you post. You give us free, non-exclusive, worldwide permission to store, show, resize, translate and share it as part of KinCooks and to promote KinCooks, until you take it down. By posting, you promise that:</p>${bul(['it’s yours, or you have permission to share it', 'the words are your own, not copied from a book or website', 'anyone who can be recognized in a photo has agreed, and no child can be recognized', 'it’s honest, lists the allergens you know about, and isn’t dangerous, hateful, sexual, illegal or spam'])}<p>We can decline, edit for length or remove anything, for any reason, and refuse posts from people who break these rules. We don’t check everything, and posts are the views of the people who wrote them.</p>`
+        ],
+        [
+          'What belongs to us, and to others',
+          `<p>The KinCooks name, logo, drawings, code and original writing belong to Emily Andres, 910 Design Co. You may use the site and print cards for yourself and your family. Please don’t copy the site, sell it or collect its content with automated tools without written permission. Linked recipes and photos belong to their owners, who are <a href="#credits">credited here</a>. We aren’t connected to or endorsed by them.</p>`
+        ],
+        [
+          'Other websites',
+          '<p>We link to sites we don’t control. We aren’t responsible for their recipes, their safety or their policies.</p>'
+        ],
+        [
+          'No promises about the site',
+          '<p><b>KINCOOKS IS FREE AND PROVIDED “AS IS” AND “AS AVAILABLE.” TO THE FULLEST EXTENT THE LAW ALLOWS, WE GIVE NO WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY AND NON-INFRINGEMENT.</b></p><p>The site may have mistakes, go down or lose what you saved. Keep your own copy of any recipe that matters to you.</p>'
+        ],
+        [
+          'Limits on what we owe',
+          '<p><b>TO THE FULLEST EXTENT THE LAW ALLOWS, WE AREN’T LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR ILLNESS, ALLERGIC REACTION, INJURY OR PROPERTY DAMAGE THAT COMES FROM USING THE SITE OR A RECIPE. OUR TOTAL LIABILITY FOR ANY CLAIM IS LIMITED TO US$50.</b></p><p>Some places don’t allow some of these limits, so parts may not apply to you. Nothing here takes away rights that the law says you can’t give up.</p>'
+        ],
+        [
+          'If your post causes a claim',
+          '<p>If someone makes a claim against us because of something you posted or because you broke these terms, you agree to cover our reasonable costs, as far as the law allows.</p>'
+        ],
+        [
+          'The fine print',
+          `<p>We can change or close the site at any time. If these terms change, we’ll post the new ones here with a new date, and they apply from then on. If a court finds one part invalid, the rest still stands. The laws of the United States, and of the state where the owner of KinCooks lives, apply to these terms, along with any consumer protections where you live. Questions? ${ext(CONTACT, 'Contact us')}. Please give us a chance to fix a problem before taking legal action.</p>`
+        ]
+      ]
+    );
+  },
+
+  /* ---- Food safety and allergies (#foodsafety) ---- */
+  foodsafety() {
+    return legal(
+      'foodsafety',
+      'Food safety and allergies',
+      'Good food starts with safe food. Please read this before you cook from KinCooks.',
+      [
+        [
+          'Allergies',
+          '<p>Allergen notes are a help, not a guarantee. They can be missing or wrong, brands change their ingredients, and home kitchens mix things together. Read every label, every time. If someone has a serious allergy, check each ingredient yourself and ask their doctor what’s safe. For a serious reaction, call 911 or your local emergency number right away.</p>'
+        ],
+        [
+          'Cook it through',
+          `<p>Use a food thermometer. The US government’s ${ext('https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures', 'safe temperature chart')} lists the right number for each food. Don’t taste raw dough or batter, since raw flour and raw eggs can make you sick.</p>`
+        ],
+        [
+          'Canning and preserving',
+          `<p>Never can from a family recipe or our converter. Follow a tested recipe from the ${ext('https://nchfp.uga.edu/', 'National Center for Home Food Preservation')}.</p>`
+        ],
+        [
+          'Amounts are estimates',
+          '<p>A pinch, a dollop or a handful is a best guess. So are cup weights and translations. Be extra careful with salt, baking soda, curing salts and anything where a small change matters.</p>'
+        ],
+        [
+          'Not medical advice',
+          '<p>Nothing here is medical or nutrition advice. If you’re pregnant, have a health condition, or are cooking for a baby or someone who gets sick easily, ask a doctor or dietitian what’s safe.</p>'
+        ]
+      ]
+    );
+  },
+
+  /* ---- Copyright and takedowns (#copyright) ---- */
+  copyright() {
+    return legal(
+      'copyright',
+      'Copyright and takedowns',
+      'We respect the people who write recipes and take photos. If something here is yours and shouldn’t be, tell us and we’ll look into it promptly.',
+      [
+        [
+          'How we use other people’s work',
+          `${bul(['We link to recipes on other sites. We don’t copy their directions or their photos.', 'Each linked recipe names its cook or site and links to the original.', 'Our photos come from Wikimedia Commons and Pexels, under the licenses shown beside them.'])}<p>The full list is on the <a href="#credits">thank-you page</a>. Site design, logo, drawings, code and original writing © 2026 Emily Andres, 910 Design Co. All rights reserved.</p>`
+        ],
+        [
+          'Ask us to take something down',
+          `<p>${ext(CONTACT, 'Send us a message')} with:</p>${bul(['what the work is, and a link to the original if there is one', 'the link to it on KinCooks', 'your name, address, phone number and email', 'this statement: “I believe in good faith that this use isn’t authorized by the copyright owner, its agent or the law.”', 'this statement: “This notice is accurate, and under penalty of perjury, I’m the copyright owner or allowed to act for the owner.”', 'your full name, typed as your signature'])}<p>Just want a credit changed or a link removed? A short note is fine.</p>`
+        ],
+        [
+          'If we took down your post by mistake',
+          '<p>Write to us with what was removed, where it was, your contact details, and why you believe it was a mistake. We’ll review it, and may share your message with the person who complained.</p>'
+        ],
+        [
+          'Repeat problems',
+          '<p>We take down posts from people who keep sharing work that isn’t theirs, and we may refuse their new ones.</p>'
+        ]
+      ]
+    );
+  },
+
+  /* ---- Accessibility (#access) ---- */
+  access() {
+    return legal('access', 'Accessibility', 'Everybody gets a seat at this table.', [
+      [
+        'What we do',
+        `${bul(['Pages work with a keyboard, and photos have descriptions.', 'Text can be enlarged, and pages fit phones and big screens.', 'The site can be read in other languages by machine translation.'])}<p>We aim for the Web Content Accessibility Guidelines (WCAG) 2.2, level AA. We haven’t had an outside audit, so there may be gaps.</p>`
+      ],
+      [
+        'Tell us what’s in the way',
+        `<p>If something doesn’t work for you, ${ext(CONTACT, 'let us know')} which page it was and what you use to browse. We’ll try to fix it, or get you the information another way.</p>`
+      ]
+    ]);
+  }
+});

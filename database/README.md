@@ -26,4 +26,4 @@ They can't read recipes that are waiting, approve their own, change anyone else'
 
 - The free plan pauses a project after a week with no activity. Press **Restore** in Supabase to wake it up, or move to a paid plan. Recipes people added are also kept on their own devices.
 - Kids Mode never sends anything to this database.
-- Once you collect recipes and names from the public, post a privacy policy and terms that say so. Have a lawyer look at them, since the site has a children's section.
+- Once you collect recipes and names from the public, the privacy policy on the site switches its wording to match. Have a lawyer look at the policies in `app/js/25-legal-pages.js`, since the site has a children's section.

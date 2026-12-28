@@ -87,6 +87,7 @@ const dbSend = async x => {
       story: x.y,
       allergens: x.al,
       version_of: x.of || '',
+      agreed: x.ok || '',
       photo: x.img || ''
     },
     remove_key: key

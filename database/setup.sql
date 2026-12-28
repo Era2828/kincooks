@@ -27,6 +27,9 @@ create table if not exists public.recipes (
   has_photo boolean generated always as (photo is not null) stored
 );
 
+-- The date of the terms the cook agreed to.
+alter table public.recipes add column if not exists agreed text not null default '' check (char_length(agreed) <= 20);
+
 create index if not exists recipes_live on public.recipes (created_at desc) where approved;
 
 -- Scrambled copies of the private keys that let people take down their own recipes. Nobody can read this table.
@@ -75,7 +78,7 @@ begin
   end if;
   select s.auto_publish and pic is null and words !~* '(https?:|www\.|\.(com|net|org|ru|info|xyz|shop)\y|<[a-z/])'
     into live from public.site_settings s;
-  insert into public.recipes (approved, title, category, also, meals, countries, cook, place, serves, ingredients, method, story, allergens, version_of, photo)
+  insert into public.recipes (approved, title, category, also, meals, countries, cook, place, serves, ingredients, method, story, allergens, version_of, agreed, photo)
   values (
     coalesce(live, false),
     btrim(p->>'title'),
@@ -85,7 +88,7 @@ begin
     coalesce(array(select jsonb_array_elements_text(p->'countries')), '{}'),
     coalesce(p->>'cook', ''), coalesce(p->>'place', ''), coalesce(p->>'serves', ''),
     btrim(p->>'ingredients'), btrim(p->>'method'),
-    coalesce(p->>'story', ''), coalesce(p->>'allergens', ''), coalesce(p->>'version_of', ''), pic
+    coalesce(p->>'story', ''), coalesce(p->>'allergens', ''), coalesce(p->>'version_of', ''), coalesce(p->>'agreed', ''), pic
   ) returning id into new_id;
   insert into public.recipe_keys values (new_id, sha256(convert_to(remove_key, 'UTF8')));
   return jsonb_build_object('id', new_id, 'approved', coalesce(live, false));

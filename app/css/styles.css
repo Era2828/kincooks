@@ -1344,7 +1344,7 @@ summary {
   font-size: 19px;
 }
 .kids [data-share],
-.kids footer a {
+.kids footer a:not(.ok) {
   display: none;
 }
 .kgrid {
@@ -1933,4 +1933,61 @@ span.gup {
 }
 .wt > div > .small:empty {
   display: none;
+}
+/* ---- Bottom of every page, and the legal pages ---- */
+.fgrid {
+  display: grid;
+  gap: 28px 32px;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+}
+.fgrid h2 {
+  margin: 0 0 8px;
+  font: 700 17px Raleway, system-ui, sans-serif;
+}
+.fgrid ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fgrid li a {
+  display: inline-block;
+  padding: 6px 0;
+}
+.fine {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff3d;
+  font-size: 15px;
+}
+.fine p {
+  max-width: 100ch;
+}
+.legal > section {
+  max-width: 72ch;
+  margin-top: 28px;
+}
+.legal > section p {
+  margin-top: 10px;
+}
+.legal > .g {
+  max-width: 820px;
+}
+.legal .chips {
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.legal .chips [aria-current] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+@media (max-width: 860px) {
+  .fgrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fgrid > div {
+    grid-column: 1 / -1;
+  }
 }

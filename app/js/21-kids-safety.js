@@ -123,7 +123,10 @@ const SKILLS = {
     age: 5,
     ic: 'bowl',
     d: 'Even things you’re going to peel need a rinse.',
-    ph: [['sk-produce', 'Apples in a colander under the kitchen tap'], ['sk-produce2', 'Carrots and peas being rinsed with water']],
+    ph: [
+      ['sk-produce', 'Apples in a colander under the kitchen tap'],
+      ['sk-produce2', 'Carrots and peas being rinsed with water']
+    ],
     ask: [
       'a colander. That’s the bowl with holes',
       'cold water at a gentle trickle',
@@ -391,7 +394,10 @@ const SKILLS = {
     age: 5,
     ic: 'dump',
     d: 'Wet it, fold it, pinch it shut.',
-    ph: [['sk-fold', 'Hands hold a circle of dough and add a spoonful of filling'], ['sk-fold2', 'Circles of dough, each with a spoonful of filling, ready to fold']],
+    ph: [
+      ['sk-fold', 'Hands hold a circle of dough and add a spoonful of filling'],
+      ['sk-fold2', 'Circles of dough, each with a spoonful of filling, ready to fold']
+    ],
     ask: [
       'wrappers or circles of dough, under a damp towel',
       'cool filling with no raw meat in it',
@@ -709,6 +715,6 @@ Object.assign(V, {
 
   /* ---- Safety and privacy for families (#safety) ---- */
   safety() {
-    return `<div class="w sec kg"><h1>Safety and privacy for families</h1><p>What Kids Mode does, what it doesn’t do, and what we need from you.</p><div class="g" style="margin-top:22px"><section class="card"><h2>How we choose jobs by age</h2>${SAFETY}</section><section class="card"><h2>Your part</h2><ul class="plainl"><li>Stay in the kitchen the whole time a child is cooking.</li><li>Read the recipe and the job before they start. Our checker looks for risky words, and it can miss some.</li><li>Check every ingredient against your child’s allergies.</li><li>You know your child. If a job doesn’t feel right for them yet, skip it.</li></ul></section><section class="card"><h2>What we keep about a child</h2><p>A nickname, an age group, saved recipes, badges and jobs. They’re stored on your device, or in your own private account if you open KinCooks inside Claude. We don’t ask for a birthday, a photo or a last name.</p><p style="margin-top:10px">Kids Mode can’t post recipes, photos or reviews, and nothing a child types there goes to our public recipe box. To erase a child’s profile, open Kids Mode, choose Grown-up settings and delete it.</p></section><section class="card"><h2>Recipes from other families</h2><p>Family recipes are written by home cooks. We don’t test them. Use your own judgment, cook meat and eggs all the way through, and follow a tested recipe for canning.</p></section></div></div>`;
+    return `<div class="w sec legal"><h1>Safety and privacy for families</h1><p>What Kids Mode does, what it doesn’t do, and what we need from you.</p><div class="g" style="margin-top:22px"><section class="card"><h2>How we choose jobs by age</h2>${SAFETY}</section><section class="card"><h2>Your part</h2><ul class="plainl"><li>Stay in the kitchen the whole time a child is cooking.</li><li>Read the recipe and the job before they start. Our checker looks for risky words, and it can miss some.</li><li>Check every ingredient against your child’s allergies.</li><li>You know your child. If a job doesn’t feel right for them yet, skip it.</li></ul></section><section class="card"><h2>What we keep about a child</h2><p>A nickname, an age group, saved recipes, badges and jobs. They’re stored on your device, or in your own private account if you open KinCooks inside Claude. We don’t ask for a birthday, a photo or a last name.</p><p style="margin-top:10px">Kids Mode can’t post recipes, photos or reviews, and nothing a child types there goes to our public recipe box. To erase a child’s profile, open Kids Mode, choose Grown-up settings and delete it.</p></section><section class="card"><h2>Recipes from other families</h2><p>Family recipes are written by home cooks. We don’t test them. Use your own judgment, cook meat and eggs all the way through, and follow a tested recipe for canning.</p></section><section class="card"><h2>The full policies</h2><p>Read our <a href="#privacy">privacy policy</a>${kids ? '' : ', <a href="#terms">terms of use</a> and <a href="#foodsafety">food safety and allergies</a>'}.</p></section></div></div>`;
   }
 });
