@@ -7,6 +7,8 @@
      cn         The night being planned, kept on this device.
      PORTION    How much one person eats of each kind of food.
      IDEAS      Ready-made themes for the “Start with an idea” menu.
+     NIGHTS     Cuisine nights and themed cooking nights, with what goes on each menu.
+     nightMenu  Picks the dishes for one of those nights.
      QUESTIONS  Table questions, for any dish and for certain kinds.
      dishOf     A dish’s name, kind and home, wherever it came from.
      howMuch    How much of a dish to make for this crowd.
@@ -62,6 +64,516 @@ const IDEAS = {
   breakfast: 'Breakfast from everywhere',
   cozy: 'Soup and bread night'
 };
+
+/*
+ * Nights built around one cuisine or one way of cooking: [name, what to do, where, dishes].
+ * Where: countries, or 0 for anywhere. Each dish is a kind of food (“apps,wraps”), words to
+ * find in the name, or a rule. One is picked for each, so every tap gives a new menu.
+ */
+const NIGHTS = {
+  /* Cuisine nights */
+  trattoria: [
+    'Italian trattoria night',
+    'Put everything in the middle of the table and pass it to the left.',
+    ['Italy'],
+    ['soups', /gnocchi|malfatti/i, 'mains', /focaccia/i, /tiramis|panna cotta|ricciarelli/i]
+  ],
+  redsauce: [
+    'Italian family Sunday',
+    'Start the sauce early and let people sneak bread into it.',
+    ['Italy'],
+    [/wedding soup|minestrone/i, 'casseroles', /spaghetti|norma/i, /focaccia/i, /tiramis/i]
+  ],
+  taqueria: [
+    'Mexican taqueria night',
+    'Line up the fillings, warm the tortillas and let everyone build their own.',
+    ['Mexico'],
+    [
+      /tostadas|ceviche|queso/i,
+      /flour tortillas/i,
+      /tacos|enchiladas/i,
+      /rice/i,
+      /tres leches|wedding cookies|arroz/i
+    ]
+  ],
+  tamalada: [
+    'Mexican tamalada',
+    'A tamale-making party. Set up a line, and give everyone one job.',
+    ['Mexico'],
+    [
+      /pork tamales|beef tamales|chicken tamales|huastecos/i,
+      /rajas|black bean tamales|corn tamales|vegan tamales/i,
+      /sweet tamales|pineapple|chocolate/i,
+      /tortilla soup|mole/i
+    ]
+  ],
+  tapas: [
+    'Spanish tapas night',
+    'Small plates, big talk. Nobody sits down until the paella’s ready.',
+    ['Spain', 'Portugal'],
+    [/chorizo/i, /paella/i, 'casseroles,rice', /cheesecake|arroz/i]
+  ],
+  curryhouse: [
+    'Indian curry house night',
+    'Make two or three curries and share them all. Naan is for scooping.',
+    ['India'],
+    [
+      /samosas|pakora/i,
+      /butter chicken|tikka|korma|rogan|vindaloo|qeema|goan/i,
+      /^dal$|chana|paneer|chickpea/i,
+      /naan|paratha/i,
+      /biryani/i,
+      /kheer|ladoo/i
+    ]
+  ],
+  dimsum: [
+    'Chinese dim sum brunch',
+    'Steam in small batches, and keep the tea coming.',
+    ['China'],
+    [
+      /har gow|siu mai|crystal/i,
+      /xiaolongbao|wontons/i,
+      /potstickers|jiaozi/i,
+      /spring rolls|ham sui gok|zongzi/i
+    ]
+  ],
+  takeout: [
+    'Chinese takeout at home',
+    'Chop everything first. The cooking goes fast after that.',
+    ['China'],
+    [
+      /spring rolls|lettuce wraps|pan-fried wontons/i,
+      /beef and broccoli|foo young/i,
+      /lo mein|chow mein|dan dan|singapore/i,
+      /fried rice/i,
+      /sweet corn soup/i
+    ]
+  ],
+  hotpot: [
+    'Korean table grill night',
+    'Grown-ups run the hot plate. Everyone else fills little bowls with sides.',
+    ['South Korea'],
+    [/galbi|bulgogi beef|beef bulgogi stir/i, /pancakes/i, /japchae/i, /kimchi|bibimbap/i, /meatballs/i]
+  ],
+  thaistreet: [
+    'Thai street food night',
+    'Sour, salty, sweet and hot. Taste as you go and adjust.',
+    ['Thailand'],
+    [
+      /pork bites/i,
+      /pad |drunken/i,
+      /curry/i,
+      /tom yum|khao soi|pumpkin soup/i,
+      /pineapple|fried rice/i,
+      /sticky rice/i
+    ]
+  ],
+  taverna: [
+    'Greek taverna night',
+    'Cover the table in small plates before the big dish comes out.',
+    ['Greece'],
+    [
+      /tzatziki|skordalia|feta dip/i,
+      /saganaki|keftedes|zucchini/i,
+      /moussaka$|pastitsio|gyros|kofta/i,
+      /spanakopita/i,
+      /almond cookies/i
+    ]
+  ],
+  mezze: [
+    'Middle Eastern mezze night',
+    'Fill the table with dips and bread, then keep bringing things out.',
+    ['Lebanon', 'Egypt', 'Türkiye', 'Iran', 'Morocco'],
+    [
+      /hummus|baba|ful|zaalouk/i,
+      /falafel|kibbeh/i,
+      /fattoush/i,
+      /man’oushe|pide/i,
+      /tawook|sumac|joojeh/i,
+      /ma’amoul|basbousa|umm ali/i
+    ]
+  ],
+  tagine: [
+    'Moroccan and Tunisian tagine night',
+    'Slow and sweet with spice. Serve it straight from the pot.',
+    ['Morocco', 'Tunisia'],
+    [/zaalouk/i, /harira/i, /tagine|moroccan/i, /couscous|shakshuka/i]
+  ],
+  persian: [
+    'Persian feast',
+    'It’s all about the crispy rice at the bottom. Guests get first pick.',
+    ['Iran'],
+    [/kuku/i, /ghormeh/i, /fesenjan|joojeh/i, /tahdig|jewelled/i]
+  ],
+  jollof: [
+    'West African jollof party',
+    'Whose jollof is best, Nigeria’s, Ghana’s or Senegal’s? Cook more than one and vote.',
+    ['Nigeria', 'Ghana', 'Senegal'],
+    [
+      /ghana jollof/i,
+      /classic jollof|party jollof/i,
+      /thieboudienne/i,
+      /suya|akara|kelewele|moin/i,
+      /yassa|red red|egusi|maafe/i,
+      /puff puff|chin chin/i
+    ]
+  ],
+  eastafrica: [
+    'Ethiopian and Kenyan table',
+    'Eat with your hands, and let the bread do the work.',
+    ['Ethiopia', 'Kenya'],
+    [/injera|chapati/i, /doro wat|kuku paka/i, /sukuma|githeri/i, /berbere/i, /mandazi/i]
+  ],
+  braai: [
+    'South African Sunday',
+    'A cozy, sweet-and-spicy dinner with a pudding at the end.',
+    ['South Africa', 'Mozambique'],
+    [/peri-peri/i, /bobotie|bunny chow/i, /malva|milk tart|koeksisters/i]
+  ],
+  caribbean: [
+    'Caribbean cookout',
+    'Marinate the night before. Turn the music up.',
+    ['Jamaica', 'Cuba'],
+    [/jerk/i, /rice and peas/i, /mojo/i, /tostones/i]
+  ],
+  southam: [
+    'South American night',
+    'Empanadas first, because they never last.',
+    ['Argentina', 'Brazil', 'Chile', 'Peru'],
+    [/empanadas/i, /chimichurri/i, /moqueca|coconut chickpea|pastel/i, /peruvian/i, /alfajores/i]
+  ],
+  bistro: [
+    'French bistro night',
+    'Tie a dish towel on like an apron and write the menu on a card.',
+    ['France'],
+    [
+      /leek and potato/i,
+      /tomato tart|mushroom tart/i,
+      /cassoulet/i,
+      /mousse|clafoutis|galette|lemon tart|flan|apple/i
+    ]
+  ],
+  pub: [
+    'British pub night',
+    'Something under a crust, something warm for after.',
+    ['United Kingdom', 'Ireland'],
+    [
+      /pea and ham/i,
+      /shepherd|cottage pie$|fish pie|leek pie|wellington/i,
+      /soda bread/i,
+      /pudding|shortbread/i
+    ]
+  ],
+  babushka: [
+    'Grandma’s Eastern European table',
+    'Sour cream on everything. Nobody leaves hungry.',
+    ['Ukraine', 'Poland', 'Russia', 'Hungary'],
+    [
+      /borscht|kapusnyak|goulash|rassolnik/i,
+      /pierogi|pelmeni$|vareniki/i,
+      /cabbage rolls|kyiv$|stroganoff/i,
+      /olivier|vinegret/i,
+      /honey cake|sharlotka|napoleon|kyiv cake/i
+    ]
+  ],
+  noodlebar: [
+    'Vietnamese and Japanese night',
+    'Set out the herbs and sauces and let everyone fix their own bowl.',
+    ['Vietnam', 'Japan'],
+    [/rice paper rolls|gyoza/i, /pho|noodle bowls/i, /soba/i, /mum’s chicken/i]
+  ],
+  hawker: [
+    'Malaysian and Indonesian hawker stalls',
+    'Give every dish its own “stall” around the kitchen.',
+    ['Malaysia', 'Indonesia'],
+    [/laksa/i, /nasi goreng/i, /mie goreng|hokkien/i, /satay/i]
+  ],
+  aussie: [
+    'Aussie backyard barbecue',
+    'Eat outside, even if it’s only on the steps.',
+    ['Australia'],
+    [
+      /sausage rolls|party pies/i,
+      /prawn/i,
+      /barramundi|parmigiana|rissoles|roast lamb/i,
+      /potato bake/i,
+      /pavlova|lamingtons|anzac/i
+    ]
+  ],
+  diner: [
+    'American diner night',
+    'Breakfast and pie on the same table, any time of day.',
+    ['United States'],
+    [/pancakes/i, /meatloaf|pot pie$/i, /mac and cheese/i, /chili/i, /cream pie|apple pie|cherry|pecan/i]
+  ],
+  southern: [
+    'American potluck supper',
+    'Everyone brings a dish with a lid and a name taped on it.',
+    ['United States'],
+    [
+      /7-layer|spinach artichoke|jalapeño/i,
+      /corn casserole|green bean|sweet potato|scalloped/i,
+      /cornbread/i,
+      /meatloaf|cajun|chili/i,
+      /cobbler|crisp|shortcake/i
+    ]
+  ],
+
+  /* Cooking themes */
+  makedumplings: [
+    'Dumpling-folding party',
+    'Make the fillings ahead. Fold together, and count them out loud.',
+    0,
+    [/jiaozi|potstickers/i, /pierogi with/i, /^momo/i, /gnocchi/i]
+  ],
+  buildown: [
+    'Build-your-own wraps',
+    'Put out bowls of fillings and let everybody roll their own.',
+    0,
+    [/tortillas/i, /tacos/i, /rice paper/i, /lettuce wraps/i, /gyros/i]
+  ],
+  noodles: [
+    'Noodle night',
+    'Long noodles mean long life, so no cutting them.',
+    0,
+    [
+      /pad thai|drunken|pad see/i,
+      /lo mein|dan dan|chow mein|longevity/i,
+      /soba|japchae/i,
+      /mie goreng|hokkien/i,
+      /spaghetti|norma/i
+    ]
+  ],
+  curries: [
+    'Curry around the world',
+    'One pot from each country, and one big bowl of rice.',
+    0,
+    [
+      /tikka|korma|butter chicken|\brogan/i,
+      /thai green|panang|massaman/i,
+      /kuku paka|bunny/i,
+      /afghan|brazilian/i,
+      /satay curry/i
+    ]
+  ],
+  grill: [
+    'Grill and skewer night',
+    'Grown-ups take the grill. Kids can set up the sauces.',
+    0,
+    [/suya/i, /peri-peri|jerk/i, /tawook|joojeh/i, /kofta|galbi/i, /salad/i]
+  ],
+  soupswap: [
+    'Soup swap',
+    'Everybody makes one big pot, then takes home jars of the others.',
+    0,
+    ['soups', 'soups', 'soups', 'soups', /soda bread|crusty/i]
+  ],
+  comfort: [
+    'Comfort food night',
+    'Pajamas welcome.',
+    0,
+    [/mac and cheese/i, /shepherd|cottage pie/i, /lasagna$/i, /pot pie/i, /rice pudding|bread and butter/i]
+  ],
+  meatless: [
+    'Meatless Monday',
+    'Check sauces and stock for meat or fish if you have vegetarians coming.',
+    0,
+    [
+      /falafel|hummus|baba/i,
+      /^dal$|chana|quick chickpea|afghan/i,
+      /koshari|mujadara/i,
+      /black bean enchiladas|vegetarian enchilada|eggplant parmesan/i,
+      /paneer|tofu/i
+    ]
+  ],
+  seafood: [
+    'Seafood night',
+    'Buy it the day you cook it, and keep it cold until then.',
+    0,
+    [
+      /ceviche|saganaki|garlic prawns/i,
+      /paella|thieboudienne/i,
+      /moqueca|goan/i,
+      /barramundi|fish pie/i,
+      /chowder/i
+    ]
+  ],
+  spicy: [
+    'Bring the heat',
+    'Keep yogurt, rice and milk close by for anyone who overdoes it.',
+    0,
+    [
+      /buffalo|jalapeño|harissa/i,
+      /vindaloo|doro wat/i,
+      /tom yum|laksa/i,
+      /peri-peri|jerk/i,
+      /kimchi|spicy wontons/i
+    ]
+  ],
+  breakfastdinner: [
+    'Breakfast for dinner',
+    'Pancakes after dark taste better. Nobody knows why.',
+    0,
+    [
+      /scratch pancakes|syrniki|pikelets/i,
+      /shakshuka|turkish eggs/i,
+      /chilaquiles|breakfast tacos/i,
+      /frittata|benedict/i,
+      /cinnamon rolls|croissants|scones/i
+    ]
+  ],
+  bakeoff: [
+    'Family bake-off',
+    'Give everyone the same amount of time, then taste with your eyes closed.',
+    0,
+    ['cakes', 'cookies', r => r.f === 'pies' && isSweet(r), /cinnamon rolls|banana bread|focaccia/i]
+  ],
+  bread: [
+    'Bread-baking day',
+    'One slow loaf, one quick loaf and something flat.',
+    0,
+    [
+      /sourdough|crusty|yeast/i,
+      /soda bread|cornbread|banana bread/i,
+      /naan|chapati|pide|injera|flatbread$/i,
+      /dinner rolls|cinnamon rolls|focaccia/i
+    ]
+  ],
+  chocolate: [
+    'Chocolate night',
+    'Somebody has to do it.',
+    0,
+    [
+      /chocolate fudge|flourless|black forest/i,
+      /mousse|pudding pots|chocolate self/i,
+      /chocolate chip|alfajores/i,
+      /cream pie|chocolate tamales/i
+    ]
+  ],
+  fruit: [
+    'Fruit-picking weekend',
+    'Cook whatever’s ripe, and freeze the rest.',
+    0,
+    [
+      /berry cobbler|berry crisp/i,
+      /peach (?:crisp|skillet)|clafoutis/i,
+      /apple (?:pie|crisp|tart|cake)/i,
+      /lemon (?:bundt|tart|poppy|delicious|bars)|orange cake/i
+    ]
+  ],
+  movie: [
+    'Movie night snacks',
+    'Pick a film from the same country as the snacks.',
+    0,
+    [/dip/i, /wings|meatballs/i, /samosas|empanadas|sausage rolls/i, /poppers|falafel|tostones/i, 'cookies']
+  ],
+  game: [
+    'Game day spread',
+    'Everything should be easy to eat without looking away.',
+    0,
+    [/7-layer|buffalo|queso/i, /wings/i, /chili$/i, /poppers|sausage rolls/i, /brownie|cookies$|bars$/i]
+  ],
+  date: [
+    'Date night for two',
+    'Cook side by side. One person chops, one person stirs.',
+    0,
+    [
+      /feta|ceviche|artichoke/i,
+      /wellington|prawns|garlic noodles|gnocchi with/i,
+      /mousse|panna cotta|tiramis/i
+    ]
+  ],
+  littlehands: [
+    'Cooking with little hands',
+    'Pick jobs from the kids’ how-to guides, and leave the heat and knives to a grown-up.',
+    0,
+    [/three fillings/i, /decorate-together|sugar cookies/i, /coconut sweets/i, /lettuce wraps|tortillas/i]
+  ],
+  winter: [
+    'Snowed-in supper',
+    'Low and slow, with the windows steamed up.',
+    0,
+    [
+      /goulash|cassoulet|beef soup/i,
+      /leek and potato|pumpkin soup|borscht$/i,
+      /soda bread|crusty/i,
+      /sticky date|malva|bread and butter/i
+    ]
+  ],
+  summer: [
+    'Summer picnic',
+    'Pack things that taste good cold, and keep them on ice.',
+    0,
+    [
+      /salad/i,
+      /rice paper|lettuce wraps/i,
+      /hummus|tzatziki|feta dip/i,
+      /okroshka|frittata/i,
+      /lemon bars|berry tart|strawberry/i
+    ]
+  ],
+  holiday: [
+    'Holidays around the world',
+    'Ask everyone to bring the dish their holidays can’t happen without.',
+    0,
+    [
+      /bûche|risalamande|christmas fruit/i,
+      /ma’amoul|ladoo/i,
+      /pan de muerto|paska/i,
+      /tamales$|longevity/i,
+      /pumpkin pie|roast lamb/i
+    ]
+  ],
+  onepot: [
+    'One-pot, no-fuss night',
+    'Fewer dishes, more talking.',
+    0,
+    [/one-p[oa][tn]/i, /chili$|minestrone/i, /shakshuka/i, /curry/i]
+  ],
+  leftovers: [
+    'Clean-out-the-fridge night',
+    'These all welcome odds and ends. Smell and check everything first.',
+    0,
+    [
+      /fried rice/i,
+      /frittata, your way|omelette/i,
+      /minestrone|vegetable beef/i,
+      /bread and butter pudding|strata/i
+    ]
+  ]
+};
+
+/* Which of those are about a cuisine. The rest are ways to cook. */
+const byCuisine = k => !!NIGHTS[k][2];
+
+/* Picks one dish for each part of a night, without repeats, and from new countries when it can. */
+const nightMenu = k => {
+  const [, , where, slots] = NIGHTS[k],
+    pool = where ? R.filter(r => r.cs.some(c => where.includes(c))) : R,
+    out = [],
+    lands = new Set();
+  for (const q of slots) {
+    const l = mixUp(
+        pool.filter(
+          r =>
+            !out.includes(r) &&
+            (typeof q === 'string'
+              ? q.split(',').includes(r.f)
+              : typeof q === 'function'
+                ? q(r)
+                : q.test(r.t))
+        )
+      ),
+      r = (!where && l.find(y => y.cs[0] && !lands.has(y.cs[0]))) || l[0];
+    if (!r) continue;
+    out.push(r);
+    lands.add(r.cs[0]);
+  }
+  return out;
+};
+
+/* A line or two about the theme they chose. */
+const ideaTip = v => (NIGHTS[v] ? NIGHTS[v][1] : '');
 
 /* Table questions, for any dish and for certain kinds. */
 const QUESTIONS = {
@@ -218,6 +730,23 @@ const cnFill = v => {
         a.push(r);
       }
     }
+  } else if (NIGHTS[v]) {
+    name = NIGHTS[v][0];
+    a = nightMenu(v);
+  } else if (v.startsWith('area:') && WORLD[v.slice(5)]) {
+    const g = v.slice(5);
+    name = `${g} night`;
+    a = spreadOut(
+      R.filter(r => r.cs[0] && cuisine(r.cs[0]) === g),
+      land,
+      5
+    );
+    if (a.length < 4)
+      a = spreadOut(
+        R.filter(r => cuisine(r.cs[0]) === g),
+        r => r.f,
+        5
+      );
   } else if (IDEAS[v]) {
     name = IDEAS[v];
     a =
@@ -256,6 +785,16 @@ const placeOpts = (v, pre = '') =>
         )}</optgroup>`
     )
     .join('');
+
+/* The themed nights for the menu, in A to Z order. */
+const nightOpts = c =>
+  opts(
+    Object.keys(NIGHTS)
+      .filter(k => byCuisine(k) === c)
+      .map(k => [k, NIGHTS[k][0]])
+      .sort((a, b) => a[1].localeCompare(b[1])),
+    cn.idea
+  );
 
 /* The dish dropdown and its buttons. */
 const cnPicker = () => {
@@ -342,12 +881,17 @@ Object.assign(V, {
 <section class="card g" style="margin-top:22px"><h2>Start with an idea</h2><div class="cnf"><label>Theme<select id="cnIdea"><option value="">Choose a theme</option><optgroup label="Mix it up">${opts(
       Object.entries(IDEAS),
       cn.idea
+    )}</optgroup><optgroup label="Themed cooking nights">${nightOpts(false)}</optgroup><optgroup label="Cuisine nights">${nightOpts(true)}</optgroup><optgroup label="By part of the world">${opts(
+      Object.keys(WORLD)
+        .filter(g => WORLD[g].length > 1)
+        .map(g => ['area:' + g, g + ' night']),
+      cn.idea
     )}</optgroup><optgroup label="One food, many countries">${opts(
       Object.entries(FOOD)
         .filter(([f]) => new Set(R.filter(r => r.f === f && r.cs[0]).map(r => r.cs[0])).size > 2)
         .map(([f, v]) => ['same:' + f, v[0] + ' from everywhere']),
       cn.idea
-    )}</optgroup>${placeOpts(cn.idea, 'trip:')}</select></label><div class="row"><button type="button" class="pri" data-cn="fill">Fill my table</button><button type="button" data-cn="back" ${cn.old ? '' : 'hidden'}>Put my old menu back</button></div></div><p class="small">Tap it again for different dishes. This replaces the menu below, and you can put your old one back.</p></section>
+    )}</optgroup>${placeOpts(cn.idea, 'trip:')}</select></label><div class="row"><button type="button" class="pri" data-cn="fill">Fill my table</button><button type="button" data-cn="back" ${cn.old ? '' : 'hidden'}>Put my old menu back</button></div></div><p id="cnTip" class="cntip" role="status">${esc(ideaTip(cn.idea))}</p><p class="small">Tap it again for different dishes. This replaces the menu below, and you can put your old one back.</p></section>
 <div class="g two" style="margin-top:20px;align-items:start"><section class="card g"><h2>Add a dish</h2><div class="cnf"><label>Where’s it from?<select data-cnf="place"><option value="">Anywhere in the world</option>${placeOpts(cn.place)}</select></label><label>What kind of food?<select data-cnf="food"><option value="">Any kind</option>${opts(
       Object.entries(FOOD).map(([k, v]) => [k, v[0]]),
       cn.food
@@ -431,7 +975,8 @@ document.addEventListener('change', e => {
     $('#cnSee').innerHTML = cnSee();
     cnSave();
     $('#cnPick').innerHTML = cnPicker();
-  } else if (t.id === 'cnHun') {
+  } else if (t.id === 'cnIdea') $('#cnTip').textContent = ideaTip(t.value);
+  else if (t.id === 'cnHun') {
     cn.h = +t.value || 1;
     cnSave();
     $('#cnMenu').innerHTML = cnMenu();

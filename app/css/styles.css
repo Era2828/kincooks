@@ -2078,3 +2078,9 @@ span.gup {
     grid-column: 1 / -1;
   }
 }
+.cntip {
+  font-weight: 600;
+}
+.cntip:empty {
+  display: none;
+}
