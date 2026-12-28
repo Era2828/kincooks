@@ -11,7 +11,9 @@
      canDo     Is this job right for this kid?
      SKILLS    The how-to guides: photos, what to ask for, steps and safety rules.
      skillFor  Finds the guide that fits a job.
-     skillBtn  The “Show me how” link.
+     skillBtn  The “Show me how” link. It remembers which recipe or job it came from, and which step.
+     walk      The steps of that recipe or job, in order.
+     stepPage  One step up close, with its guide. “Next” is always the very next step of the same dish.
      kidTag    The kid or grown-up label on a recipe step.
      askList   “First, ask your grown-up for…” at the top of a job.
      jobStep   One step of a job, as the kid sees it.
@@ -612,16 +614,90 @@ const SKORD = [
 const skillFor = t => (risks(t).length ? '' : SKORD.find(k => SKILLS[k].re.test(String(t || ''))) || '');
 
 /* The “Show me how” link. */
-const skillBtn = k => (SKILLS[k] ? `<a class="btn how" href="#skill-${k}">Show me how</a>` : '');
+const skillBtn = (k, at) =>
+  SKILLS[k] ? `<a class="btn how" href="#skill-${at ? esc(at) : k}">Show me how</a>` : '';
+
+/* The steps of a recipe (“recipe:coconut-sweets:2”) or a job (“job:abc:0”), in order. */
+const walk = at => {
+  const [, kind, id, n] = String(at).match(/^(recipe|job):(.+):(\d+)$/) || [];
+  if (kind === 'recipe') {
+    const r = rec(id);
+    if (!r?.st || !r.st[n]) return null;
+    return {
+      kind,
+      id,
+      n: +n,
+      t: r.t,
+      back: '#recipe-' + id,
+      list: r.st.map(([x, mn, k]) => ({
+        x,
+        mn,
+        g: k ? (SKILLS[k] ? k : skillFor(x)) : '',
+        gup: !k,
+        min: Math.max(SKILLS[k]?.age || 5, k ? minAge(x) : 5)
+      }))
+    };
+  }
+  if (kind === 'job') {
+    const t = TK[id],
+      l = t && (t.steps?.length ? t.steps.map(y => y.x) : [t.t]);
+    if (!l?.[n] || (kids && t.kid !== kcur)) return null;
+    return {
+      kind,
+      id,
+      n: +n,
+      t: esc(t.t),
+      back: kids ? '#jobs' : '#mykids',
+      list: l.map(x => ({
+        x: esc(x),
+        g: skillFor(x),
+        gup: !!risks(x).length && (!kids || ageOf(kid()) < 13),
+        beside: !!risks(x).length,
+        min: minAge(x)
+      }))
+    };
+  }
+  return null;
+};
+
+/* The body of a guide: photos, what to ask for, what to do and when to stop. */
+const guide = (s, first = 1) =>
+  `<div class="rec" style="margin-top:20px"><div class="g">${s.ph.map(([k, a]) => `<figure class="skp">${art(k, a)}<figcaption>${a}.</figcaption>${kids ? '' : shot(k)}</figure>`).join('')}</div><div class="g"><section class="kid askb"><h2>${first}. First, ask your grown-up for:</h2><ul>${s.ask.map(x => `<li>${x}</li>`).join('')}</ul></section><section class="card"><h2>${first + 1}. Now do it</h2><ol class="steps kst">${s.st.map(x => `<li><div>${x}</div></li>`).join('')}</ol></section><section class="card stopb"><h2>${first + 2}. Stop and ask</h2><p>${s.stop}</p>${s.again ? `<p style="margin-top:8px">${s.again}</p>` : ''}</section>`;
+
+/* One step up close, with its guide. “Next” is always the very next step of the same dish. The last step has none. */
+const stepPage = w => {
+  const y = w.list[w.n],
+    s = SKILLS[y.g],
+    nx = w.list[w.n + 1],
+    age = kids ? ageOf(kid()) : 99,
+    young = kids && !y.gup && age < Math.max(y.min, s?.age || 5),
+    cut = x => {
+      const t = x.replace(/<[^>]+>/g, '');
+      return t.length > 70 ? t.slice(0, 70).replace(/\s+\S*$/, '') + '…' : t;
+    },
+    say = y.gup
+      ? `<p class="gup"><b>Grown-up’s part.</b> ${kids ? 'You can read this step out loud while they do it.' : 'Keep this step for yourself.'}</p>`
+      : y.beside
+        ? '<p class="gup"><b>Keep your grown-up right beside you for this one.</b></p>'
+        : young
+          ? `<p class="gup"><b>Do this one together.</b> It’s for ages ${Math.max(y.min, s?.age || 5)} and up, so let your grown-up lead.</p>`
+          : '',
+    foot = `<div class="row">${nx ? `<a class="btn pri" href="#skill-${w.kind}:${esc(w.id)}:${w.n + 1}">Next${nx.gup ? ', your grown-up’s part' : ''}: ${cut(nx.x)}</a>` : ''}<a class="btn ${nx ? '' : 'pri'}" href="${w.back}" ${w.kind === 'recipe' ? `data-to="st${w.n}"` : ''}>${w.kind === 'job' ? (kids ? 'Back to my jobs' : 'Back to their jobs') : 'Back to the recipe'}</a></div>${nx ? '' : `<p><b>That’s the last step.</b> ${w.kind === 'job' ? 'Nice going!' : 'Clean up together, then enjoy it!'}</p>`}`,
+    timer = y.mn
+      ? `<p style="margin-top:12px"><button data-timer="${y.mn}" data-label="${esc(w.t)}, step ${w.n + 1}">Start ${y.mn} min timer</button></p>`
+      : '',
+    show = s && !y.gup;
+  return `<div class="w sec"><a href="${w.back}">${w.t}</a><p class="small" style="margin-top:12px">Step ${w.n + 1} of ${w.list.length}</p><h1 class="stepx">${y.x}</h1>${say}${timer}${show ? `<h2 style="margin-top:22px">${s.t}</h2><p>${s.d}</p>${guide(s)}${foot}</div></div>` : `<div class="g" style="margin-top:22px">${foot}</div>`}</div>`;
+};
 
 /* The kid or grown-up label on a recipe step. “k” is a guide’s name, or 1 for any safe job. */
-const kidTag = (k, t) => {
+const kidTag = (k, t, at) => {
   const g = SKILLS[k] ? k : skillFor(t),
     min = Math.max(SKILLS[g]?.age || 5, minAge(t));
   if (!k) return kids ? '<p class="gup"><b>Grown-up’s part.</b> You can read this step out loud.</p>' : '';
-  if (!kids) return `<div class="kid kt"><b>Kid job, ages ${min} and up</b>${skillBtn(g)}</div>`;
+  if (!kids) return `<div class="kid kt"><b>Kid job, ages ${min} and up</b>${skillBtn(g, at)}</div>`;
   return ageOf(kid()) >= min
-    ? `<div class="kid kt"><b>Your job</b>${skillBtn(g)}</div>`
+    ? `<div class="kid kt"><b>Your job</b>${skillBtn(g, at)}</div>`
     : `<p class="gup"><b>Do this one together.</b> It’s for ages ${min} and up, so let your grown-up lead.</p>`;
 };
 
@@ -660,7 +736,7 @@ const jobStep = (t, s, n, on) => {
     g = skillFor(s.x);
   if (r.length && ageOf(k) < 13) return `<p class="gup"><b>Grown-up’s part:</b> ${esc(s.x)}</p>`;
   if (!canDo(s.x, k)) return `<p class="gup"><b>Do this one together:</b> ${esc(s.x)}</p>`;
-  return `<div class="jsr">${on ? `<label class="row ck ${s.d ? 'done' : ''}"><input type="checkbox" data-jc="${n}" data-v="${t.id}" ${s.d ? 'checked' : ''}> ${esc(s.x)}</label>` : `<p class="${s.d ? 'jd' : ''}">${s.d ? '✓' : '○'} ${esc(s.x)}</p>`}${r.length ? '<p class="gup"><b>Keep your grown-up right beside you for this one.</b></p>' : ''}${on ? skillBtn(g) : ''}</div>`;
+  return `<div class="jsr">${on ? `<label class="row ck ${s.d ? 'done' : ''}"><input type="checkbox" data-jc="${n}" data-v="${t.id}" ${s.d ? 'checked' : ''}> ${esc(s.x)}</label>` : `<p class="${s.d ? 'jd' : ''}">${s.d ? '✓' : '○'} ${esc(s.x)}</p>`}${r.length ? '<p class="gup"><b>Keep your grown-up right beside you for this one.</b></p>' : ''}${on ? skillBtn(g, `job:${t.id}:${n}`) : ''}</div>`;
 };
 
 /* Splits a parent’s job into what the kid can do and what the grown-up keeps. */
@@ -705,12 +781,13 @@ Object.assign(V, {
 
   /* ---- One how-to guide (#skill) ---- */
   skill(id) {
+    const w = walk(id);
+    if (w) return stepPage(w);
+    /* Opened from the list of guides, so there’s no recipe and no next step. */
     const s = SKILLS[id];
     if (!s) return V.skills();
-    const young = kids && ageOf(kid()) < s.age,
-      n = Object.keys(SKILLS),
-      nx = n[(n.indexOf(id) + 1) % n.length];
-    return `<div class="w sec">${crumbs('skills', kids ? 'All the how-tos' : 'Kids’ how-to guides')}<h1 style="margin-top:12px">${s.t}</h1><p>${s.d}</p>${young ? `<p class="gup"><b>Do this one together.</b> It’s for ages ${s.age} and up, so let your grown-up lead.</p>` : ''}<div class="rec" style="margin-top:20px"><div class="g">${s.ph.map(([k, a]) => `<figure class="skp">${art(k, a)}<figcaption>${a}.</figcaption>${kids ? '' : shot(k)}</figure>`).join('')}</div><div class="g"><section class="kid askb"><h2>1. First, ask your grown-up for:</h2><ul>${s.ask.map(x => `<li>${x}</li>`).join('')}</ul></section><section class="card"><h2>2. Now do it</h2><ol class="steps kst">${s.st.map(x => `<li><div>${x}</div></li>`).join('')}</ol></section><section class="card stopb"><h2>3. Stop and ask</h2><p>${s.stop}</p>${s.again ? `<p style="margin-top:8px">${s.again}</p>` : ''}</section><div class="row"><a class="btn pri" href="#skill-${nx}">Next: ${SKILLS[nx].t}</a>${kids ? '<a class="btn" href="#jobs">Back to my jobs</a>' : ''}</div></div></div></div>`;
+    const young = kids && ageOf(kid()) < s.age;
+    return `<div class="w sec">${crumbs('skills', kids ? 'All the how-tos' : 'Kids’ how-to guides')}<h1 style="margin-top:12px">${s.t}</h1><p>${s.d}</p>${young ? `<p class="gup"><b>Do this one together.</b> It’s for ages ${s.age} and up, so let your grown-up lead.</p>` : ''}${guide(s)}<div class="row"><a class="btn pri" href="#skills">All the how-tos</a>${kids ? '<a class="btn" href="#jobs">Back to my jobs</a>' : ''}</div></div></div></div>`;
   },
 
   /* ---- Safety and privacy for families (#safety) ---- */

@@ -2093,6 +2093,15 @@ span.gup {
   gap: 10px 16px;
   align-items: center;
 }
+.stepx {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: clamp(24px, 4vw, 34px);
+  max-width: 26em;
+}
+#view .steps li {
+  scroll-margin-top: 150px;
+}
 .vers {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
