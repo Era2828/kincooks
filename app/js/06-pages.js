@@ -114,7 +114,7 @@ const V = {
       .map(x => `<a href="#recipe-${x.id}">${x.t}</a>`)
       .join(
         ', '
-      )}</li></ul><p class="small" style="margin-top:14px">KinCooks isn’t connected to or endorsed by these sites. Is one of these yours, and you’d like it changed or taken down? Just ask.</p></section><section class="card"><h2>Photos</h2><h3 style="margin-top:20px">From Wikimedia Commons</h3><p>Shared by the photographers under the licenses shown. We cropped them to fit, and the cropped versions carry the same license. They show the dish, not the exact recipe we link to.</p><ul class="cred">${Object.keys(
+      )}</li></ul><p class="small" style="margin-top:14px">KinCooks isn’t connected to or endorsed by these sites. Is one of these yours, and you’d like it changed or taken down? Just ask.</p></section><section class="card"><h2>Photos</h2><h3 style="margin-top:20px">From Wikimedia Commons</h3><p>Shared by the photographers under the licenses shown. We cropped them to fit, and the cropped versions carry the same license. They show the dish or a close relative, not the exact recipe we link to.</p><ul class="cred">${Object.keys(
       P
     )
       .filter(k => !P[k][0].startsWith('pexels:'))
@@ -124,7 +124,7 @@ const V = {
       )
       .join(
         ''
-      )}</ul><h3 style="margin-top:20px">From Pexels</h3><p>Used under the Pexels License. They show the dish, not the exact recipe we link to.</p><ul class="cred">${Object.keys(
+      )}</ul><h3 style="margin-top:20px">From Pexels</h3><p>Used under the Pexels License. They show the dish or a close relative, not the exact recipe we link to.</p><ul class="cred">${Object.keys(
       P
     )
       .filter(k => P[k][0].startsWith('pexels:'))
@@ -254,9 +254,7 @@ const plates = (t, not) =>
 
 /* Suggested recipes at the bottom of a page. */
 const more = c =>
-  `<section style="margin-top:44px"><h2>${c === 'festival' ? 'Dishes worth gathering for' : 'Try one of these'}</h2><div class="cards" style="margin-top:14px">${R.filter(
-    r => r.c === c
-  )
+  `<section style="margin-top:44px"><h2>${c === 'festival' ? 'Dishes worth gathering for' : 'Try one of these'}</h2><div class="cards grid" style="margin-top:14px">${way(c)
     .map(card)
     .join('')}</div></section>`;
 

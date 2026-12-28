@@ -10,8 +10,10 @@
      SITE  Sites we link to: [name, address, photo policy].
      N     Linked recipes: [site, address, dish, kind, country, meals, photo, width, height].
      N2    More linked recipes, in the same order.
+     N3    Traditional dishes from regions that needed more, in the same order.
      NH    Short dish histories.
      PX    Which stock photo goes with which recipe.
+     way   Every recipe for one of the five ways to cook together.
    ============================================================================ */
 
 /* The five ways to cook together. */
@@ -950,6 +952,9 @@ R.forEach(x => Object.assign(x, X[x.id]));
 
 /* Sites we link to: [name, address, photo policy]. */
 const SITE = {
+  i: ['Immaculate Bites', 'https://www.africanbites.com/'],
+  n: ['Natasha’s Kitchen', 'https://natashaskitchen.com/'],
+  d: ['The Mediterranean Dish', 'https://www.themediterraneandish.com/'],
   r: ['RecipeTin Eats', 'https://www.recipetineats.com/'],
   w: ['The Woks of Life', 'https://thewoksoflife.com/'],
   m: ['Mexico in My Kitchen', 'https://www.mexicoinmykitchen.com/'],
@@ -2418,6 +2423,102 @@ const N2 = [
   ['F', 'peruvian-burritos', 'dinners', 'Peruvian burritos', 'Peru', ['dinner']]
 ];
 
+/* Traditional dishes that fill out Africa, the Middle East, Eastern Europe, South Asia and Oceania. */
+const N3 = [
+  ['i', 'egusi-soupwith-lumps', 'soups', 'Egusi soup', 'Nigeria', ['lunch', 'dinner', 'holiday']],
+  ['i', 'suyaspicy-grilled-kebab', 'apps', 'Suya beef skewers', 'Nigeria', ['lunch', 'dinner', 'appetizers']],
+  ['i', 'puff-puff', 'sweets', 'Puff puff', 'Nigeria', ['dessert', 'breakfast', 'kids']],
+  ['i', 'chin-chin', 'cookies', 'Chin chin', 'Nigeria', ['dessert', 'holiday']],
+  ['i', 'moin-moin', 'dinners', 'Moin moin', 'Nigeria', ['breakfast', 'lunch', 'dinner']],
+  ['i', 'black-eyed-peas-frittersakaraacarajeakla', 'apps', 'Akara black-eyed pea fritters', 'Nigeria', ['breakfast', 'appetizers']],
+  ['i', 'ghana-jollof-rice', 'rice', 'Ghana jollof rice', 'Ghana', ['lunch', 'dinner', 'holiday']],
+  ['i', 'african-rice-and-beanswaakye', 'rice', 'Waakye rice and beans', 'Ghana', ['breakfast', 'lunch', 'dinner']],
+  ['i', 'red-redafrican-stewed-black-eyed-peas', 'dinners', 'Red red bean stew', 'Ghana', ['lunch', 'dinner']],
+  ['i', 'kelewele-or-alocospicy-fried-plantains', 'apps', 'Kelewele spicy plantains', 'Ghana', ['appetizers']],
+  ['i', 'lemon-garlic-chickenyassa-chicken', 'dinners', 'Yassa chicken', 'Senegal', ['lunch', 'dinner']],
+  ['i', 'maafe-west-african-peanut-soup', 'soups', 'Maafe peanut stew', 'Senegal', ['lunch', 'dinner']],
+  ['i', 'thieboudienne-ceebu-jen-poisson-au-riz', 'rice', 'Thieboudienne', 'Senegal', ['lunch', 'dinner', 'holiday']],
+  ['i', 'doro-wat-ethiopian-chicken-stew', 'dinners', 'Doro wat', 'Ethiopia', ['dinner', 'holiday']],
+  ['i', 'injera', 'bread', 'Injera', 'Ethiopia', ['breakfast', 'lunch', 'dinner']],
+  ['i', 'sukuma-wiki', 'dinners', 'Sukuma wiki greens', 'Kenya', ['lunch', 'dinner']],
+  ['i', 'easy-mandazi', 'sweets', 'Mandazi', 'Kenya', ['breakfast', 'dessert', 'kids']],
+  ['i', 'githeri', 'soups', 'Githeri corn and beans', 'Kenya', ['lunch', 'dinner']],
+  ['i', 'bunny-chow', 'dinners', 'Bunny chow', 'South Africa', ['lunch', 'dinner']],
+  ['i', 'malva-pudding', 'sweets', 'Malva pudding', 'South Africa', ['dessert', 'holiday']],
+  ['i', 'milk-tart', 'pies', 'Milk tart (melktert)', 'South Africa', ['dessert', 'holiday']],
+  ['i', 'traditional-koeksisters', 'sweets', 'Koeksisters', 'South Africa', ['dessert', 'holiday']],
+  ['i', 'mozambique-peri-peri-grill-chicken', 'dinners', 'Peri-peri grilled chicken', 'Mozambique', ['lunch', 'dinner', 'potluck']],
+  ['d', 'egyptian-koshari-recipe', 'rice', 'Koshari', 'Egypt', ['lunch', 'dinner']],
+  ['d', 'foul-mudammas-recipe', 'apps', 'Ful mudammas', 'Egypt', ['breakfast', 'lunch']],
+  ['d', 'hawawshi-recipe', 'wraps', 'Hawawshi stuffed pitas', 'Egypt', ['lunch', 'dinner']],
+  ['d', 'umm-ali-egyptian-bread-pudding', 'sweets', 'Umm Ali', 'Egypt', ['dessert', 'holiday']],
+  ['d', 'molokhia', 'soups', 'Molokhia', 'Egypt', ['lunch', 'dinner']],
+  ['d', 'basbousa-almond-coconut-semolina-cake', 'cakes', 'Basbousa', 'Egypt', ['dessert', 'holiday']],
+  ['d', 'kibbeh-recipe', 'apps', 'Kibbeh', 'Lebanon', ['appetizers', 'dinner', 'holiday']],
+  ['d', 'mujadara-lentils-and-rice-with-crispy-onions', 'rice', 'Mujadara', 'Lebanon', ['lunch', 'dinner']],
+  ['d', 'how-to-make-hummus', 'apps', 'Hummus', 'Lebanon', ['appetizers']],
+  ['d', 'baba-ganoush-recipe', 'apps', 'Baba ganoush', 'Lebanon', ['appetizers']],
+  ['d', 'fattoush-salad', 'apps', 'Fattoush salad', 'Lebanon', ['lunch', 'appetizers']],
+  ['d', 'shish-tawook', 'dinners', 'Shish tawook', 'Lebanon', ['lunch', 'dinner']],
+  ['d', 'tahdig-recipe-crispy-persian-rice', 'rice', 'Tahdig crispy rice', 'Iran', ['dinner', 'holiday']],
+  ['d', 'ghormeh-sabzi', 'soups', 'Ghormeh sabzi', 'Iran', ['dinner', 'holiday']],
+  ['d', 'fesenjan-persian-pomegranate-walnut-stew', 'dinners', 'Fesenjan', 'Iran', ['dinner', 'holiday']],
+  ['d', 'kuku-sabzi-persian-baked-omelet', 'eggs', 'Kuku sabzi', 'Iran', ['breakfast', 'holiday']],
+  ['d', 'joojeh-kabob-persian-chicken-kabob-recipe', 'dinners', 'Joojeh kabob', 'Iran', ['lunch', 'dinner']],
+  ['d', 'zaalouk-moroccan-eggplant-salad', 'apps', 'Zaalouk', 'Morocco', ['lunch', 'appetizers']],
+  ['d', 'beef-tagine', 'dinners', 'Beef tagine', 'Morocco', ['dinner', 'holiday']],
+  ['n', 'ukrainian-syrniki-recipe', 'sweets', 'Syrniki cheese pancakes', 'Ukraine', ['breakfast', 'kids']],
+  ['n', 'cherry-vareniki-cherry-pierogies', 'dumplings', 'Cherry vareniki', 'Ukraine', ['dessert']],
+  ['n', 'stuffed-cabbage-rolls', 'wraps', 'Holubtsi cabbage rolls', 'Ukraine', ['dinner', 'holiday']],
+  ['n', 'easy-chicken-kiev-recipe', 'dinners', 'Chicken Kyiv', 'Ukraine', ['dinner']],
+  ['n', 'shchavel-borscht-sorrel-soup', 'soups', 'Green borscht', 'Ukraine', ['lunch', 'dinner']],
+  ['n', 'olivye-ukrainian-potato-salad', 'apps', 'Olivier salad', 'Ukraine', ['lunch', 'appetizers', 'holiday', 'potluck']],
+  ['n', 'paska-easter-bread-recipe-kulich', 'bread', 'Paska Easter bread', 'Ukraine', ['breakfast', 'holiday']],
+  ['n', 'sauerkraut-soup-recipe-kapustnyak', 'soups', 'Kapusnyak sauerkraut soup', 'Ukraine', ['lunch', 'dinner', 'holiday']],
+  ['n', 'kievsky-aka-kiev-cake-recipe', 'cakes', 'Kyiv cake', 'Ukraine', ['dessert', 'holiday']],
+  ['n', 'borscht-recipe-with-meat', 'soups', 'Borscht with beef', 'Ukraine', ['lunch', 'dinner', 'holiday']],
+  ['n', 'pierogi-recipe', 'dumplings', 'Potato and cheese pierogi', 'Poland', ['lunch', 'dinner', 'holiday']],
+  ['n', 'russian-pelmeni-recipe-new-dough-recipe', 'dumplings', 'Pelmeni', 'Russia', ['lunch', 'dinner']],
+  ['n', 'baked-piroshki-recipe-2-filling-options-sweet-or-savory', 'wraps', 'Baked piroshki', 'Russia', ['lunch', 'appetizers', 'potluck']],
+  ['n', 'beef-stroganoff', 'dinners', 'Beef stroganoff', 'Russia', ['dinner']],
+  ['n', 'okroshka-recipe-russian-summer-soup', 'soups', 'Okroshka cold soup', 'Russia', ['lunch']],
+  ['n', '8-layer-honey-cake-recipe-medovik', 'cakes', 'Medovik honey cake', 'Russia', ['dessert', 'holiday']],
+  ['n', 'napoleon-cake-recipe', 'cakes', 'Napoleon cake', 'Russia', ['dessert', 'holiday']],
+  ['n', 'moms-pryaniki-with-mint-glaze-recipe', 'cookies', 'Pryaniki spice cookies', 'Russia', ['dessert', 'holiday']],
+  ['n', 'beef-barley-and-pickle-soup-rassolnik', 'soups', 'Rassolnik pickle soup', 'Russia', ['lunch', 'dinner']],
+  ['n', 'apple-cake-sharlotka-video', 'cakes', 'Sharlotka apple cake', 'Russia', ['dessert']],
+  ['n', 'russian-vinaigrette-recipe-with-beets-and-sauerkraut', 'apps', 'Vinegret beet salad', 'Russia', ['lunch', 'appetizers', 'potluck']],
+  ['r', 'samosa-recipe', 'apps', 'Samosas', 'India', ['appetizers']],
+  ['r', 'vindaloo', 'dinners', 'Vindaloo', 'India', ['dinner']],
+  ['r', 'butter-chicken', 'dinners', 'Butter chicken', 'India', ['dinner']],
+  ['r', 'naan-recipe', 'bread', 'Naan', 'India', ['lunch', 'dinner']],
+  ['r', 'rogan-josh', 'dinners', 'Rogan josh', 'India', ['dinner']],
+  ['r', 'chicken-tikka-masala', 'dinners', 'Chicken tikka masala', 'India', ['dinner']],
+  ['r', 'beef-biryani', 'rice', 'Beef biryani', 'India', ['dinner', 'holiday']],
+  ['r', 'easy-chickpea-potato-curry-chana-aloo-curry', 'dinners', 'Chana aloo curry', 'India', ['lunch', 'dinner']],
+  ['r', 'oven-baked-tandoori-chicken', 'dinners', 'Tandoori chicken', 'India', ['dinner']],
+  ['r', 'classic-lamingtons', 'cakes', 'Lamingtons', 'Australia', ['dessert', 'potluck']],
+  ['r', 'anzac-biscuits-golden-oatmeal-cookies', 'cookies', 'Anzac biscuits', 'Australia', ['dessert', 'holiday']],
+  ['r', 'pavlova-recipe', 'sweets', 'Classic pavlova', 'Australia', ['dessert', 'holiday']],
+  ['r', 'party-pies-mini-beef-pies', 'pies', 'Party pies', 'Australia', ['appetizers', 'potluck']],
+  ['r', 'b85-beef-sausage-rolls', 'apps', 'Beef sausage rolls', 'Australia', ['appetizers', 'potluck']],
+  ['r', 'special-pork-fennel-sausage-rolls', 'apps', 'Pork and fennel sausage rolls', 'Australia', ['appetizers', 'potluck']],
+  ['r', 'meat-pie-recipe', 'pies', 'Aussie meat pie', 'Australia', ['lunch', 'dinner']],
+  ['r', 'caramel-slice', 'cookies', 'Caramel slice', 'Australia', ['dessert', 'potluck']],
+  ['r', 'zucchini-slice', 'eggs', 'Zucchini slice', 'Australia', ['breakfast', 'lunch', 'potluck']],
+  ['r', 'curried-sausages', 'dinners', 'Curried sausages', 'Australia', ['dinner']],
+  ['r', 'chicken-parmigiana', 'dinners', 'Chicken parmigiana', 'Australia', ['dinner']],
+  ['r', 'lemonade-scones', 'bread', 'Lemonade scones', 'Australia', ['breakfast', 'kids']],
+  ['r', 'pikelets', 'sweets', 'Pikelets', 'Australia', ['breakfast', 'kids']],
+  ['r', 'asian-glazed-baked-barramundi-recipe', 'dinners', 'Baked barramundi', 'Australia', ['dinner']],
+  ['r', 'easy-creamy-cheesy-potato-bake', 'casseroles', 'Potato bake', 'Australia', ['dinner']],
+  ['r', 'rissoles', 'dinners', 'Rissoles', 'Australia', ['dinner']],
+  ['r', 'roast-lamb-leg-with-gravy', 'dinners', 'Roast lamb with gravy', 'Australia', ['dinner', 'holiday']],
+  ['r', 'pavlova-bombs', 'sweets', 'Pavlova bombs', 'Australia', ['dessert', 'holiday']],
+  ['r', 'prawn-mango-avocado-summer-salad', 'apps', 'Prawn, mango and avocado salad', 'Australia', ['lunch', 'appetizers', 'holiday']],
+  ['r', 'creamy-garlic-prawns-shrimp', 'apps', 'Creamy garlic prawns', 'Australia', ['appetizers', 'dinner']]
+];
+
 /* Short dish histories. */
 const NH = {
   'F-moroccan-lamb-tagine':
@@ -2452,7 +2553,7 @@ const NH = {
 };
 
 /* Fill in the details each recipe needs. */
-N.push(...N2);
+N.push(...N2, ...N3);
 
 /* Fill in the details each recipe needs. */
 R.push(
@@ -2521,6 +2622,7 @@ const PX = {
 /* Fill in the details each recipe needs. */
 R.forEach(r => {
   if (PX[r.id]) r.p = PX[r.id];
+  if (!r.p && P[r.id]) r.p = r.id;
   if (NH[r.id]) r.h = NH[r.id];
   if (
     ['apple-pie', 'r-apple-pie-recipe', 'r-pumpkin-pie', 'r-pecan-pie', 'r-chocolate-cream-pie'].includes(
@@ -2540,3 +2642,18 @@ R.forEach(r => {
 R.forEach(r => {
   delete r.b;
 });
+
+/*
+ * Which recipes belong to each of the five ways to cook together.
+ * Her Handful: breads. Pass the Spoon: rice, starting with rice pudding. Same but Different: dumplings.
+ * Many Hands: wraps to fill together. Festival Table: holiday dishes from around the world.
+ */
+const FESTIVE = new Set(N3.filter(a => a[5].includes('holiday')).map(a => a[0] + '-' + a[1]));
+const WAYS = {
+  handful: r => r.f === 'bread',
+  pass: r => r.f === 'rice' || /rice-pudding/.test(r.id),
+  same: r => r.f === 'dumplings',
+  hands: r => r.f === 'wraps',
+  festival: r => FESTIVE.has(r.id)
+};
+const way = c => [...R.filter(r => r.c === c), ...R.filter(r => r.c !== c && WAYS[c](r))];

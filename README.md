@@ -32,7 +32,7 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 - **Kitchen Tools:** a measuring calculator, a recipe translator that turns "a handful of flour" into real measurements, Her Handful, and kitchen timers
 - **Weigh in:** cooks who have made a dish help fine-tune the amounts
 - **Little KinCooks in Training:** a separate kids' space, set up by a parent and locked with a PIN
-- Recipes by country, meal and food, plus job lists and holiday plans
+- 481 recipes by country, meal and food, each with a photo, plus job lists and holiday plans
 
 ## Find your way around the code
 

@@ -51,8 +51,8 @@ const EFF = { 1: 'Easy', 2: 'Takes some time', 3: 'A real project' };
 
 /* Countries, grouped by region. */
 const WORLD = {
-  African: ['Ethiopia', 'Kenya', 'Nigeria', 'South Africa'],
-  'Middle Eastern and North African': ['Iran', 'Lebanon', 'Morocco', 'Tunisia'],
+  African: ['Ethiopia', 'Ghana', 'Kenya', 'Mozambique', 'Nigeria', 'Senegal', 'South Africa'],
+  'Middle Eastern and North African': ['Egypt', 'Iran', 'Lebanon', 'Morocco', 'Tunisia'],
   Mediterranean: ['Greece', 'Italy', 'Portugal', 'Spain', 'Türkiye'],
   'Western European and Nordic': ['Denmark', 'France', 'Germany', 'Ireland', 'United Kingdom'],
   'Eastern European': ['Hungary', 'Poland', 'Russia', 'Ukraine'],
