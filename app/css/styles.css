@@ -442,7 +442,7 @@ nav.bot a.on {
 }
 @media (max-width: 700px) {
   .hero::after {
-    background: #0c241cb3;
+    background: linear-gradient(180deg, #0c241ca6, #0c241c80 60%, #0c241c99);
   }
   .hero .w {
     min-height: 460px;
