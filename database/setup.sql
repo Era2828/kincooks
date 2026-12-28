@@ -57,6 +57,27 @@ create table if not exists public.checked_videos (
   checked_at timestamptz not null default now()
 );
 
+-- What the AI learned from KinCooks’ own recipes, so it can sort new ones. Only our functions can read it.
+create table if not exists public.ai_models (
+  name text primary key,
+  model jsonb not null,
+  made_at timestamptz not null default now()
+);
+
+-- Star ratings, one per device for each recipe. The device’s key is scrambled, and nobody can read this table.
+create table if not exists public.recipe_ratings (
+  recipe_id uuid not null references public.recipes on delete cascade,
+  rater bytea not null,
+  stars int not null check (stars between 1 and 5),
+  rated_at timestamptz not null default now(),
+  primary key (recipe_id, rater)
+);
+create index if not exists recipe_ratings_recent on public.recipe_ratings (rated_at);
+
+-- Rating totals everyone can see.
+alter table public.recipes add column if not exists rating_count int not null default 0;
+alter table public.recipes add column if not exists rating_sum int not null default 0;
+
 -- Scrambled copies of the private keys that let people take down their own recipes. Nobody can read this table.
 create table if not exists public.recipe_keys (
   recipe_id uuid primary key references public.recipes on delete cascade,
@@ -78,9 +99,12 @@ alter table public.recipe_keys enable row level security;
 alter table public.site_settings enable row level security;
 alter table public.recipe_photos enable row level security;
 alter table public.checked_videos enable row level security;
-revoke all on public.recipes, public.recipe_keys, public.site_settings, public.recipe_photos, public.checked_videos from anon, authenticated;
+alter table public.ai_models enable row level security;
+alter table public.recipe_ratings enable row level security;
+revoke all on public.recipes, public.recipe_keys, public.site_settings, public.recipe_photos, public.checked_videos, public.ai_models, public.recipe_ratings from anon, authenticated;
 grant select on public.recipes, public.recipe_photos to anon, authenticated;
-grant select, insert, update on public.checked_videos to service_role;
+grant select, insert, update on public.checked_videos, public.ai_models to service_role;
+grant select on public.recipes to service_role;
 
 drop policy if exists "Everyone can read approved recipes" on public.recipes;
 create policy "Everyone can read approved recipes" on public.recipes
@@ -90,7 +114,7 @@ drop policy if exists "Everyone can see photos of approved recipes" on public.re
 create policy "Everyone can see photos of approved recipes" on public.recipe_photos
   for select to anon, authenticated using (exists (select 1 from public.recipes r where r.id = recipe_id and r.approved));
 
--- Adding a recipe. This is the only way in, and visitors can’t approve their own.
+-- Adding a recipe. Only the “add-recipe” function can use this, after AI has checked the recipe for spam and sorted it.
 create or replace function public.submit_recipe(p jsonb, remove_key text)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
@@ -132,7 +156,11 @@ begin
     btrim(p->>'title'),
     p->>'category',
     coalesce(array(select jsonb_array_elements_text(p->'also')), '{}'),
-    coalesce(array(select jsonb_array_elements_text(p->'meals')), '{}'),
+    -- Cakes, cookies and sweets are always desserts, too.
+    array(select distinct m from (
+      select jsonb_array_elements_text(p->'meals') as m
+      union select 'dessert' where p->>'category' in ('cakes', 'cookies', 'sweets')
+    ) as x),
     coalesce(array(select jsonb_array_elements_text(p->'countries')), '{}'),
     coalesce(p->>'cook', ''), coalesce(p->>'place', ''), coalesce(p->>'serves', ''),
     btrim(p->>'ingredients'), btrim(p->>'method'),
@@ -154,5 +182,34 @@ begin
   return found;
 end $$;
 
-revoke all on function public.submit_recipe(jsonb, text), public.remove_recipe(uuid, text) from public;
-grant execute on function public.submit_recipe(jsonb, text), public.remove_recipe(uuid, text) to anon, authenticated;
+-- Rating a recipe. Rating again changes your stars.
+create or replace function public.rate_recipe(recipe uuid, stars int, rater_key text)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  n int;
+  total int;
+begin
+  if stars is null or stars not between 1 and 5 or char_length(coalesce(rater_key, '')) not between 32 and 128 then
+    raise exception 'Please pick 1 to 5 stars.';
+  end if;
+  -- Locks the recipe, so two ratings at once still add up.
+  perform 1 from public.recipes r where r.id = recipe and r.approved for update;
+  if not found then
+    raise exception 'That recipe isn’t here any more.';
+  end if;
+  -- A brake on misuse: 600 ratings an hour across the site.
+  if (select count(*) from public.recipe_ratings x where x.rated_at > now() - interval '1 hour') >= 600 then
+    raise exception 'Ratings are busy right now. Please try again later.';
+  end if;
+  insert into public.recipe_ratings as x (recipe_id, rater, stars)
+    values (recipe, sha256(convert_to(rater_key, 'UTF8')), rate_recipe.stars)
+    on conflict (recipe_id, rater) do update set stars = excluded.stars, rated_at = now();
+  select count(*), coalesce(sum(x.stars), 0) into n, total from public.recipe_ratings x where x.recipe_id = recipe;
+  update public.recipes r set rating_count = n, rating_sum = total where r.id = recipe;
+  return jsonb_build_object('count', n, 'sum', total);
+end $$;
+
+-- Visitors can rate, and remove their own recipe. Adding one has to go through the AI check.
+revoke all on function public.submit_recipe(jsonb, text), public.remove_recipe(uuid, text), public.rate_recipe(uuid, int, text) from public, anon, authenticated;
+grant execute on function public.remove_recipe(uuid, text), public.rate_recipe(uuid, int, text) to anon, authenticated;
+grant execute on function public.submit_recipe(jsonb, text) to service_role;

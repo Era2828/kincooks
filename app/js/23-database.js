@@ -8,11 +8,13 @@
      dbAsk    One request to the database.
      fromRow  Turns a database row into a recipe, and checks every field first.
      dbLoad   Reads the live recipes.
-     dbSend   Adds a recipe. Says if it’s live or waiting for approval.
+     dbSend   Sends a recipe to be checked by AI, sorted into sections and added.
      dbDrop   Takes down your own recipe, using the private key saved on this device.
      dbPhoto  Loads one recipe’s photo when it’s needed.
      dbMore   Loads photos 2 to 10 when someone opens the recipe.
+     dbCall   Asks one of our server’s helpers to do something.
      dbVideo  Asks our server if a video is about food.
+     dbRate   Gives a shared recipe 1 to 5 stars.
    ============================================================================ */
 
 /* Is a database set up? A secret key is refused, because everyone can read this file. */
@@ -56,7 +58,9 @@ const fromRow = x => ({
   of: clip(x.version_of, 120),
   hp: !!x.has_photo,
   pn: Math.min(10, +x.photo_count || 0),
-  vid: vidOf(x.video || '')?.u || ''
+  vid: vidOf(x.video || '')?.u || '',
+  rc: Math.max(0, +x.rating_count || 0),
+  rs: Math.max(0, +x.rating_sum || 0)
 });
 
 /* Reads the live recipes. */
@@ -64,41 +68,58 @@ const dbLoad = async () => {
   if (!dbOn()) return;
   try {
     const a = await dbAsk(
-      'recipes?select=id,created_at,title,category,also,meals,countries,cook,place,serves,ingredients,method,story,allergens,version_of,has_photo,photo_count,video&approved=is.true&order=created_at.desc&limit=1000'
+      'recipes?select=id,created_at,title,category,also,meals,countries,cook,place,serves,ingredients,method,story,allergens,version_of,has_photo,photo_count,video,rating_count,rating_sum&approved=is.true&order=created_at.desc&limit=1000'
     );
     posted = a.map(fromRow).filter(x => x.rid && x.t);
     refresh();
   } catch {}
 };
 
-/* Adds a recipe. Says if it’s live or waiting for approval. */
+/* One request to a helper on our server. */
+const dbCall = async (name, body, ms = 30000) => {
+  const r = await fetch(DB_URL.replace(/\/$/, '') + '/functions/v1/' + name, {
+    method: 'POST',
+    headers: { apikey: DB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout?.(ms)
+  });
+  if (!r.ok) throw new Error();
+  return r.json();
+};
+
+/* Sends a recipe to be checked by AI, sorted into the right sections and added. If it’s turned away, “no” says why. */
 const dbSend = async x => {
   const key = [...crypto.getRandomValues(new Uint8Array(24))]
     .map(b => b.toString(16).padStart(2, '0'))
     .join('');
-  const r = await dbAsk('rpc/submit_recipe', {
-    p: {
-      title: x.t,
-      category: x.k,
-      also: x.also,
-      meals: x.m,
-      countries: x.cs,
-      cook: x.n,
-      place: x.w,
-      serves: x.sv,
-      ingredients: x.i,
-      method: x.s,
-      story: x.y,
-      allergens: x.al,
-      version_of: x.of || '',
-      agreed: x.ok || '',
-      photo: x.img || '',
-      photos: x.imgs || [],
-      video: x.vid || ''
+  const r = await dbCall(
+    'add-recipe',
+    {
+      p: {
+        title: x.t,
+        category: x.k,
+        also: x.also,
+        meals: x.m,
+        countries: x.cs,
+        cook: x.n,
+        place: x.w,
+        serves: x.sv,
+        ingredients: x.i,
+        method: x.s,
+        story: x.y,
+        allergens: x.al,
+        version_of: x.of || '',
+        agreed: x.ok || '',
+        photo: x.img || '',
+        photos: x.imgs || [],
+        video: x.vid || ''
+      },
+      remove_key: key
     },
-    remove_key: key
-  });
-  return { rid: r.id, key, live: !!r.approved };
+    90000
+  );
+  if (!r.ok) return { no: r.reason || 'busy', message: r.message };
+  return { rid: r.id, key, live: !!r.approved, to: r.sections };
 };
 
 /* Takes down your own recipe, using the private key saved on this device. */
@@ -124,13 +145,16 @@ const dbMores = {},
       }));
 
 /* Asks our server if a video is about food. The database checks the answer again, so nobody can skip this. */
-const dbVideo = async url => {
-  const r = await fetch(DB_URL.replace(/\/$/, '') + '/functions/v1/check-video', {
-    method: 'POST',
-    headers: { apikey: DB_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ url }),
-    signal: AbortSignal.timeout?.(30000)
-  });
-  if (!r.ok) throw new Error();
-  return r.json();
+const dbVideo = url => dbCall('check-video', { url });
+
+/* Gives a shared recipe 1 to 5 stars. This device’s private key means it counts once, and you can change your mind. */
+const dbRate = async (x, stars) => {
+  let k = load('rk', '');
+  if (!/^[0-9a-f]{48}$/.test(k)) {
+    k = [...crypto.getRandomValues(new Uint8Array(24))].map(b => b.toString(16).padStart(2, '0')).join('');
+    save('rk', k);
+  }
+  const r = await dbAsk('rpc/rate_recipe', { recipe: x.rid, stars, rater_key: k });
+  save('rated', { ...load('rated', {}), [x.rid]: stars });
+  posted.filter(y => y.rid === x.rid).forEach(y => Object.assign(y, { rc: r.count, rs: r.sum }));
 };

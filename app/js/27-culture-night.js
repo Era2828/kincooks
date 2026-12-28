@@ -1198,7 +1198,7 @@ const cnMenu = () => {
     ? `<ul class="cnl">${a
         .map(({ d, n, x }) => {
           const t = esc(x.t);
-          return `<li>${cnThumb(d, x)}<div class="cnd"><b>${x.h ? `<a href="${x.h}">${t}</a>` : t}</b><span class="small">${esc([x.w, x.kl || FOOD[x.f][0]].filter(Boolean).join(' · '))}</span></div><p class="cnq">Make ${howMuch(x)}</p><label class="cnwho"><span class="sr">Who’s bringing ${t}?</span><input data-cnw="${n}" maxlength="40" value="${esc(d.who || '')}" placeholder="Who’s bringing it?"></label><button type="button" data-cn="del" data-v="${n}" aria-label="Take ${t} off the table">Remove</button><div class="cnm">${vidBox(d, x.t)}<details><summary>${cnPix[d.k] || d.v ? 'Change the photo or video' : 'Add your photo or a video'}</summary><div class="g" style="margin-top:12px"><label>Your photo of ${t}<input type="file" accept="image/*" data-cnp="${n}"></label>${cnPix[d.k] ? `<button type="button" data-cn="nopic" data-v="${n}" style="justify-self:start">Take my photo off</button>` : ''}<label>YouTube or TikTok link<input type="url" inputmode="url" data-cnv="${n}" maxlength="300" value="${esc(d.v || '')}" placeholder="https://www.youtube.com/…"></label><p class="small" role="status" data-cnx="${n}"></p></div></details></div></li>`;
+          return `<li>${cnThumb(d, x)}<div class="cnd"><b>${x.h ? `<a href="${x.h}">${t}</a>` : t}</b><span class="small">${esc([x.w, x.kl || FOOD[x.f][0]].filter(Boolean).join(' · '))}</span></div><p class="cnq">Make ${howMuch(x)}</p><label class="cnwho"><span class="sr">Who’s bringing ${t}?</span><input data-cnw="${n}" maxlength="40" value="${esc(d.who || '')}" placeholder="Who’s bringing it?"></label><button type="button" data-cn="del" data-v="${n}" aria-label="Take ${t} off the table">Remove</button><div class="cnm">${vidBox(d, x.t)}${dbOn() && String(d.k).startsWith('x:') ? `<button type="button" data-cn="share" data-v="${n}" style="justify-self:start">Share the recipe with everyone</button>` : ''}<details><summary>${cnPix[d.k] || d.v ? 'Change the photo or video' : 'Add your photo or a video'}</summary><div class="g" style="margin-top:12px"><label>Your photo of ${t}<input type="file" accept="image/*" data-cnp="${n}"></label>${cnPix[d.k] ? `<button type="button" data-cn="nopic" data-v="${n}" style="justify-self:start">Take my photo off</button>` : ''}<label>YouTube or TikTok link<input type="url" inputmode="url" data-cnv="${n}" maxlength="300" value="${esc(d.v || '')}" placeholder="https://www.youtube.com/…"></label><p class="small" role="status" data-cnx="${n}"></p></div></details></div></li>`;
         })
         .join(
           ''
@@ -1351,6 +1351,21 @@ document.addEventListener('click', e => {
   } else if (a === 'nopic') {
     delete cnPix[cn.d[+b.dataset.v]?.k];
     pixSave();
+  } else if (a === 'share') {
+    /* Takes a dish you typed in to the family recipe form, with its photo, place and video filled in. */
+    const d = cn.d[+b.dataset.v],
+      x = d && dishOf(d),
+      s = d && okPic(cnPix[d.k]);
+    if (!x) return;
+    ver = '';
+    famPre = { t: x.t, c: cuisine(x.w) ? x.w : '', v: d.v && vidOf(d.v)?.s === 'YouTube' ? d.v : '' };
+    if (s && !famFiles.length) {
+      const y = Uint8Array.from(atob(s.split(',')[1]), c => c.charCodeAt(0)),
+        f = new File([y], 'dish.jpg', { type: 'image/jpeg' });
+      famFiles.push({ f, u: URL.createObjectURL(f) });
+    }
+    location.hash = 'box';
+    return;
   } else if (a === 'del') {
     cn.d.splice(+b.dataset.v, 1);
     pixSave();

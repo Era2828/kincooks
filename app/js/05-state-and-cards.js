@@ -125,7 +125,7 @@ const card = r => {
 
 /* A card for a recipe from the family recipe box. */
 const fam = x =>
-  `<article class="rc fam"><a class="go" href="#family-${famId(x)}">${famPic(x)}<div class="in"><h3>${esc(x.t)}</h3><p class="small">${esc(x.n)}${x.w ? ', ' + esc(x.w) : ''}</p></div></a><p class="by small">From the family recipe box${x.me ? ', added by you' : ''}</p></article>`;
+  `<article class="rc fam"><a class="go" href="#family-${famId(x)}">${famPic(x)}<div class="in"><h3>${esc(x.t)}</h3><p class="small">${esc(x.n)}${x.w ? ', ' + esc(x.w) : ''}</p></div></a><p class="by small">From the family recipe box${x.me ? ', added by you' : ''}</p><div class="row"><span class="stars">${famStars(x)}</span>${kids ? '' : `<button data-p="grabbox" data-v="${+x.at}" aria-label="Save ${esc(x.t)} to my cookbook">Save</button>`}</div></article>`;
 
 /* The recipe page: search box, filters and grid. */
 const browse = (h, p, o = {}) => {

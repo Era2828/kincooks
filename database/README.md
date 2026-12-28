@@ -7,7 +7,7 @@ GitHub Pages can only hand out files, so it can't remember what visitors type. A
 1. Go to [supabase.com](https://supabase.com), make a free account and choose **New project**. Name it `kincooks`, let it create a database password and save that in your password manager. The site never needs it.
 2. In the project, open **SQL Editor**, paste in everything from [`setup.sql`](setup.sql) and press **Run**.
 3. Open **Project Settings → API Keys** and copy the **publishable** key (or the older **anon public** key). Your project's address is on the same settings pages and looks like `https://abcdefgh.supabase.co`.
-4. For videos, open **Edge Functions → Deploy a new function**, name it `check-video`, paste in [`check-video/index.ts`](check-video/index.ts) and turn off **Verify JWT** (the function checks the key itself).
+4. Open **Edge Functions → Deploy a new function** and add two: `check-video` with [`check-video/index.ts`](check-video/index.ts), and `add-recipe` with [`add-recipe/index.ts`](add-recipe/index.ts). Turn off **Verify JWT** for both (they check the key themselves).
 5. Paste both into [`app/js/00-database-settings.js`](../app/js/00-database-settings.js), save, and publish `main` to `gh-pages`.
 
 The publishable key is meant to be seen, so it's fine in a public file. **Never paste the `secret` or `service_role` key.** The site refuses keys that start with `sb_secret_`.
@@ -15,7 +15,8 @@ The publishable key is meant to be seen, so it's fine in a public file. **Never 
 ## Running it
 
 - **Take one down:** untick `approved`, or delete the row.
-- **Every recipe goes live by itself,** photos included. Recipes with web links in the text are turned away, because that's how spam gets in. To check each one first, open `site_settings` and set `auto_publish` to `false`, then tick `approved` on the ones you like.
+- **AI checks every recipe, then it goes live by itself.** The [`add-recipe`](add-recipe/index.ts) Edge Function blocks spam, ads, links, contact details, insults, unsafe ingredients, copies and anything that isn't a recipe. Then it picks the sections. The database refuses recipes that come any other way. What the AI learned from the site's own recipes is in the `ai_models` table, so a brand new project needs that row copied over.
+- **Ratings** are one per device for each recipe, in `recipe_ratings`. The totals are on the recipe. To check each one first, open `site_settings` and set `auto_publish` to `false`, then tick `approved` on the ones you like.
 - **Up to 10 photos per recipe.** The database refuses more, and stops taking photos at 400 MB so the free 500 MB never fills up.
 - **Videos are checked by AI first.** The [`check-video`](check-video/index.ts) Edge Function looks up a YouTube video's title and channel, and Supabase's built-in AI decides if it's about food. The database only accepts videos with `ok` ticked in `checked_videos`, so to overrule it, change that tick. It reads the title, not the footage. TikTok stopped sharing captions, so its videos can't be checked and are turned away.
 - **People can remove their own recipe** from the device they posted it on.
