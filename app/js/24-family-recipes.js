@@ -221,7 +221,7 @@ Object.assign(V, {
       })
       .join(
         ''
-      )}</ul>${x.al ? `<p class="small" style="margin-top:10px"><b>Contains:</b> ${esc(x.al)}. Always check your labels.</p>` : '<p class="small" style="margin-top:10px">The cook didn’t list allergens. Check every ingredient yourself.</p>'}</section><section class="card"><h2>Here’s how</h2><ol class="steps">${st.map(l => `<li><div>${esc(inText(l.replace(/^\d+[.)]\s*/, '')))}</div></li>`).join('')}</ol></section>${famRate(x)}<p class="small">A home cook shared this one, and we haven’t tested it. Cook meat, poultry, fish and eggs all the way through. ${x.me ? '' : ext(CONTACT, 'Report a problem with this recipe')}</p></div></div></div>`;
+      )}</ul>${x.al ? `<p class="small" style="margin-top:10px"><b>Contains:</b> ${esc(x.al)}. Always check your labels.</p>` : '<p class="small" style="margin-top:10px">The cook didn’t list allergens. Check every ingredient yourself.</p>'}</section><section class="card"><h2>Here’s how</h2><ol class="steps">${st.map(l => `<li><div>${esc(inText(l.replace(/^\d+[.)]\s*/, '')))}</div></li>`).join('')}</ol></section>${famRate(x)}<p class="small">A home cook shared this one, and we haven’t tested it. Cook meat, poultry, fish and eggs all the way through. ${x.me ? '' : ext(CONTACT, 'Report a problem with this recipe')}</p></div></div>${versions(x)}</div>`;
   }
 });
 

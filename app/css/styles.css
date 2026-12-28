@@ -2093,6 +2093,39 @@ span.gup {
   gap: 10px 16px;
   align-items: center;
 }
+.vers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.vers article {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.vers .vn {
+  font-weight: 600;
+}
+.vers dl {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.vers dt {
+  font-size: 15px;
+  opacity: 0.85;
+}
+.vers dd {
+  margin: 0;
+  font-weight: 600;
+}
+.vers article > .small:last-child {
+  margin-top: auto;
+}
 .fshots,
 .fmore {
   display: flex;

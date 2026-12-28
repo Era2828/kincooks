@@ -73,7 +73,8 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/25-legal-pages.js` | Privacy, terms, food safety, copyright and accessibility |
 | `app/js/26-recipe-box.js` | Files saved recipes behind the right divider |
 | `app/js/27-culture-night.js` | The Culture Night planner |
-| `app/js/28-actions-and-start.js` | Taps, forms and start-up |
+| `app/js/28-country-versions.js` | “Italian version” and “Moroccan twist” swaps at the bottom of every recipe |
+| `app/js/29-actions-and-start.js` | Taps, forms and start-up |
 | `database/` | Database setup, with a [10-minute guide](database/README.md) |
 
 ## Run it

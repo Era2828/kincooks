@@ -154,7 +154,7 @@ const V = {
         ? `<section class="card"><div class="row" style="justify-content:space-between"><h2>What you’ll need</h2><button data-us>${us ? 'Show grams' : 'Show cups'}</button></div><div class="row" style="margin-top:8px"><button data-sv="-1" aria-label="Fewer">−</button><b>${n} ${r.un}</b><button data-sv="1" aria-label="More">+</button>${m !== 1 ? '<button data-sv="0">Reset</button>' : ''}</div><ul class="ing">${r.ing.map(x => `<li><b>${amt(x, m)}</b><span>${x.x}</span></li>`).join('')}</ul><p class="small" style="margin-top:10px"><b>Contains:</b> ${r.al}. Always check your labels.${m > 2 ? ' For big batches, cook in more than one pan and go by how it looks, not only the clock.' : ''}</p></section>
 <section class="card"><h2>Here’s how</h2><ol class="steps">${r.st.map(([t, mn, k], x) => `<li><div>${t}${mn ? `<br><button data-timer="${mn}" data-label="${esc(r.t)}, step ${x + 1}">Start ${mn} min timer</button>` : ''}${kidTag(k, t)}</div></li>`).join('')}</ol><div class="row" style="margin-top:18px">${kids ? '' : `<button class="man" data-divvy="${id}">Divvy up these jobs</button>`}</div></section>`
         : `<section class="card"><h2>Before you head over</h2><p>This recipe belongs to ${r.who || r.by}, so the full version lives on ${r.who ? 'Food.com' : 'their site'}. Read it all the way through first, then come back for a timer and a helper or two.</p><div class="row" style="margin-top:14px"><a class="btn" href="#timers">Open timers</a><a class="btn" href="#hands">Divvy up jobs</a></div></section>`
-    }${kids ? '' : reviews(id)}</div></div></div>`;
+    }${kids ? '' : reviews(id)}</div></div>${versions(r)}</div>`;
   },
 
   /* ---- Nominate a family cook (#today) ---- */
