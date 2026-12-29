@@ -1072,6 +1072,22 @@ dialog {
 dialog::backdrop {
   background: #0009;
 }
+.popx {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: -8px -8px 6px 12px;
+  padding: 0 0 3px;
+  border-radius: 50%;
+  background: var(--card);
+  font-size: 28px;
+  line-height: 1;
+}
 .big {
   font-size: clamp(44px, 9vw, 68px);
   font-weight: 700;
@@ -1918,7 +1934,15 @@ footer #langBtn {
   top: 0;
   padding: 16px 0 12px;
   justify-content: space-between;
+  z-index: 1;
   background: var(--card);
+}
+.icbar .popx {
+  position: static;
+  margin: 0;
+}
+.icbar [data-ic='close'] {
+  margin-left: auto;
 }
 .icall {
   display: grid;

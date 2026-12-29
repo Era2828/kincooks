@@ -619,7 +619,7 @@ const watch = () =>
 /* The language pop-up. */
 const pickLang = () =>
   pop(
-    `<div translate="no"><h2 id="dlg2T">${tl('Language')}</h2><input id="lgQ" type="search" placeholder="Search" aria-label="Search languages" style="margin:8px 0 14px"><div class="lgs">${[['en', 'English', 'English'], ...LANGS].map(l => `<button data-lg="${l[0]}" lang="${l[0]}" dir="auto" aria-pressed="${l[0] === lang}" data-s="${(l[1] + ' ' + l[2]).toLowerCase()}"><b>${l[1]}</b><span class="small" lang="en">${l[2]}</span></button>`).join('')}</div></div><p class="small" style="margin-top:14px">${globalThis.claude?.use ? 'Claude translates each page the first time you open it, using your Claude plan, then remembers it. ' : ''}Translations can have mistakes, so check amounts and allergens against the English.</p>`
+    `<div translate="no"><h2 id="dlg2T">${tl('Language')}</h2><input id="lgQ" autofocus type="search" placeholder="Search" aria-label="Search languages" style="margin:8px 0 14px"><div class="lgs">${[['en', 'English', 'English'], ...LANGS].map(l => `<button data-lg="${l[0]}" lang="${l[0]}" dir="auto" aria-pressed="${l[0] === lang}" data-s="${(l[1] + ' ' + l[2]).toLowerCase()}"><b>${l[1]}</b><span class="small" lang="en">${l[2]}</span></button>`).join('')}</div></div><p class="small" style="margin-top:14px">${globalThis.claude?.use ? 'Claude translates each page the first time you open it, using your Claude plan, then remembers it. ' : ''}Translations can have mistakes, so check amounts and allergens against the English.</p>`
   );
 
 /* The language button and its pop-up. */

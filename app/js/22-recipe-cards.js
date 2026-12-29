@@ -194,7 +194,7 @@ const drawCard = async () => {
 const bigCard = async k => {
   const d = $('#dlgCard');
   d.dataset.k = k;
-  d.innerHTML = `<div class="row icbar"><button type="button" class="pri" data-ic="print">Print this card</button><button type="button" data-ic="close">Close</button></div><div class="icall"></div><p class="small" id="icMsg2" role="status"></p>`;
+  d.innerHTML = `<div class="row icbar"><button type="button" class="pri" data-ic="print">Print this card</button><button type="button" data-ic="close">Close</button>${popX}</div><div class="icall"></div><p class="small" id="icMsg2" role="status"></p>`;
   d.showModal();
   for (const [i, f] of facesFor(k).entries()) {
     const c = await paint(f, 300);
@@ -237,7 +237,6 @@ const printFaces = async (faces, paper) => {
 
 /* Buttons on the card. */
 document.addEventListener('click', async e => {
-  if (e.target.id === 'dlgCard') return e.target.close();
   const b = e.target.closest('button[data-ic]');
   if (!b) return;
   const k = (b.closest('.icbox') || $('#dlgCard')).dataset.k,

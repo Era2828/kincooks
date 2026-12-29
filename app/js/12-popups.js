@@ -4,6 +4,7 @@
    ============================================================================
    In this file:
      D2            The pop-up window.
+     popX          The X in the top right corner of a pop-up.
      pop           Opens the pop-up with some content.
      keepPop       The Organize window: favorites, libraries, lists and sharing.
      askGrown      Grown-up check: birth year and a sum. The birth year is not saved.
@@ -15,9 +16,12 @@
 /* The pop-up window. */
 const D2 = () => $('#dlg2');
 
+/* The X in the top right corner of a pop-up. */
+const popX = '<button type="button" class="popx" aria-label="Close">×</button>';
+
 /* Opens the pop-up with some content. */
 const pop = h => {
-  D2().innerHTML = h + '<div class="row" style="margin-top:18px"><button data-p="popx">Done</button></div>';
+  D2().innerHTML = popX + h + '<div class="row" style="margin-top:18px"><button data-p="popx">Done</button></div>';
   if (!D2().open) D2().showModal();
 };
 
@@ -54,7 +58,7 @@ const askGrown = why =>
       ask = null;
       ok(v);
     };
-    D2().innerHTML = `<h2 id="dlg2T">Grown-ups only</h2><p>${why}</p><form class="g" data-pf="grown" data-x="${a * b}" style="margin-top:14px"><label>What year were you born?<input name="y" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off"></label><label>What is ${a} × ${b}?<input name="m" inputmode="numeric" pattern="[0-9]+" required autocomplete="off"></label><p class="small">We check this once and don’t keep your birth year.</p><p class="small" role="status" id="gMsg"></p><div class="row"><button class="pri">I’m the grown-up</button><button type="button" data-p="popx">Go back</button></div></form>`;
+    D2().innerHTML = `${popX}<h2 id="dlg2T">Grown-ups only</h2><p>${why}</p><form class="g" data-pf="grown" data-x="${a * b}" style="margin-top:14px"><label>What year were you born?<input name="y" autofocus inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off"></label><label>What is ${a} × ${b}?<input name="m" inputmode="numeric" pattern="[0-9]+" required autocomplete="off"></label><p class="small">We check this once and don’t keep your birth year.</p><p class="small" role="status" id="gMsg"></p><div class="row"><button class="pri">I’m the grown-up</button><button type="button" data-p="popx">Go back</button></div></form>`;
     if (!D2().open) D2().showModal();
   });
 
@@ -71,7 +75,7 @@ const askPin = why =>
       ask = null;
       ok(v);
     };
-    D2().innerHTML = `<h2 id="dlg2T">Grown-up check</h2><p>${why}</p><form class="g" data-pf="pin" style="margin-top:14px"><label>Grown-up PIN<input name="p" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off"></label><p class="small" role="status" id="pinMsg"></p><div class="row"><button class="pri">OK</button><button type="button" data-p="popx">Go back</button><button type="button" data-p="forgot">I forgot the PIN</button></div></form>`;
+    D2().innerHTML = `${popX}<h2 id="dlg2T">Grown-up check</h2><p>${why}</p><form class="g" data-pf="pin" style="margin-top:14px"><label>Grown-up PIN<input name="p" autofocus type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off"></label><p class="small" role="status" id="pinMsg"></p><div class="row"><button class="pri">OK</button><button type="button" data-p="popx">Go back</button><button type="button" data-p="forgot">I forgot the PIN</button></div></form>`;
     if (!D2().open) D2().showModal();
   });
 
@@ -80,3 +84,18 @@ const setPin = async p => {
   kp.salt = nid();
   kp.pin = await sha(kp.salt + p);
 };
+
+/* The X closes any pop-up, and so does a click outside the box. The press has to start
+   outside too, so dragging to select text inside never closes it by accident. */
+const outside = e => {
+  if (e.target.nodeName !== 'DIALOG') return null;
+  const r = e.target.getBoundingClientRect();
+  return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom ? e.target : null;
+};
+let pressed = null;
+document.addEventListener('pointerdown', e => (pressed = outside(e)));
+document.addEventListener('click', e => {
+  const d = e.target.closest?.('.popx')?.closest('dialog') || (pressed && outside(e) === pressed ? pressed : null);
+  pressed = null;
+  if (d?.open) d.close();
+});
