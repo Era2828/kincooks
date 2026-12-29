@@ -10,7 +10,7 @@
      LUCKY     The “Surprise me” plate.
      plates    The table of plates.
      more      Suggested recipes at the bottom of a page.
-     PLANS     Job lists for Task Manager: [job, is it for a kid?].
+     PLANS     Job lists for Meal Task Manager: [job, is it for a kid?].
      FEST      The Holiday Features: details, plan and kids’ activity for each holiday.
      when      A plan date in words.
    ============================================================================ */
@@ -188,9 +188,9 @@ const V = {
     return `<div class="w sec"><h1>Traveling Dishes</h1><p>We start with <a href="#recipe-rice-pudding">plain rice pudding</a>. You cook it, change one thing, tell us why, and hand it on. Let’s see where it ends up.</p><div class="g two" style="margin-top:22px"><form class="card g" id="pForm"><h2>Your turn with the spoon</h2><label>Your name or family name<input id="pn" name="n" required maxlength="40"></label><label>Where are you cooking?<input id="pw" name="w" required maxlength="50" placeholder="Leeds, England"></label><label>The one thing you changed<input id="pc" name="c" required maxlength="120" placeholder="Coconut milk instead of dairy"></label><label>Why?<textarea id="py" name="y" rows="2" maxlength="300" placeholder="It’s how my auntie made it on rainy days."></textarea></label><button class="pri">Pass it on</button><span id="pMsg" role="status" class="small"></span></form><section><h2>The spoon’s journey</h2><div class="chain"><div class="card mint"><b>The KinCooks kitchen</b><p>Plain rice pudding, with cinnamon on top.</p></div>${p.map(x => `<div class="card"><b>${esc(x.n)}${x.me ? ' (you)' : ''}</b> <span class="small">${esc(x.w)}</span><p><b>Changed:</b> ${esc(x.c)}</p>${x.y ? `<p>${esc(x.y)}</p>` : ''}</div>`).join('') || '<p class="small">The spoon’s still on our counter. Come and take it.</p>'}</div><div class="row" style="margin-top:14px"><button class="man" data-share="rice-pudding">Invite the next cook</button></div></section></div><section class="kid" style="margin-top:20px"><h2>You choose the change</h2><p>Spin for an idea, then draw a stamp for it in a paper passport.</p><div class="row" style="margin-top:10px"><button data-spin>Give me an idea</button><b id="spin" role="status"></b></div></section>${more('pass')}</div>`;
   },
 
-  /* ---- Task Manager (#hands) ---- */
+  /* ---- Meal Task Manager (#hands) ---- */
   hands() {
-    return `<div class="w sec"><h1>Task Manager</h1><p>Tamales for forty? Cookies for the whole class? Tell us who’s in the kitchen and we’ll find everyone something to do.</p><div class="g two" style="margin-top:22px"><section class="card g" style="align-content:start"><h2>Who’s helping?</h2><div>${crew.who.map((p, x) => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><b>${esc(p.n)}${p.k ? ' <span class="small">(kid)</span>' : ''}</b><button data-delw="${x}" aria-label="Remove ${esc(p.n)}">Remove</button></div>`).join('') || '<p class="small">Add a helper below.</p>'}</div><form id="wForm" class="g"><label>Name<input id="wn" name="n" required maxlength="24"></label><label class="row"><input id="wk" type="checkbox" name="k" style="width:26px;min-height:26px"> This helper is a kid</label><button>Add helper</button></form><label>What are we making?<select id="plan">${Object.entries(
+    return `<div class="w sec"><h1>Meal Task Manager</h1><p>Tamales for forty? Cookies for the whole class? Tell us who’s in the kitchen and we’ll find everyone something to do.</p><div class="g two" style="margin-top:22px"><section class="card g" style="align-content:start"><h2>Who’s helping?</h2><div>${crew.who.map((p, x) => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><b>${esc(p.n)}${p.k ? ' <span class="small">(kid)</span>' : ''}</b><button data-delw="${x}" aria-label="Remove ${esc(p.n)}">Remove</button></div>`).join('') || '<p class="small">Add a helper below.</p>'}</div><form id="wForm" class="g"><label>Name<input id="wn" name="n" required maxlength="24"></label><label class="row"><input id="wk" type="checkbox" name="k" style="width:26px;min-height:26px"> This helper is a kid</label><button>Add helper</button></form><label>What are we making?<select id="plan">${Object.entries(
       PLANS
     )
       .map(([k, p]) => `<option value="${k}" ${crew.plan === k ? 'selected' : ''}>${p[0]}</option>`)
@@ -234,7 +234,7 @@ const more = c =>
     .map(card)
     .join('')}</div></section>`;
 
-/* Job lists for Task Manager: [job, is it for a kid?]. */
+/* Job lists for Meal Task Manager: [job, is it for a kid?]. */
 const PLANS = {
   tamales: [
     'Tamales',

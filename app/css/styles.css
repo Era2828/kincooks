@@ -1506,6 +1506,8 @@ nav.top a.dd[aria-expanded="true"]::after {
   border-color: #fff;
   padding: 6px 16px 6px 8px;
   position: relative;
+  white-space: nowrap;
+  flex: none;
 }
 #meBtn[hidden] {
   display: none;
@@ -1566,10 +1568,23 @@ nav.top a.dd[aria-expanded="true"]::after {
     gap: 0;
   }
   #meName {
-    max-width: 6.5em;
+    max-width: 7em;
   }
-  #meName .mycb {
-    display: none;
+}
+@media (max-width: 379px) {
+  #meBtn {
+    padding: 6px 10px 6px 4px;
+    gap: 6px;
+  }
+  #meFace {
+    width: 28px;
+    height: 28px;
+  }
+  header .logo svg {
+    width: 54px;
+  }
+  #meBtn + #kidsBtn {
+    padding-inline: 9px;
   }
 }
 .rcode {

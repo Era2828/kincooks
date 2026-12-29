@@ -21,7 +21,7 @@ const CATS = {
   handful: ['Her Handful', 'For the recipes nobody ever measured.', 'chapati'],
   pass: ['Traveling Dishes', 'One recipe, handed from home to home.', 'sutlac'],
   same: ['Culture Night', 'Plan a dinner with dishes from anywhere.', 'momo'],
-  hands: ['Task Manager', 'Big cooking days with a job for everyone.', 'pierogi'],
+  hands: ['Meal Task Manager', 'Big cooking days with a job for everyone.', 'pierogi'],
   festival: ['Holiday Features', 'The dishes that make a day a holiday.', 'maamoul']
 };
 
@@ -2724,7 +2724,7 @@ R.forEach(r => {
 /*
  * Which recipes belong to each of the five ways to cook together.
  * Her Handful: breads. Traveling Dishes: rice, starting with rice pudding. Culture Night: one or two from every country.
- * Task Manager: wraps to fill together. Holiday Features: holiday dishes from around the world.
+ * Meal Task Manager: wraps to fill together. Holiday Features: holiday dishes from around the world.
  */
 const FESTIVE = new Set(N3.filter(a => a[5].includes('holiday')).map(a => a[0] + '-' + a[1]));
 const WAYS = {
