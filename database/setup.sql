@@ -307,3 +307,80 @@ $$;
 revoke all on function public.save_item(text, jsonb, bigint), public.account_try(text, int, int), public.account_sign_out(uuid) from public, anon, authenticated;
 grant execute on function public.save_item(text, jsonb, bigint) to authenticated;
 grant execute on function public.account_try(text, int, int), public.account_sign_out(uuid) to service_role;
+
+-- ============================================================================
+-- CIRCLES: private sharing between the people who have a circle’s code
+-- ============================================================================
+
+-- What people send to their circles. “tag” is a one-way fingerprint of the circle’s code, and “d” is scrambled with that code.
+-- slot: me = a member’s name, r = a shared recipe, f = a favorite cook, b = who makes a dish best.
+-- Nothing here expires. It stays until the person takes it back, leaves or deletes their account.
+create table if not exists public.circle_posts (
+  tag text not null check (tag ~ '^[0-9a-f]{20}$'),
+  user_id uuid not null references auth.users on delete cascade,
+  slot text not null check (slot ~ '^(me|[rfb]:[0-9a-f]{16})$'),
+  iv text not null check (char_length(iv) between 12 and 40),
+  d text not null check (char_length(d) between 16 and 200000),
+  made_at timestamptz not null default now(),
+  saved_at timestamptz not null default now(),
+  primary key (tag, user_id, slot)
+);
+create index if not exists circle_posts_person on public.circle_posts (user_id);
+alter table public.circle_posts enable row level security;
+revoke all on public.circle_posts from anon, authenticated;
+
+-- Reads your circles. You need each circle’s fingerprint, which only its code can make. Anything older than “since” comes without its contents.
+create or replace function public.circle_read(tags text[], since timestamptz default null)
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare
+  me uuid := auth.uid();
+begin
+  if me is null or not exists (select 1 from public.accounts a where a.user_id = me) then
+    raise exception 'Please sign in again.';
+  end if;
+  if coalesce(cardinality(tags), 0) > 40 then
+    raise exception 'That’s too many circles at once.';
+  end if;
+  return coalesce((
+    select jsonb_agg(jsonb_build_object(
+      'g', x.tag, 'slot', x.slot, 'iv', x.iv, 'me', x.user_id = me,
+      'who', left(encode(sha256(convert_to(x.user_id::text || x.tag, 'UTF8')), 'hex'), 16),
+      'at', x.made_at, 'up', x.saved_at,
+      'd', case when since is null or x.saved_at >= since then x.d end))
+    from (select * from public.circle_posts p where p.tag = any (tags) order by p.saved_at desc limit 1500) x
+  ), '[]'::jsonb);
+end $$;
+
+-- Sends one thing to a circle, or changes it.
+create or replace function public.circle_send(tag text, slot text, iv text, d text)
+returns void language plpgsql security definer set search_path = '' as $$
+#variable_conflict use_column
+declare
+  me uuid := auth.uid();
+begin
+  if me is null or not exists (select 1 from public.accounts a where a.user_id = me) then
+    raise exception 'Please sign in again.';
+  end if;
+  if (select count(*) >= 400 or coalesce(sum(char_length(p.d)), 0) + char_length(circle_send.d) > 4000000
+      from public.circle_posts p
+      where p.user_id = me and (p.tag, p.slot) is distinct from (circle_send.tag, circle_send.slot)) then
+    raise exception 'You’ve shared as much as your account can hold. Take back a few older recipes, then try again.';
+  end if;
+  if pg_catalog.pg_database_size(pg_catalog.current_database()) > 460000000 then
+    raise exception 'KinCooks is out of room right now. Please try again later.';
+  end if;
+  insert into public.circle_posts as p (tag, user_id, slot, iv, d)
+    values (circle_send.tag, me, circle_send.slot, circle_send.iv, circle_send.d)
+    on conflict (tag, user_id, slot) do update set iv = excluded.iv, d = excluded.d, saved_at = now();
+end $$;
+
+-- Takes one thing back. With no slot, leaves the circle: your name and nominations go, and recipes you shared stay.
+create or replace function public.circle_drop(tag text, slot text default null)
+returns void language sql security definer set search_path = '' as $$
+  delete from public.circle_posts p
+  where p.user_id = auth.uid() and p.tag = circle_drop.tag
+    and case when circle_drop.slot is null then p.slot not like 'r:%' else p.slot = circle_drop.slot end;
+$$;
+
+revoke all on function public.circle_read(text[], timestamptz), public.circle_send(text, text, text, text), public.circle_drop(text, text) from public, anon, authenticated;
+grant execute on function public.circle_read(text[], timestamptz), public.circle_send(text, text, text, text), public.circle_drop(text, text) to authenticated;

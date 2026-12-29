@@ -33,7 +33,7 @@ const kGate = () => {
 /* Grown-up settings. */
 const kSettings = () =>
   pop(
-    `<h2 id="dlg2T">Grown-up settings</h2><label class="row ck"><input type="checkbox" data-pc="kshare" ${kp.share ? 'checked' : ''}> Kids may see my family circles and ask me to send recipes</label><h3 style="margin-top:16px">Little KinCooks</h3>${kp.list.map(k => `<div class="li"><span><b>${esc(k.n)}</b> <span class="small">${AGES.find(a => a[0] === k.a)?.[1] || ''}</span></span><button data-p="delkid" data-v="${k.id}">Remove</button></div>`).join('') || '<p class="small">None yet.</p>'}<form class="row nw" data-pf="newpin" style="margin-top:16px"><label>New PIN<input name="p" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off"></label><button>Change PIN</button></form><p class="small" id="ksMsg" role="status"></p>`
+    `<h2 id="dlg2T">Grown-up settings</h2><label class="row ck"><input type="checkbox" data-pc="kshare" ${kp.share ? 'checked' : ''}> Kids may see the recipes shared in my circles</label><h3 style="margin-top:16px">Little KinCooks</h3>${kp.list.map(k => `<div class="li"><span><b>${esc(k.n)}</b> <span class="small">${AGES.find(a => a[0] === k.a)?.[1] || ''}</span></span><button data-p="delkid" data-v="${k.id}">Remove</button></div>`).join('') || '<p class="small">None yet.</p>'}<form class="row nw" data-pf="newpin" style="margin-top:16px"><label>New PIN<input name="p" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off"></label><button>Change PIN</button></form><p class="small" id="ksMsg" role="status"></p>`
   );
 
 /* Leaves Kids Mode. Needs the PIN. */
@@ -43,7 +43,7 @@ const kidsOff = async () => {
   kids = false;
   setK();
   kstep = { s: 1 };
-  ktab = 'box';
+  ktab = 'libs';
   tr = null;
   location.hash === '#home' ? go() : (location.hash = 'home');
 };

@@ -11,7 +11,7 @@
    ============================================================================ */
 
 /* When the privacy policy and terms last changed. It’s saved with each recipe people post. */
-const TERMS_DATE = '2026-12-28';
+const TERMS_DATE = '2026-12-29';
 
 /* Where people can reach you. */
 const CONTACT = 'https://910designco.wordpress.com/contact/';
@@ -55,7 +55,7 @@ Object.assign(V, {
           ? [
               [
                 'If you make an account',
-                `<p>Accounts are free, optional and for adults. We ask for a username and a password, and no email or real name. We store:</p>${bul(['your username, and your password and recovery code in scrambled form, so we can’t read them', 'a copy of your cookbook: saved recipes, libraries, favorites, lists, notes, memories, printed cookbooks, measures, reviews, fridge list and Culture Night plans, with any photos in them', 'sign-in records, like the time and internet address, kept by Supabase to protect accounts'])}<p>It’s kept in a database run by Supabase in the United States. Other people can’t see it. We don’t use it for ads or sell it, and we only look if we have to fix a problem, answer you or follow the law. Kids’ profiles, jobs and badges are not sent. If you write about your children in your memories or cookbooks, that is saved in your account.</p><p>You can download your cookbook or delete your account any time on the <a href="#account">account page</a>. Deleting it erases it from our database right away. Because we don’t have your email, we can’t get you back in if you lose both your password and your recovery code.</p>`
+                `<p>Accounts are free, optional and for adults. We ask for a username and a password, and no email or real name. We store:</p>${bul(['your username, and your password and recovery code in scrambled form, so we can’t read them', 'what you send to your circles: the name you use there, recipes, notes and nominations', 'a copy of your cookbook: saved recipes, libraries, favorites, lists, circles and their codes, notes, memories, printed cookbooks, measures, reviews, fridge list and Culture Night plans, with any photos in them', 'sign-in records, like the time and internet address, kept by Supabase to protect accounts'])}<p>It’s kept in a database run by Supabase in the United States. Other people can’t see your cookbook. Anyone with a circle’s code can join it and see what’s shared there, so only give the code to people you trust. What you send to a circle is scrambled with its code first, and it stays until you take it back or delete your account. If you name someone in a nomination, the circle will see that name. We don’t use any of this for ads or sell it, and we only look if we have to fix a problem, answer you or follow the law. Kids’ profiles, jobs and badges are not sent. If you write about your children in your memories or cookbooks, that is saved in your account.</p><p>You can download your cookbook or delete your account any time on the <a href="#account">account page</a>. Deleting it erases it from our database right away. Because we don’t have your email, we can’t get you back in if you lose both your password and your recovery code.</p>`
               ]
             ]
           : []),

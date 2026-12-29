@@ -39,7 +39,7 @@ let kp = load('kp', { list: [], pin: '', salt: '', share: 0, at: 0 }),
   famRaw = [],
   famMine = load('fammine', []),
   kstep = { s: 1 },
-  ktab = 'box',
+  ktab = 'libs',
   ask = null,
   tr = null;
 

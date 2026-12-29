@@ -77,7 +77,8 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/29-accounts.js` | Signing in, the profile menu and saving each cookbook to its account |
 | `app/js/30-fridge.js` | What’s in My Fridge: usual ingredients for every dish, and the matching |
 | `app/js/31-holidays.js` | Holiday Features: every holiday, its dates, recipes and plan |
-| `app/js/32-actions-and-start.js` | Taps, forms and start-up |
+| `app/js/32-circles.js` | My Circles: who’s in them, what’s new, and nominating the best cooks |
+| `app/js/33-actions-and-start.js` | Taps, forms and start-up |
 | `database/` | Database setup, with a [10-minute guide](database/README.md) |
 
 ## Run it
@@ -88,7 +89,7 @@ To work on it in GitHub Codespaces, press **Code**, then **Codespaces**, then **
 
 To share it, use the public address above. A codespace is a private workspace that goes to sleep, so its link only works for the person who made it.
 
-Accounts, syncing between devices, family circles, photo uploads and the AI translator need the version hosted in Claude. In this copy, libraries, lists, jobs and Kids Mode save in the browser, and the recipe translator uses its measuring chart. The menus are translated into every language, and Google Translate or the browser does the rest of each page.
+Photo uploads and the AI translator need the version hosted in Claude. In this copy, libraries, lists, jobs and Kids Mode save in the browser, and the recipe translator uses its measuring chart. The menus are translated into every language, and Google Translate or the browser does the rest of each page.
 
 Kids Mode is a parental gate. It does not verify anyone's identity or age. Anyone launching it to the public should have a lawyer review children's privacy rules, such as COPPA in the United States, first.
 

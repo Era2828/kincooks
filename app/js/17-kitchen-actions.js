@@ -172,17 +172,25 @@ document.addEventListener('click', async e => {
     const c = ST.me.circles[+v];
     clipTo(
       b,
-      `Come swap recipes with us on KinCooks. Open ${APP}, go to My Cookbook, then Family, and join “${c.n}” with this code: ${c.code}`
+      `Come swap recipes with us on KinCooks. Open ${APP}, go to My Cookbook, then My Circles, and join “${c.n}” with this code: ${c.code}`
     );
   } else if (p === 'leave') {
     if (b.dataset.sure) {
-      ST.me.circles.splice(+v, 1);
+      const c = ST.me.circles[+v];
+      if (circOn())
+        try {
+          await circDrop(c.code);
+        } catch {
+          say(b, 'Couldn’t leave. Try again');
+          return;
+        }
+      ST.me.circles = ST.me.circles.filter(x => x !== c);
       keepSt('me');
       await readFam();
       go(1);
     } else {
       b.dataset.sure = 1;
-      b.textContent = 'Tap again to leave';
+      b.textContent = 'Tap again to leave. Recipes you shared will stay';
     }
   } else if (p === 'peek') {
     const x = feed.find(y => y.iv === v);
@@ -198,6 +206,17 @@ document.addEventListener('click', async e => {
       badge('save');
       say(b, 'Saved');
       keepPop('c:' + c.id, 'Saved to your cookbook. Where should it live?');
+    }
+  } else if (p === 'unsend' && acctOn()) {
+    const x = feed.find(y => y.iv === v);
+    b.disabled = true;
+    try {
+      await circDrop(x.code, x.slot);
+      await circLoad();
+      go(1);
+    } catch {
+      b.disabled = false;
+      say(b, 'Try again');
     }
   } else if (p === 'unsend') {
     famMine = famMine.filter(x => x.iv !== v);
@@ -226,7 +245,7 @@ document.addEventListener('click', async e => {
     save('kcur', kcur);
     kids = true;
     setK();
-    ktab = 'box';
+    ktab = 'libs';
     tr = null;
     location.hash === '#kids' ? go() : (location.hash = 'kids');
   } else if (p === 'addkid') {
@@ -392,14 +411,18 @@ document.addEventListener('submit', async e => {
     const ok = await sendFam(ci, c, v.note, kids ? kid().n : c.n);
     keepPop(
       D.v,
-      ok ? `Sent to ${ci.n}.` : 'We couldn’t send it from this account. Copy it as text or as a code instead.'
+      ok
+        ? `Sent to ${ci.n}.`
+        : acctOn() && !circOn()
+          ? 'Sign in first, then you can send recipes to your circles.'
+          : 'We couldn’t send it. Try again in a minute, or copy it as text or as a code.'
     );
   } else if (k === 'mkcirc') {
     if (!canLock()) {
       $('#fcMsg').textContent = 'Private circles don’t work in this browser.';
       return;
     }
-    ST.me.circles.push({ n: clip(v.n, 40), code: newCode() });
+    ST.me.circles.push({ n: clip(v.n, 40), code: newCode(), me: clip(v.me, 40), told: 1 });
     keepSt('me');
     await readFam();
     go(1);
@@ -409,7 +432,11 @@ document.addEventListener('submit', async e => {
       $('#fcMsg').textContent = 'That code should have 12 letters and numbers. Check it and try again.';
       return;
     }
-    if (!ST.me.circles.some(x => x.code === c)) ST.me.circles.push({ n: clip(v.n, 40), code: c });
+    if (ST.me.circles.some(x => x.code === c)) {
+      $('#fcMsg').textContent = 'You’re already in that circle.';
+      return;
+    }
+    ST.me.circles.push({ n: clip(v.n, 40), code: c, me: clip(v.me, 40) });
     keepSt('me');
     f.reset();
     await readFam();

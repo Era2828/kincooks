@@ -48,7 +48,8 @@ const blend = (a, b) => {
   if (a == null) return b;
   if (b == null) return a;
   if (Array.isArray(a) && Array.isArray(b)) {
-    const key = x => (x && typeof x === 'object' ? x.id || x.at || JSON.stringify(x) : JSON.stringify(x)),
+    const key = x =>
+        x && typeof x === 'object' ? x.id || x.code || x.at || JSON.stringify(x) : JSON.stringify(x),
       out = a.map(x => {
         const y = b.find(z => key(z) === key(x));
         return y && typeof x === 'object' ? blend(x, y) : x;
@@ -264,6 +265,7 @@ const signIn = async (name, password, bring) => {
   keepAcct();
   drawMe();
   await sync(pullAll);
+  circLoad();
 };
 
 /* Clears one person’s things off this device. Kids’ profiles and settings stay. */
@@ -318,12 +320,11 @@ const ACCT_NO = {
 
 /* The profile button and menu. */
 const COOKTABS = [
+  ['libs', 'My Cookbook'],
   ['box', 'Recipe Box'],
-  ['libs', 'My Libraries'],
-  ['fav', 'Favorites'],
-  ['lists', 'Lists'],
-  ['fam', 'Family'],
-  ['all', 'Everything I Saved']
+  ['fav', 'My Favorites'],
+  ['lists', 'My Lists'],
+  ['fam', 'My Circles']
 ];
 const drawMe = () => {
   const b = $('#meBtn');
@@ -333,14 +334,19 @@ const drawMe = () => {
   $('#meName').innerHTML = inn
     ? `<span translate="no">${esc(acct.n)}</span>`
     : '<span class="mycb">My </span>Cookbook';
-  b.setAttribute('aria-label', inn ? `${acct.n}: my cookbook and account` : 'My Cookbook and sign in');
+  const news = kids ? 0 : circNews().length;
+  b.setAttribute(
+    'aria-label',
+    (inn ? `${acct.n}: my cookbook and account` : 'My Cookbook and sign in') +
+      (news ? `, ${news} new in my circles` : '')
+  );
   $('#meFace').innerHTML = inn
     ? esc(acct.n[0].toUpperCase())
     : '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg>';
-  $('#meDot').hidden = !(
-    inn &&
-    (acct.out || acctSay.startsWith('We ') || acctSay.startsWith('Your cookbook is full'))
-  );
+  const bad = inn && (acct.out || acctSay.startsWith('We ') || acctSay.startsWith('Your cookbook is full'));
+  $('#meDot').hidden = !bad && !news;
+  $('#meDot').textContent = bad || !news ? '' : Math.min(news, 99);
+  $('#meDot').classList.toggle('num', !bad && !!news);
   const p = $('#acctState');
   if (p) p.textContent = acctState();
 };
@@ -362,7 +368,16 @@ const meMenu = on => {
     return;
   }
   const inn = acctOn() && acct;
-  m.innerHTML = `${inn ? `<p class="mh">Signed in as <b translate="no">${esc(acct.n)}</b></p>` : ''}<p class="mh">My Cookbook</p>${COOKTABS.map(([k, n]) => `<a href="#kitchen" data-me="tab" data-v="${k}"${cur === 'kitchen' && ktab === k ? ' aria-current="page"' : ''}>${n}</a>`).join('')}<a href="#box">Add a Recipe</a>${acctOn() ? `<hr>${inn ? `<a href="#account">My Account</a>${acct.out ? '<a href="#account">Sign In Again</a>' : '<button data-me="out">Sign Out</button>'}` : '<a href="#account">Sign In or Create an Account</a>'}` : ''}`;
+  m.innerHTML = `${inn ? `<p class="mh">Signed in as <b translate="no">${esc(acct.n)}</b></p>` : ''}${COOKTABS.filter(
+    ([k]) => k !== 'fam'
+  )
+    .map(
+      ([k, n]) =>
+        `<a href="#kitchen" data-me="tab" data-v="${k}"${cur === 'kitchen' && ktab === k ? ' aria-current="page"' : ''}>${n}</a>`
+    )
+    .join(
+      ''
+    )}<a href="#box">Add a Recipe</a>${circMenu()}${acctOn() ? `<hr>${inn ? `<a href="#account">My Account</a>${acct.out ? '<a href="#account">Sign In Again</a>' : '<button data-me="out">Sign Out</button>'}` : '<a href="#account">Sign In or Create an Account</a>'}` : ''}`;
   m.hidden = false;
   const r = b.getBoundingClientRect(),
     w = document.documentElement.clientWidth;
@@ -390,7 +405,8 @@ document.addEventListener('click', async e => {
     } catch {
       b.textContent = 'Copy didn’t work. Please write it down.';
     }
-  } else if (a === 'gotcode') {
+  } else if (a === 'ccode') clipTo(b, ST.me.circles[+b.dataset.v]?.code || '');
+  else if (a === 'gotcode') {
     acctCode = '';
     go(1);
   } else if (a === 'out' || a === 'outnow') {
@@ -454,7 +470,7 @@ V.account = () => {
     return `<div class="w sec"><h1>My account</h1><p>${pdb || db ? 'Your cookbook is already saved to your account here.' : 'Accounts aren’t turned on yet. Your cookbook is saved on this device.'}</p><div class="g two" style="margin-top:22px">${keep}</div></div>`;
   if (!acct || acct.out)
     return `<div class="w sec"><h1>${acct?.out ? 'Welcome back' : 'Keep your cookbook for good'}</h1><p>${acct?.out ? `Sign in as <b translate="no">${esc(acct.n)}</b> to keep saving. Your recipes are still on this device.` : 'Make a free account and your cookbook goes with you. Lose your phone, clear your browser or switch to a laptop, and it’s all still there.'}</p><div class="g two" style="margin-top:22px;align-items:start"><form class="card g" data-af="in"><h2>Sign in</h2>${nameBox}${passBox('Password', 'p', 'current-password')}${showBox}${!acct && onDevice() ? '<label class="row ck"><input type="checkbox" name="bring" checked> Add the recipes on this device to my account</label>' : ''}<button class="pri">Sign in</button>${msgBox}</form><form class="card mint g" data-af="up"><h2>Create an account</h2>${nameBox}<p class="small">Don’t use your full name or email. Nobody else will see it.</p>${passBox('Password', 'p', 'new-password', 'At least 8 characters. A few random words work well.')}${showBox}<label class="row ck"><input type="checkbox" name="ok" required><span>I’m 18 or older, and I agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>.</span></label><button class="pri">Create my account</button>${msgBox}</form></div><details class="card" style="margin-top:20px"><summary><b>Forgot your password?</b></summary><form class="g" data-af="recover" style="margin-top:14px;max-width:460px"><p>Use the recovery code you saved when you made your account.</p>${nameBox}<label>Recovery code<input name="c" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"></label>${passBox('New password', 'p', 'new-password')}${showBox}<button class="pri">Set my new password</button>${msgBox}</form></details><div style="margin-top:20px">${keep}</div></div>`;
-  return `<div class="w sec"><h1>Hi, <span translate="no">${esc(acct.n)}</span></h1><p id="acctState" role="status">${acctState()}</p><div class="card stopb" id="outAsk" hidden style="margin-top:14px"><h2>Some changes aren’t saved yet</h2><p>If you sign out now, they’ll be gone from this device. Stay signed in and we’ll keep trying.</p><div class="row" style="margin-top:12px"><button class="pri" data-me="stay">Stay signed in</button><button data-me="outnow">Sign out anyway</button></div></div>${codeBox()}<div class="g two" style="margin-top:22px;align-items:start"><section class="card mint"><h2>What’s in your account</h2><p>Your recipe box, libraries, favorites, lists, notes, memories, printed cookbooks, measures, reviews and Culture Night plans. Sign in on any device to see them.</p><p style="margin-top:10px"><b>Kids’ profiles</b> stay on this device only. We don’t send anything about your children to our server from Kids Mode.</p><div class="row" style="margin-top:14px"><a class="btn pri" href="#kitchen">Open My Cookbook</a><button data-me="out">Sign out</button></div><p class="small" style="margin-top:10px">Signing out clears your cookbook off this device, so it’s safe to share a computer. It comes back when you sign in.</p></section>${keep}<details class="card"><summary><b>Change my password</b></summary><form class="g" data-af="change" style="margin-top:14px">${passBox('Current password', 'p', 'current-password')}${passBox('New password', 'f', 'new-password')}${showBox}<button class="pri">Change it</button><p class="small">This signs you out on your other devices.</p>${msgBox}</form></details><details class="card"><summary><b>Get a new recovery code</b></summary><form class="g" data-af="code" style="margin-top:14px"><p>The old code will stop working.</p>${passBox('Password', 'p', 'current-password')}${showBox}<button class="pri">Make a new code</button>${msgBox}</form></details><details class="card"><summary><b>Delete my account</b></summary><form class="g" data-af="delete" style="margin-top:14px"><p>This erases your account and everything saved in it, for good. Download a backup first if you want to keep your recipes. Recipes you shared with everyone stay up unless you take them down first.</p>${passBox('Password', 'p', 'current-password')}<label class="row ck"><input type="checkbox" required> Yes, erase it all</label><button>Delete my account</button>${msgBox}</form></details></div></div>`;
+  return `<div class="w sec"><h1>Hi, <span translate="no">${esc(acct.n)}</span></h1><p id="acctState" role="status">${acctState()}</p><div class="card stopb" id="outAsk" hidden style="margin-top:14px"><h2>Some changes aren’t saved yet</h2><p>If you sign out now, they’ll be gone from this device. Stay signed in and we’ll keep trying.</p><div class="row" style="margin-top:12px"><button class="pri" data-me="stay">Stay signed in</button><button data-me="outnow">Sign out anyway</button></div></div>${codeBox()}<div class="g two" style="margin-top:22px;align-items:start"><section class="card mint"><h2>What’s in your account</h2><p>Your recipe box, libraries, favorites, lists, circles, notes, memories, printed cookbooks, measures, reviews and Culture Night plans. Sign in on any device to see them.</p><p style="margin-top:10px"><b>Kids’ profiles</b> stay on this device only. We don’t send anything about your children to our server from Kids Mode.</p><div class="row" style="margin-top:14px"><a class="btn pri" href="#kitchen">Open My Cookbook</a><button data-me="out">Sign out</button></div><p class="small" style="margin-top:10px">Signing out clears your cookbook off this device, so it’s safe to share a computer. It comes back when you sign in.</p></section>${keep}<details class="card"><summary><b>Change my password</b></summary><form class="g" data-af="change" style="margin-top:14px">${passBox('Current password', 'p', 'current-password')}${passBox('New password', 'f', 'new-password')}${showBox}<button class="pri">Change it</button><p class="small">This signs you out on your other devices.</p>${msgBox}</form></details><details class="card"><summary><b>Get a new recovery code</b></summary><form class="g" data-af="code" style="margin-top:14px"><p>The old code will stop working.</p>${passBox('Password', 'p', 'current-password')}${showBox}<button class="pri">Make a new code</button>${msgBox}</form></details><details class="card"><summary><b>Delete my account</b></summary><form class="g" data-af="delete" style="margin-top:14px"><p>This erases your account and everything saved in it, for good. Download a backup first if you want to keep your recipes. Everything you shared with your circles goes too. Recipes you shared with everyone stay up unless you take them down first.</p>${passBox('Password', 'p', 'current-password')}<label class="row ck"><input type="checkbox" required> Yes, erase it all</label><button>Delete my account</button>${msgBox}</form></details></div></div>`;
 };
 
 /* Signing in, creating an account and managing it. */
@@ -487,7 +503,7 @@ document.addEventListener('submit', async e => {
     const name = (v.n || acct?.n || '').trim().toLowerCase();
     if (a === 'in') {
       await signIn(name, v.p, !!v.bring);
-      ktab = 'box';
+      ktab = 'libs';
       location.hash = 'kitchen';
       return;
     }
@@ -566,7 +582,7 @@ addEventListener('storage', e => {
 
 /* Checks for changes when someone comes back to the page, and when the internet returns. */
 const acctCheck = () => {
-  if (acctOn() && acct && !document.hidden) sync(pullAll);
+  if (acctOn() && acct && !document.hidden) sync(pullAll).then(circLoad);
 };
 document.addEventListener('visibilitychange', acctCheck);
 addEventListener('online', acctCheck);

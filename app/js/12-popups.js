@@ -28,7 +28,7 @@ function keepPop(k, msg = '') {
   const s = st(),
     on = s.put[k] || [];
   const cs = ST.me.circles,
-    can = kids ? kp.share && cs.length : cs.length,
+    can = kids ? kp.share && cs.length && !acctOn() : cs.length,
     sendable = x.c || x.r?.ing;
   pop(`<h2 id="dlg2T">${x.r ? x.r.t : esc(x.t)}</h2><p class="small" role="status">${esc(msg) || (kids ? 'Where should it live?' : 'Put it wherever makes sense to you. It can live in more than one place.')}</p>
  ${movePick(x)}
@@ -38,7 +38,7 @@ function keepPop(k, msg = '') {
  <h3 style="margin-top:18px">Add to a list</h3><div class="row">${s.lists.map(l => `<button data-p="tolist" data-v="${esc(k)}" data-l="${l.id}">${esc(l.n)}</button>`).join('')}<button data-p="tolist" data-v="${esc(k)}" data-l="">${s.lists.some(l => l.n === 'Want to make') ? '' : 'Want to make'}</button></div>
  ${sendable && can ? `<h3 style="margin-top:18px">Send it to family and friends</h3><form class="g" data-pf="send" data-v="${esc(k)}" style="gap:10px"><label>Who gets it?<select name="c">${cs.map((c, n) => `<option value="${n}">${esc(c.n)}</option>`).join('')}</select></label><label>A little note<input name="note" maxlength="200" placeholder="Grandma would love this one"></label><button class="pri">${kids ? 'Ask my grown-up to send it' : 'Send it'}</button></form>` : ''}
  ${kids || !sendable || !kp.list.length ? '' : `<h3 style="margin-top:18px">Share it with my kids</h3><div class="row">${kp.list.map(q => `<button data-j="tokid" data-v="${q.id}" data-k="${esc(k)}">${esc(q.n)}</button>`).join('')}</div>`}
- ${kids || !sendable ? '' : `<h3 style="margin-top:18px">Send it another way</h3><div class="row"><button data-p="copytext" data-v="${esc(k)}">Copy as text</button><button data-p="copycode" data-v="${esc(k)}">Copy recipe code</button></div><p class="small">Paste the text anywhere. The code goes in someone else’s My Cookbook, under Family.</p>`}
+ ${kids || !sendable ? '' : `<h3 style="margin-top:18px">Send it another way</h3><div class="row"><button data-p="copytext" data-v="${esc(k)}">Copy as text</button><button data-p="copycode" data-v="${esc(k)}">Copy recipe code</button></div><p class="small">Paste the text anywhere. The code goes in someone else’s My Cookbook, under My Circles.</p>`}
  ${kids || sendable ? '' : `<p class="small" style="margin-top:14px">This recipe lives on ${x.r.who ? 'Food.com' : x.r.by + '’s site'}, so share it with its link from the recipe page.</p>`}`);
   const empty = $('[data-p=tolist][data-l=""]', D2());
   if (empty && !empty.textContent) empty.remove();

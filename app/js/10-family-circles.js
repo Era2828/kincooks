@@ -86,6 +86,7 @@ async function pushFam() {
 
 /* Unlocks the recipes sent to your circles. */
 async function readFam() {
+  if (acctOn()) return circLoad();
   const cs = ST.me.circles,
     out = [];
   if (canLock())
@@ -111,6 +112,18 @@ async function readFam() {
 
 /* Locks a recipe with the family code and sends it. */
 async function sendFam(circle, card, note, by) {
+  if (acctOn()) {
+    if (!circOn()) return false;
+    const { u, ...c } = card,
+      r = [...crypto.getRandomValues(new Uint8Array(8))].map(x => x.toString(16).padStart(2, '0')).join('');
+    try {
+      await circSend(circle, 'r:' + r, { c, note: clip(note, 300), by: clip(circle.me, 40) });
+    } catch {
+      return false;
+    }
+    circLoad();
+    return true;
+  }
   const { tag, key } = await keyOf(circle.code),
     iv = crypto.getRandomValues(new Uint8Array(12)),
     { u, ...c } = card;

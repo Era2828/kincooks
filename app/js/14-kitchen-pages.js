@@ -8,7 +8,6 @@
      askCard       One recipe on the Weigh in page, with its advice form.
      crumbs        A “back” link.
      TOOLS, kTabs  The Kitchen Tools: [page, name, what it does, drawing].
-     famTab        The Family tab: circles, codes and shared recipes.
      listTab       The Lists tab.
    ============================================================================ */
 
@@ -71,7 +70,12 @@ const TOOLS = () =>
             'Cups to grams, handfuls to spoons, and oven temperatures.',
             'rice'
           ],
-          ['words', 'Grandma’s Words', 'Pinches, dollops and glugs in real amounts, for a whole recipe.', 'pie'],
+          [
+            'words',
+            'Grandma’s Words',
+            'Pinches, dollops and glugs in real amounts, for a whole recipe.',
+            'pie'
+          ],
           ['write', 'Recipe Translator', 'Turn “a handful” into amounts anyone can follow.', 'loaf'],
           ['weigh', 'Weigh In', 'Help other cooks get their amounts just right.', 'soup'],
           ['handful', 'Her Handful', 'Weigh Grandma’s handful once and keep it for good.', 'bowl'],
@@ -79,13 +83,11 @@ const TOOLS = () =>
           ['timers', 'Timers', 'One for the oven, one for the rice, all at once.', 'egg']
         ],
   kTabs = () =>
-    `<div class="chips" style="margin-top:18px">${[['box', kids ? 'My Recipe Box' : 'Recipe Box'], ['libs', Books()], ['fav', 'Favorites'], ['lists', 'Lists'], ...(kids && !kp.share ? [] : [['fam', 'Family']]), ['all', 'Everything']].map(([k, n]) => `<button data-p="ktab" data-v="${k}" aria-pressed="${ktab === k}">${n}</button>`).join('')}</div>`;
-
-/* The Family tab: circles, codes and shared recipes. */
-const famTab = () => {
-  const cs = ST.me.circles;
-  return `${kids ? '' : `<div class="g two"><section class="card g" style="align-content:start"><h2>Your circles</h2>${cs.map((c, n) => `<div class="cir"><b>${esc(c.n)}</b><p>Family code: <code>${esc(c.code)}</code></p><div class="row"><button data-p="copycirc" data-v="${n}">Copy the invite</button><button data-p="leave" data-v="${n}">Leave</button></div></div>`).join('') || '<p>Make a circle for your family or friends, then send them the code. Only people with the code can read what you share in it.</p>'}<form class="g" data-pf="mkcirc"><label>Name a new circle<input name="n" required maxlength="40" placeholder="The Rivera cousins"></label><button class="pri">Make a circle</button></form></section><section class="card g" style="align-content:start"><h2>Got a code?</h2><form class="g" data-pf="joincirc"><label>Family code<input name="c" required maxlength="20" placeholder="abcd-efgh-jkmn" autocapitalize="none" autocomplete="off"></label><label>What should we call this circle?<input name="n" required maxlength="40" placeholder="Mom’s side"></label><button>Join the circle</button></form><form class="g" data-pf="incode"><label>Or paste a recipe code<textarea name="c" rows="2" required placeholder="KIN1.…"></textarea></label><button>Add that recipe</button></form><p class="small" id="fcMsg" role="status"></p></section></div>`}<h2 style="margin-top:34px">Shared with you</h2><div class="chain">${feed.map(x => `<div class="card"><div class="row" style="justify-content:space-between"><div><h3>${esc(x.c.t)}</h3><p class="small">${x.me ? 'You' : esc(x.by || 'Someone')}${x.kid ? ', a Little KinCook,' : ''} shared this with ${esc(x.circle)}</p></div><div class="row"><button data-p="peek" data-v="${esc(x.iv)}">Read it</button>${x.me ? (kids ? '' : `<button data-p="unsend" data-v="${esc(x.iv)}">Take it back</button>`) : `<button class="man" data-p="grabf" data-v="${esc(x.iv)}">Save it</button>`}</div></div>${x.note ? `<p style="margin-top:8px">“${esc(x.note)}”</p>` : ''}</div>`).join('') || `<div class="card mint"><h3>Nothing here yet</h3><p>${kids ? 'When your family shares a recipe, it lands here.' : 'Open any of your own recipes, tap Organize, and send it to a circle.'}</p></div>`}</div>`;
-};
+    `<div class="chips" style="margin-top:18px;flex-wrap:wrap;overflow:visible">${COOKTABS.filter(
+      ([k]) => k !== 'fam' || !kids || kp.share
+    )
+      .map(([k, n]) => `<button data-p="ktab" data-v="${k}" aria-pressed="${ktab === k}">${n}</button>`)
+      .join('')}</div>`;
 
 /* The Lists tab. */
 const listTab = () => {
@@ -99,8 +101,21 @@ Object.assign(V, {
   kitchen() {
     const s = st(),
       ev = everything();
-    return `<div class="w sec"><h1>${kids ? esc(kid().n) + '’s Cookbook' : 'My Cookbook'}</h1><p>${kids ? 'Your own recipe books. Fill them up however you like.' : 'Your own recipe shelves, set up your way. Save anything you like, make libraries, keep lists and share with the people you cook for.'}</p><p class="small" style="margin-top:6px">${where()}</p>${kTabs()}
-${ktab === 'box' ? boxTab() : ''}${ktab === 'libs' ? `<div class="libs">${s.libs.map((l, n) => `<article class="lib" style="--c:${COL[l.c % COL.length]}"><a href="#lib-${l.id}"><span>${inLib(l.id).length}</span><b>${esc(l.n)}</b></a><div class="row"><button data-p="libup" data-v="${n}" aria-label="Move ${esc(l.n)} earlier" ${n ? '' : 'disabled'}>←</button><button data-p="libdn" data-v="${n}" aria-label="Move ${esc(l.n)} later" ${n < s.libs.length - 1 ? '' : 'disabled'}>→</button></div></article>`).join('')}<form class="lib new g" data-pf="newlib"><label>${kids ? 'Make a new book' : 'Start a new library'}<input name="n" required maxlength="40" placeholder="${kids ? 'Snacks I love' : 'Grandma’s holiday table'}"></label><button class="pri">Make it</button></form></div><div class="card mint" style="margin-top:26px"><div class="row" style="justify-content:space-between"><div><h3>${kids ? 'Got your own recipe?' : 'Have a recipe of your own?'}</h3><p>${kids ? 'Write it down and we’ll help you measure it.' : 'Type it in, handfuls and all. We’ll turn it into real measurements.'}</p></div><a class="btn pri" href="#write">Write a recipe</a></div></div>` : ''}
+    return `<div class="w sec"><h1>${kids ? esc(kid().n) + '’s Cookbook' : 'My Cookbook'}</h1><p>${kids ? 'Your own recipe books. Fill them up however you like.' : 'Your own recipe shelves, set up your way. Save anything you like, make libraries, keep lists and share with the people you cook for.'}</p><p class="small" style="margin-top:6px">${ktab === 'fam' && circOn() && !kids ? 'Your circles are saved to your account. What you share here is seen by everyone in that circle.' : where()}</p>${kTabs()}
+${ktab === 'box' ? boxTab() : ''}${
+      ktab === 'libs'
+        ? `<h2 style="margin-top:20px">${Books()}</h2><div class="libs">${s.libs.map((l, n) => `<article class="lib" style="--c:${COL[l.c % COL.length]}"><a href="#lib-${l.id}"><span>${inLib(l.id).length}</span><b>${esc(l.n)}</b></a><div class="row"><button data-p="libup" data-v="${n}" aria-label="Move ${esc(l.n)} earlier" ${n ? '' : 'disabled'}>←</button><button data-p="libdn" data-v="${n}" aria-label="Move ${esc(l.n)} later" ${n < s.libs.length - 1 ? '' : 'disabled'}>→</button></div></article>`).join('')}<form class="lib new g" data-pf="newlib"><label>${kids ? 'Make a new book' : 'Start a new library'}<input name="n" required maxlength="40" placeholder="${kids ? 'Snacks I love' : 'Grandma’s holiday table'}"></label><button class="pri">Make it</button></form></div>${
+            ev.length
+              ? `<h2 style="margin-top:30px">From my recipe box</h2><div class="cards grid" style="margin-top:14px">${ev
+                  .slice(0, 6)
+                  .map(x => tileOf(x))
+                  .join(
+                    ''
+                  )}</div><button data-p="ktab" data-v="box" style="margin-top:14px">See all ${ev.length} in my recipe box</button>`
+              : ''
+          }<div class="card mint" style="margin-top:26px"><div class="row" style="justify-content:space-between"><div><h3>${kids ? 'Got your own recipe?' : 'Have a recipe of your own?'}</h3><p>${kids ? 'Write it down and we’ll help you measure it.' : 'Type it in, handfuls and all. We’ll turn it into real measurements.'}</p></div><a class="btn pri" href="#write">Write a recipe</a></div></div>`
+        : ''
+    }
 ${
   ktab === 'fav'
     ? `<div class="cards grid">${
@@ -114,7 +129,6 @@ ${
       }</div>`
     : ''
 }
-${ktab === 'all' ? `<div class="cards grid">${ev.map(x => tileOf(x)).join('') || `<div class="card mint"><h3>It’s quiet in here</h3><p>Tap the heart on a recipe, or <a href="#write">write your own</a>.</p></div>`}</div>` : ''}
 ${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? famTab() : ''}<div style="margin-top:26px">${gwBox()}</div>${kidsCard()}${printCard()}</div>`;
   },
 
@@ -132,7 +146,14 @@ ${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? f
   card(id) {
     const c = st().cards[id];
     if (!c) return V.kitchen();
-    return `<div class="w sec">${crumbs('kitchen', 'My Cookbook')}<div class="rec" style="margin-top:14px"><div class="g"><div>${drawn(FOOD[c.k] ? c.k : 'mains')}</div><div><h1>${esc(c.t)}</h1><p class="small">${esc([c.n && 'From ' + c.n, c.w, c.sv && 'Serves ' + c.sv].filter(Boolean).join(' · '))}</p>${c.y ? `<p style="margin-top:10px">${esc(c.y)}</p>` : ''}</div><div class="row">${keepBtn('c:' + id, 1)}<button data-p="shop" data-v="c:${id}">Add to a shopping list</button></div>${cardBox('c:' + id)}</div><div class="g"><section class="card"><h2>What you’ll need</h2>${c.m?.length ? `<ul class="ing">${c.m.map(x => `<li><b>${esc(x.v || 'to taste')}${x.g ? `<br><span class="small">${x.g} g</span>` : ''}</b><span>${esc(x.o)}${x.note ? `<br><span class="small">${esc(x.note)}</span>` : ''}</span></li>`).join('')}</ul>` : `<p style="white-space:pre-wrap;margin-top:10px">${esc(c.i)}</p>`}${c.al ? `<p class="small" style="margin-top:10px"><b>Contains:</b> ${esc(c.al)}. Always check your labels.</p>` : ''}</section><section class="card"><h2>Here’s how</h2><p style="white-space:pre-wrap;margin-top:10px;overflow-wrap:anywhere">${kids ? String(c.s || '').split('\n').map(kidLine).join('\n') : esc(c.s)}</p></section>${kids ? '' : `<section class="card mint"><h3>Not sure about the amounts?</h3><p>Ask cooks who’ve made this dish to weigh in.</p><div class="row" style="margin-top:12px"><button data-p="askcooks" data-v="${id}">Ask the cooks</button></div></section>`}<button data-p="delcard" data-v="${id}" style="justify-self:start">Delete this recipe</button></div></div></div>`;
+    return `<div class="w sec">${crumbs('kitchen', 'My Cookbook')}<div class="rec" style="margin-top:14px"><div class="g"><div>${drawn(FOOD[c.k] ? c.k : 'mains')}</div><div><h1>${esc(c.t)}</h1><p class="small">${esc([c.n && 'From ' + c.n, c.w, c.sv && 'Serves ' + c.sv].filter(Boolean).join(' · '))}</p>${c.y ? `<p style="margin-top:10px">${esc(c.y)}</p>` : ''}</div><div class="row">${keepBtn('c:' + id, 1)}<button data-p="shop" data-v="c:${id}">Add to a shopping list</button></div>${cardBox('c:' + id)}</div><div class="g"><section class="card"><h2>What you’ll need</h2>${c.m?.length ? `<ul class="ing">${c.m.map(x => `<li><b>${esc(x.v || 'to taste')}${x.g ? `<br><span class="small">${x.g} g</span>` : ''}</b><span>${esc(x.o)}${x.note ? `<br><span class="small">${esc(x.note)}</span>` : ''}</span></li>`).join('')}</ul>` : `<p style="white-space:pre-wrap;margin-top:10px">${esc(c.i)}</p>`}${c.al ? `<p class="small" style="margin-top:10px"><b>Contains:</b> ${esc(c.al)}. Always check your labels.</p>` : ''}</section><section class="card"><h2>Here’s how</h2><p style="white-space:pre-wrap;margin-top:10px;overflow-wrap:anywhere">${
+      kids
+        ? String(c.s || '')
+            .split('\n')
+            .map(kidLine)
+            .join('\n')
+        : esc(c.s)
+    }</p></section>${kids ? '' : `<section class="card mint"><h3>Not sure about the amounts?</h3><p>Ask cooks who’ve made this dish to weigh in.</p><div class="row" style="margin-top:12px"><button data-p="askcooks" data-v="${id}">Ask the cooks</button></div></section>`}<button data-p="delcard" data-v="${id}" style="justify-self:start">Delete this recipe</button></div></div></div>`;
   },
 
   /* ---- Kitchen Tools (#tools) ---- */
