@@ -332,7 +332,7 @@ const drawMe = () => {
   const inn = acctOn() && acct;
   $('#meName').innerHTML = inn
     ? `<span translate="no">${esc(acct.n)}</span>`
-    : '<span class="wide">My </span>Cookbook';
+    : '<span class="mycb">My </span>Cookbook';
   b.setAttribute('aria-label', inn ? `${acct.n}: my cookbook and account` : 'My Cookbook and sign in');
   $('#meFace').innerHTML = inn
     ? esc(acct.n[0].toUpperCase())

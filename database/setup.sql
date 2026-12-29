@@ -236,7 +236,7 @@ create index if not exists account_tries_who on public.account_tries (who, tried
 -- Each person’s cookbook, in parts: saved recipes, books, memories and so on. Only they can read it.
 create table if not exists public.saved_items (
   user_id uuid not null references auth.users on delete cascade,
-  item text not null check (item in ('st-me', 'memories', 'books', 'cardnotes', 'mine', 'meas', 'culture', 'culturepics', 'rated', 'rk')),
+  item text not null check (item in ('st-me', 'memories', 'books', 'cardnotes', 'mine', 'meas', 'culture', 'culturepics', 'rated', 'rk', 'fridge')),
   value jsonb not null,
   rev bigint not null default 1,
   saved_at timestamptz not null default now(),

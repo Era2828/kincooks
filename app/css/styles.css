@@ -1568,7 +1568,7 @@ nav.top a.dd[aria-expanded="true"]::after {
   #meName {
     max-width: 6.5em;
   }
-  #meName .wide {
+  #meName .mycb {
     display: none;
   }
 }
@@ -2223,6 +2223,27 @@ span.gup {
 }
 #view .steps li {
   scroll-margin-top: 150px;
+}
+.frc {
+  justify-content: flex-start;
+}
+.frc .go {
+  flex: none;
+}
+.frd {
+  padding: 0 16px 16px;
+  display: grid;
+  gap: 8px;
+  font-size: 16px;
+}
+.frd .frm b {
+  color: var(--red);
+}
+.frd button {
+  justify-self: start;
+}
+.frx {
+  border-style: dashed;
 }
 .vers {
   display: grid;

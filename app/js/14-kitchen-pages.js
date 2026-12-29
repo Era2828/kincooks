@@ -64,6 +64,7 @@ const TOOLS = () =>
           ['timers', 'Timers', 'Set one, or lots.', 'egg']
         ]
       : [
+          ['fridge', 'What’s in My Fridge?', 'Tell us what you have and we’ll find a dish.', 'egg'],
           [
             'measure',
             'Measuring Calculator',
