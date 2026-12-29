@@ -7,7 +7,7 @@ GitHub Pages can only hand out files, so it can't remember what visitors type. A
 1. Go to [supabase.com](https://supabase.com), make a free account and choose **New project**. Name it `kincooks`, let it create a database password and save that in your password manager. The site never needs it.
 2. In the project, open **SQL Editor**, paste in everything from [`setup.sql`](setup.sql) and press **Run**.
 3. Open **Project Settings → API Keys** and copy the **publishable** key (or the older **anon public** key). Your project's address is on the same settings pages and looks like `https://abcdefgh.supabase.co`.
-4. Open **Edge Functions → Deploy a new function** and add two: `check-video` with [`check-video/index.ts`](check-video/index.ts), and `add-recipe` with [`add-recipe/index.ts`](add-recipe/index.ts). Turn off **Verify JWT** for both (they check the key themselves).
+4. Open **Edge Functions → Deploy a new function** and add three: `check-video` with [`check-video/index.ts`](check-video/index.ts), `add-recipe` with [`add-recipe/index.ts`](add-recipe/index.ts), and `account` with [`account/index.ts`](account/index.ts). Turn off **Verify JWT** for all three (they check the key themselves).
 5. Paste both into [`app/js/00-database-settings.js`](../app/js/00-database-settings.js), save, and publish `main` to `gh-pages`.
 
 The publishable key is meant to be seen, so it's fine in a public file. **Never paste the `secret` or `service_role` key.** The site refuses keys that start with `sb_secret_`.
@@ -20,6 +20,16 @@ The publishable key is meant to be seen, so it's fine in a public file. **Never 
 - **Up to 10 photos per recipe.** The database refuses more, and stops taking photos at 400 MB so the free 500 MB never fills up.
 - **Videos are checked by AI first.** The [`check-video`](check-video/index.ts) Edge Function looks up a YouTube video's title and channel, and Supabase's built-in AI decides if it's about food. The database only accepts videos with `ok` ticked in `checked_videos`, so to overrule it, change that tick. It reads the title, not the footage. TikTok stopped sharing captions, so its videos can't be checked and are turned away.
 - **People can remove their own recipe** from the device they posted it on.
+
+## Accounts
+
+People sign in with a username and password. There's no email, because Supabase's free email only goes to your own team, so visitors would never get a reset message. Instead, each account gets a **recovery code**, shown once. Passwords and codes are stored scrambled, so nobody can look them up, including you.
+
+- **Who has one:** the `accounts` table lists usernames. Each person's cookbook is in `saved_items`, up to 6 MB each. Please don't open it unless someone asks for help.
+- **Remove one:** delete the user in **Authentication → Users**. Everything they saved goes with it.
+- **Space:** the free plan holds 500 MB in all. Saving stops at 460 MB, and people see a message.
+- **Backups:** the free plan doesn't make any, so people can download their own cookbook from the account page.
+- Kids' profiles are never sent here.
 
 ## What visitors can't do
 

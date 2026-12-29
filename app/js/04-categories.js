@@ -134,7 +134,7 @@ const CIRC = [
   ['box', 'share', 'Share yours'],
   ['wall-win', 'win', 'Measuring wins'],
   ['wall-fail', 'fail', 'Measuring fails'],
-  ['pass', 'pass', 'Pass the Spoon'],
+  ['pass', 'pass', 'Traveling Dishes'],
   ['world', 'world', 'Around the world'],
   ['kids', 'kids', 'Little KinCooks'],
   ['timers', 'clock', 'Kitchen clock']

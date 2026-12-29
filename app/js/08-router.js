@@ -74,7 +74,7 @@ function go(keep) {
             ? 'world'
             : ['lib', 'card', 'mykids', 'linkkid', 'memories', 'cards', 'books', 'book', 'movein'].includes(n)
               ? 'kitchen'
-              : ['measure', 'handful', 'timers', 'words'].includes(n) || (!kids && ['skills', 'skill'].includes(n)) || (n === 'write' && !kids)
+              : ['measure', 'handful', 'timers', 'words', 'weigh'].includes(n) || (!kids && ['skills', 'skill'].includes(n)) || (n === 'write' && !kids)
                 ? 'tools'
                 : n === 'skill'
                   ? 'skills'
@@ -218,4 +218,5 @@ const setK = () => {
   b.textContent = kids ? 'Grown-ups' : 'Kids Mode';
   kids ? b.setAttribute('aria-label', 'Grown-ups: leave Kids Mode') : b.removeAttribute('aria-label');
   save('kids', kids);
+  drawMe();
 };

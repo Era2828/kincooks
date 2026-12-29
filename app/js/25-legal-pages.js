@@ -45,12 +45,20 @@ Object.assign(V, {
     return legal(
       'privacy',
       'Privacy policy',
-      'KinCooks is run by Emily Andres, 910 Design Co. (“we”). The short version: no ads, no tracking, no selling your information. Most of what you save never leaves your device.',
+      'KinCooks is run by Emily Andres, 910 Design Co. (“we”). The short version: no ads, no tracking, no selling your information. Unless you make an account or share a recipe, what you save never leaves your device.',
       [
         [
           'What stays on your device',
-          `<p>Your browser stores these for you, and we can’t see them:</p>${bul(['your cookbook, lists, notes, saved conversions and family measures', 'kids’ profiles, jobs and badges', 'reviews, photos, timers and settings', 'Culture Night plans, with any photos you add to them'])}<p>Clearing your browser’s data for this site erases them.</p>`
+          `<p>Your browser stores these for you, and we can’t see them:</p>${bul(['your cookbook, lists, notes, saved conversions and family measures', 'kids’ profiles, jobs and badges', 'reviews, photos, timers and settings', 'Culture Night plans, with any photos you add to them'])}<p>Clearing your browser’s data for this site erases them, unless you have an account.</p>`
         ],
+        ...(dbOn()
+          ? [
+              [
+                'If you make an account',
+                `<p>Accounts are free, optional and for adults. We ask for a username and a password, and no email or real name. We store:</p>${bul(['your username, and your password and recovery code in scrambled form, so we can’t read them', 'a copy of your cookbook: saved recipes, libraries, favorites, lists, notes, memories, printed cookbooks, measures, reviews and Culture Night plans, with any photos in them', 'sign-in records, like the time and internet address, kept by Supabase to protect accounts'])}<p>It’s kept in a database run by Supabase in the United States. Other people can’t see it. We don’t use it for ads or sell it, and we only look if we have to fix a problem, answer you or follow the law. Kids’ profiles, jobs and badges are not sent. If you write about your children in your memories or cookbooks, that is saved in your account.</p><p>You can download your cookbook or delete your account any time on the <a href="#account">account page</a>. Deleting it erases it from our database right away. Because we don’t have your email, we can’t get you back in if you lose both your password and your recovery code.</p>`
+              ]
+            ]
+          : []),
         [
           'What you choose to share',
           dbOn()
@@ -63,7 +71,7 @@ Object.assign(V, {
         ],
         [
           'Other companies that help the site work',
-          `<p>To send you a page, these companies receive your internet address and basic browser details:</p>${bul([`${ext('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub')} hosts the site and keeps security logs`, `${ext('https://policies.google.com/privacy', 'Google')} supplies the fonts`, `${ext('https://foundation.wikimedia.org/wiki/Policy:Privacy_policy', 'Wikimedia')} and ${ext('https://www.pexels.com/privacy-policy/', 'Pexels')} supply the photos`, ...(dbOn() ? [`${ext('https://supabase.com/privacy', 'Supabase')} stores shared recipes and checks recipes and videos`] : [])])}<p>Links and share buttons go to other sites only when you tap them. Those sites have their own policies.</p>`
+          `<p>To send you a page, these companies receive your internet address and basic browser details:</p>${bul([`${ext('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub')} hosts the site and keeps security logs`, `${ext('https://policies.google.com/privacy', 'Google')} supplies the fonts`, `${ext('https://foundation.wikimedia.org/wiki/Policy:Privacy_policy', 'Wikimedia')} and ${ext('https://www.pexels.com/privacy-policy/', 'Pexels')} supply the photos`, ...(dbOn() ? [`${ext('https://supabase.com/privacy', 'Supabase')} stores accounts and shared recipes, and checks recipes and videos`] : [])])}<p>Links and share buttons go to other sites only when you tap them. Those sites have their own policies.</p>`
         ],
         [
           'Cookies, tracking and ads',
@@ -75,7 +83,7 @@ Object.assign(V, {
         ],
         [
           'Your choices',
-          `${bul(['Take down a recipe you added: open it on the device you used and choose “Remove mine.”', `Lost that device, or want to see, fix or delete something? ${ext(CONTACT, 'Contact us')} and tell us which recipe.`, 'Erase everything saved here by clearing your browser’s data for this site.'])}<p>We keep a shared recipe until you or we take it down. We may need to keep or hand over information if the law requires it.</p>`
+          `${bul(['Take down a recipe you added: open it on the device you used and choose “Remove mine.”', `Lost that device, or want to see, fix or delete something? ${ext(CONTACT, 'Contact us')} and tell us which recipe.`, 'Download or delete your account on the <a href="#account">account page</a>.', 'Erase what’s on this device by clearing your browser’s data for this site.'])}<p>We keep a shared recipe until you or we take it down. We may need to keep or hand over information if the law requires it.</p>`
         ],
         [
           'Safety and changes',
@@ -100,6 +108,14 @@ Object.assign(V, {
           'Cooking is at your own risk',
           `<p>Kitchens have heat, blades, allergens and germs. You’re responsible for your cooking, your kitchen, the people you feed and the children you supervise. Recipes, amounts, conversions, timers, translations and age suggestions are general information, not professional, medical or nutrition advice. We don’t test family recipes or recipes on other sites. Please read <a href="#foodsafety">food safety and allergies</a> and <a href="#safety">kids’ safety</a> before you cook.</p>`
         ],
+        ...(dbOn()
+          ? [
+              [
+                'Your account',
+                '<p>You must be 18 or older to make one. Keep your password and recovery code private, because you’re responsible for what happens in your account. We work to keep your cookbook safe, but no free service can promise it will never lose data or close, so please download a copy now and then. If we ever shut accounts down, we’ll put a notice on the site first so you can save your recipes. We can close accounts that break these rules.</p>'
+              ]
+            ]
+          : []),
         [
           'What you post',
           `<p>You keep your rights to what you post. You give us free, non-exclusive, worldwide permission to store, show, resize, translate and share it as part of KinCooks and to promote KinCooks, until you take it down. By posting, you promise that:</p>${bul(['it’s yours, or you have permission to share it', 'the words are your own, not copied from a book or website', 'anyone who can be recognized in a photo has agreed, and no child can be recognized', 'it’s honest, lists the allergens you know about, and isn’t dangerous, hateful, sexual, illegal or spam'])}<p>We can decline, edit for length or remove anything, for any reason, and refuse posts from people who break these rules. We don’t check everything, and posts are the views of the people who wrote them.</p>`

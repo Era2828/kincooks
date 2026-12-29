@@ -170,7 +170,11 @@ const where = () =>
     ? saveBad
       ? 'We couldn’t save your last change to your account. It’s safe on this device.'
       : 'Saved to your account, and only you can see it.'
-    : 'Saved on this device. Open KinCooks signed in to Claude to keep it with your account.';
+    : acctOn() && !kids
+      ? acct && !acct.out
+        ? 'Saved to your account, and only you can see it.'
+        : 'Saved on this device only. <a href="#account">Sign in or create a free account</a> to keep it for good.'
+      : 'Saved on this device.';
 
 /* Kids see “books” and grown-ups see “libraries.” */
 const book = () => (kids ? 'book' : 'library'),

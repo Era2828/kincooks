@@ -372,6 +372,9 @@ startLang();
 /* Family recipes from the shared database, if one is set up. */
 dbLoad();
 
+/* Your saved cookbook, if you’re signed in. */
+acctCheck();
+
 /* Photo uploads, when the app runs inside Claude. */
 (async () => {
   try {

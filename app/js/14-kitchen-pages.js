@@ -72,6 +72,7 @@ const TOOLS = () =>
           ],
           ['words', 'Grandma’s Words', 'Pinches, dollops and glugs in real amounts, for a whole recipe.', 'pie'],
           ['write', 'Recipe Translator', 'Turn “a handful” into amounts anyone can follow.', 'loaf'],
+          ['weigh', 'Weigh In', 'Help other cooks get their amounts just right.', 'soup'],
           ['handful', 'Her Handful', 'Weigh Grandma’s handful once and keep it for good.', 'bowl'],
           ['skills', 'Kids’ How-To Guides', 'Safe jobs by age, with photos of every one.', 'cookie'],
           ['timers', 'Timers', 'One for the oven, one for the rice, all at once.', 'egg']

@@ -213,3 +213,97 @@ end $$;
 revoke all on function public.submit_recipe(jsonb, text), public.remove_recipe(uuid, text), public.rate_recipe(uuid, int, text) from public, anon, authenticated;
 grant execute on function public.remove_recipe(uuid, text), public.rate_recipe(uuid, int, text) to anon, authenticated;
 grant execute on function public.submit_recipe(jsonb, text) to service_role;
+
+-- ============================================================================
+-- ACCOUNTS: signing in and keeping each person’s cookbook
+-- ============================================================================
+
+-- A username and a scrambled recovery code. No email. Only the “account” function can read this.
+create table if not exists public.accounts (
+  user_id uuid primary key references auth.users on delete cascade,
+  username text not null unique check (username ~ '^[a-z0-9][a-z0-9._-]{1,18}[a-z0-9]$'),
+  code_hash text not null,
+  created_at timestamptz not null default now()
+);
+
+-- Tries at signing up or using a recovery code, so nobody can guess forever.
+create table if not exists public.account_tries (
+  who text not null,
+  tried_at timestamptz not null default now()
+);
+create index if not exists account_tries_who on public.account_tries (who, tried_at);
+
+-- Each person’s cookbook, in parts: saved recipes, books, memories and so on. Only they can read it.
+create table if not exists public.saved_items (
+  user_id uuid not null references auth.users on delete cascade,
+  item text not null check (item in ('st-me', 'memories', 'books', 'cardnotes', 'mine', 'meas', 'culture', 'culturepics', 'rated', 'rk')),
+  value jsonb not null,
+  rev bigint not null default 1,
+  saved_at timestamptz not null default now(),
+  primary key (user_id, item)
+);
+
+alter table public.accounts enable row level security;
+alter table public.account_tries enable row level security;
+alter table public.saved_items enable row level security;
+revoke all on public.accounts, public.account_tries, public.saved_items from anon, authenticated;
+grant select on public.saved_items to authenticated;
+grant select, insert, update, delete on public.accounts to service_role;
+drop policy if exists "People can read their own cookbook" on public.saved_items;
+create policy "People can read their own cookbook" on public.saved_items
+  for select to authenticated using ((select auth.uid()) = user_id);
+
+-- Saves one part of your cookbook. “was” is the version you last saw. If another device saved since, you get that one back to combine.
+create or replace function public.save_item(item text, value jsonb, was bigint)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+#variable_conflict use_column
+declare
+  me uuid := auth.uid();
+  now_rev bigint;
+  now_value jsonb;
+  size bigint := octet_length(save_item.value::text);
+begin
+  if me is null or not exists (select 1 from public.accounts a where a.user_id = me) then
+    raise exception 'Please sign in again.';
+  end if;
+  if save_item.value is null or size > 4000000 then
+    raise exception 'That’s too big to save.';
+  end if;
+  -- Up to 6 MB each, and the free database stops at 500 MB.
+  if size + coalesce((select sum(octet_length(s.value::text)) from public.saved_items s where s.user_id = me and s.item <> save_item.item), 0) > 6000000 then
+    raise exception 'Your cookbook is full. Take out a few photos, then try again.';
+  end if;
+  if pg_catalog.pg_database_size(pg_catalog.current_database()) > 460000000 then
+    raise exception 'KinCooks is out of room right now. Your changes are safe on this device.';
+  end if;
+  select s.rev, s.value into now_rev, now_value from public.saved_items s where s.user_id = me and s.item = save_item.item for update;
+  if found and now_rev <> coalesce(was, 0) then
+    return jsonb_build_object('conflict', true, 'rev', now_rev, 'value', now_value);
+  end if;
+  insert into public.saved_items as s (user_id, item, value) values (me, save_item.item, save_item.value)
+    on conflict (user_id, item) do update set value = excluded.value, rev = s.rev + 1, saved_at = now()
+    returning s.rev into now_rev;
+  return jsonb_build_object('rev', now_rev);
+end $$;
+
+-- Counts a try. Says no after too many.
+create or replace function public.account_try(name text, most int, minutes int)
+returns boolean language plpgsql security definer set search_path = '' as $$
+begin
+  delete from public.account_tries t where t.tried_at < now() - interval '1 day';
+  if (select count(*) from public.account_tries t where t.who = name and t.tried_at > now() - make_interval(mins => minutes)) >= most then
+    return false;
+  end if;
+  insert into public.account_tries (who) values (name);
+  return true;
+end $$;
+
+-- Signs someone out everywhere, after their password changes.
+create or replace function public.account_sign_out(who uuid)
+returns void language sql security definer set search_path = '' as $$
+  delete from auth.sessions s where s.user_id = who;
+$$;
+
+revoke all on function public.save_item(text, jsonb, bigint), public.account_try(text, int, int), public.account_sign_out(uuid) from public, anon, authenticated;
+grant execute on function public.save_item(text, jsonb, bigint) to authenticated;
+grant execute on function public.account_try(text, int, int), public.account_sign_out(uuid) to service_role;

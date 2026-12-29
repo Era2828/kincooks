@@ -7,6 +7,7 @@
      $, $$       $ finds one element. $$ finds all of them.
      esc         Makes text safe to put on the page. Use it for anything a person typed.
      load, save  Read and write small settings in this browser.
+     onSave      What to do after a save. Accounts use it to keep a copy.
    ============================================================================ */
 
 /* This page’s own address, used in share links. */
@@ -23,6 +24,9 @@ const esc = v =>
     c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
   );
 
+/* What to do after a save. Set in 29-accounts.js. */
+let onSave = () => {};
+
 /* Read and write small settings in this browser. */
 const load = (k, d) => {
     try {
@@ -35,4 +39,5 @@ const load = (k, d) => {
     try {
       localStorage.setItem('ws-' + k, JSON.stringify(v));
     } catch {}
+    onSave(k);
   };

@@ -88,6 +88,7 @@ let MM = load('memories', {}),
 const keepAll = (n, o) => {
   try {
     localStorage.setItem('ws-' + n, JSON.stringify(o));
+    onSave(n);
     return 1;
   } catch {
     memFull = 1;

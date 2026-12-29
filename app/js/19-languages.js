@@ -49,10 +49,10 @@ const MENU = [
   'Kitchen Tools',
   'Countries',
   'Weigh In',
-  'Pass the Spoon',
+  'Traveling Dishes',
   'Culture Night',
-  'Many Hands',
-  'Festivals',
+  'Task Manager',
+  'Holiday Features',
   'Home',
   'Jobs',
   'Tools',
@@ -62,49 +62,49 @@ const MENU = [
 
 /* Every language: code, its own name, its English name, then the MENU words. */
 const LANGS =
-  `es|Español|Spanish|Recetas|Mi recetario|Utensilios de cocina|Países|Da tu consejo|Pasa la cuchara|Noche de culturas|Muchas manos|Fiestas|Inicio|Tareas|Utensilios|Modo niños|Idioma
-fr|Français|French|Recettes|Mon livre de recettes|Outils de cuisine|Pays|Donner son avis|Passe la cuillère|Soirée culturelle|Plusieurs mains|Fêtes|Accueil|Tâches|Outils|Mode enfants|Langue
-de|Deutsch|German|Rezepte|Mein Kochbuch|Küchenhelfer|Länder|Tipps geben|Den Löffel weitergeben|Kulturabend|Viele Hände|Feste|Start|Aufgaben|Helfer|Kindermodus|Sprache
-pt|Português|Portuguese|Receitas|Meu livro de receitas|Utilidades de cozinha|Países|Dê sua opinião|Passe a colher|Noite cultural|Muitas mãos|Festas|Início|Tarefas|Utilidades|Modo infantil|Idioma
-it|Italiano|Italian|Ricette|Il mio ricettario|Strumenti da cucina|Paesi|Dai un consiglio|Passa il cucchiaio|Serata culturale|Tante mani|Feste|Home|Compiti|Strumenti|Modalità bambini|Lingua
-nl|Nederlands|Dutch|Recepten|Mijn kookboek|Keukenhulpjes|Landen|Geef advies|Geef de lepel door|Cultuuravond|Vele handen|Feesten|Start|Klusjes|Hulpjes|Kindermodus|Taal
-pl|Polski|Polish|Przepisy|Moja książka kucharska|Narzędzia kuchenne|Kraje|Podziel się radą|Podaj łyżkę|Wieczór kultur|Wiele rąk|Święta|Start|Zadania|Narzędzia|Tryb dziecięcy|Język
-uk|Українська|Ukrainian|Рецепти|Моя кулінарна книга|Кухонні інструменти|Країни|Поділитися порадою|Передай ложку|Вечір культур|Багато рук|Свята|Головна|Завдання|Інструменти|Дитячий режим|Мова
-ru|Русский|Russian|Рецепты|Моя кулинарная книга|Кухонные инструменты|Страны|Дать совет|Передай ложку|Вечер культур|Много рук|Праздники|Главная|Задания|Инструменты|Детский режим|Язык
-cs|Čeština|Czech|Recepty|Moje kuchařka|Kuchyňské pomůcky|Země|Poradit|Předej lžíci|Večer kultur|Mnoho rukou|Svátky|Domů|Úkoly|Pomůcky|Dětský režim|Jazyk
-sk|Slovenčina|Slovak|Recepty|Moja kuchárka|Kuchynské pomôcky|Krajiny|Poradiť|Podaj lyžicu|Večer kultúr|Veľa rúk|Sviatky|Domov|Úlohy|Pomôcky|Detský režim|Jazyk
-ro|Română|Romanian|Rețete|Cartea mea de bucate|Unelte de bucătărie|Țări|Dă un sfat|Dă lingura mai departe|Seara culturilor|Multe mâini|Sărbători|Acasă|Sarcini|Unelte|Mod pentru copii|Limbă
-hu|Magyar|Hungarian|Receptek|Saját szakácskönyvem|Konyhai eszközök|Országok|Adj tanácsot|Add tovább a kanalat|Kultúrest|Sok kéz|Ünnepek|Kezdőlap|Feladatok|Eszközök|Gyerek mód|Nyelv
-el|Ελληνικά|Greek|Συνταγές|Το βιβλίο συνταγών μου|Εργαλεία κουζίνας|Χώρες|Δώσε συμβουλή|Δώσε το κουτάλι|Βραδιά πολιτισμού|Πολλά χέρια|Γιορτές|Αρχική|Δουλειές|Εργαλεία|Παιδική λειτουργία|Γλώσσα
-sv|Svenska|Swedish|Recept|Min kokbok|Köksverktyg|Länder|Ge råd|Skicka skeden vidare|Kulturkväll|Många händer|Högtider|Hem|Sysslor|Verktyg|Barnläge|Språk
-da|Dansk|Danish|Opskrifter|Min kogebog|Køkkenværktøj|Lande|Giv et råd|Send skeen videre|Kulturaften|Mange hænder|Højtider|Hjem|Opgaver|Værktøj|Børnetilstand|Sprog
-no|Norsk|Norwegian|Oppskrifter|Kokeboken min|Kjøkkenverktøy|Land|Gi råd|Send skjeen videre|Kulturkveld|Mange hender|Høytider|Hjem|Oppgaver|Verktøy|Barnemodus|Språk
-fi|Suomi|Finnish|Reseptit|Keittokirjani|Keittiötyökalut|Maat|Anna neuvo|Lusikka kiertoon|Kulttuuri-ilta|Monta kättä|Juhlat|Koti|Tehtävät|Työkalut|Lasten tila|Kieli
-tr|Türkçe|Turkish|Tarifler|Yemek Kitabım|Mutfak Araçları|Ülkeler|Fikrini Söyle|Kaşığı Uzat|Kültür Gecesi|Çok El|Bayramlar|Ana Sayfa|Görevler|Araçlar|Çocuk Modu|Dil
-ar|العربية|Arabic|الوصفات|كتاب وصفاتي|أدوات المطبخ|البلدان|شارك نصيحتك|مرّر الملعقة|ليلة الثقافات|أيادٍ كثيرة|الأعياد|الرئيسية|المهام|الأدوات|وضع الأطفال|اللغة
-he|עברית|Hebrew|מתכונים|ספר הבישול שלי|כלי מטבח|מדינות|תנו עצה|העבירו את הכף|ערב תרבויות|הרבה ידיים|חגים|בית|משימות|כלים|מצב ילדים|שפה
-fa|فارسی|Persian|دستورهای آشپزی|کتاب آشپزی من|ابزار آشپزخانه|کشورها|نظر بدهید|قاشق را رد کن|شب فرهنگ‌ها|دست‌های بسیار|جشن‌ها|خانه|کارها|ابزارها|حالت کودک|زبان
-ur|اردو|Urdu|ترکیبیں|میری ترکیبوں کی کتاب|باورچی خانے کے اوزار|ممالک|مشورہ دیں|چمچ آگے بڑھائیں|ثقافتی شام|بہت سے ہاتھ|تہوار|ہوم|کام|اوزار|بچوں کا موڈ|زبان
-hi|हिन्दी|Hindi|रेसिपी|मेरी रेसिपी बुक|रसोई के उपकरण|देश|सलाह दें|चम्मच आगे बढ़ाएँ|संस्कृति की शाम|कई हाथ|त्योहार|होम|काम|उपकरण|बच्चों का मोड|भाषा
-bn|বাংলা|Bengali|রেসিপি|আমার রান্নার বই|রান্নাঘরের সরঞ্জাম|দেশ|পরামর্শ দিন|চামচ এগিয়ে দিন|সংস্কৃতির রাত|অনেক হাত|উৎসব|হোম|কাজ|সরঞ্জাম|শিশু মোড|ভাষা
-pa|ਪੰਜਾਬੀ|Punjabi|ਪਕਵਾਨ ਵਿਧੀਆਂ|ਮੇਰੀ ਰਸੋਈ ਕਿਤਾਬ|ਰਸੋਈ ਦੇ ਸੰਦ|ਦੇਸ਼|ਸਲਾਹ ਦਿਓ|ਚਮਚਾ ਅੱਗੇ ਵਧਾਓ|ਸੱਭਿਆਚਾਰ ਦੀ ਸ਼ਾਮ|ਬਹੁਤ ਸਾਰੇ ਹੱਥ|ਤਿਉਹਾਰ|ਹੋਮ|ਕੰਮ|ਸੰਦ|ਬੱਚਿਆਂ ਦਾ ਮੋਡ|ਭਾਸ਼ਾ
-gu|ગુજરાતી|Gujarati|વાનગીઓ|મારી વાનગીઓની બુક|રસોડાનાં સાધનો|દેશો|સલાહ આપો|ચમચી આગળ વધારો|સંસ્કૃતિની સાંજ|ઘણા હાથ|તહેવારો|હોમ|કામ|સાધનો|બાળકોનો મોડ|ભાષા
-mr|मराठी|Marathi|पाककृती|माझे पाककृती पुस्तक|स्वयंपाकघरातील साधने|देश|सल्ला द्या|चमचा पुढे द्या|संस्कृती संध्या|अनेक हात|सण|मुख्यपृष्ठ|कामे|साधने|मुलांचा मोड|भाषा
-ta|தமிழ்|Tamil|சமையல் குறிப்புகள்|என் சமையல் புத்தகம்|சமையலறைக் கருவிகள்|நாடுகள்|ஆலோசனை சொல்லுங்கள்|கரண்டியைக் கடத்துங்கள்|கலாச்சார இரவு|பல கைகள்|பண்டிகைகள்|முகப்பு|வேலைகள்|கருவிகள்|குழந்தைகள் பயன்முறை|மொழி
-te|తెలుగు|Telugu|వంటకాలు|నా వంటల పుస్తకం|వంటగది సాధనాలు|దేశాలు|సలహా ఇవ్వండి|చెంచా అందించండి|సంస్కృతి రాత్రి|ఎన్నో చేతులు|పండుగలు|హోమ్|పనులు|సాధనాలు|పిల్లల మోడ్|భాష
-zh-Hans|简体中文|Chinese (Simplified)|食谱|我的食谱书|厨房工具|国家|给点建议|传递勺子|文化之夜|众人拾柴|节日|首页|任务|工具|儿童模式|语言
-zh-Hant|繁體中文|Chinese (Traditional)|食譜|我的食譜書|廚房工具|國家|給點建議|傳遞湯匙|文化之夜|眾人幫手|節慶|首頁|任務|工具|兒童模式|語言
-ja|日本語|Japanese|レシピ|わたしのレシピ帳|キッチンツール|国|アドバイスする|スプーンを回そう|世界の文化ナイト|みんなの手|お祝い|ホーム|お手伝い|ツール|キッズモード|言語
-ko|한국어|Korean|레시피|나의 요리책|주방 도구|나라|조언하기|숟가락 넘기기|문화의 밤|여러 손길|명절|홈|할 일|도구|어린이 모드|언어
-vi|Tiếng Việt|Vietnamese|Công thức|Sổ nấu ăn của tôi|Dụng cụ bếp|Quốc gia|Góp ý|Chuyền thìa|Đêm văn hóa|Nhiều bàn tay|Lễ hội|Trang chủ|Việc nhà|Dụng cụ|Chế độ trẻ em|Ngôn ngữ
-th|ไทย|Thai|สูตรอาหาร|ตำราอาหารของฉัน|เครื่องมือในครัว|ประเทศ|ให้คำแนะนำ|ส่งต่อช้อน|คืนวัฒนธรรม|หลายมือช่วยกัน|เทศกาล|หน้าแรก|งาน|เครื่องมือ|โหมดเด็ก|ภาษา
-id|Bahasa Indonesia|Indonesian|Resep|Buku Resepku|Alat Dapur|Negara|Beri Saran|Oper Sendoknya|Malam Budaya|Banyak Tangan|Hari Raya|Beranda|Tugas|Alat|Mode Anak|Bahasa
-ms|Bahasa Melayu|Malay|Resipi|Buku Resipi Saya|Alat Dapur|Negara|Beri Nasihat|Hulurkan Sudu|Malam Budaya|Ramai Tangan|Perayaan|Utama|Tugasan|Alat|Mod Kanak-kanak|Bahasa
-fil|Filipino|Filipino|Mga Recipe|Aking Cookbook|Mga Gamit sa Kusina|Mga Bansa|Magbigay ng Payo|Ipasa ang Kutsara|Gabi ng Kultura|Maraming Kamay|Mga Pista|Home|Mga Gawain|Mga Gamit|Pambatang Mode|Wika
-sw|Kiswahili|Swahili|Mapishi|Kitabu Changu cha Mapishi|Zana za Jikoni|Nchi|Toa Ushauri|Pitisha Kijiko|Usiku wa Utamaduni|Mikono Mingi|Sikukuu|Mwanzo|Kazi|Zana|Hali ya Watoto|Lugha
-ha|Hausa|Hausa|Girke-girke|Littafin Girkina|Kayan Aikin Kicin|Ƙasashe|Ba da Shawara|Miƙa Cokali|Daren Al'adu|Hannaye da Yawa|Bukukuwa|Gida|Ayyuka|Kayan Aiki|Yanayin Yara|Harshe
-yo|Yorùbá|Yoruba|Àwọn ohunèlò oúnjẹ|Ìwé oúnjẹ mi|Àwọn irinṣẹ́ ìdáná|Àwọn orílẹ̀-èdè|Fúnni ní ìmọ̀ràn|Fi ṣíbí ránṣẹ́|Alẹ́ àṣà|Ọwọ́ púpọ̀|Àwọn ọdún|Ilé|Àwọn iṣẹ́|Àwọn irinṣẹ́|Ipò ọmọdé|Èdè
-am|አማርኛ|Amharic|የምግብ አሰራሮች|የእኔ የምግብ መጽሐፍ|የወጥ ቤት መሣሪያዎች|አገሮች|ምክር ይስጡ|ማንኪያውን አቀብል|የባህል ምሽት|ብዙ እጆች|በዓላት|መነሻ|ተግባራት|መሣሪያዎች|የልጆች ሁነታ|ቋንቋ`
+  `es|Español|Spanish|Recetas|Mi recetario|Utensilios de cocina|Países|Da tu consejo|Platos viajeros|Noche de culturas|Organizador de tareas|Especiales de fiestas|Inicio|Tareas|Utensilios|Modo niños|Idioma
+fr|Français|French|Recettes|Mon livre de recettes|Outils de cuisine|Pays|Donner son avis|Plats voyageurs|Soirée culturelle|Gestion des tâches|Spécial fêtes|Accueil|Tâches|Outils|Mode enfants|Langue
+de|Deutsch|German|Rezepte|Mein Kochbuch|Küchenhelfer|Länder|Tipps geben|Gerichte auf Reisen|Kulturabend|Aufgabenplaner|Festtags-Specials|Start|Aufgaben|Helfer|Kindermodus|Sprache
+pt|Português|Portuguese|Receitas|Meu livro de receitas|Utilidades de cozinha|Países|Dê sua opinião|Pratos viajantes|Noite cultural|Gerenciador de tarefas|Especiais de festas|Início|Tarefas|Utilidades|Modo infantil|Idioma
+it|Italiano|Italian|Ricette|Il mio ricettario|Strumenti da cucina|Paesi|Dai un consiglio|Piatti in viaggio|Serata culturale|Gestione compiti|Speciali feste|Home|Compiti|Strumenti|Modalità bambini|Lingua
+nl|Nederlands|Dutch|Recepten|Mijn kookboek|Keukenhulpjes|Landen|Geef advies|Reizende gerechten|Cultuuravond|Taakbeheer|Feestdagenspecials|Start|Klusjes|Hulpjes|Kindermodus|Taal
+pl|Polski|Polish|Przepisy|Moja książka kucharska|Narzędzia kuchenne|Kraje|Podziel się radą|Wędrujące dania|Wieczór kultur|Menedżer zadań|Świąteczne przepisy|Start|Zadania|Narzędzia|Tryb dziecięcy|Język
+uk|Українська|Ukrainian|Рецепти|Моя кулінарна книга|Кухонні інструменти|Країни|Поділитися порадою|Страви-мандрівниці|Вечір культур|Менеджер завдань|Святкові добірки|Головна|Завдання|Інструменти|Дитячий режим|Мова
+ru|Русский|Russian|Рецепты|Моя кулинарная книга|Кухонные инструменты|Страны|Дать совет|Путешествующие блюда|Вечер культур|Менеджер задач|Праздничные подборки|Главная|Задания|Инструменты|Детский режим|Язык
+cs|Čeština|Czech|Recepty|Moje kuchařka|Kuchyňské pomůcky|Země|Poradit|Putující jídla|Večer kultur|Správce úkolů|Sváteční speciály|Domů|Úkoly|Pomůcky|Dětský režim|Jazyk
+sk|Slovenčina|Slovak|Recepty|Moja kuchárka|Kuchynské pomôcky|Krajiny|Poradiť|Putujúce jedlá|Večer kultúr|Správca úloh|Sviatočné špeciály|Domov|Úlohy|Pomôcky|Detský režim|Jazyk
+ro|Română|Romanian|Rețete|Cartea mea de bucate|Unelte de bucătărie|Țări|Dă un sfat|Preparate călătoare|Seara culturilor|Manager de sarcini|Speciale de sărbători|Acasă|Sarcini|Unelte|Mod pentru copii|Limbă
+hu|Magyar|Hungarian|Receptek|Saját szakácskönyvem|Konyhai eszközök|Országok|Adj tanácsot|Utazó ételek|Kultúrest|Feladatkezelő|Ünnepi különlegességek|Kezdőlap|Feladatok|Eszközök|Gyerek mód|Nyelv
+el|Ελληνικά|Greek|Συνταγές|Το βιβλίο συνταγών μου|Εργαλεία κουζίνας|Χώρες|Δώσε συμβουλή|Πιάτα που ταξιδεύουν|Βραδιά πολιτισμού|Διαχείριση εργασιών|Γιορτινά αφιερώματα|Αρχική|Δουλειές|Εργαλεία|Παιδική λειτουργία|Γλώσσα
+sv|Svenska|Swedish|Recept|Min kokbok|Köksverktyg|Länder|Ge råd|Resande rätter|Kulturkväll|Uppgiftshanterare|Högtidsspecialer|Hem|Sysslor|Verktyg|Barnläge|Språk
+da|Dansk|Danish|Opskrifter|Min kogebog|Køkkenværktøj|Lande|Giv et råd|Rejsende retter|Kulturaften|Opgavestyring|Højtidsspecialer|Hjem|Opgaver|Værktøj|Børnetilstand|Sprog
+no|Norsk|Norwegian|Oppskrifter|Kokeboken min|Kjøkkenverktøy|Land|Gi råd|Reisende retter|Kulturkveld|Oppgavebehandler|Høytidsspesialer|Hjem|Oppgaver|Verktøy|Barnemodus|Språk
+fi|Suomi|Finnish|Reseptit|Keittokirjani|Keittiötyökalut|Maat|Anna neuvo|Matkaavat ruoat|Kulttuuri-ilta|Tehtävienhallinta|Juhlapyhien erikoiset|Koti|Tehtävät|Työkalut|Lasten tila|Kieli
+tr|Türkçe|Turkish|Tarifler|Yemek Kitabım|Mutfak Araçları|Ülkeler|Fikrini Söyle|Gezgin Yemekler|Kültür Gecesi|Görev Yöneticisi|Bayram Özel|Ana Sayfa|Görevler|Araçlar|Çocuk Modu|Dil
+ar|العربية|Arabic|الوصفات|كتاب وصفاتي|أدوات المطبخ|البلدان|شارك نصيحتك|أطباق مسافرة|ليلة الثقافات|مدير المهام|مميزات الأعياد|الرئيسية|المهام|الأدوات|وضع الأطفال|اللغة
+he|עברית|Hebrew|מתכונים|ספר הבישול שלי|כלי מטבח|מדינות|תנו עצה|מאכלים נודדים|ערב תרבויות|מנהל משימות|מיוחדים לחגים|בית|משימות|כלים|מצב ילדים|שפה
+fa|فارسی|Persian|دستورهای آشپزی|کتاب آشپزی من|ابزار آشپزخانه|کشورها|نظر بدهید|غذاهای سفرکرده|شب فرهنگ‌ها|مدیریت کارها|ویژه‌های جشن‌ها|خانه|کارها|ابزارها|حالت کودک|زبان
+ur|اردو|Urdu|ترکیبیں|میری ترکیبوں کی کتاب|باورچی خانے کے اوزار|ممالک|مشورہ دیں|سفر کرتے پکوان|ثقافتی شام|ٹاسک مینیجر|تہواروں کی خاص چیزیں|ہوم|کام|اوزار|بچوں کا موڈ|زبان
+hi|हिन्दी|Hindi|रेसिपी|मेरी रेसिपी बुक|रसोई के उपकरण|देश|सलाह दें|सफ़र करते व्यंजन|संस्कृति की शाम|कार्य प्रबंधक|त्योहार विशेष|होम|काम|उपकरण|बच्चों का मोड|भाषा
+bn|বাংলা|Bengali|রেসিপি|আমার রান্নার বই|রান্নাঘরের সরঞ্জাম|দেশ|পরামর্শ দিন|ভ্রমণকারী পদ|সংস্কৃতির রাত|কাজ ব্যবস্থাপক|উৎসবের বিশেষ আয়োজন|হোম|কাজ|সরঞ্জাম|শিশু মোড|ভাষা
+pa|ਪੰਜਾਬੀ|Punjabi|ਪਕਵਾਨ ਵਿਧੀਆਂ|ਮੇਰੀ ਰਸੋਈ ਕਿਤਾਬ|ਰਸੋਈ ਦੇ ਸੰਦ|ਦੇਸ਼|ਸਲਾਹ ਦਿਓ|ਸਫ਼ਰੀ ਪਕਵਾਨ|ਸੱਭਿਆਚਾਰ ਦੀ ਸ਼ਾਮ|ਕੰਮ ਪ੍ਰਬੰਧਕ|ਤਿਉਹਾਰ ਵਿਸ਼ੇਸ਼|ਹੋਮ|ਕੰਮ|ਸੰਦ|ਬੱਚਿਆਂ ਦਾ ਮੋਡ|ਭਾਸ਼ਾ
+gu|ગુજરાતી|Gujarati|વાનગીઓ|મારી વાનગીઓની બુક|રસોડાનાં સાધનો|દેશો|સલાહ આપો|પ્રવાસી વાનગીઓ|સંસ્કૃતિની સાંજ|કાર્ય વ્યવસ્થાપક|તહેવાર વિશેષ|હોમ|કામ|સાધનો|બાળકોનો મોડ|ભાષા
+mr|मराठी|Marathi|पाककृती|माझे पाककृती पुस्तक|स्वयंपाकघरातील साधने|देश|सल्ला द्या|प्रवासी पदार्थ|संस्कृती संध्या|कार्य व्यवस्थापक|सण विशेष|मुख्यपृष्ठ|कामे|साधने|मुलांचा मोड|भाषा
+ta|தமிழ்|Tamil|சமையல் குறிப்புகள்|என் சமையல் புத்தகம்|சமையலறைக் கருவிகள்|நாடுகள்|ஆலோசனை சொல்லுங்கள்|பயணிக்கும் உணவுகள்|கலாச்சார இரவு|பணி மேலாளர்|பண்டிகை சிறப்புகள்|முகப்பு|வேலைகள்|கருவிகள்|குழந்தைகள் பயன்முறை|மொழி
+te|తెలుగు|Telugu|వంటకాలు|నా వంటల పుస్తకం|వంటగది సాధనాలు|దేశాలు|సలహా ఇవ్వండి|ప్రయాణించే వంటకాలు|సంస్కృతి రాత్రి|పనుల నిర్వాహకం|పండుగ ప్రత్యేకాలు|హోమ్|పనులు|సాధనాలు|పిల్లల మోడ్|భాష
+zh-Hans|简体中文|Chinese (Simplified)|食谱|我的食谱书|厨房工具|国家|给点建议|旅行的菜肴|文化之夜|任务管理|节日特辑|首页|任务|工具|儿童模式|语言
+zh-Hant|繁體中文|Chinese (Traditional)|食譜|我的食譜書|廚房工具|國家|給點建議|旅行的菜餚|文化之夜|任務管理|節慶特輯|首頁|任務|工具|兒童模式|語言
+ja|日本語|Japanese|レシピ|わたしのレシピ帳|キッチンツール|国|アドバイスする|旅する料理|世界の文化ナイト|タスク管理|祝日特集|ホーム|お手伝い|ツール|キッズモード|言語
+ko|한국어|Korean|레시피|나의 요리책|주방 도구|나라|조언하기|여행하는 요리|문화의 밤|할 일 관리|명절 특집|홈|할 일|도구|어린이 모드|언어
+vi|Tiếng Việt|Vietnamese|Công thức|Sổ nấu ăn của tôi|Dụng cụ bếp|Quốc gia|Góp ý|Món ăn du hành|Đêm văn hóa|Quản lý công việc|Đặc sắc ngày lễ|Trang chủ|Việc nhà|Dụng cụ|Chế độ trẻ em|Ngôn ngữ
+th|ไทย|Thai|สูตรอาหาร|ตำราอาหารของฉัน|เครื่องมือในครัว|ประเทศ|ให้คำแนะนำ|อาหารเดินทาง|คืนวัฒนธรรม|ตัวจัดการงาน|พิเศษวันหยุด|หน้าแรก|งาน|เครื่องมือ|โหมดเด็ก|ภาษา
+id|Bahasa Indonesia|Indonesian|Resep|Buku Resepku|Alat Dapur|Negara|Beri Saran|Hidangan Berkelana|Malam Budaya|Pengelola Tugas|Spesial Hari Raya|Beranda|Tugas|Alat|Mode Anak|Bahasa
+ms|Bahasa Melayu|Malay|Resipi|Buku Resipi Saya|Alat Dapur|Negara|Beri Nasihat|Hidangan Mengembara|Malam Budaya|Pengurus Tugasan|Istimewa Perayaan|Utama|Tugasan|Alat|Mod Kanak-kanak|Bahasa
+fil|Filipino|Filipino|Mga Recipe|Aking Cookbook|Mga Gamit sa Kusina|Mga Bansa|Magbigay ng Payo|Mga Naglalakbay na Putahe|Gabi ng Kultura|Tagapamahala ng Gawain|Mga Tampok sa Pista|Home|Mga Gawain|Mga Gamit|Pambatang Mode|Wika
+sw|Kiswahili|Swahili|Mapishi|Kitabu Changu cha Mapishi|Zana za Jikoni|Nchi|Toa Ushauri|Vyakula Vinavyosafiri|Usiku wa Utamaduni|Msimamizi wa Kazi|Maalum za Sikukuu|Mwanzo|Kazi|Zana|Hali ya Watoto|Lugha
+ha|Hausa|Hausa|Girke-girke|Littafin Girkina|Kayan Aikin Kicin|Ƙasashe|Ba da Shawara|Abinci Masu Tafiya|Daren Al'adu|Manajan Ayyuka|Na Musamman na Bukukuwa|Gida|Ayyuka|Kayan Aiki|Yanayin Yara|Harshe
+yo|Yorùbá|Yoruba|Àwọn ohunèlò oúnjẹ|Ìwé oúnjẹ mi|Àwọn irinṣẹ́ ìdáná|Àwọn orílẹ̀-èdè|Fúnni ní ìmọ̀ràn|Àwọn oúnjẹ arìnrìn-àjò|Alẹ́ àṣà|Olùdarí iṣẹ́|Àkànṣe ọdún|Ilé|Àwọn iṣẹ́|Àwọn irinṣẹ́|Ipò ọmọdé|Èdè
+am|አማርኛ|Amharic|የምግብ አሰራሮች|የእኔ የምግብ መጽሐፍ|የወጥ ቤት መሣሪያዎች|አገሮች|ምክር ይስጡ|ተጓዥ ምግቦች|የባህል ምሽት|የተግባር አስተዳዳሪ|የበዓል ልዩ ዝግጅቶች|መነሻ|ተግባራት|መሣሪያዎች|የልጆች ሁነታ|ቋንቋ`
     .split('\n')
     .map(l => l.split('|'));
 

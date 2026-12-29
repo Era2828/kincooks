@@ -1442,7 +1442,8 @@ nav.top a.dd::after {
 nav.top a.dd[aria-expanded="true"]::after {
   transform: translateY(3px) rotate(225deg);
 }
-#toolMenu {
+#toolMenu,
+#meMenu {
   position: absolute;
   top: calc(100% - 4px);
   min-width: 230px;
@@ -1455,7 +1456,9 @@ nav.top a.dd[aria-expanded="true"]::after {
   box-shadow: 0 14px 34px #0c241c55;
   z-index: 8;
 }
-#toolMenu a {
+#toolMenu a,
+#meMenu a,
+#meMenu button {
   display: flex;
   align-items: center;
   min-height: 46px;
@@ -1466,12 +1469,117 @@ nav.top a.dd[aria-expanded="true"]::after {
   font-weight: 600;
 }
 #toolMenu a:hover,
-#toolMenu a:focus-visible {
+#toolMenu a:focus-visible,
+#meMenu a:hover,
+#meMenu a:focus-visible,
+#meMenu button:hover,
+#meMenu button:focus-visible {
   background: var(--mint);
 }
-#toolMenu a[aria-current] {
+#toolMenu a[aria-current],
+#meMenu a[aria-current] {
   background: var(--ink);
   color: var(--bg);
+}
+#meMenu {
+  top: 64px;
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+}
+#meMenu button {
+  width: 100%;
+  border: 0;
+  justify-content: flex-start;
+}
+#meMenu .mh {
+  padding: 8px 14px 2px;
+  font-size: 15px;
+}
+#meMenu hr {
+  margin: 8px 6px;
+  border: 0;
+  border-top: 2px solid var(--line);
+}
+#meBtn {
+  margin-left: auto;
+  color: #fff;
+  border-color: #fff;
+  padding: 6px 16px 6px 8px;
+  position: relative;
+}
+#meBtn[hidden] {
+  display: none;
+}
+#meBtn:not([hidden]) + #kidsBtn {
+  margin-left: 0;
+}
+#meFace {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--mango);
+  color: #12352a;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  flex: none;
+}
+#meName {
+  max-width: 9em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#meDot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 2px solid #fff;
+}
+#meDot[hidden] {
+  display: none;
+}
+@media (max-width: 560px) {
+  header .w {
+    gap: 8px;
+  }
+  header .w > .logo {
+    font-size: 0;
+    gap: 0;
+  }
+  #meName {
+    max-width: 6.5em;
+  }
+  #meName .wide {
+    display: none;
+  }
+}
+.rcode {
+  font:
+    700 24px/1.6 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  letter-spacing: 0.04em;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.vh {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+label.btn:focus-within {
+  outline: 3px solid var(--mango);
+  outline-offset: 2px;
 }
 .printc {
   margin-top: 26px;

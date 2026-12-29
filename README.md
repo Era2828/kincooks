@@ -24,7 +24,7 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 
 ## What the app does
 
-- **My Cookbook:** personal recipe libraries, favorites, lists and private family circles
+- **My Cookbook:** personal recipe libraries, favorites, lists and private family circles, saved to a free account so it's there on every device
 - **My kids:** link a child's profile, share recipes with them, and give them tasks, projects and cooking assignments to finish and hand in
 - **Growing up:** at 18, a child can stay linked or move their whole cookbook into their own account
 - **Printing:** 3 x 5 recipe cards, and 6 x 9 softcover or hardcover books with family memories, gift notes, themes and your own cover photo. The PDFs follow Lulu's print sizes
@@ -74,7 +74,8 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/26-recipe-box.js` | Files saved recipes behind the right divider |
 | `app/js/27-culture-night.js` | The Culture Night planner |
 | `app/js/28-country-versions.js` | “Italian version” and “Moroccan twist” swaps at the bottom of every recipe |
-| `app/js/29-actions-and-start.js` | Taps, forms and start-up |
+| `app/js/29-accounts.js` | Signing in, the profile menu and saving each cookbook to its account |
+| `app/js/30-actions-and-start.js` | Taps, forms and start-up |
 | `database/` | Database setup, with a [10-minute guide](database/README.md) |
 
 ## Run it
