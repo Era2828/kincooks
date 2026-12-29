@@ -139,20 +139,7 @@ document.addEventListener('click', e => {
     mine[d.dela] = (mine[d.dela] || []).filter(x => String(x.at) !== d.at);
     pushMine();
     go(1);
-  } else if ('spin' in d)
-    $('#spin').textContent = [
-      'Orange peel!',
-      'Coconut milk!',
-      'A handful of raisins!',
-      'Cardamom!',
-      'Mango on top!',
-      'Crushed pistachios!',
-      'Toasted almonds!',
-      'Rose water!',
-      'Cocoa!',
-      'Berries!'
-    ][Math.floor(Math.random() * 10)];
-  else if ('bingo' in d) {
+  } else if ('bingo' in d) {
     b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
     const o = $$('[data-bingo]').map(x => x.getAttribute('aria-pressed') === 'true');
     $('#bingoMsg').textContent = [
@@ -326,7 +313,8 @@ document.addEventListener('submit', async e => {
     if (v.gu && v.gu !== 'g') {
       const d = denOf(v.what);
       if (!d) {
-        $('#mMsg').textContent = `We don’t know what a cup of ${v.what.trim()} weighs yet. Try grams, or a plainer name like “flour” or “rice.”`;
+        $('#mMsg').textContent =
+          `We don’t know what a cup of ${v.what.trim()} weighs yet. Try grams, or a plainer name like “flour” or “rice.”`;
         return;
       }
       g = g.map(x => x * UN[v.gu][0] * d[1]);

@@ -78,7 +78,8 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/30-fridge.js` | What’s in My Fridge: usual ingredients for every dish, and the matching |
 | `app/js/31-holidays.js` | Holiday Features: every holiday, its dates, recipes and plan |
 | `app/js/32-circles.js` | My Circles: who’s in them, what’s new, and nominating the best cooks |
-| `app/js/33-actions-and-start.js` | Taps, forms and start-up |
+| `app/js/33-kids-additions.js` | Kids Mode game: type a dish, get ideas for what to add |
+| `app/js/34-actions-and-start.js` | Taps, forms and start-up |
 | `database/` | Database setup, with a [10-minute guide](database/README.md) |
 
 ## Run it
