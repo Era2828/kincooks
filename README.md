@@ -47,7 +47,7 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/index.html` | Header, menus, home page and footer |
 | `app/css/styles.css` | All styles, in four numbered sections |
 | `app/js/01-helpers.js` | Shortcuts used everywhere |
-| `app/js/02-photos-and-drawings.js` | Photo credits and the illustrated plates |
+| `app/js/02-photos-and-drawings.js` | Photo credits, AI-made pictures and the illustrated plates |
 | `app/js/03-recipes.js` | Every recipe |
 | `app/js/04-categories.js` | Foods, meals and countries |
 | `app/js/05-state-and-cards.js` | Saved data, recipe cards, sharing and reviews |

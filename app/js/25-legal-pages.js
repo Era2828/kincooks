@@ -71,7 +71,7 @@ Object.assign(V, {
         ],
         [
           'Other companies that help the site work',
-          `<p>To send you a page, these companies receive your internet address and basic browser details:</p>${bul([`${ext('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub')} hosts the site and keeps security logs`, `${ext('https://policies.google.com/privacy', 'Google')} supplies the fonts`, `${ext('https://foundation.wikimedia.org/wiki/Policy:Privacy_policy', 'Wikimedia')} and ${ext('https://www.pexels.com/privacy-policy/', 'Pexels')} supply the photos`, ...(dbOn() ? [`${ext('https://supabase.com/privacy', 'Supabase')} stores accounts and shared recipes, and checks recipes and videos`] : [])])}<p>Links and share buttons go to other sites only when you tap them. Those sites have their own policies.</p>`
+          `<p>To send you a page, these companies receive your internet address and basic browser details:</p>${bul([`${ext('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub')} hosts the site and keeps security logs`, `${ext('https://policies.google.com/privacy', 'Google')} supplies the fonts`, `${ext('https://foundation.wikimedia.org/wiki/Policy:Privacy_policy', 'Wikimedia')} and ${ext('https://www.pexels.com/privacy-policy/', 'Pexels')} supply the photos`, `${ext('https://automattic.com/privacy/', 'WordPress.com')} supplies the pictures we made with AI`, ...(dbOn() ? [`${ext('https://supabase.com/privacy', 'Supabase')} stores accounts and shared recipes, and checks recipes and videos`] : [])])}<p>Links and share buttons go to other sites only when you tap them. Those sites have their own policies.</p>`
         ],
         [
           'Cookies, tracking and ads',
@@ -188,7 +188,7 @@ Object.assign(V, {
       [
         [
           'How we use other people’s work',
-          `${bul(['We link to recipes on other sites. We don’t copy their directions or their photos.', 'Each linked recipe names its cook or site and links to the original.', 'Our photos come from Wikimedia Commons and Pexels, under the licenses shown beside them.'])}<p>The full list is on the <a href="#credits">thank-you page</a>. Site design, logo, drawings, code and original writing © 2026 Emily Andres, 910 Design Co. All rights reserved.</p>`
+          `${bul(['We link to recipes on other sites. We don’t copy their directions or their photos.', 'Each linked recipe names its cook or site and links to the original.', 'Our photos come from Wikimedia Commons and Pexels, under the licenses shown beside them. Pictures made with AI say so.'])}<p>The full list is on the <a href="#credits">thank-you page</a>. Site design, logo, drawings, code and original writing © 2026 Emily Andres, 910 Design Co. All rights reserved.</p>`
         ],
         [
           'Ask us to take something down',

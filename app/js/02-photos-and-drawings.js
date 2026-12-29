@@ -4,6 +4,7 @@
    ============================================================================
    In this file:
      P         Photo credits: [file, photographer, license, caption].
+     AI        Pictures made with AI, for dishes with no accurate free photo.
      lic       Link to a photo’s license.
      file      Link to a photo’s original page.
      G         The hand-drawn food. Each entry is an SVG picture seen from above.
@@ -615,6 +616,33 @@ Object.assign(P, {
   "r-prawn-mango-avocado-summer-salad": ["Shrimp and Avocado Salad.jpg", "Paul Lowry", "CC BY 4.0", "Shown: shrimp and avocado salad"],
   "r-creamy-garlic-prawns-shrimp": ["Garlic prawns at Southport Surf Life Saving Club.jpg", "Kgbo", "CC BY-SA 4.0", ""]
 });
+
+/* Pictures made with AI, for dishes with no accurate free photo: [photo key: file name on the 910 Design Co. site]. */
+const AI = {
+  "r-easy-ricotta-gnocchi-with-creamy-mushroom-sauce": 'ricotta-gnocchi-with-mushroom-sauce',
+  "r-malfatti-italian-spinach-ricotta-dumplings": 'malfatti',
+  "pudding": 'stovetop-rice-pudding',
+  "arroz": 'arroz-con-leche',
+  "treecookies": 'cut-out-sugar-cookies',
+  "empanada": 'beef-empanadas',
+  "F-homemade-potato-gnocchi": 'homemade-potato-gnocchi',
+  "F-baked-gnocchi-with-kale-sausage": 'baked-gnocchi-with-kale-and-sausage',
+  "F-gnocchi-with-mushrooms": 'gnocchi-with-fennel-and-mushrooms',
+  "r-cheese-herb-garlic-quick-bread": 'cheese-herb-and-garlic-quick-bread',
+  "r-cinnamon-apple-bread": 'cinnamon-apple-bread',
+  "r-cheese-garlic-crack-bread-pull-apart-bread": 'cheese-and-garlic-pull-apart-bread',
+  "r-easy-soft-flatbread-yeast": 'easy-soft-flatbread',
+  "F-jalapeno-cheddar-cheese-bread": 'jalapeno-cheddar-sourdough',
+  "r-french-apple-cake-recipe": 'french-apple-cake',
+  "r-basque-cheesecake": 'basque-cheesecake',
+  "r-honey-cake": 'honey-cake',
+  "r-coffee-cake-with-cinnamon-streusel": 'coffee-cake-with-cinnamon-streusel',
+  "r-chocolate-cream-pie": 'chocolate-cream-pie',
+  "F-vegan-meyer-lemon-coconut-bundt-cake": 'lemon-bundt-cake',
+  "F-olive-oil-cake": 'olive-oil-cake',
+  "r-nutella-stuffed-cookies": 'hazelnut-stuffed-cookies'
+};
+for (const k in AI) P[k] = ['wp:' + AI[k], 'KinCooks', 'AI', ''];
 
 /* Link to a photo’s license. */
 const lic = l =>
@@ -1340,9 +1368,10 @@ const FOLDER = {
   "r-creamy-garlic-prawns-shrimp": "e8"
 };
 
-/* Where a photo loads from: Wikimedia Commons or Pexels, at the width asked for. */
+/* Where a photo loads from: Wikimedia Commons, Pexels or the 910 Design Co. site, at the width asked for. */
 const photoUrl = (k, w = 960) => {
   const f = P[k][0];
+  if (f.startsWith('wp:')) return `https://910designco.wordpress.com/wp-content/uploads/2026/12/kincooks-${f.slice(3)}.jpg?w=${w}`;
   if (f.startsWith('pexels:')) {
     const id = f.slice(7);
     return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
@@ -1359,7 +1388,7 @@ document.addEventListener(
     const m = e.target;
     if (!m.matches?.('img[data-ph]')) return;
     const f = P[m.dataset.ph][0];
-    if (m.dataset.again || f.startsWith('pexels:')) {
+    if (m.dataset.again || /^(pexels|wp):/.test(f)) {
       m.outerHTML = drawn('mains', m.className);
       return;
     }
@@ -1376,7 +1405,7 @@ const art = (k, alt = '', c = 'art') =>
 
 /* The credit line under a photo. */
 const shot = k =>
-  `<p class="small">${P[k][3] ? P[k][3] + '. ' : ''}Photo: <a href="${file(k)}" target="_blank" rel="noopener">${esc(P[k][1])}</a>, ${lic(P[k][2]) ? `<a href="${lic(P[k][2])}" target="_blank" rel="noopener">${P[k][2]}</a>` : P[k][2].toLowerCase()}, cropped.</p>`;
+  AI[k] ? '<p class="small">Picture made with AI to show the finished dish.</p>' : `<p class="small">${P[k][3] ? P[k][3] + '. ' : ''}Photo: <a href="${file(k)}" target="_blank" rel="noopener">${esc(P[k][1])}</a>, ${lic(P[k][2]) ? `<a href="${lic(P[k][2])}" target="_blank" rel="noopener">${P[k][2]}</a>` : P[k][2].toLowerCase()}, cropped.</p>`;
 
 /* Checks that an uploaded file’s id looks right. */
 const okId = v => /^[\w-]{6,80}$/.test(String(v || ''));

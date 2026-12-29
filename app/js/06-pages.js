@@ -117,7 +117,7 @@ const V = {
       )}</li></ul><p class="small" style="margin-top:14px">KinCooks isn’t connected to or endorsed by these sites. Is one of these yours, and you’d like it changed or taken down? Just ask.</p></section><section class="card"><h2>Photos</h2><h3 style="margin-top:20px">From Wikimedia Commons</h3><p>Shared by the photographers under the licenses shown. We cropped them to fit, and the cropped versions carry the same license. They show the dish or a close relative, not the exact recipe we link to.</p><ul class="cred">${Object.keys(
       P
     )
-      .filter(k => !P[k][0].startsWith('pexels:'))
+      .filter(k => !/^(pexels|wp):/.test(P[k][0]))
       .map(
         k =>
           `<li><a href="${file(k)}" target="_blank" rel="noopener">${esc(P[k][0].replace(/\.\w+$/, ''))}</a><br>${esc(P[k][1])}, ${lic(P[k][2]) ? `<a href="${lic(P[k][2])}" target="_blank" rel="noopener">${P[k][2]}</a>` : P[k][2]}</li>`
@@ -134,7 +134,9 @@ const V = {
       )
       .join(
         ''
-      )}</ul></section></div><p class="small" style="margin-top:20px">The dish histories are short on purpose. Food stories get retold and argued over, so where something’s a legend, we say so.</p></div>`;
+      )}</ul><h3 style="margin-top:20px">Made with AI</h3><p>Where we couldn’t find a free photo of the right dish, we made a picture of it with AI.</p><ul class="cred">${R.filter(r => AI[r.p])
+      .map(r => `<li><a href="#recipe-${r.id}">${esc(r.t)}</a></li>`)
+      .join('')}</ul></section></div><p class="small" style="margin-top:20px">The dish histories are short on purpose. Food stories get retold and argued over, so where something’s a legend, we say so.</p></div>`;
   },
 
   /* ---- A single recipe (#recipe) ---- */

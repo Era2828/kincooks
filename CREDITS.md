@@ -8,7 +8,7 @@ Sixteen recipes were posted on Food.com by home cooks. Each one names the cook, 
 
 ## Photos
 
-All 547 photos load from Wikimedia Commons or Pexels. Each is used under the license shown, and the pages crop them to fit. Cropped versions of share-alike photos carry the same license. Photos show the dish, or a close relative of it, and not the exact recipe we link to. Where the photo shows something a little different, the recipe page says so.
+All 525 photos load from Wikimedia Commons or Pexels. Each is used under the license shown, and the pages crop them to fit. Cropped versions of share-alike photos carry the same license. Photos show the dish, or a close relative of it, and not the exact recipe we link to. Where the photo shows something a little different, the recipe page says so.
 
 | Recipe | Photo | Photographer | License |
 | --- | --- | --- | --- |
@@ -20,16 +20,13 @@ All 547 photos load from Wikimedia Commons or Pexels. Each is used under the lic
 | Flour tortillas | [Flour Tortillas 001](https://commons.wikimedia.org/wiki/File:Flour_Tortillas_001.jpg) | Ocdp | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Flatbreads of the world | [Scallion Flatbread (140491301)](https://commons.wikimedia.org/wiki/File:Scallion_Flatbread_%28140491301%29.jpeg) | J Doll | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | Rice kheer | [Kheer](https://commons.wikimedia.org/wiki/File:Kheer.jpg) | stu spivack | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
-| Arroz con leche | [Risgrynsgröt](https://commons.wikimedia.org/wiki/File:Risgrynsgr%C3%B6t.jpg) | Caesar | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Fırın sütlaç | [Sütlaç in Ankara](https://commons.wikimedia.org/wiki/File:S%C3%BCtla%C3%A7_in_Ankara.jpg) | E4024 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Stovetop rice pudding | [Kheer with condensed milk.](https://commons.wikimedia.org/wiki/File:Kheer_with_condensed_milk..JPG) | Shivangisj | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Party jollof for a crowd | [A Nigeria Jollof Rice with chicken](https://commons.wikimedia.org/wiki/File:A_Nigeria_Jollof_Rice_with_chicken.jpg) | Ei'eke | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Classic jollof rice | [Jollof Rice with Stew](https://commons.wikimedia.org/wiki/File:Jollof_Rice_with_Stew.jpg) | Noahalorwu | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | No-bake coconut sweets | [Coconut ladoo 9-12-2026 (25 of 26)](https://commons.wikimedia.org/wiki/File:Coconut_ladoo_9-12-2026_%2825_of_26%29.jpg) | Wheeler Cowperthwaite | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Moussaka | [Moussaka du chef à la béchamel gratinée (Du Conseil à l'assiette) septembre 2021](https://commons.wikimedia.org/wiki/File:Moussaka_du_chef_%C3%A0_la_b%C3%A9chamel_gratin%C3%A9e_%28Du_Conseil_%C3%A0_l'assiette%29_septembre_2021.jpg) | Benoît Prieur | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Harira | [Marokańska Harira z dodatkami](https://commons.wikimedia.org/wiki/File:Maroka%C5%84ska_Harira_z_dodatkami.jpg) | AxlsPacific | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Pad thai | [Phat Thai kung Chang Khien street stall](https://commons.wikimedia.org/wiki/File:Phat_Thai_kung_Chang_Khien_street_stall.jpg) | Takeaway | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
-| Beef empanadas | [Tapa de empanadillitas](https://commons.wikimedia.org/wiki/File:Tapa_de_empanadillitas.JPG) | Tamorlan | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | Chocolate alfajores | [AlfajoresP1115215 02](https://commons.wikimedia.org/wiki/File:AlfajoresP1115215_02.jpg) | Alex Lozupone | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Shakshuka | [Shakshuka by Calliopejen1](https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg) | Calliopejen1 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Mole poblano | [ChickRedMole](https://commons.wikimedia.org/wiki/File:ChickRedMole.JPG) | AlejandroLinaresGarcia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
@@ -52,7 +49,6 @@ All 547 photos load from Wikimedia Commons or Pexels. Each is used under the lic
 | Spanakopita | [Spanakopita](https://commons.wikimedia.org/wiki/File:Spanakopita.jpg) | Alpha | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | Bûche de Noël | [Buche de Noel (Yule Log)](https://commons.wikimedia.org/wiki/File:Buche_de_Noel_%28Yule_Log%29.jpg) | Mitantig | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Decorate-together cookies | [Happy big children party on christmas dinner in dining room that decorated with christmas cakes and gifts. (49159900788)](https://commons.wikimedia.org/wiki/File:Happy_big_children_party_on_christmas_dinner_in_dining_room_that_decorated_with_christmas_cakes_and_gifts._%2849159900788%29.jpg) | Nenad Stojkovic | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
-| Cut-out sugar cookies | [Gingerbread Cookies on Table](https://commons.wikimedia.org/wiki/File:Gingerbread_Cookies_on_Table.jpg) | GutMaze | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Coconut ladoo | [Coconut Laddoo 5](https://commons.wikimedia.org/wiki/File:Coconut_Laddoo_5.jpg) | Urvi Yagnik | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Family jiaozi | [Jiaozi GS CN](https://commons.wikimedia.org/wiki/File:Jiaozi_GS_CN.jpg) | Emcc83 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Vegetable potstickers | [Pexels photo](https://www.pexels.com/photo/7287716/) | Anna Tarazevich | [Pexels License](https://www.pexels.com/license/) |
@@ -96,48 +92,32 @@ All 547 photos load from Wikimedia Commons or Pexels. Each is used under the lic
 | Eggs Benedict | [Pexels photo](https://www.pexels.com/photo/13238606/) | capturedbyaugustine | [Pexels License](https://www.pexels.com/license/) |
 | Egg sandwich | [Pexels photo](https://www.pexels.com/photo/41108658/) | dini-adeesha | [Pexels License](https://www.pexels.com/license/) |
 | Lemon tart | [Pexels photo](https://www.pexels.com/photo/29961482/) | prolificpeople | [Pexels License](https://www.pexels.com/license/) |
-| Malfatti, spinach ricotta dumplings | [Gnocchi di patate con rucola e Lard dArnad](https://commons.wikimedia.org/wiki/File:Gnocchi_di_patate_con_rucola_e_Lard_dArnad.jpg) | Fabio Ingrosso | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Siu mai | [Leshan-style Shaomai at Huayanjie, Lize (20211119171902)](https://commons.wikimedia.org/wiki/File:Leshan-style_Shaomai_at_Huayanjie%2C_Lize_%2820211119171902%29.jpg) | N509FZ | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Ricotta gnocchi with mushroom sauce | [Liat Portal for Foodie Disorder - Ravioli with mushrooms and spinach in cream sauce](https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Ravioli_with_mushrooms_and_spinach_in_cream_sauce.jpg) | HaJunkiyada | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Har gow shrimp dumplings | [Har Gow at Canal Luna restaurant, InterContinental Guangzhou Exhibition Center (20180923125523)](https://commons.wikimedia.org/wiki/File:Har_Gow_at_Canal_Luna_restaurant%2C_InterContinental_Guangzhou_Exhibition_Center_%2820180923125523%29.jpg) | N509FZ | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Ham sui gok | [金勾咸水角 Salty pastry, 利苑酒家午市點心 Lei Garden Lunchtime Dim Sum SML.20120925.G12.00427 (8093317009)](https://commons.wikimedia.org/wiki/File:%E9%87%91%E5%8B%BE%E5%92%B8%E6%B0%B4%E8%A7%92_Salty_pastry%2C_%E5%88%A9%E8%8B%91%E9%85%92%E5%AE%B6%E5%8D%88%E5%B8%82%E9%BB%9E%E5%BF%83_Lei_Garden_Lunchtime_Dim_Sum_SML.20120925.G12.00427_%288093317009%29.jpg) | See-ming Lee | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Shanghai pork zongzi | [Two Zongzi](https://commons.wikimedia.org/wiki/File:Two_Zongzi.jpg) | Stevenliuyi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Homemade potato gnocchi | [Gnocchi with mussels](https://commons.wikimedia.org/wiki/File:Gnocchi_with_mussels.jpg) | Armineaghayan | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Crispy pan-fried gnocchi with veggies | [Wit and Wisdom - November 2025 - Sarah Stierch 02](https://commons.wikimedia.org/wiki/File:Wit_and_Wisdom_-_November_2025_-_Sarah_Stierch_02.jpg) | Sarah Stierch (Missvain) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Baked gnocchi with kale and sausage | [Sweet potato gnocchi (10693912404)](https://commons.wikimedia.org/wiki/File:Sweet_potato_gnocchi_%2810693912404%29.jpg) | Ruth Hartnup | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
-| Gnocchi with fennel and mushrooms | [Potato gnocchi, aubergine arrabiata](https://commons.wikimedia.org/wiki/File:Potato_gnocchi%2C_aubergine_arrabiata.jpg) | Siobhan Leachman | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | JB’s banana bread | [Banana bread slices](https://commons.wikimedia.org/wiki/File:Banana_bread_slices.jpg) | Shisma | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Cheese, herb and garlic quick bread | [Zwiebelbrot (10859915253)](https://commons.wikimedia.org/wiki/File:Zwiebelbrot_%2810859915253%29.jpg) | Maja Dumat | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
-| Cinnamon apple bread | [2021-11-03 16 55 30 A slice of Grace’s Pastries cranberry orange apple bread in the Dulles section of Sterling, Loudoun County, Virginia](https://commons.wikimedia.org/wiki/File:2021-11-03_16_55_30_A_slice_of_Grace%E2%80%99s_Pastries_cranberry_orange_apple_bread_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg) | Famartin | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Pide | [Turkish pide in a basket](https://commons.wikimedia.org/wiki/File:Turkish_pide_in_a_basket.jpg) | E4024 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Cornbread muffins | [Cornbread muffins (8525483714)](https://commons.wikimedia.org/wiki/File:Cornbread_muffins_%288525483714%29.jpg) | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Garlic bread | [Garlic bread - in pan, cooked](https://commons.wikimedia.org/wiki/File:Garlic_bread_-_in_pan%2C_cooked.jpg) | Infrogmation of New Orleans | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
-| Cheese and garlic pull-apart bread | [Soy Cheezy Monkey Bread (4224701990)](https://commons.wikimedia.org/wiki/File:Soy_Cheezy_Monkey_Bread_%284224701990%29.jpg) | Vegan Feast Catering | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
-| Easy soft flatbread | [Rye and Potato rieska - 1](https://commons.wikimedia.org/wiki/File:Rye_and_Potato_rieska_-_1.JPG) | Hellahulla | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Aloo paratha | ["Amazing Aloo Paratha and Lovely Lassi"](https://commons.wikimedia.org/wiki/File:%22Amazing_Aloo_Paratha_and_Lovely_Lassi%22.jpg) | Mahi Tatavarty | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Soft dinner rolls | [Bread-rolls](https://commons.wikimedia.org/wiki/File:Bread-rolls.jpg) | Kerstin Riemer | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Focaccia | [Focaccia Crust](https://commons.wikimedia.org/wiki/File:Focaccia_Crust.jpg) | Fred Benenson | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Man’oushe with za’atar | [Israeli zaatar manakeesh](https://commons.wikimedia.org/wiki/File:Israeli_zaatar_manakeesh.jpg) | Nsaum75 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Sourdough bread | [Home made sourdough cob](https://commons.wikimedia.org/wiki/File:Home_made_sourdough_cob.jpg) | Fæ | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Classic cornbread | [Yellow cornbread](https://commons.wikimedia.org/wiki/File:Yellow_cornbread.jpg) | Calstanhope | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Jalapeño cheddar sourdough | [Sourdough bread - January 2026 - Sarah Stierch 01](https://commons.wikimedia.org/wiki/File:Sourdough_bread_-_January_2026_-_Sarah_Stierch_01.jpg) | Sarah Stierch (Missvain) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Double spice pumpkin bread | [Pumpkin Walnut Bread](https://commons.wikimedia.org/wiki/File:Pumpkin_Walnut_Bread.jpg) | Cphackm | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Tres leches cake | [Tres Leches](https://commons.wikimedia.org/wiki/File:Tres_Leches.jpg) | AndonicO | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) |
-| French apple cake | [Apple-cranberry cake, Dortmund](https://commons.wikimedia.org/wiki/File:Apple-cranberry_cake%2C_Dortmund.jpg) | Gerda Arendt | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Birthday cake | [1 Year Anniversary at Valley Bar + Bottle - Sarah Stierch 06](https://commons.wikimedia.org/wiki/File:1_Year_Anniversary_at_Valley_Bar_%2B_Bottle_-_Sarah_Stierch_06.jpg) | Sarah Stierch (Missvain) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Pistachio cake | [Double crumble pistachio cake (1)](https://commons.wikimedia.org/wiki/File:Double_crumble_pistachio_cake_%281%29.jpg) | Fumikas Sagisavas | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Basque cheesecake | [Blueberry Basque cake](https://commons.wikimedia.org/wiki/File:Blueberry_Basque_cake.jpg) | Fumikas Sagisavas | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Honey cake | [IC 510 Košice - Wien (43381543765)](https://commons.wikimedia.org/wiki/File:IC_510_Ko%C5%A1ice_-_Wien_%2843381543765%29.jpg) | Dining Car | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | Black Forest cake | [Black Forest Cake with cherries (KETO, LCHF, Low Carb, Gluten free, FIT) - 52774791229](https://commons.wikimedia.org/wiki/File:Black_Forest_Cake_with_cherries_%28KETO%2C_LCHF%2C_Low_Carb%2C_Gluten_free%2C_FIT%29_-_52774791229.jpg) | Ewelina Podrez-Siama | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Pineapple upside-down cake | [Upside-down cake](https://commons.wikimedia.org/wiki/File:Upside-down_cake.jpg) | Lazarus000 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Christmas fruit cake | [Christmas cake (8369363664)](https://commons.wikimedia.org/wiki/File:Christmas_cake_%288369363664%29.jpg) | James Petts | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
-| Coffee cake with cinnamon streusel | [Vegan Almond Toffee Cake Cut and Stacked (3938669388)](https://commons.wikimedia.org/wiki/File:Vegan_Almond_Toffee_Cake_Cut_and_Stacked_%283938669388%29.jpg) | Vegan Feast Catering | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Pound cake | [Almond pound cake, angled profile](https://commons.wikimedia.org/wiki/File:Almond_pound_cake%2C_angled_profile.jpg) | Kimberly Vardeman | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Homemade carrot cake | [Slice of gluten-free carrot cake, April 2005](https://commons.wikimedia.org/wiki/File:Slice_of_gluten-free_carrot_cake%2C_April_2005.jpg) | Cassidy | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | Homemade strawberry shortcake | [Strawberry shortcake on white plate, March 2009](https://commons.wikimedia.org/wiki/File:Strawberry_shortcake_on_white_plate%2C_March_2009.jpg) | Megan Chromik | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | Cardamom apple cake | [Apple juicy cake (1)](https://commons.wikimedia.org/wiki/File:Apple_juicy_cake_%281%29.jpg) | Roozitaa | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Lemon bundt cake | [7-up pound cake with dripping glaze](https://commons.wikimedia.org/wiki/File:7-up_pound_cake_with_dripping_glaze.jpg) | alanagkelly | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
-| Olive oil cake | [Slice of Lemon Cake](https://commons.wikimedia.org/wiki/File:Slice_of_Lemon_Cake.jpg) | Whoisjohngalt | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Pumpkin cheesecake | [Vegan Pumpkin Cheesecake (4118371419)](https://commons.wikimedia.org/wiki/File:Vegan_Pumpkin_Cheesecake_%284118371419%29.jpg) | Veganbaking.net | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | Flourless chocolate torte | [Chocolate Cake Flourless (1)](https://commons.wikimedia.org/wiki/File:Chocolate_Cake_Flourless_%281%29.jpg) | CdnStar | Public domain |
 | Lemon poppy seed cake | [Black tea pound cake (1)](https://commons.wikimedia.org/wiki/File:Black_tea_pound_cake_%281%29.jpg) | Roozitaa | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
@@ -147,7 +127,6 @@ All 547 photos load from Wikimedia Commons or Pexels. Each is used under the lic
 | Apple pie | [Apple Pie (baked)](https://commons.wikimedia.org/wiki/File:Apple_Pie_%28baked%29.jpg) | RoySmith | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Pumpkin pie | [2021-01-01 16 57 28 A pumpkin pie with a slice removed in the Franklin Farm section of Oak Hill, Fairfax County, Virginia](https://commons.wikimedia.org/wiki/File:2021-01-01_16_57_28_A_pumpkin_pie_with_a_slice_removed_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg) | Famartin | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Pecan pie | [Pecan Pie slice](https://commons.wikimedia.org/wiki/File:Pecan_Pie_slice.jpg) | Kimberly Vardeman | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
-| Chocolate cream pie | [Slice of banoffee pie with vanilla ice cream and strawberries](https://commons.wikimedia.org/wiki/File:Slice_of_banoffee_pie_with_vanilla_ice_cream_and_strawberries.jpg) | Sarah | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Double-crust apple pie | [Apple pie with Thanksgiving turkey crust motif](https://commons.wikimedia.org/wiki/File:Apple_pie_with_Thanksgiving_turkey_crust_motif.jpg) | Myotus | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Blackberry pie | [Blackberry pie and ice cream, 2006](https://commons.wikimedia.org/wiki/File:Blackberry_pie_and_ice_cream%2C_2006.jpg) | Rei | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Peach skillet pie | [Strawberry, Nectarine, & Peach Pie 2](https://commons.wikimedia.org/wiki/File:Strawberry%2C_Nectarine%2C_%26_Peach_Pie_2.jpg) | @joefoodie | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
@@ -175,7 +154,6 @@ All 547 photos load from Wikimedia Commons or Pexels. Each is used under the lic
 | Asparagus tart | [Torta salata asparagi e gamberetti](https://commons.wikimedia.org/wiki/File:Torta_salata_asparagi_e_gamberetti.jpeg) | ilaria | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Chocolate crinkle cookies | [Chocolate Cookies](https://commons.wikimedia.org/wiki/File:Chocolate_Cookies.jpg) | Astra8 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Chocolate chip cookies | [Chocolate chip cookies on cutting board](https://commons.wikimedia.org/wiki/File:Chocolate_chip_cookies_on_cutting_board.jpg) | Mshuang2 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Hazelnut-stuffed cookies | [Very chocolate chip-filled cookies (10483478504)](https://commons.wikimedia.org/wiki/File:Very_chocolate_chip-filled_cookies_%2810483478504%29.jpg) | Ruth Hartnup | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Cretan almond cookies | [Almond chocolate chip cookies, June 2009](https://commons.wikimedia.org/wiki/File:Almond_chocolate_chip_cookies%2C_June_2009.jpg) | Whitney | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Vanilla Christmas cookies | [Hausgemachte Vanillekipferl](https://commons.wikimedia.org/wiki/File:Hausgemachte_Vanillekipferl.jpg) | Olivia Fries | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Ricciarelli almond cookies | [Amaretti gobeirne](https://commons.wikimedia.org/wiki/File:Amaretti_gobeirne.JPG) | Greg O'Beirne | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
@@ -567,3 +545,30 @@ Pacifico and Raleway load from Google Fonts, under the SIL Open Font License.
 ## Code
 
 The QR codes on recipe cards are made with [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase, MIT License. “QR Code” is a registered trademark of DENSO WAVE INCORPORATED.
+
+## Pictures made with AI
+
+We made these where we couldn’t find a free photo of the right dish. They are stored in the 910 Design Co. media library.
+
+- Ricotta gnocchi with mushroom sauce
+- Malfatti, spinach ricotta dumplings
+- Stovetop rice pudding
+- Arroz con leche
+- Cut-out sugar cookies
+- Beef empanadas
+- Homemade potato gnocchi
+- Baked gnocchi with kale and sausage
+- Gnocchi with fennel and mushrooms
+- Cheese, herb and garlic quick bread
+- Cinnamon apple bread
+- Cheese and garlic pull-apart bread
+- Easy soft flatbread
+- Jalapeño cheddar sourdough
+- French apple cake
+- Basque cheesecake
+- Honey cake
+- Coffee cake with cinnamon streusel
+- Chocolate cream pie
+- Lemon bundt cake
+- Olive oil cake
+- Hazelnut-stuffed cookies
