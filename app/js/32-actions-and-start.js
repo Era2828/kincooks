@@ -168,9 +168,11 @@ document.addEventListener('click', e => {
       ? 'Bingo! The last bite is yours.'
       : '';
   } else if (d.fest) {
-    fest.id = d.fest;
+    fest = { id: d.fest, date: isoDay(nextDay(d.fest)), picked: 1 };
     save('fest', fest);
     go(1);
+    $('#festNow')?.scrollIntoView({ block: 'start' });
+    $('#festNow h2')?.focus({ preventScroll: true });
   } else {
     const c = b.closest('[data-t]'),
       t = c && timers.find(x => x.id === c.dataset.t);

@@ -199,18 +199,6 @@ const V = {
       )}</select></label><button class="pri" data-assign>Divvy it up</button></section><section class="card" id="jobs"></section></div>${more('hands')}</div>`;
   },
 
-  /* ---- Holiday Features (#festival) ---- */
-  festival() {
-    const f = FEST[fest.id] || FEST.diwali;
-    return `<div class="w sec"><h1>Holiday Features</h1><p>Every family keeps a holiday its own way. Here’s a gentle place to start, with a recipe to go with it.</p><div class="chips" style="margin-top:16px">${Object.entries(
-      FEST
-    )
-      .map(([k, v]) => `<button data-fest="${k}" aria-pressed="${fest.id === k}">${v.t}</button>`)
-      .join(
-        ''
-      )}</div><div class="g two"><section class="g" style="align-content:start"><div>${art(rec(f.r).p, f.t, 'wide')}<div style="margin-top:8px">${shot(rec(f.r).p)}</div></div><div><h2>${f.t}</h2><p>${f.d}</p><p style="margin-top:10px"><b>On the table:</b> ${f.m}</p><p style="margin-top:10px"><b>In the air:</b> ${f.s}</p></div><div class="row"><a class="btn pri" href="#recipe-${f.r}">See the recipe</a></div></section><section class="card"><h2>Your calm-kitchen plan</h2><label style="margin-top:8px">When are you celebrating?<input id="fd" type="date" value="${esc(fest.date)}"></label><div class="tl">${f.plan.map(([n, t]) => `<div><b>${when(n)}</b><p>${t}</p></div>`).join('')}</div></section></div><section class="kid" style="margin-top:20px"><h2>One craft, one job, one story</h2><p><b>Make:</b> ${f.kid[0]}</p><p><b>Help:</b> ${f.kid[1]}</p><p><b>Tell:</b> ${f.kid[2]}</p></section><section class="card mint" style="margin-top:20px"><h2>Do you keep this day?</h2><p>We’d much rather hear it from you. Open the recipe and tell us how your family really does it.</p></section>${more('festival')}</div>`;
-  },
-
   /* ---- Kitchen clock (#timers) ---- */
   timers() {
     return `<div class="w sec"><h1>Kitchen clock</h1><p>One timer for the oven, one for the rice, one for whoever is hogging the mixer. Keep this page open so you can hear them.</p><div class="g two" style="margin-top:22px"><form class="card g" id="tForm" style="align-content:start"><h2>Start a timer</h2><label>What’s cooking?<input id="tl" name="l" maxlength="40" placeholder="Bread in the oven"></label><div class="row" style="flex-wrap:nowrap"><label>Hours<input id="th" name="h" type="number" min="0" max="23" value="0"></label><label>Minutes<input id="tmn" name="m" type="number" min="0" max="59" value="10"></label></div><button class="pri">Start</button><div class="row">${[1, 5, 10, 15, 30, 45].map(n => `<button type="button" data-timer="${n}" data-label="${n} minute timer">${n} min</button>`).join('')}</div></form><div class="g" style="align-content:start"><div id="tList" class="g"></div><section class="card mint"><h2>When do I start?</h2><div class="row" style="flex-wrap:nowrap;margin-top:8px"><label>Eat at<input id="eat" type="time" value="18:30"></label><label>It takes (min)<input id="tak" type="number" min="1" value="75"></label></div><p class="big" style="font-size:clamp(30px,6vw,44px);margin-top:12px" id="startAt"></p><p class="small">We added 10 minutes, because somebody always calls right when you start.</p></section></div></div></div>`;

@@ -76,7 +76,8 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/28-country-versions.js` | “Italian version” and “Moroccan twist” swaps at the bottom of every recipe |
 | `app/js/29-accounts.js` | Signing in, the profile menu and saving each cookbook to its account |
 | `app/js/30-fridge.js` | What’s in My Fridge: usual ingredients for every dish, and the matching |
-| `app/js/31-actions-and-start.js` | Taps, forms and start-up |
+| `app/js/31-holidays.js` | Holiday Features: every holiday, its dates, recipes and plan |
+| `app/js/32-actions-and-start.js` | Taps, forms and start-up |
 | `database/` | Database setup, with a [10-minute guide](database/README.md) |
 
 ## Run it
