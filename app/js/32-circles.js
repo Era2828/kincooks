@@ -243,12 +243,12 @@ const cooksOf = (code, kind) => {
 const circMenu = () => {
   const cs = ST.me.circles,
     n = circNews().length;
-  return `<hr><p class="mh">My Circles</p>${cs.map((c, i) => `<div class="mc"><b>${esc(c.n)}</b><span><code translate="no">${esc(c.code)}</code><button data-me="ccode" data-v="${i}" aria-label="Copy the code for ${esc(c.n)}">Copy</button></span></div>`).join('') || '<p class="mn">You’re not in a circle yet.</p>'}<a href="#kitchen" data-me="tab" data-v="fam"${cur === 'kitchen' && ktab === 'fam' ? ' aria-current="page"' : ''}>${cs.length ? `Open My Circles${n ? ` <i class="new">${n} new</i>` : ''}` : 'Make or Join a Circle'}</a>`;
+  return `<hr><p class="mh">My Circles</p>${cs.map((c, i) => `<div class="mc"><b>${esc(c.n)}</b><span><code translate="no">${esc(c.code)}</code><button data-me="ccode" data-v="${i}" aria-label="Copy the code for ${esc(c.n)}">Copy</button></span></div>`).join('') || '<p class="mn">You’re not in a circle yet.</p>'}<a href="#kitchen" data-me="tab" data-v="fam"${cur === 'kitchen' && ktab === 'fam' ? ' aria-current="page"' : ''}>${cs.length ? `Open My Circles${n ? ` <i class="newtag">${n} new</i>` : ''}` : 'Make or Join a Circle'}</a>`;
 };
 
 /* One line of nominations, with who picked them and why. */
 const cookLine = (w, code, dish, top) =>
-  `<div class="ck1"><div class="row" style="justify-content:space-between"><p><b>${esc(w.n)}</b>${top ? ' <i class="new">Top pick</i>' : ''} <span class="small">${w.picks.length} ${w.picks.length === 1 ? 'nomination' : 'nominations'}, from ${esc(w.picks.map(p => p.by).join(', '))}</span></p>${kids ? '' : w.mine ? `<button data-ci="unpick" data-v="${esc(w.mine.slot)}" data-c="${esc(code)}" aria-label="Take back your nomination for ${esc(w.n)}">Take mine back</button>` : `<button data-ci="metoo" data-n="${esc(w.n)}" data-d="${esc(dish || '')}" data-c="${esc(code)}">${dish ? `I pick ${esc(w.n)}` : 'I agree'}</button>`}</div>${w.picks
+  `<div class="ck1"><div class="row" style="justify-content:space-between"><p><b>${esc(w.n)}</b>${top ? ' <i class="newtag">Top pick</i>' : ''} <span class="small">${w.picks.length} ${w.picks.length === 1 ? 'nomination' : 'nominations'}, from ${esc(w.picks.map(p => p.by).join(', '))}</span></p>${kids ? '' : w.mine ? `<button data-ci="unpick" data-v="${esc(w.mine.slot)}" data-c="${esc(code)}" aria-label="Take back your nomination for ${esc(w.n)}">Take mine back</button>` : `<button data-ci="metoo" data-n="${esc(w.n)}" data-d="${esc(dish || '')}" data-c="${esc(code)}">${dish ? `I pick ${esc(w.n)}` : 'I agree'}</button>`}</div>${w.picks
     .filter(p => p.why)
     .slice(0, 6)
     .map(p => `<p>“${esc(p.why)}” <span class="small">${esc(p.by)}</span></p>`)
