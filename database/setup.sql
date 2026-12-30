@@ -384,3 +384,312 @@ $$;
 
 revoke all on function public.circle_read(text[], timestamptz), public.circle_send(text, text, text, text), public.circle_drop(text, text) from public, anon, authenticated;
 grant execute on function public.circle_read(text[], timestamptz), public.circle_send(text, text, text, text), public.circle_drop(text, text) to authenticated;
+
+-- ============================================================================
+-- MY PEOPLE: linking two adults’ profiles, so they can share cookbooks and recipes
+-- ============================================================================
+
+-- What linked people see: a name you choose and a line about your cooking. Your username is never shown.
+create table if not exists public.kin_profiles (
+  user_id uuid primary key references public.accounts on delete cascade,
+  name text not null check (char_length(name) between 1 and 40),
+  about text not null default '' check (char_length(about) <= 120)
+);
+
+-- Two linked people. Each one picks what to call the link, and whether the other can open their cookbook.
+create table if not exists public.kin_links (
+  id uuid primary key default gen_random_uuid(),
+  a uuid not null references public.accounts on delete cascade,
+  b uuid not null references public.accounts on delete cascade,
+  a_kind text not null check (a_kind in ('partner', 'friend', 'family')),
+  b_kind text not null check (b_kind in ('partner', 'friend', 'family')),
+  a_shares boolean not null default false,
+  b_shares boolean not null default false,
+  a_seen timestamptz not null default now(),
+  b_seen timestamptz not null default now(),
+  made_at timestamptz not null default now(),
+  check (a <> b)
+);
+create unique index if not exists kin_links_pair on public.kin_links (least(a, b), greatest(a, b));
+create index if not exists kin_links_a on public.kin_links (a);
+create index if not exists kin_links_b on public.kin_links (b);
+
+-- Invites. Each code works once, for 7 days.
+create table if not exists public.kin_invites (
+  code text primary key check (code ~ '^[0-9a-f]{16}$'),
+  user_id uuid not null references public.accounts on delete cascade,
+  kind text not null check (kind in ('partner', 'friend', 'family')),
+  shares boolean not null default false,
+  made_at timestamptz not null default now()
+);
+create index if not exists kin_invites_person on public.kin_invites (user_id);
+
+-- Single recipes one person sent the other: “ref” for a recipe that’s already in the app, or “card” for a person’s own.
+create table if not exists public.kin_recipes (
+  id uuid primary key default gen_random_uuid(),
+  link uuid not null references public.kin_links on delete cascade,
+  sender uuid not null references public.accounts on delete cascade,
+  title text not null check (char_length(title) between 1 and 120),
+  ref text check (ref ~ '^r:[A-Za-z0-9_-]{1,150}$'),
+  card jsonb check (card is null or (jsonb_typeof(card) = 'object' and octet_length(card::text) <= 40000)),
+  note text not null default '' check (char_length(note) <= 300),
+  sent_at timestamptz not null default now(),
+  check ((ref is null) <> (card is null))
+);
+create index if not exists kin_recipes_link on public.kin_recipes (link, sent_at desc);
+create index if not exists kin_recipes_sender on public.kin_recipes (sender, sent_at);
+
+-- Nobody reads these tables directly. Everything goes through the functions below.
+alter table public.kin_profiles enable row level security;
+alter table public.kin_links enable row level security;
+alter table public.kin_invites enable row level security;
+alter table public.kin_recipes enable row level security;
+revoke all on public.kin_profiles, public.kin_links, public.kin_invites, public.kin_recipes from anon, authenticated;
+
+-- Who’s asking? Only for the functions below.
+create or replace function public.kin_who()
+returns uuid language plpgsql stable security definer set search_path = '' as $$
+declare
+  me uuid := auth.uid();
+begin
+  if me is null or not exists (select 1 from public.accounts a where a.user_id = me) then
+    raise exception 'Please sign in again.';
+  end if;
+  return me;
+end $$;
+
+-- Saves your profile.
+create or replace function public.kin_me(name text, about text default '')
+returns void language plpgsql security definer set search_path = '' as $$
+declare
+  me uuid := public.kin_who();
+begin
+  if btrim(coalesce(kin_me.name, '')) = '' then
+    raise exception 'Please type a name.';
+  end if;
+  insert into public.kin_profiles as p (user_id, name, about)
+    values (me, left(btrim(kin_me.name), 40), left(btrim(coalesce(kin_me.about, '')), 120))
+    on conflict (user_id) do update set name = excluded.name, about = excluded.about;
+end $$;
+
+-- Your profile, your people, your open invites, and the recipes sent either way (without their contents).
+create or replace function public.kin_read()
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare
+  me uuid := public.kin_who();
+begin
+  return jsonb_build_object(
+    'now', now(),
+    'me', (select jsonb_build_object('n', p.name, 'about', p.about) from public.kin_profiles p where p.user_id = me),
+    'people', coalesce((
+      select jsonb_agg(jsonb_build_object(
+        'id', l.id, 'n', p.name, 'about', p.about, 'at', l.made_at,
+        'kind', case when l.a = me then l.a_kind else l.b_kind end,
+        'mine', case when l.a = me then l.a_shares else l.b_shares end,
+        'theirs', case when l.a = me then l.b_shares else l.a_shares end,
+        'new', l.made_at > case when l.a = me then l.a_seen else l.b_seen end) order by p.name, l.id)
+      from public.kin_links l
+      join public.kin_profiles p on p.user_id = case when l.a = me then l.b else l.a end
+      where me in (l.a, l.b)), '[]'::jsonb),
+    'invites', coalesce((
+      select jsonb_agg(jsonb_build_object('code', i.code, 'kind', i.kind, 'shares', i.shares, 'until', i.made_at + interval '7 days') order by i.made_at desc)
+      from public.kin_invites i where i.user_id = me and i.made_at > now() - interval '7 days'), '[]'::jsonb),
+    'recipes', coalesce((
+      select jsonb_agg(jsonb_build_object('id', x.id, 'link', x.link, 'me', x.sender = me, 't', x.title, 'ref', x.ref,
+        'note', x.note, 'at', x.sent_at, 'new', x.sender <> me and x.sent_at > x.seen) order by x.sent_at desc)
+      from (
+        select r.*, case when l.a = me then l.a_seen else l.b_seen end as seen
+        from public.kin_recipes r join public.kin_links l on l.id = r.link
+        where me in (l.a, l.b) order by r.sent_at desc limit 200) x), '[]'::jsonb));
+end $$;
+
+-- Makes an invite.
+create or replace function public.kin_invite(kind text, shares boolean)
+returns text language plpgsql security definer set search_path = '' as $$
+declare
+  me uuid := public.kin_who();
+  -- 60-odd random bits. The ends of a random uuid, skipping its fixed parts.
+  u text := replace(gen_random_uuid()::text, '-', '');
+  c text := left(u, 12) || right(u, 4);
+begin
+  if not exists (select 1 from public.kin_profiles p where p.user_id = me) then
+    raise exception 'Please fill in your profile first.';
+  end if;
+  delete from public.kin_invites i where i.made_at < now() - interval '7 days';
+  if (select count(*) from public.kin_invites i where i.user_id = me) >= 10 then
+    raise exception 'You have 10 invites open already. Cancel one first.';
+  end if;
+  insert into public.kin_invites (code, user_id, kind, shares) values (c, me, kin_invite.kind, coalesce(kin_invite.shares, false));
+  return c;
+end $$;
+
+-- Cancels an invite.
+create or replace function public.kin_uninvite(code text)
+returns void language sql security definer set search_path = '' as $$
+  delete from public.kin_invites i where i.code = kin_uninvite.code and i.user_id = auth.uid();
+$$;
+
+-- Who sent this invite? Twenty tries an hour, so nobody can guess codes. It answers instead of raising, so each try counts.
+create or replace function public.kin_peek(code text)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  me uuid := public.kin_who();
+  i public.kin_invites;
+begin
+  if not public.account_try('kin:' || me, 20, 60) then
+    return jsonb_build_object('ok', false, 'reason', 'slow');
+  end if;
+  select * into i from public.kin_invites x where x.code = kin_peek.code and x.made_at > now() - interval '7 days';
+  if not found then
+    return jsonb_build_object('ok', false, 'reason', 'gone');
+  end if;
+  if i.user_id = me then
+    return jsonb_build_object('ok', false, 'reason', 'self');
+  end if;
+  if exists (select 1 from public.kin_links l where least(l.a, l.b) = least(me, i.user_id) and greatest(l.a, l.b) = greatest(me, i.user_id)) then
+    return jsonb_build_object('ok', false, 'reason', 'already');
+  end if;
+  return (select jsonb_build_object('ok', true, 'n', p.name, 'about', p.about, 'kind', i.kind, 'shares', i.shares)
+    from public.kin_profiles p where p.user_id = i.user_id);
+end $$;
+
+-- Says yes to an invite. The code stops working.
+create or replace function public.kin_join(code text, shares boolean)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  me uuid := public.kin_who();
+  look jsonb := public.kin_peek(kin_join.code);
+  i public.kin_invites;
+  new_id uuid;
+begin
+  if not (look->>'ok')::boolean then
+    return look;
+  end if;
+  if not exists (select 1 from public.kin_profiles p where p.user_id = me) then
+    raise exception 'Please fill in your profile first.';
+  end if;
+  delete from public.kin_invites x where x.code = kin_join.code returning * into i;
+  if not found then
+    return jsonb_build_object('ok', false, 'reason', 'gone');
+  end if;
+  if (select count(*) from public.kin_links l where me in (l.a, l.b)) >= 60
+     or (select count(*) from public.kin_links l where i.user_id in (l.a, l.b)) >= 60 then
+    raise exception 'A profile can be linked with up to 60 people.';
+  end if;
+  -- The person who sent the invite sees this as news. The person joining doesn’t need to.
+  insert into public.kin_links (a, b, a_kind, b_kind, a_shares, b_shares, a_seen)
+    values (i.user_id, me, i.kind, i.kind, i.shares, coalesce(kin_join.shares, false), now() - interval '1 second')
+    on conflict do nothing
+    returning id into new_id;
+  if new_id is null then
+    return jsonb_build_object('ok', false, 'reason', 'already');
+  end if;
+  return jsonb_build_object('ok', true, 'id', new_id);
+end $$;
+
+-- Changes your side of a link: what you call it, and whether they can open your cookbook.
+create or replace function public.kin_set(link uuid, kind text, shares boolean)
+returns void language plpgsql security definer set search_path = '' as $$
+declare
+  me uuid := public.kin_who();
+begin
+  update public.kin_links l set
+    a_kind = case when l.a = me then kin_set.kind else l.a_kind end,
+    b_kind = case when l.b = me then kin_set.kind else l.b_kind end,
+    a_shares = case when l.a = me then kin_set.shares else l.a_shares end,
+    b_shares = case when l.b = me then kin_set.shares else l.b_shares end
+  where l.id = kin_set.link and me in (l.a, l.b);
+  if not found then
+    raise exception 'You aren’t linked any more.';
+  end if;
+end $$;
+
+-- Unlinks two people. Either one can, and it ends for both. Recipes they already saved stay in their own cookbooks.
+create or replace function public.kin_unlink(link uuid)
+returns void language sql security definer set search_path = '' as $$
+  delete from public.kin_links l where l.id = kin_unlink.link and auth.uid() in (l.a, l.b);
+$$;
+
+-- Opens a linked person’s cookbook, if they turned that on. Always the latest version.
+-- Only recipes and library names. Never their lists, circles and codes, notes, memories, reviews or which ones are favorites.
+create or replace function public.kin_cookbook(link uuid)
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare
+  me uuid := public.kin_who();
+  them uuid;
+  v jsonb;
+begin
+  select case when l.a = me then l.b else l.a end into them from public.kin_links l
+    where l.id = kin_cookbook.link and ((l.a = me and l.b_shares) or (l.b = me and l.a_shares));
+  if them is null then
+    raise exception 'This cookbook isn’t shared with you right now.';
+  end if;
+  select s.value into v from public.saved_items s where s.user_id = them and s.item = 'st-me';
+  return jsonb_build_object(
+    'cards', coalesce((
+      select jsonb_object_agg(c.key, (
+        select coalesce(jsonb_object_agg(f.key, f.value), '{}'::jsonb) from jsonb_each(c.value) f
+        where f.key in ('t', 'k', 'n', 'w', 'i', 'm', 's', 'y', 'sv', 'al', 'at')))
+      from jsonb_each(case when jsonb_typeof(v->'cards') = 'object' then v->'cards' else '{}'::jsonb end) c
+      where jsonb_typeof(c.value) = 'object'), '{}'::jsonb),
+    'libs', coalesce((
+      select jsonb_agg(jsonb_build_object('id', l.value->'id', 'n', l.value->'n') order by l.ordinality)
+      from jsonb_array_elements(case when jsonb_typeof(v->'libs') = 'array' then v->'libs' else '[]'::jsonb end) with ordinality l
+      where jsonb_typeof(l.value) = 'object'), '[]'::jsonb),
+    'put', case when jsonb_typeof(v->'put') = 'object' then v->'put' else '{}'::jsonb end,
+    'saved', coalesce((
+      select jsonb_agg(distinct k.key) from (
+        select x.key from jsonb_each(case when jsonb_typeof(v->'fav') = 'object' then v->'fav' else '{}'::jsonb end) x
+        union select x.key from jsonb_each(case when jsonb_typeof(v->'box') = 'object' then v->'box' else '{}'::jsonb end) x
+        union select x.key from jsonb_each(case when jsonb_typeof(v->'put') = 'object' then v->'put' else '{}'::jsonb end) x
+          where x.value <> '[]'::jsonb
+      ) k where k.key like 'r:%'), '[]'::jsonb));
+end $$;
+
+-- Sends one recipe to one person.
+create or replace function public.kin_send(link uuid, title text, ref text, card jsonb, note text)
+returns void language plpgsql security definer set search_path = '' as $$
+declare
+  me uuid := public.kin_who();
+begin
+  if not exists (select 1 from public.kin_links l where l.id = kin_send.link and me in (l.a, l.b)) then
+    raise exception 'You aren’t linked any more.';
+  end if;
+  if (select count(*) from public.kin_recipes r where r.sender = me and r.sent_at > now() - interval '1 hour') >= 60 then
+    raise exception 'That’s a lot of recipes. Please wait an hour, then send more.';
+  end if;
+  if (select count(*) from public.kin_recipes r where r.sender = me) >= 500 then
+    raise exception 'You’ve sent as many recipes as your account can hold. Take back a few older ones, then try again.';
+  end if;
+  if pg_catalog.pg_database_size(pg_catalog.current_database()) > 460000000 then
+    raise exception 'KinCooks is out of room right now. Please try again later.';
+  end if;
+  insert into public.kin_recipes (link, sender, title, ref, card, note)
+    values (kin_send.link, me, left(btrim(kin_send.title), 120), kin_send.ref, kin_send.card, left(btrim(coalesce(kin_send.note, '')), 300));
+end $$;
+
+-- Reads one recipe that was sent to you, or that you sent.
+create or replace function public.kin_recipe(recipe uuid)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select r.card from public.kin_recipes r join public.kin_links l on l.id = r.link
+  where r.id = kin_recipe.recipe and auth.uid() in (l.a, l.b);
+$$;
+
+-- Takes a recipe back, or clears away one that was sent to you.
+create or replace function public.kin_drop(recipe uuid)
+returns void language sql security definer set search_path = '' as $$
+  delete from public.kin_recipes r using public.kin_links l
+  where r.id = kin_drop.recipe and l.id = r.link and auth.uid() in (l.a, l.b);
+$$;
+
+-- Remembers that you’ve seen what’s new.
+create or replace function public.kin_seen(upto timestamptz)
+returns void language sql security definer set search_path = '' as $$
+  update public.kin_links l set
+    a_seen = case when l.a = auth.uid() then greatest(l.a_seen, least(upto, now())) else l.a_seen end,
+    b_seen = case when l.b = auth.uid() then greatest(l.b_seen, least(upto, now())) else l.b_seen end
+  where auth.uid() in (l.a, l.b);
+$$;
+
+revoke all on function public.kin_who(), public.kin_me(text, text), public.kin_read(), public.kin_invite(text, boolean), public.kin_uninvite(text), public.kin_peek(text), public.kin_join(text, boolean), public.kin_set(uuid, text, boolean), public.kin_unlink(uuid), public.kin_cookbook(uuid), public.kin_send(uuid, text, text, jsonb, text), public.kin_recipe(uuid), public.kin_drop(uuid), public.kin_seen(timestamptz) from public, anon, authenticated;
+grant execute on function public.kin_me(text, text), public.kin_read(), public.kin_invite(text, boolean), public.kin_uninvite(text), public.kin_peek(text), public.kin_join(text, boolean), public.kin_set(uuid, text, boolean), public.kin_unlink(uuid), public.kin_cookbook(uuid), public.kin_send(uuid, text, text, jsonb, text), public.kin_recipe(uuid), public.kin_drop(uuid), public.kin_seen(timestamptz) to authenticated;

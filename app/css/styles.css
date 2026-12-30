@@ -2529,3 +2529,31 @@ span.gup {
 .card h4 {
   margin: 16px 0 6px;
 }
+/* ---- My People: linked partners and friends ---- */
+.kins {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  margin-top: 18px;
+  align-items: start;
+}
+.kin {
+  display: grid;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.kinh {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.kinh .face {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--mango);
+  color: #12352a;
+  font-weight: 700;
+  font-size: 22px;
+}
