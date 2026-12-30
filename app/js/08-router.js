@@ -79,7 +79,7 @@ function go(keep) {
             ? 'world'
             : ['lib', 'card', 'mykids', 'linkkid', 'memories', 'cards', 'books', 'book', 'movein', 'cook', 'join'].includes(n)
               ? 'kitchen'
-              : ['measure', 'timers', 'words', 'fridge'].includes(n) || (!kids && ['skills', 'skill'].includes(n)) || (n === 'write' && !kids)
+              : ['measure', 'timers', 'words', 'fridge', 'lab'].includes(n) || (!kids && ['skills', 'skill'].includes(n)) || (n === 'write' && !kids)
                 ? 'tools'
                 : n === 'skill'
                   ? 'skills'
@@ -138,7 +138,9 @@ function drawHome() {
       'F-korean-tacos',
       'F-berbere-potatoes'
     ],
-    hApp: ['F-shrimp-ceviche-verde', 'C-7-layer-dip-recipe', 'F-korean-meatballs-recipe', 'F-whipped-feta'],
+    hNew: ['pistachio-kataifi-bark', 'gochujang-noodles', 'crispy-rice-salmon', 'smash-tacos', 'ube-crinkles', 'marry-me-chicken', 'hot-honey-ricotta-toasts', 'miso-cookies'],
+    hFest: ['baklava', 'tangyuan', 'pan-de-muerto-scratch', 'galette-des-rois', 'brigadeiros', 'mango-sticky-rice', 'lussekatter', 'churros'],
+    hApp: ['F-shrimp-ceviche-verde', 'C-7-layer-dip-recipe', 'F-korean-meatballs-recipe', 'F-whipped-feta', 'summer-rolls', 'pao-de-queijo', 'cowboy-caviar', 'chicken-satay'],
     hPie: [
       'F-blackberry-pie',
       'F-rustic-strawberry-galette-with-seeded-rye-crust',

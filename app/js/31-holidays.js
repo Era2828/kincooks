@@ -285,6 +285,27 @@ for (const b of MORE_FEST.split('\n---\n')) {
   };
 }
 
+/* Our own festive desserts and snacks, added to the holidays they belong to. */
+for (const [k, ids] of Object.entries({
+  newyear: ['churros', 'gougeres'],
+  kings: ['galette-des-rois'],
+  lunar: ['tangyuan'],
+  ramadan: ['baklava', 'sholeh-zard'],
+  eid: ['sheer-khurma', 'baklava'],
+  diwali: ['gulab-jamun'],
+  nowruz: ['sholeh-zard', 'baklava'],
+  orthodox: ['semolina-halva'],
+  cinco: ['guacamole', 'esquites'],
+  adha: ['baklava'],
+  juneteenth: ['cowboy-caviar'],
+  mexico: ['flan', 'guacamole'],
+  thanks: ['pimento-cheese'],
+  posadas: ['flan'],
+  christmas: ['quick-stollen', 'panforte', 'lussekatter', 'bibingka'],
+  kwanzaa: ['sweet-potato-pudding']
+}))
+  if (FEST[k]) FEST[k].also = [...(FEST[k].also || []), ...ids.filter(rec)];
+
 /* Easter Sunday, for western churches and for Orthodox ones. */
 const easter = y => {
   const a = y % 19,

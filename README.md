@@ -30,6 +30,8 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 - **Growing up:** at 18, a child can stay linked or move their whole cookbook into their own account
 - **Printing:** 3 x 5 recipe cards, and 6 x 9 softcover or hardcover books with family memories, gift notes, themes and your own cover photo. The PDFs follow Lulu's print sizes
 - **44 languages:** the button is at the bottom of every page
+- **Recipes in full:** 60 or so are written out here with steps, timers and kid jobs. The rest link to the sites they came from. To add one, see the top of `app/js/03-recipes-more.js`
+- **For kids:** a Kitchen Lab with 12 experiments, practice stars for every skill, and eight games
 - **Kitchen Tools:** a measuring calculator, a recipe translator that turns "a handful of flour" into real measurements, and kitchen timers
 - **Her Handful and Weigh In:** both at the bottom of the measuring calculator. Weigh a family member's handful once and keep it, and cooks who have made a dish help fine-tune the amounts
 - **Little KinCooks in Training:** a separate kids' space, set up by a parent and locked with a PIN
@@ -80,6 +82,8 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/31-holidays.js` | Holiday Features: every holiday, its dates, recipes and plan |
 | `app/js/32-circles.js` | My Circles: who’s in them, what’s new, and nominating the best cooks |
 | `app/js/33-kids-additions.js` | Kids Mode game: type a dish, get ideas for what to add |
+| `app/js/03-recipes-more.js` | Festive desserts, appetizers and modern favorites, written out in full |
+| `app/js/33-kids-lab.js` | The Kitchen Lab, skill practice and games |
 | `app/js/34-my-people.js` | My People: linking with a partner or friend, shared cookbooks, and switching adults on one device |
 | `app/js/35-actions-and-start.js` | Taps, forms and start-up |
 | `database/` | Database setup, with a [10-minute guide](database/README.md) |

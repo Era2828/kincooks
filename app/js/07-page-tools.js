@@ -39,6 +39,8 @@ function list() {
             (!flt.meal || r.m.includes(flt.meal)) &&
             (!flt.food || r.f === flt.food) &&
             (flt.only !== 'cooks' || r.who) &&
+            (flt.only !== 'modern' || MODERN.has(r.id)) &&
+            (flt.only !== 'full' || r.ing) &&
             (flt.only !== 'photo' || r.b || P[r.p] || pics(r.id).some(x => !x.v)) &&
             (!c ||
               (c[0] === '@' ? r.cs.some(x => (WORLD[c.slice(1)] || []).includes(x)) : r.cs.includes(c))) &&
@@ -57,7 +59,7 @@ function list() {
             )
         ).sort((x, y) => (y.b ? 1 : 0) - (x.b ? 1 : 0) || (P[y.p] ? 1 : 0) - (P[x.p] ? 1 : 0));
   const fm =
-    flt.only === 'cooks'
+    ['cooks', 'modern', 'full'].includes(flt.only)
       ? []
       : famIn({ food: flt.food, meal: flt.meal, country: c }).filter(
           x =>

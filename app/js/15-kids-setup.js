@@ -60,6 +60,8 @@ const KOK = new Set([
   'measure',
   'write',
   'games',
+  'lab',
+  'practice',
   'timers',
   'recipe',
   'words',

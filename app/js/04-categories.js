@@ -54,7 +54,7 @@ const WORLD = {
   African: ['Ethiopia', 'Ghana', 'Kenya', 'Mozambique', 'Nigeria', 'Senegal', 'South Africa'],
   'Middle Eastern and North African': ['Egypt', 'Iran', 'Lebanon', 'Morocco', 'Tunisia'],
   Mediterranean: ['Greece', 'Italy', 'Portugal', 'Spain', 'Türkiye'],
-  'Western European and Nordic': ['Denmark', 'France', 'Germany', 'Ireland', 'United Kingdom'],
+  'Western European and Nordic': ['Denmark', 'France', 'Germany', 'Ireland', 'Sweden', 'United Kingdom'],
   'Eastern European': ['Hungary', 'Poland', 'Russia', 'Ukraine'],
   'South Asian': ['Afghanistan', 'India', 'Nepal'],
   'East and Southeast Asian': [
@@ -62,6 +62,7 @@ const WORLD = {
     'Indonesia',
     'Japan',
     'Malaysia',
+    'Philippines',
     'South Korea',
     'Thailand',
     'Vietnam'

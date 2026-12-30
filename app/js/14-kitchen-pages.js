@@ -76,6 +76,9 @@ const TOOLS = () =>
           ['words', 'Grandma’s Words', 'What’s a smidgen? What’s a glug? Find out.', 'loaf'],
           ['measure', 'Measuring Lab', 'See what cups and spoons turn into.', 'rice'],
           ['skills', 'Show Me How', 'Step-by-step pictures for kitchen jobs.', 'cookie'],
+          ['practice', 'Skill Practice', 'Three challenges for every skill. Earn stars.', 'cup'],
+          ['lab', 'Kitchen Lab', 'Experiments that fizz, float and change color.', 'rainbow'],
+          ['games', 'Games', 'Fill the cup, guess the country and more.', 'face'],
           ['timers', 'Timers', 'Set one, or lots.', 'egg']
         ]
       : [
@@ -94,6 +97,7 @@ const TOOLS = () =>
           ],
           ['write', 'Recipe Translator', 'Turn “a handful” into amounts anyone can follow.', 'loaf'],
           ['skills', 'Kids’ How-To Guides', 'Safe jobs by age, with photos of every one.', 'cookie'],
+          ['lab', 'Kids’ Kitchen Lab', 'Twelve easy experiments to do together.', 'rainbow'],
           ['timers', 'Timers', 'One for the oven, one for the rice, all at once.', 'egg']
         ],
   kTabs = () =>
@@ -193,7 +197,7 @@ ${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? f
       .join(
         ''
       )}${meas.filter(m => !m.sample).length && !kids ? `<optgroup label="Your family measures">${meas.map((m, x) => (m.sample ? '' : `<option value="m:${x}" ${u === 'm:' + x ? 'selected' : ''}>${esc(m.who)}’s ${esc(m.tool)} (${+m.g} g)</option>`)).join('')}</optgroup>` : ''}</select></label></div><p class="small">Cup weights change with how you scoop. Spoon flour into the cup and level it off for the closest match.</p></section><section class="card mint" aria-live="polite" id="xo"></section></div>
-<div class="g two" style="margin-top:20px;align-items:start"><section class="card"><h2>Oven temperature</h2><label style="margin-top:8px">Degrees Fahrenheit<input id="tf" type="number" min="100" max="600" step="5" value="350"></label><p class="big" id="to" style="font-size:clamp(28px,5vw,40px);margin-top:12px" aria-live="polite"></p>${kids ? '<p class="small">Ovens are a grown-up job. You read the number, they turn the knob.</p>' : ''}</section><section class="card" style="border-color:var(--mango)"><h2>${kids ? 'Write your own recipe' : 'Got a whole recipe to measure?'}</h2><p>${kids ? 'Tell us what goes in it, and we’ll help you find the real amounts.' : 'Type it the way you’d say it, “a handful of this, a glug of that,” and get real amounts back.'}</p><div class="row" style="margin-top:14px"><a class="btn pri" href="#write">${kids ? 'Write it down' : 'Translate a recipe'}</a>${kids ? '<a class="btn" href="#games">Play the guessing game</a><a class="btn" href="#words">What’s a dollop?</a>' : '<a class="btn" href="#words">Grandma’s words</a>' + '<a class="btn" href="#handful">Weigh a handful</a><a class="btn" href="#weigh">Ask the cooks</a>'}</div></section></div>${kids ? '' : handfulBox() + weighBox()}</div>`;
+<div class="g two" style="margin-top:20px;align-items:start"><section class="card"><h2>Oven temperature</h2><label style="margin-top:8px">Degrees Fahrenheit<input id="tf" type="number" min="100" max="600" step="5" value="350"></label><p class="big" id="to" style="font-size:clamp(28px,5vw,40px);margin-top:12px" aria-live="polite"></p>${kids ? '<p class="small">Ovens are a grown-up job. You read the number, they turn the knob.</p>' : ''}</section><section class="card" style="border-color:var(--mango)"><h2>${kids ? 'Write your own recipe' : 'Got a whole recipe to measure?'}</h2><p>${kids ? 'Tell us what goes in it, and we’ll help you find the real amounts.' : 'Type it the way you’d say it, “a handful of this, a glug of that,” and get real amounts back.'}</p><div class="row" style="margin-top:14px"><a class="btn pri" href="#write">${kids ? 'Write it down' : 'Translate a recipe'}</a>${kids ? '<a class="btn" href="#games">Play a game</a><a class="btn" href="#words">What’s a dollop?</a>' : '<a class="btn" href="#words">Grandma’s words</a>' + '<a class="btn" href="#handful">Weigh a handful</a><a class="btn" href="#weigh">Ask the cooks</a>'}</div></section></div>${kids ? `<div style="margin-top:20px">${cupBox()}</div>` : handfulBox() + weighBox()}</div>`;
   },
 
   /* ---- Recipe Translator (#write) ---- */
@@ -221,6 +225,8 @@ ${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? f
       ['tools', 'rice', 'Kitchen Tools'],
       ['words', 'soup', 'What’s a dollop?'],
       ['skills', 'dump', 'Show me how'],
+      ['practice', 'cup', 'Practice my skills'],
+      ['lab', 'rainbow', 'Kitchen Lab'],
       ['games', 'ball', 'Play a game'],
       [
         'jobs',
@@ -231,7 +237,7 @@ ${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? f
       .map(([h, g, t]) => `<a href="#${h}">${plateSvg(g)}<b>${t}</b></a>`)
       .join(
         ''
-      )}</div><section class="kid" style="margin-top:26px"><h2>Before you start</h2><ol style="margin:8px 0 0;padding-left:22px"><li>Wash your hands.</li><li>Tie back long hair.</li><li>Tell your grown-up what you’re making.</li><li>Ask if anyone has a food allergy.</li></ol></section><section class="card" style="margin-top:20px"><h2>Training badges</h2><p>${nb === 6 ? 'You did it! You’re a full-fledged KinCook.' : `${nb} of 6 so far.`}</p><div class="bdg">${Object.entries(
+      )}</div><section class="kid" style="margin-top:26px"><h2>Before you start</h2><ol style="margin:8px 0 0;padding-left:22px"><li>Wash your hands.</li><li>Tie back long hair.</li><li>Tell your grown-up what you’re making.</li><li>Ask if anyone has a food allergy.</li></ol></section><section class="card" style="margin-top:20px"><h2>Training badges</h2><p>${nb === Object.keys(BADGES).length ? 'You did it! You’re a full-fledged KinCook.' : `${nb} of ${Object.keys(BADGES).length} so far.`}</p><div class="bdg">${Object.entries(
       BADGES
     )
       .map(
@@ -257,6 +263,6 @@ ${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? f
 
   /* ---- Kids’ games (#games) ---- */
   games() {
-    return `<div class="w sec"><h1>Games</h1><div class="g" style="margin-top:18px"><section class="kid"><h2>Measuring scientist</h2><p>Grab a handful of something dry. Guess what it weighs, then put it on the scale.</p><div class="row nw" style="margin-top:10px"><label>My guess (g)<input id="kg" type="number" min="0"></label><label>The scale says<input id="kr" type="number" min="0"></label></div><p id="ko" role="status" style="margin-top:10px;font-weight:700"></p></section>${goesBox()}<section class="kid"><h2>Tasting bingo</h2><p>Tap a square when you’ve done it. Three in a row wins.</p><div class="bingo">${['I tried a new one', 'I washed my hands', 'I asked for a story', 'I liked a surprise', 'I said thank you to the cook', 'I found it on a map', 'I helped set the table', 'I stirred the cold batter', 'I’d eat it again'].map(t => `<button aria-pressed="false" data-bingo>${t}</button>`).join('')}</div><p id="bingoMsg" role="status" style="font-weight:700;margin-top:10px"></p></section></div></div>`;
+    return `<div class="w sec"><h1>Games</h1><p>Eight ways to play with your food. The good kind.</p><div class="g" style="margin-top:18px">${moreGames()}<section class="kid"><h2>Measuring scientist</h2><p>Grab a handful of something dry. Guess what it weighs, then put it on the scale.</p><div class="row nw" style="margin-top:10px"><label>My guess (g)<input id="kg" type="number" min="0"></label><label>The scale says<input id="kr" type="number" min="0"></label></div><p id="ko" role="status" style="margin-top:10px;font-weight:700"></p></section>${goesBox()}<section class="kid"><h2>Tasting bingo</h2><p>Tap a square when you’ve done it. Three in a row wins.</p><div class="bingo">${['I tried a new one', 'I washed my hands', 'I asked for a story', 'I liked a surprise', 'I said thank you to the cook', 'I found it on a map', 'I helped set the table', 'I stirred the cold batter', 'I’d eat it again'].map(t => `<button aria-pressed="false" data-bingo>${t}</button>`).join('')}</div><p id="bingoMsg" role="status" style="font-weight:700;margin-top:10px"></p></section></div></div>`;
   }
 });
