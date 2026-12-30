@@ -3,7 +3,7 @@
    Every recipe in the app: our own, then the linked recipes from other cooks, with their countries, meals and histories.
    ============================================================================
    In this file:
-     CATS  The five ways to cook together.
+     CATS  The four ways to cook together.
      i     One ingredient: amount, unit, name, US amount, US unit.
      R     Our own recipes, then a few favorites from other sites.
      X     Extra details for the recipes above.
@@ -16,9 +16,8 @@
      way   Every recipe for one of the five ways to cook together.
    ============================================================================ */
 
-/* The five ways to cook together. */
+/* The four ways to cook together. */
 const CATS = {
-  handful: ['Her Handful', 'For the recipes nobody ever measured.', 'chapati'],
   pass: ['Traveling Dishes', 'One recipe, handed from home to home.', 'sutlac'],
   same: ['Culture Night', 'Plan a dinner with dishes from anywhere.', 'momo'],
   hands: ['Meal Task Manager', 'Big cooking days with a job for everyone.', 'pierogi'],
