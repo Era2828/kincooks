@@ -30,8 +30,8 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 - **Growing up:** at 18, a child can stay linked or move their whole cookbook into their own account
 - **Printing:** 3 x 5 recipe cards, and 6 x 9 softcover or hardcover books with family memories, gift notes, themes and your own cover photo. The PDFs follow Lulu's print sizes
 - **44 languages:** the button is at the bottom of every page
-- **Kitchen Tools:** a measuring calculator, a recipe translator that turns "a handful of flour" into real measurements, Her Handful, and kitchen timers
-- **Weigh in:** cooks who have made a dish help fine-tune the amounts
+- **Kitchen Tools:** a measuring calculator, a recipe translator that turns "a handful of flour" into real measurements, and kitchen timers
+- **Her Handful and Weigh In:** both at the bottom of the measuring calculator. Weigh a family member's handful once and keep it, and cooks who have made a dish help fine-tune the amounts
 - **Little KinCooks in Training:** a separate kids' space, set up by a parent and locked with a PIN
 - **Family recipes:** a form that files each recipe under every category, meal and country it fits
 - **Recipe cards:** a printable 3 × 5 card on every recipe
