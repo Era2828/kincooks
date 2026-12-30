@@ -27,6 +27,12 @@ function go(keep) {
     n = 'kids';
     id = '';
   }
+  /* Her Handful and Weigh In live at the bottom of the measuring calculator now, so their old links go there. */
+  if (n === 'handful' || n === 'weigh') {
+    jump = n === 'weigh' ? 'weighin' : 'herhand';
+    n = 'measure';
+    history.replaceState(null, '', '#measure');
+  }
   cur = n;
   const home = n === 'home' || !V[n];
   $('#home').hidden = !home;
@@ -50,10 +56,9 @@ function go(keep) {
       list();
     };
   }
-  if (n === 'handful') {
+  if (n === 'measure' && !kids) {
     calc();
     ['cm', 'cn', 'cf', 'ct'].forEach(x => ($('#' + x).oninput = calc));
-    ['kg', 'kr'].forEach(x => ($('#' + x).oninput = guess));
   }
   afterGo(n);
   if (n === 'hands') jobs();
@@ -74,7 +79,7 @@ function go(keep) {
             ? 'world'
             : ['lib', 'card', 'mykids', 'linkkid', 'memories', 'cards', 'books', 'book', 'movein', 'cook', 'join'].includes(n)
               ? 'kitchen'
-              : ['measure', 'handful', 'timers', 'words', 'weigh', 'fridge'].includes(n) || (!kids && ['skills', 'skill'].includes(n)) || (n === 'write' && !kids)
+              : ['measure', 'timers', 'words', 'fridge', 'lab'].includes(n) || (!kids && ['skills', 'skill'].includes(n)) || (n === 'write' && !kids)
                 ? 'tools'
                 : n === 'skill'
                   ? 'skills'
@@ -133,7 +138,9 @@ function drawHome() {
       'F-korean-tacos',
       'F-berbere-potatoes'
     ],
-    hApp: ['F-shrimp-ceviche-verde', 'C-7-layer-dip-recipe', 'F-korean-meatballs-recipe', 'F-whipped-feta'],
+    hNew: ['pistachio-kataifi-bark', 'gochujang-noodles', 'crispy-rice-salmon', 'smash-tacos', 'ube-crinkles', 'marry-me-chicken', 'hot-honey-ricotta-toasts', 'miso-cookies'],
+    hFest: ['baklava', 'tangyuan', 'pan-de-muerto-scratch', 'galette-des-rois', 'brigadeiros', 'mango-sticky-rice', 'lussekatter', 'churros'],
+    hApp: ['F-shrimp-ceviche-verde', 'C-7-layer-dip-recipe', 'F-korean-meatballs-recipe', 'F-whipped-feta', 'summer-rolls', 'pao-de-queijo', 'cowboy-caviar', 'chicken-satay'],
     hPie: [
       'F-blackberry-pie',
       'F-rustic-strawberry-galette-with-seeded-rye-crust',
@@ -180,6 +187,11 @@ const refresh = () => {
   }
   const f = document.activeElement;
   if (f && /INPUT|TEXTAREA|SELECT/.test(f.tagName)) return;
+  /* Only the Weigh In list, so nobody loses the numbers they’re working out. */
+  if (cur === 'measure') {
+    if (!kids && !typing() && !$('#wiList details[open]')) $('#wiList').innerHTML = weighList();
+    return;
+  }
   if (
     [
       'home',
@@ -193,12 +205,11 @@ const refresh = () => {
       'family',
       'today',
       'wall',
-      'weigh',
       'kitchen',
       'kids'
     ].includes(cur)
   ) {
-    if (typing() && ['weigh', 'kitchen', 'kids'].includes(cur)) return;
+    if (typing() && ['kitchen', 'kids'].includes(cur)) return;
     const q = $('#q')?.value,
       ms = $$('#revMsg,#pMsg,#fMsg,#nMsg,#wlMsg,#phMsg').map(x => x.textContent);
     go(1);

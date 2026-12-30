@@ -36,6 +36,7 @@ const ADJ = {
   France: 'French',
   Germany: 'German',
   Ireland: 'Irish',
+  Sweden: 'Swedish',
   'United Kingdom': 'British',
   Hungary: 'Hungarian',
   Poland: 'Polish',
@@ -48,6 +49,7 @@ const ADJ = {
   Indonesia: 'Indonesian',
   Japan: 'Japanese',
   Malaysia: 'Malaysian',
+  Philippines: 'Filipino',
   'South Korea': 'Korean',
   Thailand: 'Thai',
   Vietnam: 'Vietnamese',
@@ -597,7 +599,9 @@ const ADDS = [
 
 /* The whole section. Works for our recipes (t, f, cs) and shared ones (t, k, cs). */
 const versions = x => {
-  const k = kindOf(x.t, x.f || x.k),
+  const own = MORE_KIND[x.id];
+  if (own === '') return '';
+  const k = own ? DISH_KINDS.find(y => y.id === own) : kindOf(x.t, x.f || x.k),
     home = x.cs || [],
     v = (k?.v || []).filter(y => !home.includes(y.c));
   if (!v.length) return '';

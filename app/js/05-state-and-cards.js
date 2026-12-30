@@ -153,6 +153,8 @@ const browse = (h, p, o = {}) => {
     .join('')}</select></label><label>Show<select data-f="only">${op(
     [
       ['', 'All recipes'],
+      ['modern', 'Modern favorites'],
+      ['full', 'Written out in full here'],
       ['photo', 'With a photo'],
       ['family', 'Family recipes'],
       ['cooks', 'From home cooks on Food.com']

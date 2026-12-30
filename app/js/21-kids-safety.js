@@ -787,7 +787,7 @@ Object.assign(V, {
     const s = SKILLS[id];
     if (!s) return V.skills();
     const young = kids && ageOf(kid()) < s.age;
-    return `<div class="w sec">${crumbs('skills', kids ? 'All the how-tos' : 'Kids’ how-to guides')}<h1 style="margin-top:12px">${s.t}</h1><p>${s.d}</p>${young ? `<p class="gup"><b>Do this one together.</b> It’s for ages ${s.age} and up, so let your grown-up lead.</p>` : ''}${guide(s)}<div class="row"><a class="btn pri" href="#skills">All the how-tos</a>${kids ? '<a class="btn" href="#jobs">Back to my jobs</a>' : ''}</div></div></div></div>`;
+    return `<div class="w sec">${crumbs('skills', kids ? 'All the how-tos' : 'Kids’ how-to guides')}<h1 style="margin-top:12px">${s.t}</h1><p>${s.d}</p>${young ? `<p class="gup"><b>Do this one together.</b> It’s for ages ${s.age} and up, so let your grown-up lead.</p>` : ''}${guide(s)}${pracBox(id)}<div class="row"><a class="btn pri" href="#skills">All the how-tos</a>${kids ? '<a class="btn" href="#practice">My stars</a><a class="btn" href="#jobs">Back to my jobs</a>' : ''}</div></div></div></div>`;
   },
 
   /* ---- Safety and privacy for families (#safety) ---- */

@@ -22,7 +22,7 @@
      putCard        Saves one of your own recipes.
      dropCard       Deletes one of your own recipes.
      badge          Awards a training badge.
-     BADGES         The five training badges.
+     BADGES         The training badges.
    ============================================================================ */
 
 /* An empty kitchen. */
@@ -147,12 +147,17 @@ const badge = k => {
   }
 };
 
-/* The five training badges. */
+/* The training badges. */
 const BADGES = {
   save: ['Recipe Keeper', 'Save a recipe'],
   lib: ['Bookmaker', 'Make your own book'],
   guess: ['Measuring Scientist', 'Guess a weight'],
   write: ['Recipe Writer', 'Write a recipe'],
   time: ['Time Keeper', 'Start a timer'],
-  job: ['Super Helper', 'Finish a job']
+  job: ['Super Helper', 'Finish a job'],
+  lab: ['Kitchen Scientist', 'Do 3 experiments'],
+  stars: ['Skill Star', 'Earn 10 practice stars'],
+  cups: ['Cup Champion', 'Fill the cup exactly'],
+  order: ['Step Master', 'Put a recipe in order'],
+  world: ['World Traveler', 'Name where 5 dishes come from']
 };
