@@ -31,6 +31,15 @@ People sign in with a username and password. There's no email, because Supabase'
 - **Backups:** the free plan doesn't make any, so people can download their own cookbook from the account page.
 - Kids' profiles are never sent here.
 
+## My People
+
+Two adults can link their profiles with an invite that works once, for 7 days. Nobody can search for anyone else, and usernames are never shown.
+
+- **Already have a database?** Run [`setup.sql`](setup.sql) again before you publish the site. It adds the new tables and leaves everything else alone.
+- **Tables:** `kin_profiles` (names), `kin_links` (who's linked, and who shares a cookbook), `kin_invites` and `kin_recipes` (single recipes sent). The site can only reach them through the `kin_` functions.
+- **Shared cookbooks** aren't copied. The person sees the latest recipes and library names, and nothing else.
+- **Break a link:** delete its row in `kin_links`. The recipes sent between those two people go with it.
+
 ## What visitors can't do
 
 They can't read recipes that are waiting, approve their own, change anyone else's, or see the removal keys. `setup.sql` sets all of that up with row-level security.

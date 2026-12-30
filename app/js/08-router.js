@@ -21,7 +21,7 @@ let cur = '',
 function go(keep) {
   const prev = cur,
     h = location.hash.slice(1) || 'home',
-    g = h.match(/^(recipe|food|country|meal|wall|lib|card|family|skill)-(.+)$/);
+    g = h.match(/^(recipe|food|country|meal|wall|lib|card|family|skill|cook|join)-(.+)$/);
   let [n, id] = g ? [g[1], g[2]] : [h, ''];
   if (kids && !(KOK.has(n) && (n !== 'recipe' || rec(id)?.ing))) {
     n = 'kids';
@@ -72,7 +72,7 @@ function go(keep) {
             : 'recipes'
           : n === 'country'
             ? 'world'
-            : ['lib', 'card', 'mykids', 'linkkid', 'memories', 'cards', 'books', 'book', 'movein'].includes(n)
+            : ['lib', 'card', 'mykids', 'linkkid', 'memories', 'cards', 'books', 'book', 'movein', 'cook', 'join'].includes(n)
               ? 'kitchen'
               : ['measure', 'handful', 'timers', 'words', 'weigh', 'fridge'].includes(n) || (!kids && ['skills', 'skill'].includes(n)) || (n === 'write' && !kids)
                 ? 'tools'
