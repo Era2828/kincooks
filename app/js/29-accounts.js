@@ -331,6 +331,7 @@ const COOKTABS = [
   ['box', 'Recipe Box'],
   ['fav', 'My Favorites'],
   ['lists', 'My Lists'],
+  ['mk', 'My Kids'],
   ['kin', 'My People'],
   ['fam', 'My Circles']
 ];
@@ -381,7 +382,7 @@ const meMenu = on => {
   )
     .map(
       ([k, n]) =>
-        `<a href="#kitchen" data-me="tab" data-v="${k}"${cur === 'kitchen' && ktab === k ? ' aria-current="page"' : ''}>${n}${k === 'kin' && kinNews() ? ` <i class="newtag">${kinNews()} new</i>` : ''}</a>`
+        `<a href="#kitchen" data-me="tab" data-v="${k}"${cur === 'kitchen' && ktab === k ? ' aria-current="page"' : ''}>${n}${k === 'mk' && toCheck() ? ` <i class="newtag">${toCheck()} to check</i>` : ''}${k === 'kin' && kinNews() ? ` <i class="newtag">${kinNews()} new</i>` : ''}</a>`
     )
     .join(
       ''

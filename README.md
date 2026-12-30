@@ -26,7 +26,7 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 
 - **My Cookbook:** personal recipe libraries, favorites, lists and private family circles, saved to a free account so it's there on every device
 - **My People:** link your profile with a partner or friend, open each other’s cookbooks, and send single recipes. Adults who share a device can each have a profile and switch between them
-- **My kids:** link a child's profile, share recipes with them, and give them tasks, projects and cooking assignments to finish and hand in
+- **My Kids:** a tab in My Cookbook and in the menu at the top. Link a child's profile, share recipes with them, and give them tasks, projects and cooking assignments to finish and hand in
 - **Growing up:** at 18, a child can stay linked or move their whole cookbook into their own account
 - **Printing:** 3 x 5 recipe cards, and 6 x 9 softcover or hardcover books with family memories, gift notes, themes and your own cover photo. The PDFs follow Lulu's print sizes
 - **44 languages:** the button is at the bottom of every page

@@ -19,6 +19,8 @@
      myJob         A job, as the kid sees it.
      kidsCard      The “Cooking with a kid?” box under My Cookbook.
      ownRecipes    The recipe menu in the job and sharing forms.
+     kidsTab       The My Kids tab: give jobs, check them and share recipes.
+     toCheck       How many finished jobs are waiting for the parent.
    ============================================================================ */
 
 /* Every job, saved on this device and in the parent’s account. */
@@ -64,6 +66,9 @@ const jobsOf = (w, s) =>
     .sort((a, b) =>
       (a.due || '9') < (b.due || '9') ? -1 : (a.due || '9') > (b.due || '9') ? 1 : a.made - b.made
     );
+
+/* How many finished jobs are waiting for the parent. */
+const toCheck = () => kp.list.reduce((n, k) => n + jobsOf(k.id, ['check']).length, 0);
 
 /* A due date in words. */
 const dueText = d => {
@@ -177,6 +182,48 @@ const ownRecipes = () => {
     .join('')}</optgroup>`;
 };
 
+/* The My Kids tab in My Cookbook: jobs and shared recipes, for the parent. */
+const kidsTab = () => {
+  if (!kp.list.length)
+    return `<div class="card mint" style="margin-top:20px"><h2>Cook with your kids</h2><p>Link your kid’s profile, then give them tasks, projects and cooking assignments, and share recipes with them.</p><a class="btn pri" href="#linkkid" style="margin-top:12px">Link my kid’s profile</a></div>`;
+  if (!kp.list.some(k => k.id === jkid)) jkid = kp.list[0].id;
+  const k = kp.list.find(x => x.id === jkid),
+    c = jobsOf(jkid, ['check']),
+    t = jobsOf(jkid, ['todo']),
+    d = jobsOf(jkid, ['done']).sort((a, b) => b.at - a.at),
+    ks = st('k-' + jkid),
+    own = Object.values(ks.cards).filter(x => x.src === 'mine'),
+    got =
+      (ks.libs.find(l => l.g) &&
+        Object.keys(ks.put)
+          .filter(x => ks.put[x].includes(ks.libs.find(l => l.g).id))
+          .map(x => item(x, 'k-' + jkid))
+          .filter(Boolean)) ||
+      [];
+  return `<h2 style="margin-top:20px">My Kids</h2><div class="chips ttabs" role="group" aria-label="Choose a kid">${kp.list.map(x => `<button data-j="pick" data-v="${x.id}" aria-pressed="${x.id === jkid}">${esc(x.n)}${jobsOf(x.id, ['check']).length ? ` (${jobsOf(x.id, ['check']).length} to check)` : ''}</button>`).join('')}<a href="#linkkid">Link Another Kid</a></div>
+<div class="row" style="margin-bottom:26px"><button class="man" data-p="enter" data-v="${jkid}">Open ${esc(k.n)}’s Kids Mode</button><p class="small" style="flex:1 1 280px">${pdb ? `On another device, open KinCooks signed in to your account and choose Kids Mode, then ${esc(k.n)}. Jobs show up in both places.` : 'Jobs are saved on this device. To use them on two devices, open KinCooks signed in to Claude.'}</p></div>
+${c.length ? `<section class="jsec"><h2>Ready for you to check</h2><div class="jg">${c.map(jobCard).join('')}</div></section>` : ''}
+<div class="g two" style="align-items:start"><form class="card g" data-pf2="task" id="jobForm"><h2>${jd.id ? 'Change this job' : `Give ${esc(k.n)} a job`}</h2><label>What kind?<select name="kind">${Object.entries(
+    KINDS
+  )
+    .map(([v, n]) => `<option value="${v}" ${jd.kind === v ? 'selected' : ''}>${n}</option>`)
+    .join(
+      ''
+    )}</select></label><label>What is it?<input name="t" required maxlength="80" value="${esc(jd.t || '')}" placeholder="Make the salad for Sunday dinner"></label><label>Steps, one on each line<textarea name="s" rows="4" maxlength="1500" placeholder="Wash the lettuce&#10;Tear it into bites&#10;Mix the dressing">${esc(jd.s || '')}</textarea></label><label>Recipe to go with it<select name="r">${ownRecipes()}</select></label><label>Due date, if there is one<input name="due" type="date" value="${esc(jd.due || '')}"></label><label>A note from you<input name="note" maxlength="200" value="${esc(jd.note || '')}" placeholder="I’ll do the chopping"></label>${kp.list.length > 1 && !jd.id ? `<label class="row ck"><input type="checkbox" name="all" ${jd.all ? 'checked' : ''}> Give it to all my kids</label>` : ''}<div id="jSafe" role="status">${jobCheck(jd.t || '', jd.s || '', k)}</div><p class="small">Under 13, anything hot, sharp or breakable stays with you, and we label it that way. The check reads English and can miss things, so look the job over and stay in the kitchen. <a href="#skills">See the kids’ how-to guides</a> or <a href="#safety">how we choose jobs by age</a>.</p><div class="row"><button class="pri">${jd.id ? 'Save the change' : 'Give this job'}</button>${jd.id ? '<button type="button" data-j="noedit">Never mind</button>' : ''}</div><p class="small" role="status" id="jMsg"></p></form>
+<div class="g"><form class="card mint g" data-pf2="give"><h2>Share a recipe</h2><p>It goes in ${esc(k.n)}’s cookbook, under “From my grown-up.”</p><label>Which one?<select name="r" required>${ownRecipes().replace('No recipe', 'Choose a recipe')}</select></label><button class="pri">Share it with ${esc(k.n)}</button><p class="small" role="status" id="gvMsg"></p>${got.length ? `<p class="small"><b>Already shared:</b> ${got.map(x => (x.r ? x.r.t : esc(x.t))).join(', ')}</p>` : ''}</form>${own.length ? `<section class="card g"><h2>${esc(k.n)}’s own recipes</h2>${own.map(x => `<div class="li"><b>${esc(x.t)}</b><button data-j="keepkid" data-v="${x.id}">Save to my cookbook</button></div>`).join('')}</section>` : ''}</div></div>
+<section class="jsec"><h2>To do</h2>${t.length ? `<div class="jg">${t.map(jobCard).join('')}</div>` : `<p>Nothing on ${esc(k.n)}’s plate right now.</p>`}</section>
+${
+  d.length
+  ? `<section class="jsec"><h2>Done</h2><p>${d.length} finished so far.</p><div class="jg">${d
+      .slice(0, jopen ? 60 : 6)
+      .map(jobCard)
+      .join(
+        ''
+      )}</div>${d.length > 6 && !jopen ? '<button data-j="more" style="margin-top:16px">Show all of them</button>' : ''}</section>`
+  : ''
+}<section class="jsec">${gwBox('k-' + jkid, `${esc(k.n)}’s measuring helper`, `Turn “a pinch” or “a dollop” into a real spoon or cup, then save it. ${esc(k.n)} will find it in their own cookbook in Kids Mode.`)}</section>${turnsBox(k)}`;
+};
+
 /* More pages, added to V from 06-pages.js. */
 Object.assign(V, {
   /* ---- Link a kid’s profile (#linkkid) ---- */
@@ -190,45 +237,13 @@ Object.assign(V, {
       )}</div></fieldset><p class="small">Kids Mode is for cooks who are 5 and up.</p><label class="row ck"><input type="checkbox" name="ok1" required> I’m this child’s parent or legal guardian, and I’m 18 or older.</label><label class="row ck"><input type="checkbox" name="ok2" required> They’re old enough to use this device, and they have my permission to use Kids Mode on it.</label><label class="row ck"><input type="checkbox" name="ok3" required> I’ll stay in the kitchen with them whenever they cook, and I’ve read <a href="#safety">how KinCooks keeps kids safe</a>. I agree to the <a href="#terms">terms</a> and <a href="#privacy">privacy policy</a>.</label>${kp.pin ? '' : `<div class="row nw"><label>Choose a 4-digit PIN<input name="p1" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off"></label><label>Type it again<input name="p2" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off"></label></div><p class="small">Your PIN locks Kids Mode, so they can’t wander out of it.</p>`}<p role="status" id="lkMsg" style="font-weight:700"></p><button class="pri">Link their profile</button></form></div>`;
   },
 
-  /* ---- My kids: jobs and shared recipes, for the parent (#mykids) ---- */
+  /* ---- My kids (#mykids). It’s a tab in My Cookbook now, so this opens that tab. ---- */
   mykids() {
     if (!kp.list.length) return V.linkkid();
-    if (!kp.list.some(k => k.id === jkid)) jkid = kp.list[0].id;
-    const k = kp.list.find(x => x.id === jkid),
-      c = jobsOf(jkid, ['check']),
-      t = jobsOf(jkid, ['todo']),
-      d = jobsOf(jkid, ['done']).sort((a, b) => b.at - a.at),
-      ks = st('k-' + jkid),
-      own = Object.values(ks.cards).filter(x => x.src === 'mine'),
-      got =
-        (ks.libs.find(l => l.g) &&
-          Object.keys(ks.put)
-            .filter(x => ks.put[x].includes(ks.libs.find(l => l.g).id))
-            .map(x => item(x, 'k-' + jkid))
-            .filter(Boolean)) ||
-        [];
-    return `<div class="w sec">${crumbs('kitchen', 'My Cookbook')}<h1 style="margin-top:12px">My kids</h1><div class="chips ttabs" role="group" aria-label="Choose a kid">${kp.list.map(x => `<button data-j="pick" data-v="${x.id}" aria-pressed="${x.id === jkid}">${esc(x.n)}${jobsOf(x.id, ['check']).length ? ` (${jobsOf(x.id, ['check']).length} to check)` : ''}</button>`).join('')}<a href="#linkkid">Link Another Kid</a></div>
-<div class="row" style="margin-bottom:26px"><button class="man" data-p="enter" data-v="${jkid}">Open ${esc(k.n)}’s Kids Mode</button><p class="small" style="flex:1 1 280px">${pdb ? `On another device, open KinCooks signed in to your account and choose Kids Mode, then ${esc(k.n)}. Jobs show up in both places.` : 'Jobs are saved on this device. To use them on two devices, open KinCooks signed in to Claude.'}</p></div>
-${c.length ? `<section class="jsec"><h2>Ready for you to check</h2><div class="jg">${c.map(jobCard).join('')}</div></section>` : ''}
-<div class="g two" style="align-items:start"><form class="card g" data-pf2="task" id="jobForm"><h2>${jd.id ? 'Change this job' : `Give ${esc(k.n)} a job`}</h2><label>What kind?<select name="kind">${Object.entries(
-      KINDS
-    )
-      .map(([v, n]) => `<option value="${v}" ${jd.kind === v ? 'selected' : ''}>${n}</option>`)
-      .join(
-        ''
-      )}</select></label><label>What is it?<input name="t" required maxlength="80" value="${esc(jd.t || '')}" placeholder="Make the salad for Sunday dinner"></label><label>Steps, one on each line<textarea name="s" rows="4" maxlength="1500" placeholder="Wash the lettuce&#10;Tear it into bites&#10;Mix the dressing">${esc(jd.s || '')}</textarea></label><label>Recipe to go with it<select name="r">${ownRecipes()}</select></label><label>Due date, if there is one<input name="due" type="date" value="${esc(jd.due || '')}"></label><label>A note from you<input name="note" maxlength="200" value="${esc(jd.note || '')}" placeholder="I’ll do the chopping"></label>${kp.list.length > 1 && !jd.id ? `<label class="row ck"><input type="checkbox" name="all" ${jd.all ? 'checked' : ''}> Give it to all my kids</label>` : ''}<div id="jSafe" role="status">${jobCheck(jd.t || '', jd.s || '', k)}</div><p class="small">Under 13, anything hot, sharp or breakable stays with you, and we label it that way. The check reads English and can miss things, so look the job over and stay in the kitchen. <a href="#skills">See the kids’ how-to guides</a> or <a href="#safety">how we choose jobs by age</a>.</p><div class="row"><button class="pri">${jd.id ? 'Save the change' : 'Give this job'}</button>${jd.id ? '<button type="button" data-j="noedit">Never mind</button>' : ''}</div><p class="small" role="status" id="jMsg"></p></form>
-<div class="g"><form class="card mint g" data-pf2="give"><h2>Share a recipe</h2><p>It goes in ${esc(k.n)}’s cookbook, under “From my grown-up.”</p><label>Which one?<select name="r" required>${ownRecipes().replace('No recipe', 'Choose a recipe')}</select></label><button class="pri">Share it with ${esc(k.n)}</button><p class="small" role="status" id="gvMsg"></p>${got.length ? `<p class="small"><b>Already shared:</b> ${got.map(x => (x.r ? x.r.t : esc(x.t))).join(', ')}</p>` : ''}</form>${own.length ? `<section class="card g"><h2>${esc(k.n)}’s own recipes</h2>${own.map(x => `<div class="li"><b>${esc(x.t)}</b><button data-j="keepkid" data-v="${x.id}">Save to my cookbook</button></div>`).join('')}</section>` : ''}</div></div>
-<section class="jsec"><h2>To do</h2>${t.length ? `<div class="jg">${t.map(jobCard).join('')}</div>` : `<p>Nothing on ${esc(k.n)}’s plate right now.</p>`}</section>
-${
-  d.length
-    ? `<section class="jsec"><h2>Done</h2><p>${d.length} finished so far.</p><div class="jg">${d
-        .slice(0, jopen ? 60 : 6)
-        .map(jobCard)
-        .join(
-          ''
-        )}</div>${d.length > 6 && !jopen ? '<button data-j="more" style="margin-top:16px">Show all of them</button>' : ''}</section>`
-    : ''
-}<section class="jsec">${gwBox('k-' + jkid, `${esc(k.n)}’s measuring helper`, `Turn “a pinch” or “a dollop” into a real spoon or cup, then save it. ${esc(k.n)} will find it in their own cookbook in Kids Mode.`)}</section>${turnsBox(k)}</div>`;
+    ktab = 'mk';
+    cur = 'kitchen';
+    history.replaceState(null, '', '#kitchen');
+    return V.kitchen();
   },
 
   /* ---- My jobs, for the kid (#jobs) ---- */
@@ -266,7 +281,7 @@ document.addEventListener('click', async e => {
     jkid = v;
     jd = {};
     jopen = 0;
-    if (cur === 'mykids') go(1);
+    if (cur === 'kitchen' && ktab === 'mk') go(1);
   } else if (j === 'ok') {
     t.st = 'done';
     t.again = '';
