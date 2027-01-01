@@ -179,7 +179,7 @@ V.plan = id => {
   const r = rec(id),
     p = fmOn();
   if (!r) return V.recipes();
-  const o = { at: '18:00', mins: r.time ? 60 : 45, lv: p ? p.lv : 1, done: [], ...(plans[id] || {}) };
+  const o = { at: '18:00', mins: MINS[r.t.replace(/&amp;/g, '&')] || (r.time ? 60 : 45), lv: p ? p.lv : 1, done: [], ...(plans[id] || {}) };
   if (p && plans[id]?.lv == null) o.lv = p.lv;
   const s = planSteps(r, +o.lv, +o.mins);
   let last = '';

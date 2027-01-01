@@ -22,7 +22,7 @@ let cur = '',
 function go(keep) {
   const prev = cur,
     h = location.hash.slice(1) || 'home',
-    g = h.match(/^(recipe|food|country|meal|wall|lib|card|family|skill|cook|join|plan)-(.+)$/);
+    g = h.match(/^(recipe|food|country|meal|wall|lib|card|family|skill|cook|join|plan|busy)-(.+)$/);
   let [n, id] = g ? [g[1], g[2]] : [h, ''];
   if (kids && !(KOK.has(n) && (n !== 'recipe' || rec(id)?.ing))) {
     n = 'kids';
@@ -67,7 +67,7 @@ function go(keep) {
     const on =
       a.hash ===
       '#' +
-        (['recipe', 'box', 'meal', 'food', 'family', 'plan'].includes(n)
+        (['recipe', 'box', 'meal', 'food', 'family', 'plan', 'busy'].includes(n)
           ? kids
             ? 'krec'
             : 'recipes'
@@ -115,6 +115,7 @@ function drawHome() {
     ).join('');
   }
   fmHome();
+  busyHome();
   if (!$('#table').innerHTML) {
     $('#table').innerHTML = Object.entries(FOOD).map(plate).join('') + '' + LUCKY + '';
     $('#arms').innerHTML = ARMS;

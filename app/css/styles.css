@@ -417,6 +417,60 @@ header .w {
   }
 }
 
+/* Home page: busy nights. */
+.busy {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.busy a {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--card);
+  text-decoration: none;
+}
+.busy img,
+.busy a > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+.busy b {
+  padding: 14px 16px 0;
+  font-size: 19px;
+  line-height: 1.2;
+}
+.busy span {
+  padding: 4px 16px 0;
+  font-size: 16px;
+}
+.busy i {
+  margin-top: auto;
+  padding: 10px 16px 14px;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--soft);
+}
+.busy a:hover b {
+  text-decoration: underline;
+}
+.mins {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--redt);
+}
+@media (max-width: 1000px) {
+  .busy {
+    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Home page: the Share and join in photos. */
 .hpics {
   display: grid;

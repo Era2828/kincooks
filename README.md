@@ -86,6 +86,7 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/34-my-people.js` | My People: linking with a partner or friend, shared cookbooks, and switching adults on one device |
 | `app/js/34a-family.js` | My Family: grown-ups’ profiles, cooking levels, picks and the start-to-finish plan |
 | `app/js/34b-pro.js` | KinCooks Pro: plans, prices and the Pro labels |
+| `app/js/34c-busy.js` | Busy nights: times, few steps, familiar ingredients, low cost, one pot and hands-off |
 | `app/data/recipe-words.json` | The recipe list the AI reads. Made by `database/recipe-ideas/make-words.js` |
 | `app/js/35-actions-and-start.js` | Taps, forms and start-up |
 | `database/` | Database setup, with a [10-minute guide](database/README.md) |
