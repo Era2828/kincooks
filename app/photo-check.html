@@ -10,6 +10,7 @@
   photo-check.html#1                     Recipes and their photos, 50 at a time. Change the number for more.
   photo-check.html#find=tuna casserole|corn casserole
                                          Free photos on Wikimedia Commons for each dish, with who took them.
+  photo-check.html#see=12:File name.jpg  Named files from Wikimedia Commons, to look at before using them.
   Only photos at least 1,100 pixels wide with a license that allows reuse are shown.
 -->
 <style>
@@ -56,11 +57,19 @@ const find = async q => {
     pages.filter(p => { const i = p.imageinfo[0]; return i.width >= 1100 && /^(CC|Public domain|No restrictions)/i.test(i.extmetadata.LicenseShortName?.value || '') && !/NC|ND/.test(i.extmetadata.LicenseShortName.value); }).slice(0, 9).forEach((p, j) => put(M, p.imageinfo[0].thumburl, p.title.slice(5), j + 1));
   }
 };
+/* Shows named Commons files, one at a time so the server isn't rushed: #see=12:File name.jpg|13:Another.jpg */
+const see = async l => {
+  for (const x of l) {
+    const [, k, n] = x.match(/^(\w+):(.*)$/);
+    put(M, 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(n) + '?width=330', n, k);
+    await new Promise(r => { const i = M.lastChild.firstChild; i.onload = i.onerror = r; setTimeout(r, 4000); });
+  }
+};
 const go = () => {
   M.innerHTML = '';
   M.className = '';
   const h = decodeURIComponent(location.hash.slice(1));
-  h.startsWith('find=') ? find(h.slice(5).split('|')) : list(+h || 1);
+  h.startsWith('see=') ? see(h.slice(4).split('|')) : h.startsWith('find=') ? find(h.slice(5).split('|')) : list(+h || 1);
 };
 addEventListener('hashchange', go);
 go();
