@@ -29,6 +29,16 @@ export const signed = async (body: string, header: string, secret: string, now =
   });
 };
 
+/* Each price, in cents. $6 is one month of the Recipe Calculator, or What Can We Eat? every month. */
+const PRICES: Record<string, string> = {
+  'payment 600': 'calc',
+  'subscription 500': 'calc',
+  'subscription 4800': 'calc',
+  'payment 800': 'diet',
+  'subscription 600': 'diet',
+  'subscription 6000': 'diet'
+};
+
 /* What happened, in pro_apply’s words, or nothing if it doesn’t matter to us. */
 // deno-lint-ignore no-explicit-any
 export const meaning = (e: any) => {
@@ -42,7 +52,7 @@ export const meaning = (e: any) => {
       const who = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(o.client_reference_id || '') ? o.client_reference_id : null;
       /* Which tool? From the link’s “product” label, or else from the price before tax, in cents. */
       const cents = o.amount_subtotal ?? o.amount_total ?? 0;
-      const item = ['calc', 'diet'].includes(o.metadata?.product) ? o.metadata.product : [500, 6000].includes(cents) ? 'calc' : [800, 9600].includes(cents) ? 'diet' : null;
+      const item = ['calc', 'diet'].includes(o.metadata?.product) ? o.metadata.product : PRICES[`${o.mode} ${cents}`] ?? null;
       if (!item) console.warn('Which tool is this payment for? Add a “product” label to the Payment Link.', base.event);
       if (o.mode === 'payment') return { ...base, kind: 'once', who, item, plan_is: 'once' };
       if (o.mode !== 'subscription') return null;

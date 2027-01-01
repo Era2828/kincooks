@@ -32,8 +32,8 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 - **44 languages:** the button is at the bottom of every page
 - **What’s in My Fridge?** and **What Can We Eat? (Pro):** 10 ideas from different cultures that fit what you have and every dietary need at the table. Rules decide what fits, and AI only puts the ideas in order
 - **My Family:** profiles for Dad, Mom and other grown-ups, linked to each other and the kids, with a cooking level that changes the recipes and the start-to-finish plan
-- **Recipe Calculator (Pro):** converts amounts, remembers your family's handfuls, and lets cooks who have made a dish fine-tune the amounts
-- **More kitchen tools:** a recipe translator that turns "a handful of flour" into real measurements, Grandma's Words and kitchen timers
+- **Recipe Calculator (Pro):** converts amounts, turns pinches and glugs into real ones, translates a whole family recipe, remembers your family's handfuls, and lets cooks who have made a dish fine-tune the amounts
+- **More kitchen tools:** kitchen timers, and how-to guides for kids
 - **Little KinCooks in Training:** a separate kids' space, set up by a parent and locked with a PIN
 - **Family recipes:** a form that files each recipe under every category, meal and country it fits
 - **Recipe cards:** a printable 3 × 5 card on every recipe

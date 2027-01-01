@@ -67,7 +67,7 @@ Object.assign(V, {
         ],
         [
           'If you open KinCooks inside Claude',
-          `<p>There, your cookbook and kids’ profiles are saved to your private storage in that app, and reviews, photos and recipes you post are shown to other people who use KinCooks there. The Recipe Translator sends the recipe to Claude, and it asks you first. ${ext('https://www.anthropic.com/legal/privacy', 'Anthropic’s privacy policy')} covers that service.</p>`
+          `<p>There, your cookbook and kids’ profiles are saved to your private storage in that app, and reviews, photos and recipes you post are shown to other people who use KinCooks there. When you translate a recipe in the Recipe Calculator, it sends the recipe to Claude, and it asks you first. ${ext('https://www.anthropic.com/legal/privacy', 'Anthropic’s privacy policy')} covers that service.</p>`
         ],
         [
           'Other companies that help the site work',
@@ -120,7 +120,7 @@ Object.assign(V, {
           ? [
               [
                 'KinCooks Pro',
-                `<p>Two tools are paid, and each is sold separately. Everything else on KinCooks is free.</p>${bul(Object.keys(PRODS).filter(proOn).map(p => `<b>${PRODS[p].name}:</b> $${PRODS[p].price} a month, charged today and every month until you cancel. Or $${PRODS[p].year} a year, charged today and every year until you cancel. Or $${PRODS[p].price} once for one month, which doesn’t renew.`))}<p>Cancel any time from <a href="#account">My account</a>, under Manage my plans. You keep the tool until the end of the time you’ve paid for. Deleting your KinCooks account doesn’t cancel a plan, so cancel it first. If a charge looks wrong, <a href="${CONTACT}" target="_blank" rel="noopener">contact us</a> and we’ll sort it out. If we change a price, we’ll tell you before your next payment.</p><p>What Can We Eat? helps you find ideas. It isn’t medical advice, and it can’t promise that a dish is safe for an allergy.</p><p>Stripe handles every payment under its own <a href="https://stripe.com/legal/consumer" target="_blank" rel="noopener">terms</a>. We never see your card number.</p>`
+                `<p>Two tools are paid, and each is sold separately. Everything else on KinCooks is free.</p>${bul(Object.keys(PRODS).filter(proOn).map(p => `<b>${PRODS[p].name}:</b> $${PRODS[p].month} a month, charged today and every month until you cancel. Or $${PRODS[p].year} a year, charged today and every year until you cancel. Or $${PRODS[p].once} once for one month, which doesn’t renew.`))}<p>Cancel any time from <a href="#account">My account</a>, under Manage my plans. You keep the tool until the end of the time you’ve paid for. Deleting your KinCooks account doesn’t cancel a plan, so cancel it first. If a charge looks wrong, <a href="${CONTACT}" target="_blank" rel="noopener">contact us</a> and we’ll sort it out. If we change a price, we’ll tell you before your next payment.</p><p>What Can We Eat? helps you find ideas. It isn’t medical advice, and it can’t promise that a dish is safe for an allergy.</p><p>Stripe handles every payment under its own <a href="https://stripe.com/legal/consumer" target="_blank" rel="noopener">terms</a>. We never see your card number.</p>`
               ]
             ]
           : []),

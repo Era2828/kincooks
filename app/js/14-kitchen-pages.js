@@ -54,10 +54,12 @@ const askCard = x => {
 /* A “back” link. */
 const crumbs = (a, b) => `<a href="#${a}">${b}</a>`;
 
-/* The top of the Recipe Calculator. Its three parts are #measure, #handful and #weigh, so old links still work. */
+/* The top of the Recipe Calculator. Its parts are #measure, #words, #write, #handful and #weigh, so old links still work. */
 const rcTop = (on, p) =>
   `<h1>Recipe Calculator</h1><p>${p}</p><nav class="chips wrap rct" aria-label="Recipe Calculator">${[
     ['measure', 'Convert amounts'],
+    ['words', 'Pinches and dollops'],
+    ['write', 'Translate a recipe'],
     ['handful', 'Our family’s handfuls'],
     ['weigh', 'Ask other cooks']
   ]
@@ -68,8 +70,7 @@ const rcTop = (on, p) =>
 const TOOLS = () =>
     kids
       ? [
-          ['words', 'Grandma’s Words', 'What’s a smidgen? What’s a glug? Find out.', 'loaf'],
-          ['measure', 'Measuring Lab', 'See what cups and spoons turn into.', 'rice'],
+          ...(proNeeded('calc') ? [] : [['measure', 'Measuring Lab', 'See what cups, spoons and dollops turn into.', 'rice']]),
           ['skills', 'Show Me How', 'Step-by-step pictures for kitchen jobs.', 'cookie'],
           ['timers', 'Timers', 'Set one, or lots.', 'egg']
         ]
@@ -79,16 +80,9 @@ const TOOLS = () =>
           [
             'measure',
             'Recipe Calculator',
-            'Convert amounts, save Grandma’s handful and ask cooks who’ve made it.',
+            'Convert amounts, translate Grandma’s recipe, save her handful and ask cooks who’ve made it.',
             'rice'
           ],
-          [
-            'words',
-            'Grandma’s Words',
-            'Pinches, dollops and glugs in real amounts, for a whole recipe.',
-            'pie'
-          ],
-          ['write', 'Recipe Translator', 'Turn “a handful” into amounts anyone can follow.', 'loaf'],
           ['skills', 'Kids’ How-To Guides', 'Safe jobs by age, with photos of every one.', 'cookie'],
           ['timers', 'Timers', 'One for the oven, one for the rice, all at once.', 'egg']
         ],
@@ -123,7 +117,7 @@ ${ktab === 'box' ? boxTab() : ''}${
                     ''
                   )}</div><button data-p="ktab" data-v="box" style="margin-top:14px">See all ${ev.length} in my recipe box</button>`
               : ''
-          }<div class="card mint" style="margin-top:26px"><div class="row" style="justify-content:space-between"><div><h3>${kids ? 'Got your own recipe?' : 'Have a recipe of your own?'}</h3><p>${kids ? 'Write it down and we’ll help you measure it.' : 'Type it in, handfuls and all. We’ll turn it into real measurements.'}</p></div><a class="btn pri" href="#write">Write a recipe</a></div></div>`
+          }<div class="card mint" style="margin-top:26px"><div class="row" style="justify-content:space-between"><div><h3>${kids ? 'Got your own recipe?' : 'Have a recipe of your own?'}</h3><p>${kids ? 'Write it down, just how you make it.' : 'Type it in, handfuls and all, and keep it in your cookbook.'}</p></div><a class="btn pri" href="#mine">Write a recipe</a></div></div>`
         : ''
     }
 ${
@@ -139,7 +133,7 @@ ${
       }</div>`
     : ''
 }
-${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? famTab() : ''}${ktab === 'kin' && !kids ? kinTab() : ''}${ktab === 'us' && !kids ? usTab() : ''}${ktab === 'mk' && !kids ? kidsTab() : ktab === 'us' && !kids ? '' : `<div style="margin-top:26px">${gwBox()}</div>${kidsCard()}${printCard()}`}</div>`;
+${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? famTab() : ''}${ktab === 'kin' && !kids ? kinTab() : ''}${ktab === 'us' && !kids ? usTab() : ''}${ktab === 'mk' && !kids ? kidsTab() : ktab === 'us' && !kids ? '' : `<div style="margin-top:26px">${kidsCard()}</div>${printCard()}`}</div>`;
   },
 
   /* ---- One library (#lib) ---- */
@@ -189,13 +183,21 @@ ${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? f
       .join(
         ''
       )}${meas.filter(m => !m.sample).length && !kids ? `<optgroup label="Your family measures">${meas.map((m, x) => (m.sample ? '' : `<option value="m:${x}" ${u === 'm:' + x ? 'selected' : ''}>${esc(m.who)}’s ${esc(m.tool)} (${+m.g} g)</option>`)).join('')}</optgroup>` : ''}</select></label></div><p class="small">Cup weights change with how you scoop. Spoon flour into the cup and level it off for the closest match.</p></section><section class="card mint" aria-live="polite" id="xo"></section></div>
-<div class="g two" style="margin-top:20px;align-items:start"><section class="card"><h2>Oven temperature</h2><label style="margin-top:8px">Degrees Fahrenheit<input id="tf" type="number" min="100" max="600" step="5" value="350"></label><p class="big" id="to" style="font-size:clamp(28px,5vw,40px);margin-top:12px" aria-live="polite"></p>${kids ? '<p class="small">Ovens are a grown-up job. You read the number, they turn the knob.</p>' : ''}</section><section class="card" style="border-color:var(--mango)"><h2>${kids ? 'Write your own recipe' : 'Got a whole recipe to measure?'}</h2><p>${kids ? 'Tell us what goes in it, and we’ll help you find the real amounts.' : 'Type it the way you’d say it, “a handful of this, a glug of that,” and get real amounts back.'}</p><div class="row" style="margin-top:14px"><a class="btn pri" href="#write">${kids ? 'Write it down' : 'Translate a recipe'}</a>${kids ? '<a class="btn" href="#games">Play the guessing game</a><a class="btn" href="#words">What’s a dollop?</a>' : '<a class="btn" href="#words">Grandma’s words</a>'}</div></section></div></div>`;
+<div class="g two" style="margin-top:20px;align-items:start"><section class="card"><h2>Oven temperature</h2><label style="margin-top:8px">Degrees Fahrenheit<input id="tf" type="number" min="100" max="600" step="5" value="350"></label><p class="big" id="to" style="font-size:clamp(28px,5vw,40px);margin-top:12px" aria-live="polite"></p>${kids ? '<p class="small">Ovens are a grown-up job. You read the number, they turn the knob.</p>' : ''}</section><section class="card" style="border-color:var(--mango)"><h2>${kids ? 'Write your own recipe' : 'Got a whole recipe to measure?'}</h2><p>${kids ? 'Tell us what goes in it, and we’ll help you find the real amounts.' : 'Type it the way you’d say it, “a handful of this, a glug of that,” and get real amounts back.'}</p><div class="row" style="margin-top:14px"><a class="btn pri" href="#write">${kids ? 'Write it down' : 'Translate a recipe'}</a>${kids ? '<a class="btn" href="#games">Play the guessing game</a><a class="btn" href="#words">What’s a dollop?</a>' : '<a class="btn" href="#words">Pinches and dollops</a>'}</div></section></div></div>`;
   },
 
-  /* ---- Recipe Translator (#write) ---- */
+  /* ---- Write a recipe for My Cookbook (#mine). Free, and saved just as it’s typed. ---- */
+  mine() {
+    const d = tr || { t: '', n: kids ? kid().n : '', sv: '', k: 'mains', i: '', s: '', y: '' };
+    return `<div class="w sec">${crumbs('kitchen', 'My Cookbook')}<h1 style="margin-top:12px">${kids ? 'Write your recipe' : 'Write a recipe'}</h1><p>${kids ? 'What do you put in it? What do you do first? Write it your way.' : 'Type it the way your family says it. It’s saved in your cookbook just like that.'}</p><form class="card g" data-pf="mine" style="max-width:760px;margin-top:22px"><label>What’s it called?<input name="t" required maxlength="70" value="${esc(d.t)}" placeholder="${kids ? 'My super pancakes' : 'Nana’s Sunday beans'}"></label><div class="row nw"><label>${kids ? 'Made by' : 'Whose recipe is it?'}<input name="n" maxlength="40" value="${esc(d.n)}" placeholder="${kids ? 'Your nickname' : 'Nana'}"></label><label>Feeds<input name="sv" maxlength="12" value="${esc(d.sv)}" placeholder="4"></label></div><label>What kind of food is it?<select name="k">${Object.entries(FOOD)
+      .map(([k, v]) => `<option value="${k}" ${d.k === k ? 'selected' : ''}>${v[0]}</option>`)
+      .join('')}</select></label><label>What goes in it? One thing on each line.<textarea name="i" rows="7" required maxlength="1500" placeholder="2 handfuls of flour\na pinch of salt\na knob of butter">${esc(d.i)}</textarea></label><label>How do you make it?<textarea name="s" rows="6" required maxlength="2500">${esc(d.s)}</textarea></label><label>${kids ? 'Anything else?' : 'What’s the story?'}<textarea name="y" rows="2" maxlength="500">${esc(d.y)}</textarea></label><button class="pri" style="justify-self:start">Save it in my cookbook</button></form>${kids ? '' : '<div class="card mint" style="max-width:760px;margin-top:20px"><h3>Want real amounts?</h3><p>The Recipe Calculator turns handfuls and glugs into cups, spoons and grams.</p><a class="btn" href="#write" style="margin-top:12px">Translate a recipe</a></div>'}</div>`;
+  },
+
+  /* ---- Recipe Calculator: translate a recipe (#write) ---- */
   write() {
     tr ??= { t: '', n: kids ? kid().n : '', sv: '', k: 'mains', i: '', s: '', y: '' };
-    return `<div class="w sec"><h1>${kids ? 'Write your recipe' : 'From “a handful” to real amounts'}</h1><p>${kids ? 'What do you put in it? What do you do first? Write it your way.' : 'Type the recipe the way your family says it. Claude turns it into cups, spoons and grams, and you get the last word.'}</p><div class="g two" style="margin-top:22px;align-items:start"><form class="card g" data-pf="translate"><label>What’s it called?<input name="t" required maxlength="70" value="${esc(tr.t)}" placeholder="${kids ? 'My super pancakes' : 'Nana’s Sunday beans'}"></label><div class="row nw"><label>${kids ? 'Made by' : 'Whose recipe is it?'}<input name="n" maxlength="40" value="${esc(tr.n)}" placeholder="${kids ? 'Your nickname' : 'Nana'}"></label><label>Feeds<input name="sv" maxlength="12" value="${esc(tr.sv)}" placeholder="4"></label></div><label>What kind of food is it?<select name="k">${Object.entries(
+    return `<div class="w sec">${kids ? '<h1>Write your recipe</h1><p>What do you put in it? What do you do first? Write it your way.</p>' : rcTop('write', 'Type the recipe the way your family says it. Claude turns it into cups, spoons and grams, and you get the last word.')}<div class="g two" style="margin-top:22px;align-items:start"><form class="card g" data-pf="translate"><label>What’s it called?<input name="t" required maxlength="70" value="${esc(tr.t)}" placeholder="${kids ? 'My super pancakes' : 'Nana’s Sunday beans'}"></label><div class="row nw"><label>${kids ? 'Made by' : 'Whose recipe is it?'}<input name="n" maxlength="40" value="${esc(tr.n)}" placeholder="${kids ? 'Your nickname' : 'Nana'}"></label><label>Feeds<input name="sv" maxlength="12" value="${esc(tr.sv)}" placeholder="4"></label></div><label>What kind of food is it?<select name="k">${Object.entries(
       FOOD
     )
       .map(([k, v]) => `<option value="${k}" ${tr.k === k ? 'selected' : ''}>${v[0]}</option>`)
@@ -221,7 +223,7 @@ ${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? f
       ['kitchen', 'cookie', 'My Cookbook'],
       ['write', 'loaf', 'Write a recipe'],
       ['tools', 'rice', 'Kitchen Tools'],
-      ['words', 'soup', 'What’s a dollop?'],
+      ['timers', 'soup', 'Set a timer'],
       ['skills', 'dump', 'Show me how'],
       ['games', 'ball', 'Play a game'],
       [

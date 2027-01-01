@@ -588,6 +588,14 @@ document.addEventListener('submit', async e => {
     go(1);
     $('#trMsg').textContent = note || 'Done. Take a look.';
     $('#trOut')?.scrollIntoView({ block: 'start' });
+  } else if (k === 'mine') {
+    /* Saved as typed. Measuring it is part of the Recipe Calculator. */
+    const c = tidy({ ...v, m: [] }, 'mine');
+    putCard(c);
+    badge('write');
+    keepSt();
+    tr = null;
+    location.hash = 'card-' + c.id;
   } else if (k === 'trsave') {
     const c = tidy(
       {

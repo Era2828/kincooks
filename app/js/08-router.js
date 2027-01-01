@@ -73,7 +73,7 @@ function go(keep) {
             : 'recipes'
           : n === 'country'
             ? 'world'
-            : ['lib', 'card', 'mykids', 'linkkid', 'memories', 'cards', 'books', 'book', 'movein', 'cook', 'join'].includes(n)
+            : ['lib', 'card', 'mykids', 'linkkid', 'memories', 'mine', 'cards', 'books', 'book', 'movein', 'cook', 'join'].includes(n)
               ? 'kitchen'
               : ['measure', 'handful', 'timers', 'words', 'weigh', 'fridge', 'diet', 'pro', 'prodiet', 'prothanks'].includes(n) || (!kids && ['skills', 'skill'].includes(n)) || (n === 'write' && !kids)
                 ? 'tools'
@@ -126,7 +126,7 @@ function drawHome() {
       ...Object.entries(CATS).map(([k, v]) => [k, ...v]),
       ['timers', 'Kitchen clock', 'Timers for every pot, and when to start.', 'loaf'],
       ['kitchen', 'My Cookbook', 'Your own libraries, lists and family circles.', 'borscht'],
-      ['write', 'Recipe Translator', 'Turn “a handful” into real measurements.', 'tortilla'],
+      ['fridge', 'What’s in My Fridge?', 'Dinner ideas from what you already have.', 'tortilla'],
       ['kids', 'Little KinCooks', 'A kitchen just for kids, with a grown-up’s OK.', 'treecookies']
     ]
       .map(

@@ -123,24 +123,8 @@ const HTOOLS = [
     'Recipe Calculator',
     '#2B5F8A',
     '<path d="M58 56h74l-8 92H66z" fill="#fff"/><path d="M131 74q28 2 24 27t-30 18" fill="none" stroke="#fff" stroke-width="11"/><path d="M72 78h20M73 96h14M75 114h18" stroke="#2B5F8A" stroke-width="7" stroke-linecap="round"/>',
-    'Turns cups into grams and Fahrenheit into Celsius. Weigh Grandma’s handful once and it remembers it. Cooks who’ve made a dish can tell you if the amounts are right.',
-    'You can use any recipe from any country, keep the handful that makes hers taste right, and find out it needs less salt before you make it.'
-  ],
-  [
-    'words',
-    'Grandma’s Words',
-    '#E58A2B',
-    '<path d="M44 56h112q10 0 10 10v56q0 10-10 10H98l-28 26v-26H44q-10 0-10-10V66q0-10 10-10z" fill="#fff"/><path d="M100 118c-26-17-19-37-7-35 4 1 7 4 7 8 0-4 3-7 7-8 12-2 19 18-7 35z" fill="#D6382B"/>',
-    'Turns pinches, dollops and glugs into real amounts, for one line or a whole recipe.',
-    'You can finally follow the recipe card that says “butter, the size of an egg.”'
-  ],
-  [
-    'write',
-    'Recipe Translator',
-    '#12352A',
-    '<rect x="50" y="42" width="82" height="112" rx="9" fill="#fff"/><path d="M66 66h50M66 86h50M66 106h28" stroke="#B9D9BD" stroke-width="8" stroke-linecap="round"/><path d="M104 138l44-46 14 13-44 46-18 5z" fill="#FFB938"/>',
-    'Type a recipe the way your family says it. It gives you back amounts anyone can follow.',
-    'It saves the dishes that only live in someone’s head, so the next cook can make them too.'
+    'Turns cups into grams, and pinches, dollops and glugs into real amounts. Paste in a whole family recipe and it writes one anyone can follow. Weigh Grandma’s handful once and it remembers it.',
+    'You can finally follow the card that says “butter, the size of an egg.” It also saves the dishes that only live in someone’s head, so the next cook can make them too.'
   ],
   [
     'skills',

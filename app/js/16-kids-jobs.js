@@ -221,7 +221,7 @@ ${
         ''
       )}</div>${d.length > 6 && !jopen ? '<button data-j="more" style="margin-top:16px">Show all of them</button>' : ''}</section>`
   : ''
-}<section class="jsec">${gwBox('k-' + jkid, `${esc(k.n)}’s measuring helper`, `Turn “a pinch” or “a dollop” into a real spoon or cup, then save it. ${esc(k.n)} will find it in their own cookbook in Kids Mode.`)}</section>${turnsBox(k)}`;
+}${turnsBox(k)}`;
 };
 
 /* More pages, added to V from 06-pages.js. */

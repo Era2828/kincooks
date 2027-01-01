@@ -1315,7 +1315,7 @@ const themePick = (v, at) =>
 
 /* Shown when no recipes are saved yet. */
 const nothing = t =>
-  `<div class="card mint" style="margin-top:22px"><h2>First, save a few recipes</h2><p>${t} Tap the heart on any recipe, or write your own.</p><div class="row" style="margin-top:14px"><a class="btn pri" href="#write">Write a recipe</a><a class="btn" href="#recipes">Browse recipes</a></div></div>`;
+  `<div class="card mint" style="margin-top:22px"><h2>First, save a few recipes</h2><p>${t} Tap the heart on any recipe, or write your own.</p><div class="row" style="margin-top:14px"><a class="btn pri" href="#mine">Write a recipe</a><a class="btn" href="#recipes">Browse recipes</a></div></div>`;
 
 /* Explains why linked recipes can’t be printed. */
 const onlyLinks = () => {

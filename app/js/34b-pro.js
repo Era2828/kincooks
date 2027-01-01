@@ -19,15 +19,18 @@
 const PRODS = {
   calc: {
     name: 'Recipe Calculator',
-    price: 5,
-    year: 60,
+    once: 6,
+    month: 5,
+    year: 48,
     page: 'pro',
     open: 'measure',
-    pages: ['measure', 'handful', 'weigh'],
+    pages: ['measure', 'words', 'write', 'handful', 'weigh'],
     lead: 'Every amount in every recipe, in numbers you can use. Even the ones your grandma never wrote down.',
-    short: 'Turns handfuls, grams and big crowds into amounts you can use.',
+    short: 'Turns handfuls, glugs, grams and big crowds into amounts you can use.',
     solves: () => [
       ['“How much is a handful?”', 'Weigh her handful once. It turns into grams and cups in every recipe from then on.'],
+      ['“Butter, the size of an egg”', 'Type it in and get the real amount. It knows pinches, dollops, glugs, knobs and “a moderate oven.”'],
+      ['Nobody ever wrote her recipe down', 'Type it the way she says it, and get back a recipe anyone can follow.'],
       ['The recipe’s in grams, and you own cups', `Convert ${Object.keys(DEN).length} common ingredients, each by its own weight. A cup of flour and a cup of honey aren’t the same.`],
       ['It feeds 4, and 40 are coming', 'Type in the crowd, and it works out the new amount from your own measures.'],
       ['The cake was dry again', 'Baking by weight takes out the guesswork, so it comes out the same each time.'],
@@ -36,6 +39,8 @@ const PRODS = {
     ],
     does: () => [
       ['Convert amounts', [`${Object.keys(DEN).length} ingredients, from masa harina to cocoa`, `${Object.keys(UN).length} units in: ${Object.values(UN).map(u => u[1].replace(/ \(.*/, '')).join(', ')}`, 'Every answer in grams, cups, tablespoons, teaspoons, ounces and milliliters', 'Tells you which measuring cups and spoons to reach for', 'Oven temperatures from 100 to 600°F']],
+      ['Pinches and dollops', [`Knows ${WORDS.length} old measuring words, with the usual range for each`, 'Works on one line or a whole recipe', 'Halves, doubles, triples or quadruples as it goes', 'Explains oven words, like “slow” and “moderate”', 'Save your conversions, or copy them out']],
+      ['Translate a recipe', ['Type a family recipe in her words', 'Get cups, spoons and grams for every line', 'Change any amount before you save it', 'Save it to your cookbook, or ask other cooks to check it', 'Uses your own family’s handfuls when they match', 'A built-in measuring chart does the work, and AI helps in the version hosted in Claude']],
       ['Our family’s handfuls', ['Save as many family measures as you like: handfuls, mugs, ladles, pinches', 'Step-by-step help for weighing one', 'Resize from any number of people to any other', 'Converts a whole recipe written in her words', 'Your measures show up in the converter too']],
       ['Ask other cooks', ['Post a recipe and ask if the amounts look right', 'See who’d use less, more or the same', 'Read tips from cooks who’ve made it', 'Save any shared recipe to your own cookbook']],
       ['The details', ['Works in any modern browser on a phone, tablet or computer', 'Nothing to install or update', 'Your family measures save to your account and follow you to every device', 'Menus in 44 languages', 'Weights are kitchen averages, so scoop gently and level it off']]
@@ -44,8 +49,9 @@ const PRODS = {
   },
   diet: {
     name: 'What Can We Eat?',
-    price: 8,
-    year: 96,
+    once: 8,
+    month: 6,
+    year: 60,
     page: 'prodiet',
     open: 'diet',
     pages: ['diet'],
@@ -69,11 +75,11 @@ const PRODS = {
   }
 };
 
-/* The three ways to pay. */
+/* The three ways to pay: [name, price, how it renews, button, what you save, how that’s worked out]. */
 const PAYS = {
-  month: x => ['Monthly', `$${x.price}<small> a month</small>`, 'Renews every month until you cancel.', 'Start monthly'],
-  year: x => ['Yearly', `$${x.price}<small> a month</small>`, `Billed once a year at $${x.year}. Renews every year until you cancel.`, 'Start yearly'],
-  once: x => ['Just one month', `$${x.price}<small> one time</small>`, 'No renewal and nothing to cancel. It simply ends after a month.', 'Get one month']
+  month: x => ['Monthly', `$${x.month}<small> a month</small>`, 'Renews every month until you cancel.', 'Start monthly', `Save $${x.once - x.month} a month`, `That’s $${(x.once - x.month) * 12} over a year, compared with buying one month at a time.`],
+  year: x => ['Yearly', `$${x.year / 12}<small> a month</small>`, `Billed once a year at $${x.year}. Renews every year until you cancel.`, 'Start yearly', `Best value: save $${x.once * 12 - x.year} a year`, `That’s ${Math.floor(((x.once * 12 - x.year) / (x.once * 12)) * 100)}% less than buying 12 single months, and $${x.month * 12 - x.year} less than a year of the monthly plan.`],
+  once: x => ['Just one month', `$${x.once}<small> one time</small>`, 'No renewal and nothing to cancel. It simply ends after a month.', 'Get one month']
 };
 const proUrl = u => (/^https:\/\/(buy|billing)\.stripe\.com\/[\w/-]+$/.test(u || '') ? u : ''),
   proLink = (p, k) => proUrl(PRO_LINKS[p]?.[k]),
@@ -123,9 +129,9 @@ const proPoll = async () => {
 
 /* One plan. */
 const planCard = (p, k) => {
-  const [n, price, what, btn] = PAYS[k](PRODS[p]),
+  const [n, price, what, btn, saves, why] = PAYS[k](PRODS[p]),
     inn = acct && !acct.out;
-  return `<article class="card pplan${k === 'year' ? ' mint' : ''}"><h3>${n}</h3><p class="pprice">${price}</p><p>${what}</p>${
+  return `<article class="card pplan${k === 'year' ? ' mint' : ''}"><h3>${n}</h3><p class="pprice">${price}</p>${saves ? `<p class="psave">${saves}</p><p class="small">${why}</p>` : ''}<p>${what}</p>${
     !proOn(p)
       ? '<button disabled>Opening soon</button>'
       : inn
@@ -147,7 +153,7 @@ const proPage = p => {
       ['How do I cancel?', 'Open My account and choose Manage my plans. You keep it until the end of the time you’ve paid for. The one-month pass ends by itself.'],
       x.keep,
       ['Who sees my card?', 'Only Stripe, the company that takes the payment. KinCooks never sees or stores your card number.'],
-      ['What’s free?', 'Every recipe, your cookbook, What’s in My Fridge, My Family, timers and the rest of Kids Mode. The Recipe Calculator and What Can We Eat? are sold separately.']
+      ['What’s free?', 'Every recipe, your cookbook, writing down your own recipes, What’s in My Fridge, My Family, timers and the rest of Kids Mode. The Recipe Calculator and What Can We Eat? are sold separately.']
     ];
   return `<div class="w sec"><p class="ptag">KinCooks Pro</p><h1>${x.name}</h1><p>${x.lead}</p>${
     has
@@ -156,7 +162,7 @@ const proPage = p => {
   }
 <section style="margin-top:40px"><h2>Problems it solves</h2><div class="g two" style="margin-top:14px">${x.solves().map(([h, t]) => `<div class="card"><h3>${h}</h3><p>${t}</p></div>`).join('')}</div></section>
 <section style="margin-top:40px"><h2>Everything it does</h2><div class="g two" style="margin-top:14px;align-items:start">${x.does().map(([h, l]) => `<div class="card"><h3>${h}</h3>${bul(l)}</div>`).join('')}</div></section>
-<section style="margin-top:40px"><h2>Good questions</h2><div class="g" style="gap:10px;margin-top:14px">${asks.map(([q, a]) => `<details class="card"><summary><b>${q}</b></summary><p style="margin-top:10px">${a}</p></details>`).join('')}</div></section><div class="row" style="margin-top:30px">${has ? '' : '<button class="pri" data-pro="up">See the plans</button>'}<a class="btn" href="#${PRODS[other].page}">Look at ${PRODS[other].name}</a></div></div>`;
+<section style="margin-top:40px"><h2>FAQs</h2><div class="g" style="gap:10px;margin-top:14px">${asks.map(([q, a]) => `<details class="card"><summary><b>${q}</b></summary><p style="margin-top:10px">${a}</p></details>`).join('')}</div></section><div class="row" style="margin-top:30px">${has ? '' : '<button class="pri" data-pro="up">See the plans</button>'}<a class="btn" href="#${PRODS[other].page}">Look at ${PRODS[other].name}</a></div></div>`;
 };
 
 Object.assign(V, {
@@ -189,7 +195,7 @@ for (const p in PRODS)
     const page = V[k];
     V[k] = function (...a) {
       if (proAt < Date.now() - 36e5) proLoad();
-      return proNeeded(p) ? (kids ? proKid() : proPage(p)) : page.apply(V, a);
+      return proNeeded(p) ? (kids ? (k === 'write' ? V.mine() : proKid()) : proPage(p)) : page.apply(V, a);
     };
   }
 

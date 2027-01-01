@@ -59,6 +59,7 @@ const KOK = new Set([
   'card',
   'measure',
   'write',
+  'mine',
   'games',
   'timers',
   'recipe',

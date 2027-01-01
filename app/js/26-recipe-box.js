@@ -338,7 +338,7 @@ const boxTab = () => {
     count = a => Object.values(by[a]).reduce((n, l) => n + l.length, 0),
     name = x => (x.r ? x.r.t : x.t);
   if (!on.length)
-    return `<div class="card mint"><h3>Your box is ready</h3><p>Save any recipe and it files itself behind the right divider, like Poultry, Soups, or Desserts with Cakes and Pastries inside.</p><div class="row" style="margin-top:12px"><a class="btn pri" href="#${kids ? 'krec' : 'recipes'}">Find a recipe</a><a class="btn" href="#write">Write my own</a></div></div>`;
+    return `<div class="card mint"><h3>Your box is ready</h3><p>Save any recipe and it files itself behind the right divider, like Poultry, Soups, or Desserts with Cakes and Pastries inside.</p><div class="row" style="margin-top:12px"><a class="btn pri" href="#${kids ? 'krec' : 'recipes'}">Find a recipe</a><a class="btn" href="#mine">Write my own</a></div></div>`;
   if (!on.includes(bxAt)) bxAt = '';
   return `<p>Every recipe you save files itself here. Tap Organize on any card to move it.</p><div class="bxtabs" role="group" aria-label="Dividers"><button data-bx="" aria-pressed="${!bxAt}" style="--c:#12352a">All <span>${on.reduce((n, a) => n + count(a), 0)}</span></button>${on.map(a => `<button data-bx="${a}" aria-pressed="${bxAt === a}" style="--c:${BOX[a][1]}">${BOX[a][0]} <span>${count(a)}</span></button>`).join('')}</div>${on
     .filter(a => !bxAt || a === bxAt)

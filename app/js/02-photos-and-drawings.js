@@ -664,6 +664,15 @@ Object.assign(P, {
  * To add one, put it in the list above with its folder in FOLDER, and take it out of here.
  */
 const WANTED = `
+  w-pan-fried-wontons
+  F-pan-fried-gnocchi
+  F-vegetable-lasagna
+  r-one-tray-moroccan-baked-chicken-with-chickpeas
+  r-fluffy-egg-white-omelette
+  r-baked-vegetable-frittata
+  F-strawberry-tiramisu
+  F-chicken-pot-pie-with-biscuits
+  r-peanut-butter-caramel-pie
   r-christmas-cookies-vanilla-biscuits
   C-mexican-wedding-cookies
   C-monster-cookies-recipe
@@ -929,7 +938,6 @@ Object.assign(P, {
   "n-potato-latkes": ["00 Potato Latkes.jpg", "Mark Mitchell", "CC BY 2.0", ""],
   "m-red-pozole-rojo": ["Pozole rojo flickr.jpg", "Martha Silva", "CC BY-SA 2.0", ""],
   "o-39087": ["Pasta chicken with cream sauce (2382791628).jpg", "Glen Edelson", "CC BY 2.0", "Shown: chicken pasta in a cream sauce"],
-  "o-45809": ["Asian glazed chicken on fried rice (6107408438).jpg", "jeffreyw", "CC BY 2.0", "Shown: glazed chicken on fried rice"],
   "o-22782": ["Spaghetti with Meat Sauce in Plastic Container.jpg", "Kyu3", "CC BY-SA 4.0", ""],
   "o-54257": ["Meatloaf (1).jpg", "Renee Comet", "Public domain", ""],
   "o-68955": ["Bankrueed fried chicken wings.jpg", "Vee Satayamas", "CC BY 4.0", "Shown: chicken wings with dipping sauce"],

@@ -251,6 +251,14 @@ header .w {
   align-items: start;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+/* With an odd number of tools, the last one sits in the middle. */
+@media (min-width: 1001px) {
+  .htool:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+    justify-self: center;
+    width: calc(50% - 17px);
+  }
+}
 .htool summary {
   display: flex;
   align-items: center;
@@ -627,6 +635,20 @@ header .w {
 }
 .pprice small {
   font-size: 18px;
+}
+.psave {
+  align-self: start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--mango);
+  color: #12352a;
+  font-weight: 700;
+  font-size: 16px;
+}
+.rct a.btn[aria-current] {
+  background: var(--green, #1f7a4d);
+  border-color: var(--green, #1f7a4d);
+  color: #fff;
 }
 .rct {
   margin-top: 18px;
