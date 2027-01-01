@@ -40,7 +40,7 @@ const list = n => {
   fr.src = 'index.html';
   fr.onload = () => {
     const rows = fr.contentWindow.eval("R.map(r=>[r.t.replace(/&amp;/g,'&'),(art(r.p,'','').match(/src=\"([^\"]+)\"/)||[])[1]||'',(P[r.p]||[])[3]||''])");
-    rows.slice((n - 1) * 50, n * 50).forEach(([t, u, x], k) => put(M, u.replace('/960px-', '/330px-'), t + (x.startsWith('Shown') ? ' (' + x + ')' : ''), (n - 1) * 50 + k));
+    rows.slice((n - 1) * 50, n * 50).forEach(([t, u, x], k) => put(M, u.replace('/960px-', '/500px-'), t + (x.startsWith('Shown') ? ' (' + x + ')' : ''), (n - 1) * 50 + k));
     fr.remove();
   };
   document.body.append(fr);

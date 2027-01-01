@@ -4,6 +4,7 @@
    ============================================================================
    In this file:
      P         Photo credits: [file, photographer, license, caption].
+     WANTED    Dishes still waiting for a true photo.
      AI        Pictures made with AI, for dishes with no accurate free photo.
      lic       Link to a photo’s license.
      file      Link to a photo’s original page.
@@ -617,6 +618,123 @@ Object.assign(P, {
   "r-creamy-garlic-prawns-shrimp": ["Garlic prawns at Southport Surf Life Saving Club.jpg", "Kgbo", "CC BY-SA 4.0", ""]
 });
 
+/* Photos checked by eye against their dish on January 1, 2027. These take the place of any above. */
+Object.assign(P, {
+  "r-flourless-orange-cake": ["Orange almond cake (48839485951).jpg", "Ella Olsson", "CC BY 2.0", ""],
+  "r-cretan-biscuits-greek-almond-cookies": ["Greek Kourabiedes.jpg", "Christin568", "CC BY-SA 4.0", ""],
+  "r-tuna-mornay-casserole-pasta-bake": ["Tuna casserole.JPG", "BrokenSphere", "CC BY-SA 3.0", ""],
+  "r-korean-beef-bulgogi-rice-bowls-the-easy-way": ["Korean Beef Bulgogi Rice Bowl (34817154336).jpg", "A Healthier Michigan", "CC BY-SA 2.0", ""],
+  "r-minestrone-soup": ["Minestrone soup.jpg", "Katrin Morenz", "CC BY-SA 2.0", ""],
+  "r-vegetable-beef-soup": ["Vegetable beef soup - Arlington, MA.jpg", "Daderot", "CC0", ""],
+  "r-one-pan-mongolian-beef-noodles-with-broccoli": ["Mongolian Beef with rice and noodles.jpg", "Craig Dugas", "CC BY-SA 2.0", ""],
+  "r-pasta-alla-norma-eggplant-pasta": ["Pasta alla Norma - Wiki Loves Sicilia.jpg", "8w9d", "CC0", ""],
+  "m-black-beans-tamales-recipe": ["Squash, Black Bean, Goat Cheese Tamales (phil g).jpg", "Phil! Gregory", "CC BY-SA 2.0", ""],
+  "m-chocolate-tamales-recipe": ["Tamales de cacao.jpg", "German matus", "CC BY-SA 4.0", ""],
+  "m-vegan-tamales": ["Vegan Tamales with Beans and Rice (2770081854).jpg", "Kari Sullivan", "CC BY 2.0", ""],
+  "k-sweet-pineapple-tamales-tamales-de-pina": ["Tamal de piña.jpg", "German matus", "CC BY-SA 4.0", ""],
+  "r-homemade-sausage-egg-mcmuffin": ["Mmm... sausage egg and cheese muffin (7774589076).jpg", "jeffreyw", "CC BY 2.0", ""],
+  "C-veggie-breakfast-sandwich-recipe": ["Mushroom, egg & cheese breakfast bun - The Flour Pot Bakery 2025-12-27.jpg", "Andy Li", "CC0", ""],
+  "r-lemon-delicious-pudding": ["Lemon delicious pudding.jpg", "jules", "CC BY 2.0", ""],
+  "r-chocolate-pudding-pots": ["Chocolate pudding in glasses.jpg", "Ginny", "CC BY-SA 2.0", ""],
+  "r-chocolate-self-saucing-pudding": ["Chocolate-self-saucing-pudding.JPG", "Mosborne01", "CC BY-SA 3.0", ""],
+  "r-chicken-and-leek-pie": ["Chicken & leek pie with mushroom - The Kew Greenhouse Cafe 2025-05-14.jpg", "Andy Li", "CC0", ""],
+  "C-raspberry-hand-pies-recipe": ["Mmm... raspberry hand pies.jpg", "jeffreyw", "CC BY 2.0", ""],
+  "F-lemon-poppy-seed-cake": ["Zitronen-Mohn-Kuchen (6041916750).jpg", "Katrin Gilger", "CC BY-SA 2.0", ""],
+  "F-blueberry-cobbler": ["Cobbler (7303683612).jpg", "Leslie Seaton", "CC BY 2.0", ""],
+  "F-lettuce-wraps": ["Slow Cooker Asian Chicken Lettuce Wraps (36167537862).jpg", "A Healthier Michigan", "CC BY-SA 2.0", ""],
+  "r-greek-zucchini-tots-mini-fritters": ["Greek Zucchini Fritters.jpg", "Christin568", "CC BY-SA 4.0", ""],
+  "F-chimichurri-shrimp": ["Chimichurri prawns at Deliberi Tapiola.jpg", "JIP", "CC BY-SA 4.0", ""],
+  "r-greek-chicken-gyros-with-tzatziki": ["20240511 Chicken Gyros Restaurant Elia anagoria.jpg", "Anagoria", "CC BY-SA 4.0", ""],
+  "F-tunisian-chicken-with-cous-cous": ["Couscous au poulet, Tunisie, 12 janvier 2019.jpg", "Habib M'henni", "CC BY-SA 3.0", ""],
+  "d-fattoush-salad": ["Fattoush.JPG", "Wikimedia Commons", "Public domain", ""],
+  "n-shchavel-borscht-sorrel-soup": ["Green borscht.jpg", "Игорь Хмиловский", "CC0", ""],
+  "n-sauerkraut-soup-recipe-kapustnyak": ["Kapuśniak - 2025.02.22.jpg", "Aw58", "CC BY 4.0", ""],
+  "n-apple-cake-sharlotka-video": ["Шарлотка.JPG", "Turzh", "CC BY-SA 3.0", ""],
+  "r-meat-pie-recipe": ["Meat pie from Milang Bakery, South Australia.jpg", "philip.mallis", "CC BY-SA 2.0", ""],
+  "r-zucchini-slice": ["Zucchini Slice.jpg", "Valereee", "CC BY-SA 4.0", ""],
+  "r-curried-sausages": ["Curried sausages.jpg", "Finbar.concaig", "CC BY-SA 4.0", ""],
+  "r-rissoles": ["Meat rissoles. Easy as 1-2-3 (2179666929).jpg", "Tanya Dropbear", "CC BY 2.0", ""],
+  "r-pavlova-bombs": ["Mini Pavlova.jpg", "Grendelkhan", "CC BY-SA 4.0", ""],
+  "r-prawn-mango-avocado-summer-salad": ["Avocado, Shrimp, and Mango Salad (16199246763).jpg", "Marie", "CC BY-SA 2.0", ""],
+  "o-45809": ["Bourbon chicken - 01.jpg", "barnyardmama", "CC BY 2.0", ""]
+});
+
+/*
+ * Dishes still waiting for a true photo. The ones we had showed a different dish, so these show a drawing.
+ * To add one, put it in the list above with its folder in FOLDER, and take it out of here.
+ */
+const WANTED = `
+  r-christmas-cookies-vanilla-biscuits
+  C-mexican-wedding-cookies
+  C-monster-cookies-recipe
+  r-creamy-corn-casserole
+  r-mexican-lasagna-enchilada-stack
+  r-baked-spinach-ricotta-rotolo
+  F-enchilada-casserole
+  F-sweet-potato-casserole
+  C-baked-mostaccioli
+  r-portuguese-chicken-and-rice-one-pot-recipe
+  r-one-pot-mexican-chicken-rice
+  r-oven-baked-chicken-and-rice
+  r-one-pot-moussaka-beef-rice-pilaf
+  F-middle-eastern-rice
+  F-mexican-chicken-and-rice
+  F-lasagna-soup
+  r-singapore-vermicelli-noodles-with-chicken
+  r-spicy-sichuan-pork-noodles
+  m-homemade-beef-tamales-recipe
+  m-crab-empanadas-recipe
+  m-empanadas-de-calabaza-pumpkin-turnover
+  k-rhubarb-baked-empanadas
+  C-vegetarian-breakfast-burritos-recipe
+  r-bacon-egg-breakfast-muffins
+  r-healthy-egg-muffins
+  F-baked-eggs
+  F-breakfast-strata-with-mushrooms-caramelized-onions-goat-cheese-thyme
+  C-egg-bites
+  r-self-saucing-butterscotch-pudding
+  B-creamy-mocha-chia-pudding
+  B-vegan-tiramisu-pudding
+  B-vegan-peanut-butter-banana-pudding
+  B-overnight-chocolate-chia-seed-pudding
+  F-plum-galette
+  r-pistachio-pear-tart
+  F-asparagus-tart
+  F-blueberry-coffee-cake
+  F-huckleberry-cake
+  C-gluten-free-peach-crisp-recipe
+  F-korean-meatballs-recipe
+  F-whipped-feta
+  F-baked-feta-with-chickpeas
+  r-hot-buffalo-chicken-dip
+  r-homemade-french-onion-dip
+  r-hot-corn-dip
+  r-smoked-salmon-dip
+  r-spinach-ricotta-puffs
+  F-baked-eggplant-tikka-masala
+  F-grilled-jerk-chicken-and-peach-skewers
+  F-cuban-chicken-with-chili-roasted-yams
+  F-tofu-shawarma-bowls
+  F-berbere-potatoes
+  r-african-chicken-curry-kuku-paka
+  r-melting-afghani-chickpea-curry
+  r-chicken-satay-curry
+  r-brazilian-chickpea-curry
+  F-peruvian-burritos
+  i-red-redafrican-stewed-black-eyed-peas
+  r-easy-chickpea-potato-curry-chana-aloo-curry
+  r-party-pies-mini-beef-pies
+  r-easy-creamy-cheesy-potato-bake
+  w-chinese-deep-fried-oysters
+  o-39087
+  o-68955
+  o-67256
+  o-85629
+  r-chicken-pasta-bake
+`
+  .trim()
+  .split(/\s+/);
+
 /* Pictures made with AI, for dishes with no accurate free photo: [photo key: file name on the 910 Design Co. site]. */
 const AI = {
   "r-easy-ricotta-gnocchi-with-creamy-mushroom-sauce": 'ricotta-gnocchi-with-mushroom-sauce',
@@ -861,6 +979,43 @@ Object.assign(P, {
 
 /* Which folder of Wikimedia’s image server each photo sits in. */
 const FOLDER = {
+  "r-flourless-orange-cake": "2c",
+  "r-cretan-biscuits-greek-almond-cookies": "13",
+  "r-tuna-mornay-casserole-pasta-bake": "92",
+  "r-korean-beef-bulgogi-rice-bowls-the-easy-way": "a2",
+  "r-minestrone-soup": "32",
+  "r-vegetable-beef-soup": "8d",
+  "r-one-pan-mongolian-beef-noodles-with-broccoli": "83",
+  "r-pasta-alla-norma-eggplant-pasta": "e4",
+  "m-black-beans-tamales-recipe": "8e",
+  "m-chocolate-tamales-recipe": "0f",
+  "m-vegan-tamales": "eb",
+  "k-sweet-pineapple-tamales-tamales-de-pina": "92",
+  "r-homemade-sausage-egg-mcmuffin": "6b",
+  "C-veggie-breakfast-sandwich-recipe": "0b",
+  "r-lemon-delicious-pudding": "0b",
+  "r-chocolate-pudding-pots": "ac",
+  "r-chocolate-self-saucing-pudding": "c1",
+  "r-chicken-and-leek-pie": "09",
+  "C-raspberry-hand-pies-recipe": "4f",
+  "F-lemon-poppy-seed-cake": "83",
+  "F-blueberry-cobbler": "0f",
+  "F-lettuce-wraps": "be",
+  "r-greek-zucchini-tots-mini-fritters": "5a",
+  "F-chimichurri-shrimp": "1e",
+  "r-greek-chicken-gyros-with-tzatziki": "0d",
+  "F-tunisian-chicken-with-cous-cous": "ee",
+  "d-fattoush-salad": "a5",
+  "n-shchavel-borscht-sorrel-soup": "17",
+  "n-sauerkraut-soup-recipe-kapustnyak": "f3",
+  "n-apple-cake-sharlotka-video": "42",
+  "r-meat-pie-recipe": "52",
+  "r-zucchini-slice": "61",
+  "r-curried-sausages": "08",
+  "r-rissoles": "2e",
+  "r-pavlova-bombs": "27",
+  "r-prawn-mango-avocado-summer-salad": "13",
+  "o-45809": "e3",
   "d-patatas-bravas": "5e",
   "d-spanish-sauteed-mushrooms-champinones-al-ajillo": "f3",
   "d-pan-con-tomate": "ae",
@@ -881,7 +1036,6 @@ const FOLDER = {
   "n-potato-latkes": "55",
   "m-red-pozole-rojo": "c3",
   "o-39087": "84",
-  "o-45809": "d4",
   "o-22782": "9b",
   "o-54257": "08",
   "o-68955": "73",
@@ -1013,7 +1167,6 @@ const FOLDER = {
   "F-olive-oil-cake": "ec",
   "F-pumpkin-cheesecake": "8d",
   "F-easy-flourless-chocolate-torte": "84",
-  "F-lemon-poppy-seed-cake": "72",
   "F-blueberry-coffee-cake": "ec",
   "F-huckleberry-cake": "16",
   "F-cranberry-cake": "c0",
@@ -1040,16 +1193,13 @@ const FOLDER = {
   "r-salted-caramel-tart": "b0",
   "r-peanut-butter-caramel-pie": "ad",
   "r-family-meat-pie": "9b",
-  "r-chicken-and-leek-pie": "e2",
   "r-french-mushroom-tart": "d0",
-  "C-raspberry-hand-pies-recipe": "20",
   "F-vegan-tart": "30",
   "F-roasted-fig-tart-with-honey-and-mascarpone": "5c",
   "F-asparagus-tart": "4e",
   "r-chocolate-crinkle-cookies": "8d",
   "r-the-chocolate-chip-cookies-of-my-dreams": "ae",
   "r-nutella-stuffed-cookies": "a0",
-  "r-cretan-biscuits-greek-almond-cookies": "83",
   "r-christmas-cookies-vanilla-biscuits": "b2",
   "r-italian-almond-cookies-ricciarelli": "97",
   "r-best-easy-peanut-butter-cookies": "74",
@@ -1071,7 +1221,6 @@ const FOLDER = {
   "r-fish-pie": "09",
   "r-pastel-de-choclo-chilean-corn-and-beef-casserole": "52",
   "r-chicken-beans-casserole-chicken-cassoulet-recipe": "a5",
-  "r-tuna-mornay-casserole-pasta-bake": "91",
   "r-green-bean-casserole": "73",
   "r-creamy-corn-casserole": "bf",
   "r-mexican-lasagna-enchilada-stack": "ba",
@@ -1083,7 +1232,6 @@ const FOLDER = {
   "F-enchilada-casserole": "1f",
   "F-sweet-potato-casserole": "83",
   "C-baked-mostaccioli": "6c",
-  "r-korean-beef-bulgogi-rice-bowls-the-easy-way": "37",
   "r-portuguese-chicken-and-rice-one-pot-recipe": "c2",
   "r-jamaican-rice-and-peas": "2b",
   "r-one-pot-mexican-chicken-rice": "e6",
@@ -1102,12 +1250,10 @@ const FOLDER = {
   "F-mexican-chicken-and-rice": "39",
   "r-hungarian-goulash-recipe": "c3",
   "r-moroccan-harira-soup-with-lamb": "0d",
-  "r-minestrone-soup": "72",
   "r-vietnamese-chicken-pho-soup-pho-ga": "49",
   "r-classic-pumpkin-soup": "b2",
   "r-lentil-soup": "ee",
   "r-leek-and-potato-soup": "36",
-  "r-vegetable-beef-soup": "1d",
   "r-pea-and-ham-soup": "c8",
   "r-easy-broccoli-cheese-soup": "68",
   "r-tom-yum-soup-thai": "d8",
@@ -1121,7 +1267,6 @@ const FOLDER = {
   "F-lasagna-soup": "89",
   "C-best-lentil-soup-recipe": "bc",
   "C-vegetarian-tortilla-soup": "5b",
-  "r-one-pan-mongolian-beef-noodles-with-broccoli": "0e",
   "r-thai-glass-noodles-pad-woon-sen": "95",
   "r-hokkien-noodles": "41",
   "r-singapore-vermicelli-noodles-with-chicken": "5b",
@@ -1135,7 +1280,6 @@ const FOLDER = {
   "r-crispy-noodles-with-chicken": "9d",
   "r-one-pan-baked-butter-chicken": "3c",
   "r-one-tray-moroccan-baked-chicken-with-chickpeas": "0a",
-  "r-pasta-alla-norma-eggplant-pasta": "43",
   "F-longevity-noodles": "9b",
   "F-drunken-noodles-pad-kee-mao": "5b",
   "F-singapore-noodles": "50",
@@ -1145,13 +1289,9 @@ const FOLDER = {
   "m-homemade-beef-tamales-recipe": "f0",
   "m-pork-tamales": "d7",
   "m-tamales-chicken-in-green-salsa": "2c",
-  "m-black-beans-tamales-recipe": "7c",
   "m-mexican-sweet-tamales": "9a",
-  "m-chocolate-tamales-recipe": "c7",
-  "m-vegan-tamales": "43",
   "m-crab-empanadas-recipe": "a9",
   "m-empanadas-de-calabaza-pumpkin-turnover": "c0",
-  "k-sweet-pineapple-tamales-tamales-de-pina": "62",
   "k-green-chicken-tamales-tamales-verdes-de-pollo": "7c",
   "k-rhubarb-baked-empanadas": "97",
   "r-polish-cabbage-rolls-golabki-recipe": "c2",
@@ -1167,7 +1307,6 @@ const FOLDER = {
   "r-poached-eggs": "03",
   "r-scrambled-eggs": "20",
   "r-bacon-egg-breakfast-muffins": "07",
-  "r-homemade-sausage-egg-mcmuffin": "86",
   "r-healthy-egg-muffins": "2c",
   "r-egg-foo-young": "fe",
   "r-shakshuka-baked-eggs": "5f",
@@ -1182,7 +1321,6 @@ const FOLDER = {
   "C-egg-bites": "2c",
   "C-favorite-fried-eggs-recipe": "cd",
   "C-best-frittata-recipe": "b5",
-  "C-veggie-breakfast-sandwich-recipe": "e5",
   "F-shrimp-ceviche-verde": "13",
   "F-korean-meatballs-recipe": "38",
   "F-sticky-asian-chicken-wings": "ce",
@@ -1190,7 +1328,6 @@ const FOLDER = {
   "F-tuna-tostada": "05",
   "F-whipped-feta": "6e",
   "F-baked-feta-with-chickpeas": "7c",
-  "F-lettuce-wraps": "e3",
   "F-shrimp-saganaki": "7d",
   "C-7-layer-dip-recipe": "94",
   "C-baked-feta-dip-recipe": "e3",
@@ -1201,7 +1338,6 @@ const FOLDER = {
   "r-homemade-french-onion-dip": "13",
   "r-hot-corn-dip": "6f",
   "r-smoked-salmon-dip": "85",
-  "r-greek-zucchini-tots-mini-fritters": "cd",
   "r-greek-meatballs": "ac",
   "r-pakora-indian-vegetable-fritters": "02",
   "r-spinach-ricotta-puffs": "c1",
@@ -1211,7 +1347,6 @@ const FOLDER = {
   "C-baked-tostones-recipe": "8b",
   "C-baked-jalapeno-poppers-recipe": "50",
   "F-skordalia": "6a",
-  "F-chimichurri-shrimp": "d3",
   "F-moroccan-lamb-tagine": "14",
   "F-chicken-korma": "a8",
   "F-baked-eggplant-tikka-masala": "fd",
@@ -1239,19 +1374,14 @@ const FOLDER = {
   "r-brazilian-chickpea-curry": "6a",
   "r-korean-bbq-marinated-beef-short-ribs-galbi": "46",
   "r-korean-beef-bowl-bulgogi-korean-bbq-beef": "ce",
-  "r-greek-chicken-gyros-with-tzatziki": "83",
   "r-greek-kofta-kebabs": "2f",
   "r-pastitsio-greek-beef-pasta-bake": "1a",
-  "F-tunisian-chicken-with-cous-cous": "47",
   "F-peruvian-burritos": "0b",
-  "r-lemon-delicious-pudding": "90",
-  "r-chocolate-pudding-pots": "21",
   "r-thai-black-sticky-rice-pudding": "29",
   "r-bread-and-butter-pudding": "72",
   "r-creamy-cinnamon-rice-pudding": "e6",
   "r-self-saucing-butterscotch-pudding": "b3",
   "r-sticky-toffee-pudding": "b3",
-  "r-chocolate-self-saucing-pudding": "c3",
   "r-chocolate-mousse": "f6",
   "B-strawberry-chia-pudding": "c1",
   "B-creamy-mocha-chia-pudding": "ca",
@@ -1264,7 +1394,6 @@ const FOLDER = {
   "C-baked-apples-recipe": "42",
   "F-zesty-lemon-bars": "45",
   "F-strawberry-cobbler": "0f",
-  "F-blueberry-cobbler": "c4",
   "F-strawberry-tiramisu": "76",
   "F-tiramisu": "3d",
   "F-cherry-clafoutis": "1f",
@@ -1307,7 +1436,6 @@ const FOLDER = {
   "d-mujadara-lentils-and-rice-with-crispy-onions": "c9",
   "d-how-to-make-hummus": "bf",
   "d-baba-ganoush-recipe": "6f",
-  "d-fattoush-salad": "9c",
   "d-shish-tawook": "40",
   "d-tahdig-recipe-crispy-persian-rice": "69",
   "d-ghormeh-sabzi": "44",
@@ -1320,10 +1448,8 @@ const FOLDER = {
   "n-cherry-vareniki-cherry-pierogies": "72",
   "n-stuffed-cabbage-rolls": "cd",
   "n-easy-chicken-kiev-recipe": "ea",
-  "n-shchavel-borscht-sorrel-soup": "9f",
   "n-olivye-ukrainian-potato-salad": "6f",
   "n-paska-easter-bread-recipe-kulich": "c7",
-  "n-sauerkraut-soup-recipe-kapustnyak": "d4",
   "n-kievsky-aka-kiev-cake-recipe": "16",
   "n-borscht-recipe-with-meat": "13",
   "n-pierogi-recipe": "8c",
@@ -1335,7 +1461,6 @@ const FOLDER = {
   "n-napoleon-cake-recipe": "7e",
   "n-moms-pryaniki-with-mint-glaze-recipe": "52",
   "n-beef-barley-and-pickle-soup-rassolnik": "ea",
-  "n-apple-cake-sharlotka-video": "a5",
   "n-russian-vinaigrette-recipe-with-beets-and-sauerkraut": "cb",
   "r-samosa-recipe": "ff",
   "r-vindaloo": "70",
@@ -1352,19 +1477,13 @@ const FOLDER = {
   "r-party-pies-mini-beef-pies": "0c",
   "r-b85-beef-sausage-rolls": "86",
   "r-special-pork-fennel-sausage-rolls": "8c",
-  "r-meat-pie-recipe": "1a",
   "r-caramel-slice": "60",
-  "r-zucchini-slice": "46",
-  "r-curried-sausages": "2f",
   "r-chicken-parmigiana": "f8",
   "r-lemonade-scones": "08",
   "r-pikelets": "0b",
   "r-asian-glazed-baked-barramundi-recipe": "db",
   "r-easy-creamy-cheesy-potato-bake": "2a",
-  "r-rissoles": "04",
   "r-roast-lamb-leg-with-gravy": "32",
-  "r-pavlova-bombs": "54",
-  "r-prawn-mango-avocado-summer-salad": "ea",
   "r-creamy-garlic-prawns-shrimp": "e8"
 };
 

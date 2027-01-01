@@ -2669,14 +2669,12 @@ const PX = {
   'r-no-knead-cinnamon-rolls': 'x-5662362',
   'r-easy-yeast-bread-recipe-no-knead': 'x-8633662',
   'r-hot-chocolate-fudge-cake': 'x-27848148',
-  'r-flourless-orange-cake': 'x-34941734',
   'r-choc-chip-peanut-butter-cookies': 'x-39632184',
   'r-oatmeal-raisin-cookie-soft-chewy': 'x-14839145',
   'r-brown-butter-oatmeal-choc-chip-cookies': 'x-15265270',
   'B-easy-lemon-cookies-vegan-gf': 'x-31116125',
   'r-gingerbread-men': 'x-29646620',
   'r-shortbread-cookies': 'x-797761',
-  'r-chicken-pasta-bake': 'x-34567494',
   'r-chicken-lasagna': 'x-4661982',
   'r-nasi-goreng-indonesian-fried-rice': 'x-37287422',
   'r-egg-fried-rice': 'x-28503583',
@@ -2701,6 +2699,7 @@ const PX = {
 R.forEach(r => {
   if (PX[r.id]) r.p = PX[r.id];
   if (!r.p && P[r.id]) r.p = r.id;
+  if (WANTED.includes(r.id)) delete r.p;
   if (NH[r.id]) r.h = NH[r.id];
   if (
     ['apple-pie', 'r-apple-pie-recipe', 'r-pumpkin-pie', 'r-pecan-pie', 'r-chocolate-cream-pie'].includes(
