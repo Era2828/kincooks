@@ -30,6 +30,8 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 - **Growing up:** at 18, a child can stay linked or move their whole cookbook into their own account
 - **Printing:** 3 x 5 recipe cards, and 6 x 9 softcover or hardcover books with family memories, gift notes, themes and your own cover photo. The PDFs follow Lulu's print sizes
 - **44 languages:** the button is at the bottom of every page
+- **What’s in My Fridge?** and **What Can We Eat?:** 10 ideas from different cultures that fit what you have and every dietary need at the table. Rules decide what fits, and AI only puts the ideas in order
+- **My Family:** profiles for Dad, Mom and other grown-ups, linked to each other and the kids, with a cooking level that changes the recipes and the start-to-finish plan
 - **Kitchen Tools:** a measuring calculator, a recipe translator that turns "a handful of flour" into real measurements, Her Handful, and kitchen timers
 - **Weigh in:** cooks who have made a dish help fine-tune the amounts
 - **Little KinCooks in Training:** a separate kids' space, set up by a parent and locked with a PIN
@@ -77,10 +79,13 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/28-country-versions.js` | “Italian version” and “Moroccan twist” swaps at the bottom of every recipe |
 | `app/js/29-accounts.js` | Signing in, the profile menu and saving each cookbook to its account |
 | `app/js/30-fridge.js` | What’s in My Fridge: usual ingredients for every dish, and the matching |
+| `app/js/30a-diets.js` | What Can We Eat?: dietary needs, easy trades and hidden ingredients. Add new recipes’ flour, soy or wine here |
 | `app/js/31-holidays.js` | Holiday Features: every holiday, its dates, recipes and plan |
 | `app/js/32-circles.js` | My Circles: who’s in them, what’s new, and nominating the best cooks |
 | `app/js/33-kids-additions.js` | Kids Mode game: type a dish, get ideas for what to add |
 | `app/js/34-my-people.js` | My People: linking with a partner or friend, shared cookbooks, and switching adults on one device |
+| `app/js/34a-family.js` | My Family: grown-ups’ profiles, cooking levels, picks and the start-to-finish plan |
+| `app/data/recipe-words.json` | The recipe list the AI reads. Made by `database/recipe-ideas/make-words.js` |
 | `app/js/35-actions-and-start.js` | Taps, forms and start-up |
 | `database/` | Database setup, with a [10-minute guide](database/README.md) |
 

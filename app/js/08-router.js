@@ -21,7 +21,7 @@ let cur = '',
 function go(keep) {
   const prev = cur,
     h = location.hash.slice(1) || 'home',
-    g = h.match(/^(recipe|food|country|meal|wall|lib|card|family|skill|cook|join)-(.+)$/);
+    g = h.match(/^(recipe|food|country|meal|wall|lib|card|family|skill|cook|join|plan)-(.+)$/);
   let [n, id] = g ? [g[1], g[2]] : [h, ''];
   if (kids && !(KOK.has(n) && (n !== 'recipe' || rec(id)?.ing))) {
     n = 'kids';
@@ -66,7 +66,7 @@ function go(keep) {
     const on =
       a.hash ===
       '#' +
-        (['recipe', 'box', 'meal', 'food', 'family'].includes(n)
+        (['recipe', 'box', 'meal', 'food', 'family', 'plan'].includes(n)
           ? kids
             ? 'krec'
             : 'recipes'
@@ -74,7 +74,7 @@ function go(keep) {
             ? 'world'
             : ['lib', 'card', 'mykids', 'linkkid', 'memories', 'cards', 'books', 'book', 'movein', 'cook', 'join'].includes(n)
               ? 'kitchen'
-              : ['measure', 'handful', 'timers', 'words', 'weigh', 'fridge'].includes(n) || (!kids && ['skills', 'skill'].includes(n)) || (n === 'write' && !kids)
+              : ['measure', 'handful', 'timers', 'words', 'weigh', 'fridge', 'diet'].includes(n) || (!kids && ['skills', 'skill'].includes(n)) || (n === 'write' && !kids)
                 ? 'tools'
                 : n === 'skill'
                   ? 'skills'
@@ -99,10 +99,17 @@ function go(keep) {
 function drawHome() {
   flt.meal = '';
   $('#todayBox').innerHTML = todayCard();
-  if (!$('#circles').innerHTML)
-    $('#circles').innerHTML = CIRC.map(([h, k, t]) => `<a href="#${h}"><span>${ico(k)}</span>${t}</a>`).join(
-      ''
-    );
+  if (!$('#htools').innerHTML) {
+    $('#htools').innerHTML = HTOOLS.map(
+      ([h, n, c, svg, what, why]) =>
+        `<details class="htool"><summary><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="${c}"/>${svg}</svg><span>${n}</span></summary><div class="more"><p>${what}</p><p><b>Why try it?</b> ${why}</p><a class="btn pri" href="#${h}">Open it<span class="sr">: ${n}</span></a></div></details>`
+    ).join('');
+    $('#circles').innerHTML = CIRC.map(
+      ([h, k, n, what, more, go]) =>
+        `<details class="hpic"><summary>${art(k, '', '')}<span>${n}</span></summary><div class="more"><p><b>${what}</b></p><p>${more}</p><a class="btn" href="#${h}">${go}</a>${shot(k)}</div></details>`
+    ).join('');
+  }
+  fmHome();
   if (!$('#table').innerHTML) {
     $('#table').innerHTML = Object.entries(FOOD).map(plate).join('') + '' + LUCKY + '';
     $('#arms').innerHTML = ARMS;

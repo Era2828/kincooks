@@ -243,53 +243,223 @@ header .w {
 #home {
   scroll-margin-top: 140px;
 }
-.circles {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  padding: 22px 20px 14px;
-  max-width: 1200px;
-  margin: auto;
+/* Home page: kitchen tools, and the Share and join in photos. Both open when tapped. */
+.htools,
+.hpics {
+  display: grid;
+  gap: 18px;
+  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.circles a {
-  flex: 0 0 92px;
-  text-align: center;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 14px;
+.hpics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.htool,
+.hpic {
+  border: 2px solid var(--line, #b9d9bd);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.htool summary,
+.hpic summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  font-size: 18px;
   line-height: 1.25;
 }
-.circles span {
-  display: block;
-  width: 84px;
-  height: 84px;
-  margin: 0 auto 8px;
-  border-radius: 50%;
-  border: 4px solid var(--mango);
-  outline: 3px solid var(--bg);
-  outline-offset: -7px;
-  overflow: hidden;
+.htool summary::-webkit-details-marker,
+.hpic summary::-webkit-details-marker {
+  display: none;
 }
-.circles svg {
+.htool summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+}
+.htool svg {
+  flex: none;
+  width: 68px;
+  height: 68px;
+}
+.hpic img {
+  display: block;
   width: 100%;
-  height: 100%;
-  display: block;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
 }
-.circles a:hover {
+.hpic summary > span:last-child {
+  display: flex;
+  padding: 13px 16px;
+}
+.htool summary > span:last-child {
+  flex: 1;
+  display: flex;
+}
+.htool summary > span:last-child::after,
+.hpic summary > span:last-child::after {
+  content: '';
+  flex: none;
+  align-self: center;
+  width: 10px;
+  height: 10px;
+  margin: -5px 3px 0 auto;
+  border: solid currentColor;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+.htool[open] summary > span:last-child::after,
+.hpic[open] summary > span:last-child::after {
+  margin-top: 5px;
+  transform: rotate(225deg);
+}
+.htool summary:hover > span:last-child,
+.hpic summary:hover > span:last-child {
   text-decoration: underline;
 }
-@media (min-width: 900px) {
-  .circles {
-    justify-content: space-between;
+.htool .more,
+.hpic .more {
+  display: grid;
+  gap: 12px;
+  padding: 2px 16px 18px;
+  font-size: 17px;
+}
+.htool .more .btn,
+.hpic .more .btn {
+  justify-self: start;
+}
+@media (max-width: 1000px) {
+  .htools,
+  .hpics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .circles a {
-    flex-basis: 110px;
-    font-size: 15px;
+}
+@media (max-width: 620px) {
+  .htools {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .circles span {
-    width: 96px;
-    height: 96px;
+  .hpics {
+    gap: 12px;
   }
+  .hpic[open] {
+    grid-column: 1 / -1;
+  }
+  .hpic summary > span:last-child {
+    padding: 11px 12px;
+    font-size: 16px;
+  }
+}
+
+/* What Can We Eat?, and the dietary needs in What’s in My Fridge. */
+.dbox {
+  display: grid;
+  gap: 8px;
+}
+.dbox > label,
+.dmood > label {
+  font-weight: 700;
+}
+.dbox select,
+.dbox form {
+  max-width: 420px;
+}
+.dbox [role='status']:empty,
+.dmood [role='status']:empty {
+  display: none;
+}
+.dwarn {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-left: 5px solid var(--red);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 16px;
+}
+.dgrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.dmood {
+  display: grid;
+  gap: 8px;
+  margin-top: 22px;
+  max-width: 720px;
+}
+.dsafe {
+  margin-top: 34px;
+}
+.fmlv,
+.fmlink {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.fmlv legend,
+.fmlink legend {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.fmlv {
+  display: grid;
+  gap: 8px;
+}
+.fmlv label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 14px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  cursor: pointer;
+}
+.fmlv label:has(:checked) {
+  border-color: var(--green);
+}
+.fmlv input,
+.pstep input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+.fmlv .small,
+.pstep .small {
+  display: block;
+  font-weight: 400;
+}
+.plan {
+  display: grid;
+  gap: 10px;
+  max-width: 760px;
+}
+.plan h2 {
+  margin-top: 22px;
+}
+.pstep {
+  display: flex;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  cursor: pointer;
+  font-weight: 400;
+}
+.pstep .small {
+  margin-top: 5px;
+}
+.pstep.done > span {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+#dnGot button {
+  white-space: normal;
+  text-align: left;
 }
 nav.top {
   display: flex;

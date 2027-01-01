@@ -331,6 +331,7 @@ const COOKTABS = [
   ['box', 'Recipe Box'],
   ['fav', 'My Favorites'],
   ['lists', 'My Lists'],
+  ['us', 'My Family'],
   ['mk', 'My Kids'],
   ['kin', 'My People'],
   ['fam', 'My Circles']

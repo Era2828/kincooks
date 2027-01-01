@@ -11,9 +11,8 @@
      inC            All recipes from one country.
      flt            The filters in use on the recipe page.
      shown          How many recipes to show before “Show more.”
-     ICON, IBG      The round icon drawings and their colors.
-     ico            Draws one round icon.
-     CIRC           The row of round links on the home page.
+     HTOOLS         The Kitchen Tools section on the home page, with its icons.
+     CIRC           The Share and join in photos on the home page.
    ============================================================================ */
 
 /* Kinds of food: [name, description, photo]. */
@@ -98,44 +97,149 @@ const flt = { meal: '', food: '', country: '', only: '' };
 /* How many recipes to show before “Show more.” */
 let shown = 48;
 
-/* The round icon drawings and their colors. */
-const ICON = {
-    share:
-      '<rect x="34" y="54" width="132" height="98" rx="12" fill="#fff"/><path d="M34 78h132" stroke="#D6382B" stroke-width="7"/><path d="M100 138c-30-19-22-42-8-40 5 1 8 5 8 9 0-4 3-8 8-9 14-2 22 21-8 40z" fill="#D6382B"/><path d="M50 98h22M50 114h18M128 98h22M132 114h18" stroke="#B9D9BD" stroke-width="6" stroke-linecap="round"/>',
-    daily:
-      '<circle cx="100" cy="100" r="54" fill="#fff"/><circle cx="100" cy="100" r="41" fill="none" stroke="#B9D9BD" stroke-width="4"/><path d="M100 68l9.500 20 22 3-16 15.500 4 22-19.500-10.500-19.500 10.500 4-22-16-15.500 22-3z" fill="#FFB938" stroke="#12352A" stroke-width="4" stroke-linejoin="round"/><path d="M28 62v24q0 10 9 10t9-10V62M37 62v84" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M164 146V62q-13 10-13 40h13" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
-    fail: '<g transform="rotate(62 92 88)"><path d="M58 52h68l-8 72H66z" fill="#fff"/><path d="M124 66q26 4 22 24t-26 18" fill="none" stroke="#fff" stroke-width="10"/><path d="M72 74h18M72 90h12M73 106h16" stroke="#12352A" stroke-width="5" stroke-linecap="round"/></g><path d="M26 158q8-24 30-22 10-18 28-6 20-8 26 12 18-2 20 16z" fill="#FFF6DF"/><g fill="#FFF6DF"><circle cx="66" cy="112" r="6"/><circle cx="52" cy="122" r="5"/><circle cx="146" cy="152" r="5"/></g>',
-    win: '<path d="M50 58h84l-10 92H60z" fill="#fff"/><path d="M132 76q32 4 27 30t-32 20" fill="none" stroke="#fff" stroke-width="12"/><path d="M66 82h20M67 100h14M69 118h18" stroke="#12352A" stroke-width="6" stroke-linecap="round"/><path d="M108 88l6.500 13.500 15 2-11 10.500 2.500 15-13-7-13 7 2.500-15-11-10.500 15-2z" fill="#D6382B"/><g stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M92 42V26M58 44L48 32M126 44l10-12"/></g>',
-    kids: '<path d="M64 106V70M84 100V52M105 100V50M125 106V64" stroke="#fff" stroke-width="19" stroke-linecap="round"/><path d="M56 104q-2 52 38 54 42 0 44-46l14-22" fill="none" stroke="#fff" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><circle cx="95" cy="118" r="35" fill="#fff"/><path d="M95 136c-19-12-14-27-5-25 3 .5 5 3 5 5.500 0-2.500 2-5 5-5.500 9-2 14 13-5 25z" fill="#D6382B"/>',
-    pass: '<path d="M44 74a62 62 0 0 1 104-8M156 126a62 62 0 0 1-104 8" fill="none" stroke="#FFB938" stroke-width="10" stroke-linecap="round"/><path d="M152 42l0 28-27-2M48 158l0-28 27 2" fill="none" stroke="#FFB938" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(35 100 100)"><ellipse cx="100" cy="72" rx="21" ry="29" fill="#fff"/><path d="M100 96v48" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g>',
-    world:
-      '<circle cx="100" cy="100" r="58" fill="#fff"/><g fill="none" stroke="#1F7A4D" stroke-width="7"><ellipse cx="100" cy="100" rx="25" ry="58"/><path d="M42 100h116M52 68h96M52 132h96"/><circle cx="100" cy="100" r="58"/></g><circle cx="128" cy="76" r="11" fill="#D6382B"/>',
-    clock:
-      '<circle cx="100" cy="108" r="54" fill="#fff"/><path d="M84 38h32M100 40v14" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M100 108V76M100 108l22 13" stroke="#12352A" stroke-width="9" stroke-linecap="round"/><circle cx="100" cy="108" r="6" fill="#D6382B"/>'
-  },
-  IBG = {
-    share: '#1F7A4D',
-    daily: '#D6382B',
-    fail: '#2B5F8A',
-    win: '#E58A2B',
-    kids: '#1F7A4D',
-    pass: '#12352A',
-    world: '#FFB938',
-    clock: '#1F7A4D'
-  };
+/*
+ * Home page, Kitchen Tools: [page, name, circle color, icon, what it does, why to try it].
+ * Add a tool here when you add one to TOOLS in 14-kitchen-pages.js.
+ */
+const HTOOLS = [
+  [
+    'fridge',
+    'What’s in My Fridge?',
+    '#1F7A4D',
+    '<rect x="62" y="38" width="76" height="124" rx="10" fill="#fff"/><path d="M62 86h76" stroke="#1F7A4D" stroke-width="7"/><path d="M78 56v16M78 100v24" stroke="#FFB938" stroke-width="9" stroke-linecap="round"/>',
+    'Tick or type what you have. It gives you 10 dishes from different cultures, shows what’s missing and works around allergies.',
+    'You’ll waste less food and skip a trip to the store. It’s made for nights when the fridge looks empty but isn’t.'
+  ],
+  [
+    'diet',
+    'What Can We Eat?',
+    '#D6382B',
+    '<circle cx="100" cy="100" r="54" fill="#fff"/><path d="M74 104l18 18 36-40" fill="none" stroke="#1F7A4D" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>',
+    'Pick every dietary need at your table, like gluten-free, nut-free or halal-friendly. Then choose a meal, a time of day and a country.',
+    'Everyone eats the same dinner, so nobody gets a separate plate. It also suggests easy trades that make more dishes work.'
+  ],
+  [
+    'measure',
+    'Measuring Calculator',
+    '#2B5F8A',
+    '<path d="M58 56h74l-8 92H66z" fill="#fff"/><path d="M131 74q28 2 24 27t-30 18" fill="none" stroke="#fff" stroke-width="11"/><path d="M72 78h20M73 96h14M75 114h18" stroke="#2B5F8A" stroke-width="7" stroke-linecap="round"/>',
+    'Turns cups into grams, handfuls into spoons and Fahrenheit into Celsius.',
+    'Use any recipe from any country without guessing. Baking by weight also comes out the same every time.'
+  ],
+  [
+    'words',
+    'Grandma’s Words',
+    '#E58A2B',
+    '<path d="M44 56h112q10 0 10 10v56q0 10-10 10H98l-28 26v-26H44q-10 0-10-10V66q0-10 10-10z" fill="#fff"/><path d="M100 118c-26-17-19-37-7-35 4 1 7 4 7 8 0-4 3-7 7-8 12-2 19 18-7 35z" fill="#D6382B"/>',
+    'Turns pinches, dollops and glugs into real amounts, for one line or a whole recipe.',
+    'You can finally follow the recipe card that says “butter, the size of an egg.”'
+  ],
+  [
+    'write',
+    'Recipe Translator',
+    '#12352A',
+    '<rect x="50" y="42" width="82" height="112" rx="9" fill="#fff"/><path d="M66 66h50M66 86h50M66 106h28" stroke="#B9D9BD" stroke-width="8" stroke-linecap="round"/><path d="M104 138l44-46 14 13-44 46-18 5z" fill="#FFB938"/>',
+    'Type a recipe the way your family says it. It gives you back amounts anyone can follow.',
+    'It saves the dishes that only live in someone’s head, so the next cook can make them too.'
+  ],
+  [
+    'weigh',
+    'Weigh In',
+    '#FFB938',
+    '<path d="M100 48v92M68 148h64" stroke="#12352A" stroke-width="10" stroke-linecap="round"/><path d="M50 66h100" stroke="#12352A" stroke-width="9" stroke-linecap="round"/><path d="M30 104l20-38 20 38zM130 104l20-38 20 38z" fill="none" stroke="#12352A" stroke-width="6" stroke-linejoin="round"/><path d="M28 104h44q-4 20-22 20t-22-20zM128 104h44q-4 20-22 20t-22-20z" fill="#fff"/>',
+    'Cooks who’ve made a dish say if the amounts were right, too much or too little.',
+    'You find out that it needs less salt before you make it. Your own tips help the next family.'
+  ],
+  [
+    'handful',
+    'Her Handful',
+    '#1F7A4D',
+    '<path d="M64 106V70M84 100V52M105 100V50M125 106V64" stroke="#fff" stroke-width="19" stroke-linecap="round"/><path d="M56 104q-2 52 38 54 42 0 44-46l14-22" fill="none" stroke="#fff" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><circle cx="95" cy="118" r="35" fill="#fff"/><path d="M95 136c-19-12-14-27-5-25 3 .5 5 3 5 5.500 0-2.500 2-5 5-5.500 9-2 14 13-5 25z" fill="#D6382B"/>',
+    'Weigh Grandma’s handful of flour once. KinCooks remembers it and uses it in her recipes.',
+    'Her hand is the measuring cup that makes it taste right. This is how you keep it.'
+  ],
+  [
+    'skills',
+    'Kids’ How-To Guides',
+    '#D6382B',
+    '<path d="M62 92q-24-4-20-26 4-20 26-16 8-20 32-20t32 20q22-4 26 16 4 22-20 26v42H62z" fill="#fff"/><path d="M62 146h76" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M62 134h76" stroke="#D6382B" stroke-width="6"/>',
+    'Kitchen jobs for each age, with steps and a photo of every one.',
+    'You’ll know what’s safe to hand over, so kids can really help.'
+  ],
+  [
+    'timers',
+    'Timers',
+    '#2B5F8A',
+    '<circle cx="100" cy="108" r="52" fill="#fff"/><path d="M84 38h32M100 40v14" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M100 108V78M100 108l20 12" stroke="#12352A" stroke-width="9" stroke-linecap="round"/><circle cx="100" cy="108" r="6" fill="#D6382B"/>',
+    'Runs a timer for every pot at once. It can also work out when to start so dinner’s ready on time.',
+    'The rice, the roast and the rolls all reach the table hot.'
+  ]
+];
 
-/* Draws one round icon. */
-const ico = k =>
-  `<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="${IBG[k]}"/>${ICON[k]}</svg>`;
-
-/* The row of round links on the home page. */
+/* Home page, Share and join in: [page, photo, name, what it is, more about it, button]. */
 const CIRC = [
-  ['today', 'daily', 'Today’s recipe'],
-  ['box', 'share', 'Share yours'],
-  ['wall-win', 'win', 'Measuring wins'],
-  ['wall-fail', 'fail', 'Measuring fails'],
-  ['pass', 'pass', 'Traveling Dishes'],
-  ['world', 'world', 'Around the world'],
-  ['kids', 'kids', 'Little KinCooks'],
-  ['timers', 'clock', 'Kitchen clock']
+  [
+    'today',
+    'sk-egg',
+    'Today’s recipe',
+    'One dish gets the best seat at the table each day.',
+    'Come back tomorrow for a new one. Nominate the cook in your family, and their recipe could be next.',
+    'See today’s recipe'
+  ],
+  [
+    'box',
+    'sk-fold',
+    'Share yours',
+    'Add the recipe your family always asks for.',
+    'Type it in with your photos and the story behind it. We’ll put it under every meal, food and country it fits.',
+    'Add my recipe'
+  ],
+  [
+    'wall-win',
+    'treecookies',
+    'Measuring wins',
+    'The batch that finally came out like hers.',
+    'Show off the cake that rose and the cookies that didn’t spread, and tell everyone what you changed.',
+    'See the wins'
+  ],
+  [
+    'wall-fail',
+    'sk-knead2',
+    'Measuring fails',
+    'Flat bread, salty soup and flour everywhere.',
+    'We’ve all been there. Post yours for a laugh, and someone may know how to fix it next time.',
+    'See the fails'
+  ],
+  [
+    'pass',
+    'sk-balls',
+    'Traveling Dishes',
+    'One recipe, handed from home to home.',
+    'Make a dish, add your family’s twist and pass it along. Watch how it changes in every kitchen.',
+    'Follow a dish'
+  ],
+  [
+    'world',
+    'paella',
+    'Around the world',
+    'Pick a country and see what’s for dinner.',
+    'Explore home cooking by country, with a little history for many of the dishes.',
+    'Choose a country'
+  ],
+  [
+    'kids',
+    'sk-roll',
+    'Little KinCooks',
+    'A kitchen just for kids, with a grown-up’s OK.',
+    'Kids get their own recipes, jobs, games and cookbook. A parent sets it up and locks it with a PIN.',
+    'Open the kids’ kitchen'
+  ],
+  [
+    'timers',
+    'loaf',
+    'Kitchen clock',
+    'A timer for every pot.',
+    'Name each one so you know which pan is calling. Set when you want to eat, and we’ll say when to start.',
+    'Start a timer'
+  ]
 ];

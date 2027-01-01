@@ -63,7 +63,8 @@ const TOOLS = () =>
           ['timers', 'Timers', 'Set one, or lots.', 'egg']
         ]
       : [
-          ['fridge', 'What’s in My Fridge?', 'Tell us what you have and we’ll find a dish.', 'egg'],
+          ['fridge', 'What’s in My Fridge?', 'Tell us what you have and get 10 ideas.', 'egg'],
+          ['diet', 'What Can We Eat?', 'Dishes that fit every dietary need at the table.', 'bowl'],
           [
             'measure',
             'Measuring Calculator',
@@ -84,7 +85,7 @@ const TOOLS = () =>
         ],
   kTabs = () =>
     `<div class="chips" style="margin-top:18px;flex-wrap:wrap;overflow:visible">${COOKTABS.filter(
-      ([k]) => !kids || (!['kin', 'mk'].includes(k) && (k !== 'fam' || kp.share))
+      ([k]) => !kids || (!['kin', 'mk', 'us'].includes(k) && (k !== 'fam' || kp.share))
     )
       .map(([k, n]) => `<button data-p="ktab" data-v="${k}" aria-pressed="${ktab === k}">${n}</button>`)
       .join('')}</div>`;
@@ -101,7 +102,7 @@ Object.assign(V, {
   kitchen() {
     const s = st(),
       ev = everything();
-    return `<div class="w sec"><h1>${kids ? esc(kid().n) + '’s Cookbook' : 'My Cookbook'}</h1><p>${kids ? 'Your own recipe books. Fill them up however you like.' : 'Your own recipe shelves, set up your way. Save anything you like, make libraries, keep lists and share with the people you cook for.'}</p><p class="small" style="margin-top:6px">${ktab === 'fam' && circOn() && !kids ? 'Your circles are saved to your account. What you share here is seen by everyone in that circle.' : ktab === 'mk' && !kids ? (pdb ? 'Kids’ profiles and jobs are saved to your account.' : 'Kids’ profiles and jobs stay on this device.') : ktab === 'kin' && circOn() && !kids ? 'Only the people you link with can see what you share here.' : where()}</p>${kTabs()}
+    return `<div class="w sec"><h1>${kids ? esc(kid().n) + '’s Cookbook' : 'My Cookbook'}</h1><p>${kids ? 'Your own recipe books. Fill them up however you like.' : 'Your own recipe shelves, set up your way. Save anything you like, make libraries, keep lists and share with the people you cook for.'}</p><p class="small" style="margin-top:6px">${ktab === 'fam' && circOn() && !kids ? 'Your circles are saved to your account. What you share here is seen by everyone in that circle.' : ktab === 'us' && !kids ? 'Family profiles stay on this device.' : ktab === 'mk' && !kids ? (pdb ? 'Kids’ profiles and jobs are saved to your account.' : 'Kids’ profiles and jobs stay on this device.') : ktab === 'kin' && circOn() && !kids ? 'Only the people you link with can see what you share here.' : where()}</p>${kTabs()}
 ${ktab === 'box' ? boxTab() : ''}${
       ktab === 'libs'
         ? `<h2 style="margin-top:20px">${Books()}</h2><div class="libs">${s.libs.map((l, n) => `<article class="lib" style="--c:${COL[l.c % COL.length]}"><a href="#lib-${l.id}"><span>${inLib(l.id).length}</span><b>${esc(l.n)}</b></a><div class="row"><button data-p="libup" data-v="${n}" aria-label="Move ${esc(l.n)} earlier" ${n ? '' : 'disabled'}>←</button><button data-p="libdn" data-v="${n}" aria-label="Move ${esc(l.n)} later" ${n < s.libs.length - 1 ? '' : 'disabled'}>→</button></div></article>`).join('')}<form class="lib new g" data-pf="newlib"><label>${kids ? 'Make a new book' : 'Start a new library'}<input name="n" required maxlength="40" placeholder="${kids ? 'Snacks I love' : 'Grandma’s holiday table'}"></label><button class="pri">Make it</button></form></div>${
@@ -129,7 +130,7 @@ ${
       }</div>`
     : ''
 }
-${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? famTab() : ''}${ktab === 'kin' && !kids ? kinTab() : ''}${ktab === 'mk' && !kids ? kidsTab() : `<div style="margin-top:26px">${gwBox()}</div>${kidsCard()}${printCard()}`}</div>`;
+${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? famTab() : ''}${ktab === 'kin' && !kids ? kinTab() : ''}${ktab === 'us' && !kids ? usTab() : ''}${ktab === 'mk' && !kids ? kidsTab() : ktab === 'us' && !kids ? '' : `<div style="margin-top:26px">${gwBox()}</div>${kidsCard()}${printCard()}`}</div>`;
   },
 
   /* ---- One library (#lib) ---- */
