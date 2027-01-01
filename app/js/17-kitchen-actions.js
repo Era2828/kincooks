@@ -165,6 +165,10 @@ document.addEventListener('click', async e => {
       b.textContent = 'Tap again to delete it for good';
     }
   } else if (p === 'askcooks') {
+    if (proNeeded('calc')) {
+      location.hash = 'pro';
+      return;
+    }
     const c = s.cards[v];
     await postAsk(c, []);
     location.hash = 'weigh';
@@ -601,6 +605,11 @@ document.addEventListener('submit', async e => {
     const as = tr.out.ask || [];
     tr = null;
     if (v.pub && !kids) {
+      /* The recipe is saved either way. Asking other cooks is part of Pro. */
+      if (proNeeded('calc')) {
+        location.hash = 'pro';
+        return;
+      }
       await postAsk(c, as);
       location.hash = 'weigh';
     } else location.hash = 'card-' + c.id;
@@ -612,7 +621,7 @@ const afterGo = n => {
   drawCard();
   famPics();
   afterBook(n);
-  if (n === 'measure') {
+  if (n === 'measure' && $('#xn')) {
     conv();
     temp();
   }

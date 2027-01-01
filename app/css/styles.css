@@ -243,46 +243,199 @@ header .w {
 #home {
   scroll-margin-top: 140px;
 }
-/* Home page: kitchen tools, and the Share and join in photos. Both open when tapped. */
-.htools,
+/* Home page: kitchen tools, each one a spoon like the one in the logo. Tap it and the words slide out of the handle. */
+.htools {
+  --bowl: 184px;
+  display: grid;
+  gap: 14px 34px;
+  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.htool summary {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+  transform-origin: 30% 50%;
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.htool summary::-webkit-details-marker,
+.hpic summary::-webkit-details-marker {
+  display: none;
+}
+.htool .bowl {
+  flex: none;
+  width: var(--bowl);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 5px 7px rgb(18 53 42 / 0.22));
+}
+.htool .ic {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.45s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.hand {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin-left: -2px;
+  height: calc(var(--bowl) * 72 / 110);
+  display: flex;
+  align-items: center;
+  filter: drop-shadow(0 5px 6px rgb(18 53 42 / 0.18));
+}
+.hand > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--c);
+}
+.spn {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 22px 0 15%;
+  color: var(--t);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.15;
+}
+.spn::after {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin: -6px 0 0 auto;
+  border: solid currentColor;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+  transition: transform 0.3s;
+}
+.htool[open] .spn::after {
+  transform: translateY(5px) rotate(225deg);
+}
+.htool summary:hover {
+  transform: rotate(-1.5deg) translateX(5px);
+}
+.htool summary:hover .ic {
+  transform: scale(1.1) rotate(-8deg);
+}
+.htool summary:active {
+  transform: rotate(1.5deg) scale(0.985);
+}
+.htool[open] .ic {
+  animation: stir 0.8s ease-out;
+}
+.htool .more {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  margin: calc(var(--bowl) * -0.115) 20px 14px calc(var(--bowl) * 0.99 + 6%);
+  padding: 24px 22px 22px;
+  border: 3px solid var(--c);
+  border-top: 0;
+  border-radius: 0 0 24px 24px;
+  background: var(--card);
+  font-size: 17px;
+}
+.htool[open] .more {
+  animation: pour 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.htool[open] .more > * {
+  animation: drop 0.4s both ease-out;
+}
+.htool[open] .more > :nth-child(1) {
+  animation-delay: 0.12s;
+}
+.htool[open] .more > :nth-child(2) {
+  animation-delay: 0.22s;
+}
+.htool[open] .more > :nth-child(3) {
+  animation-delay: 0.32s;
+}
+.htool .more .btn,
+.hpic .more .btn {
+  justify-self: start;
+}
+@keyframes stir {
+  0% {
+    transform: scale(0.8) rotate(0);
+  }
+  60% {
+    transform: scale(1.12) rotate(360deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pour {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@media (max-width: 1000px) {
+  .htools {
+    grid-template-columns: minmax(0, 620px);
+  }
+}
+@media (max-width: 620px) {
+  .htools {
+    --bowl: 116px;
+    gap: 10px;
+  }
+  .spn {
+    font-size: 16px;
+    padding: 0 15px 0 17%;
+  }
+  .htool .more {
+    margin: -14px 12px 10px 34px;
+    padding: 24px 18px 20px;
+    z-index: -1;
+  }
+  .htool {
+    position: relative;
+    z-index: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .htool *,
+  .htool[open] * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Home page: the Share and join in photos. */
 .hpics {
   display: grid;
   gap: 18px;
   align-items: start;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.hpics {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.htool,
 .hpic {
-  border: 2px solid var(--line, #b9d9bd);
+  border: 2px solid var(--line);
   border-radius: 18px;
   overflow: hidden;
   background: var(--bg);
 }
-.htool summary,
 .hpic summary {
   cursor: pointer;
   list-style: none;
   font-weight: 700;
   font-size: 18px;
   line-height: 1.25;
-}
-.htool summary::-webkit-details-marker,
-.hpic summary::-webkit-details-marker {
-  display: none;
-}
-.htool summary {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
-}
-.htool svg {
-  flex: none;
-  width: 68px;
-  height: 68px;
 }
 .hpic img {
   display: block;
@@ -295,11 +448,6 @@ header .w {
   display: flex;
   padding: 13px 16px;
 }
-.htool summary > span:last-child {
-  flex: 1;
-  display: flex;
-}
-.htool summary > span:last-child::after,
 .hpic summary > span:last-child::after {
   content: '';
   flex: none;
@@ -311,36 +459,25 @@ header .w {
   border-width: 0 3px 3px 0;
   transform: rotate(45deg);
 }
-.htool[open] summary > span:last-child::after,
 .hpic[open] summary > span:last-child::after {
   margin-top: 5px;
   transform: rotate(225deg);
 }
-.htool summary:hover > span:last-child,
 .hpic summary:hover > span:last-child {
   text-decoration: underline;
 }
-.htool .more,
 .hpic .more {
   display: grid;
   gap: 12px;
   padding: 2px 16px 18px;
   font-size: 17px;
 }
-.htool .more .btn,
-.hpic .more .btn {
-  justify-self: start;
-}
 @media (max-width: 1000px) {
-  .htools,
   .hpics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 620px) {
-  .htools {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .hpics {
     gap: 12px;
   }
@@ -388,6 +525,63 @@ header .w {
   gap: 8px;
   margin-top: 22px;
   max-width: 720px;
+}
+.pro {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--mango);
+  color: #12352a;
+  font: 700 13px/1.4 Raleway, sans-serif;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.htool summary .pro {
+  margin: 0 10px 0 8px;
+  background: #fff;
+}
+.ptag {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--mango);
+  color: #12352a;
+  font-weight: 700;
+}
+.pplans {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  margin-top: 24px;
+}
+.pplan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pplan .btn,
+.pplan button {
+  margin-top: auto;
+  align-self: start;
+}
+.pprice {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.pprice small {
+  font-size: 18px;
+}
+.rct {
+  margin-top: 18px;
+  overflow: visible;
+}
+.rct [aria-current] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 }
 .dsafe {
   margin-top: 34px;

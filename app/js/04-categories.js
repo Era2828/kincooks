@@ -98,7 +98,7 @@ const flt = { meal: '', food: '', country: '', only: '' };
 let shown = 48;
 
 /*
- * Home page, Kitchen Tools: [page, name, circle color, icon, what it does, why to try it].
+ * Home page, Kitchen Tools: [page, name, spoon color, icon, what it does, why to try it].
  * Add a tool here when you add one to TOOLS in 14-kitchen-pages.js.
  */
 const HTOOLS = [
@@ -114,17 +114,17 @@ const HTOOLS = [
     'diet',
     'What Can We Eat?',
     '#D6382B',
-    '<circle cx="100" cy="100" r="54" fill="#fff"/><path d="M74 104l18 18 36-40" fill="none" stroke="#1F7A4D" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<rect x="54" y="46" width="92" height="112" rx="13" fill="#fff"/><rect x="78" y="34" width="44" height="24" rx="9" fill="#FFB938"/><path d="M76 104l17 18 32-38" fill="none" stroke="#D6382B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>',
     'Pick every dietary need at your table, like gluten-free, nut-free or halal-friendly. Then choose a meal, a time of day and a country.',
     'Everyone eats the same dinner, so nobody gets a separate plate. It also suggests easy trades that make more dishes work.'
   ],
   [
     'measure',
-    'Measuring Calculator',
+    'Recipe Calculator',
     '#2B5F8A',
     '<path d="M58 56h74l-8 92H66z" fill="#fff"/><path d="M131 74q28 2 24 27t-30 18" fill="none" stroke="#fff" stroke-width="11"/><path d="M72 78h20M73 96h14M75 114h18" stroke="#2B5F8A" stroke-width="7" stroke-linecap="round"/>',
-    'Turns cups into grams, handfuls into spoons and Fahrenheit into Celsius.',
-    'Use any recipe from any country without guessing. Baking by weight also comes out the same every time.'
+    'Turns cups into grams and Fahrenheit into Celsius. Weigh Grandma’s handful once and it remembers it. Cooks who’ve made a dish can tell you if the amounts are right.',
+    'You can use any recipe from any country, keep the handful that makes hers taste right, and find out it needs less salt before you make it.'
   ],
   [
     'words',
@@ -141,22 +141,6 @@ const HTOOLS = [
     '<rect x="50" y="42" width="82" height="112" rx="9" fill="#fff"/><path d="M66 66h50M66 86h50M66 106h28" stroke="#B9D9BD" stroke-width="8" stroke-linecap="round"/><path d="M104 138l44-46 14 13-44 46-18 5z" fill="#FFB938"/>',
     'Type a recipe the way your family says it. It gives you back amounts anyone can follow.',
     'It saves the dishes that only live in someone’s head, so the next cook can make them too.'
-  ],
-  [
-    'weigh',
-    'Weigh In',
-    '#FFB938',
-    '<path d="M100 48v92M68 148h64" stroke="#12352A" stroke-width="10" stroke-linecap="round"/><path d="M50 66h100" stroke="#12352A" stroke-width="9" stroke-linecap="round"/><path d="M30 104l20-38 20 38zM130 104l20-38 20 38z" fill="none" stroke="#12352A" stroke-width="6" stroke-linejoin="round"/><path d="M28 104h44q-4 20-22 20t-22-20zM128 104h44q-4 20-22 20t-22-20z" fill="#fff"/>',
-    'Cooks who’ve made a dish say if the amounts were right, too much or too little.',
-    'You find out that it needs less salt before you make it. Your own tips help the next family.'
-  ],
-  [
-    'handful',
-    'Her Handful',
-    '#1F7A4D',
-    '<path d="M64 106V70M84 100V52M105 100V50M125 106V64" stroke="#fff" stroke-width="19" stroke-linecap="round"/><path d="M56 104q-2 52 38 54 42 0 44-46l14-22" fill="none" stroke="#fff" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><circle cx="95" cy="118" r="35" fill="#fff"/><path d="M95 136c-19-12-14-27-5-25 3 .5 5 3 5 5.500 0-2.500 2-5 5-5.500 9-2 14 13-5 25z" fill="#D6382B"/>',
-    'Weigh Grandma’s handful of flour once. KinCooks remembers it and uses it in her recipes.',
-    'Her hand is the measuring cup that makes it taste right. This is how you keep it.'
   ],
   [
     'skills',

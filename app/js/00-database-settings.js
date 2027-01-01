@@ -10,3 +10,20 @@
    ============================================================================ */
 const DB_URL = 'https://vgxnascdaeasnfbqhwzp.supabase.co',
   DB_KEY = 'sb_publishable_SSgD1OOykUuqnz7slXIpGA_Uzxifzju';
+
+/* ============================================================================
+   KINCOOKS PRO
+   Paste your Stripe links here to start charging. Each tool stays free for everyone until its three
+   links are all filled in, so you can switch on one at a time. The full guide is in database/README.md.
+   ============================================================================
+     calc    Recipe Calculator: $5 a month, $5 for one month, or $60 a year.
+     diet    What Can We Eat?: $8 a month, $8 for one month, or $96 a year.
+     manage  Your Stripe customer portal link, where members change cards or cancel.
+   In each one, month renews every month, once never renews, and year renews every year.
+   These links are meant to be seen. Never paste a Stripe key (sk_… or rk_…) or a whsec_ secret in this file.
+   ============================================================================ */
+const PRO_LINKS = {
+  calc: { month: '', once: '', year: '' },
+  diet: { month: '', once: '', year: '' },
+  manage: ''
+};

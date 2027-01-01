@@ -11,7 +11,7 @@
    ============================================================================ */
 
 /* When the privacy policy and terms last changed. It’s saved with each recipe people post. */
-const TERMS_DATE = '2026-12-30';
+const TERMS_DATE = '2027-01-01';
 
 /* Where people can reach you. */
 const CONTACT = 'https://910designco.wordpress.com/contact/';
@@ -62,7 +62,7 @@ Object.assign(V, {
         [
           'What you choose to share',
           dbOn()
-            ? '<p>When you add a family recipe, we store what you type (the recipe, your name or family name, where it’s from, the story and allergens), your photos and any video link in a database run by Supabase. If you add a video link, our server asks YouTube or TikTok for the video’s title and channel name, and AI running on Supabase checks that it’s about food. We keep the link, title, channel name and answer. AI running on Supabase also reads every recipe before it’s added, to keep out spam and to pick its sections. If you rate a shared recipe, we store your stars with a random number that stands for your device, scrambled so it can’t be traced back. Shared recipes are public, and anyone can read them. Please leave out last names, addresses and children’s faces.</p><p>In What’s in My Fridge and What Can We Eat?, pressing the button for ideas sends the ingredients and the words you typed under “What sounds good?” to AI running on Supabase, which puts recipes in order. We don’t keep them. Your dietary needs and My Family profiles stay on your device and aren’t sent.</p>'
+            ? '<p>When you add a family recipe, we store what you type (the recipe, your name or family name, where it’s from, the story and allergens), your photos and any video link in a database run by Supabase. If you add a video link, our server asks YouTube or TikTok for the video’s title and channel name, and AI running on Supabase checks that it’s about food. We keep the link, title, channel name and answer. AI running on Supabase also reads every recipe before it’s added, to keep out spam and to pick its sections. If you rate a shared recipe, we store your stars with a random number that stands for your device, scrambled so it can’t be traced back. Shared recipes are public, and anyone can read them. Please leave out last names, addresses and children’s faces.</p><p>In What’s in My Fridge and What Can We Eat?, pressing the button for ideas sends the ingredients and the words you typed under “What sounds good?” to AI running on Supabase, which puts recipes in order. We don’t keep them. Your dietary needs and My Family profiles stay on your device and aren’t sent.</p>' + (proAny() ? '<p>If you buy KinCooks Pro, Stripe collects your payment details and email under its <a href="https://stripe.com/privacy" target="_blank" rel="noopener">privacy policy</a>. We store which tools and plans you have, the dates they run until and Stripe’s ID numbers for it with your account. We never see your card number.</p>' : '')
             : '<p>Right now, family recipes you add are saved on your own device and nobody else can see them. If we turn on public sharing, the form will tell you before you post, and what you submit would be stored in a database run by Supabase and shown to everyone.</p>'
         ],
         [
@@ -113,6 +113,14 @@ Object.assign(V, {
               [
                 'Your account',
                 '<p>You must be 18 or older to make one. Keep your password and recovery code private, because you’re responsible for what happens in your account. If you keep more than one adult’s profile on a device, anyone using that device can open them. Only link with people you know, and only share what you have the right to share. We work to keep your cookbook safe, but no free service can promise it will never lose data or close, so please download a copy now and then. If we ever shut accounts down, we’ll put a notice on the site first so you can save your recipes. We can close accounts that break these rules.</p>'
+              ]
+            ]
+          : []),
+        ...(proAny()
+          ? [
+              [
+                'KinCooks Pro',
+                `<p>Two tools are paid, and each is sold separately. Everything else on KinCooks is free.</p>${bul(Object.keys(PRODS).filter(proOn).map(p => `<b>${PRODS[p].name}:</b> $${PRODS[p].price} a month, charged today and every month until you cancel. Or $${PRODS[p].year} a year, charged today and every year until you cancel. Or $${PRODS[p].price} once for one month, which doesn’t renew.`))}<p>Cancel any time from <a href="#account">My account</a>, under Manage my plans. You keep the tool until the end of the time you’ve paid for. Deleting your KinCooks account doesn’t cancel a plan, so cancel it first. If a charge looks wrong, <a href="${CONTACT}" target="_blank" rel="noopener">contact us</a> and we’ll sort it out. If we change a price, we’ll tell you before your next payment.</p><p>What Can We Eat? helps you find ideas. It isn’t medical advice, and it can’t promise that a dish is safe for an allergy.</p><p>Stripe handles every payment under its own <a href="https://stripe.com/legal/consumer" target="_blank" rel="noopener">terms</a>. We never see your card number.</p>`
               ]
             ]
           : []),

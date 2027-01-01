@@ -5,6 +5,7 @@
    In this file:
      cur, homeQ, jump  Where we are now.
      go                Opens the page in the web address. In Kids Mode, only kids’ pages open.
+     SPOON             Draws a tool’s spoon, like the one in the logo.
      drawHome          Fills in the home page.
      refresh           Redraws when someone else posts, unless you’re typing.
      setK              Turns Kids Mode on or off.
@@ -50,7 +51,7 @@ function go(keep) {
       list();
     };
   }
-  if (n === 'handful') {
+  if (n === 'handful' && $('#cm')) {
     calc();
     ['cm', 'cn', 'cf', 'ct'].forEach(x => ($('#' + x).oninput = calc));
     ['kg', 'kr'].forEach(x => ($('#' + x).oninput = guess));
@@ -74,7 +75,7 @@ function go(keep) {
             ? 'world'
             : ['lib', 'card', 'mykids', 'linkkid', 'memories', 'cards', 'books', 'book', 'movein', 'cook', 'join'].includes(n)
               ? 'kitchen'
-              : ['measure', 'handful', 'timers', 'words', 'weigh', 'fridge', 'diet'].includes(n) || (!kids && ['skills', 'skill'].includes(n)) || (n === 'write' && !kids)
+              : ['measure', 'handful', 'timers', 'words', 'weigh', 'fridge', 'diet', 'pro', 'prodiet', 'prothanks'].includes(n) || (!kids && ['skills', 'skill'].includes(n)) || (n === 'write' && !kids)
                 ? 'tools'
                 : n === 'skill'
                   ? 'skills'
@@ -95,6 +96,10 @@ function go(keep) {
   }
 }
 
+/* The bowl of a spoon, lying on its side. It’s the same drawing as the spoon in the KinCooks logo, with a tool’s icon in it. The icons’ white turns into the spoon’s color. */
+const SPOON = (c, icon) =>
+  `<svg class="bowl" viewBox="-51 -36 110 72" aria-hidden="true"><g transform="rotate(-90)"><path fill="${c}" d="M-6.800 59C-6.800 46-12 43-19 37C-31 27-32 10-29-8C-25-33-13-49 0-49C13-49 25-33 29-8C32 10 31 27 19 37C12 43 6.800 46 6.800 59Z"/><path fill="#DDF1DC" d="M0 29C-12 29-21 20-21 5C-21-15-11-38 0-38C11-38 21-15 21 5C21 20 12 29 0 29Z"/><path fill="#A9D3B0" d="M0 29C-12 29-21 20-21 5C-21-2-20-9-18-15C-17 6-9 20 12 26C8 28 4 29 0 29Z"/></g><g class="ic"><svg x="-28" y="-22" width="44" height="44" viewBox="18 18 164 164">${icon.replaceAll(c, '@').replaceAll('#fff', c).replaceAll('@', '#DDF1DC')}</svg></g></svg>`;
+
 /* Fills in the home page. */
 function drawHome() {
   flt.meal = '';
@@ -102,7 +107,7 @@ function drawHome() {
   if (!$('#htools').innerHTML) {
     $('#htools').innerHTML = HTOOLS.map(
       ([h, n, c, svg, what, why]) =>
-        `<details class="htool"><summary><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="${c}"/>${svg}</svg><span>${n}</span></summary><div class="more"><p>${what}</p><p><b>Why try it?</b> ${why}</p><a class="btn pri" href="#${h}">Open it<span class="sr">: ${n}</span></a></div></details>`
+        `<details class="htool" name="htool" ${proOf(h) ? 'data-pro-tool' : ''} style="--c:${c};--t:${/FFB938|E58A2B/i.test(c) ? '#12352a' : '#fff'}"><summary>${SPOON(c, svg)}<span class="hand"><svg viewBox="0 0 300 72" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 29.2C16 29 30 15 76 13.500L272 12Q300 12 300 36Q300 60 272 60L76 58.500C30 57 16 43 -2 42.800Z"/></svg><span class="spn">${n}</span></span></summary><div class="more"><p>${what}</p><p><b>Why try it?</b> ${why}</p><a class="btn pri" href="#${h}">Open it<span class="sr">: ${n}</span></a></div></details>`
     ).join('');
     $('#circles').innerHTML = CIRC.map(
       ([h, k, n, what, more, go]) =>

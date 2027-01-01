@@ -693,3 +693,77 @@ $$;
 
 revoke all on function public.kin_who(), public.kin_me(text, text), public.kin_read(), public.kin_invite(text, boolean), public.kin_uninvite(text), public.kin_peek(text), public.kin_join(text, boolean), public.kin_set(uuid, text, boolean), public.kin_unlink(uuid), public.kin_cookbook(uuid), public.kin_send(uuid, text, text, jsonb, text), public.kin_recipe(uuid), public.kin_drop(uuid), public.kin_seen(timestamptz) from public, anon, authenticated;
 grant execute on function public.kin_me(text, text), public.kin_read(), public.kin_invite(text, boolean), public.kin_uninvite(text), public.kin_peek(text), public.kin_join(text, boolean), public.kin_set(uuid, text, boolean), public.kin_unlink(uuid), public.kin_cookbook(uuid), public.kin_send(uuid, text, text, jsonb, text), public.kin_recipe(uuid), public.kin_drop(uuid), public.kin_seen(timestamptz) to authenticated;
+
+
+-- ============================================================================
+-- KINCOOKS PRO
+-- Who has paid for which tool, and until when. “calc” is the Recipe Calculator and “diet” is What Can We Eat?.
+-- Only the pro-pay function can change it, and only after Stripe signs the message. People can read only their own.
+-- ============================================================================
+create table if not exists public.pro_members (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  product text not null check (product in ('calc', 'diet')),
+  plan text not null check (plan in ('month', 'year', 'once')),
+  until timestamptz not null,
+  renews boolean not null default false,
+  stripe_sub text,
+  stripe_customer text,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, product)
+);
+create index if not exists pro_members_sub on public.pro_members (stripe_sub);
+
+-- Messages from Stripe we've already handled, so a repeat never adds a second month.
+create table if not exists public.pro_events (
+  id text primary key,
+  at timestamptz not null default now()
+);
+alter table public.pro_members enable row level security;
+alter table public.pro_events enable row level security;
+revoke all on public.pro_members, public.pro_events from public, anon, authenticated;
+
+-- What the signed-in person has.
+create or replace function public.pro_read()
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select coalesce(
+    (select jsonb_object_agg(m.product, jsonb_build_object('plan', m.plan, 'until', m.until, 'renews', m.renews))
+     from public.pro_members m where m.user_id = auth.uid()),
+    '{}'::jsonb);
+$$;
+
+-- Handles one message from Stripe. Kinds: once, sub (a new plan), paid (a renewal), renews, stops, ended.
+create or replace function public.pro_apply(event text, kind text, who uuid, item text, plan_is text, sub text, customer text, ends timestamptz)
+returns text language plpgsql security definer set search_path = '' as $$
+declare
+  long interval := case when plan_is = 'year' then interval '1 year' else interval '1 month' end;
+begin
+  insert into public.pro_events (id) values (event) on conflict do nothing;
+  if not found then return 'seen'; end if;
+  delete from public.pro_events e where e.at < now() - interval '90 days';
+  if kind in ('once', 'sub') then
+    if who is null or item is null or not exists (select 1 from auth.users u where u.id = who) then return 'nobody'; end if;
+    if kind = 'once' then
+      insert into public.pro_members as m (user_id, product, plan, until, stripe_customer)
+      values (who, item, 'once', now() + interval '1 month', customer)
+      on conflict (user_id, product) do update set until = greatest(m.until, now()) + interval '1 month',
+        plan = case when m.renews then m.plan else 'once' end, updated_at = now();
+    else
+      -- Three extra days, so a slow renewal never locks anyone out.
+      insert into public.pro_members as m (user_id, product, plan, until, renews, stripe_sub, stripe_customer)
+      values (who, item, plan_is, now() + long + interval '3 days', true, sub, customer)
+      on conflict (user_id, product) do update set plan = plan_is, until = greatest(m.until, now() + long + interval '3 days'),
+        renews = true, stripe_sub = sub, stripe_customer = customer, updated_at = now();
+    end if;
+    return 'ok';
+  end if;
+  if sub is null then return 'nobody'; end if;
+  update public.pro_members m set
+    until = case kind when 'paid' then greatest(m.until, ends + interval '3 days') when 'ended' then least(m.until, now()) else m.until end,
+    renews = case kind when 'paid' then m.renews when 'renews' then true else false end,
+    updated_at = now()
+  where m.stripe_sub = sub;
+  return case when found then 'ok' else 'nobody' end;
+end $$;
+revoke all on function public.pro_read(), public.pro_apply(text, text, uuid, text, text, text, text, timestamptz) from public, anon, authenticated;
+grant execute on function public.pro_read() to authenticated;
+grant execute on function public.pro_apply(text, text, uuid, text, text, text, text, timestamptz) to service_role;

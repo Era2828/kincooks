@@ -7,7 +7,7 @@ GitHub Pages can only hand out files, so it can't remember what visitors type. A
 1. Go to [supabase.com](https://supabase.com), make a free account and choose **New project**. Name it `kincooks`, let it create a database password and save that in your password manager. The site never needs it.
 2. In the project, open **SQL Editor**, paste in everything from [`setup.sql`](setup.sql) and press **Run**.
 3. Open **Project Settings → API Keys** and copy the **publishable** key (or the older **anon public** key). Your project's address is on the same settings pages and looks like `https://abcdefgh.supabase.co`.
-4. Open **Edge Functions → Deploy a new function** and add four: `recipe-ideas` with [`recipe-ideas/index.ts`](recipe-ideas/index.ts), `check-video` with [`check-video/index.ts`](check-video/index.ts), `add-recipe` with [`add-recipe/index.ts`](add-recipe/index.ts), and `account` with [`account/index.ts`](account/index.ts). Turn off **Verify JWT** for all four (they check the key themselves).
+4. Open **Edge Functions → Deploy a new function** and add five: `pro-pay` with [`pro-pay/index.ts`](pro-pay/index.ts), `recipe-ideas` with [`recipe-ideas/index.ts`](recipe-ideas/index.ts), `check-video` with [`check-video/index.ts`](check-video/index.ts), `add-recipe` with [`add-recipe/index.ts`](add-recipe/index.ts), and `account` with [`account/index.ts`](account/index.ts). Turn off **Verify JWT** for all five (they check the key themselves).
 5. Paste both into [`app/js/00-database-settings.js`](../app/js/00-database-settings.js), save, and publish `main` to `gh-pages`.
 
 The publishable key is meant to be seen, so it's fine in a public file. **Never paste the `secret` or `service_role` key.** The site refuses keys that start with `sb_secret_`.
@@ -40,6 +40,33 @@ Two adults can link their profiles with an invite that works once, for 7 days. N
 - **Tables:** `kin_profiles` (names), `kin_links` (who's linked, and who shares a cookbook), `kin_invites` and `kin_recipes` (single recipes sent). The site can only reach them through the `kin_` functions.
 - **Shared cookbooks** aren't copied. The person sees the latest recipes and library names, and nothing else.
 - **Break a link:** delete its row in `kin_links`. The recipes sent between those two people go with it.
+
+## KinCooks Pro
+
+The Recipe Calculator ($5) and What Can We Eat? ($8) are sold separately through [Stripe](https://stripe.com). Each one stays free until its three links are in `app/js/00-database-settings.js`. **About 30 minutes.** Start in Stripe's test mode, then do the same steps again in live mode.
+
+1. Make a Stripe account and finish its business details, so it can pay you.
+2. Under **Product catalog**, add two products, each with three prices in US dollars:
+
+   | Product | Monthly (recurring) | Yearly (recurring) | One month (one-off) |
+   | --- | --- | --- | --- |
+   | Recipe Calculator | $5 | $60 | $5 |
+   | What Can We Eat? | $8 | $96 | $8 |
+
+3. Make a **Payment Link** for each of the six prices. In each one:
+   - Under **After payment**, choose to redirect to `https://era2828.github.io/kincooks/app/#prothanks`.
+   - Under **Metadata**, add `product` with `calc` or `diet`, and `plan` with `month`, `year` or `once`.
+   - Don't turn on free trials or coupons. Without the labels above, the app tells tools apart by price.
+4. Under **Settings → Billing → Customer portal**, let customers cancel and update cards, and turn on the portal link.
+5. Under **Developers → Webhooks**, add `https://YOUR-PROJECT.supabase.co/functions/v1/pro-pay` with these events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `invoice.paid`, `customer.subscription.updated` and `customer.subscription.deleted`.
+6. Copy the webhook's **signing secret** (it starts with `whsec_`). In Supabase, open **Edge Functions → Secrets** and save it as `STRIPE_WEBHOOK_SECRET`. Never put it in a file here.
+7. Paste the six links and the portal link into `app/js/00-database-settings.js`, and publish.
+8. Buy one yourself in test mode with Stripe's test card, and check that the tool unlocks.
+
+- **Who has it:** the `pro_members` table. To give someone free access, add a row with their `user_id`, `calc` or `diet`, `once` and a date.
+- **Refunds:** refund in Stripe, then delete the person's row in `pro_members`.
+- **Good to know:** KinCooks runs in the browser and its code is public, so a determined programmer could get around the lock. It's the normal trade-off for a site on GitHub Pages.
+- **Before you launch:** have a lawyer look at the Pro part of the terms. Many states have rules about plans that renew.
 
 ## What visitors can't do
 

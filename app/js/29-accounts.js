@@ -516,7 +516,9 @@ document.addEventListener('submit', async e => {
       ktab = 'libs';
       /* An invite brought them here, so go back to it. */
       const inv = load('kinjoin', '');
-      location.hash = inv ? 'join-' + inv : 'kitchen';
+      const want = load('prowant', '');
+      save('prowant', '');
+      location.hash = inv ? 'join-' + inv : want ? want : 'kitchen';
       return;
     }
     const act = { up: 'signup' }[a] || a,

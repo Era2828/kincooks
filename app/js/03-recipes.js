@@ -18,7 +18,7 @@
 
 /* The five ways to cook together. */
 const CATS = {
-  handful: ['Her Handful', 'For the recipes nobody ever measured.', 'chapati'],
+  handful: ['Recipe Calculator', 'For the recipes nobody ever measured.', 'chapati'],
   pass: ['Traveling Dishes', 'One recipe, handed from home to home.', 'sutlac'],
   same: ['Culture Night', 'Plan a dinner with dishes from anywhere.', 'momo'],
   hands: ['Meal Task Manager', 'Big cooking days with a job for everyone.', 'pierogi'],
