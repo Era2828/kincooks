@@ -38,10 +38,21 @@ const list = n => {
   const fr = document.createElement('iframe');
   fr.hidden = true;
   fr.src = 'index.html';
-  fr.onload = () => {
-    const rows = fr.contentWindow.eval("R.map(r=>[r.t.replace(/&amp;/g,'&'),(art(r.p,'','').match(/src=\"([^\"]+)\"/)||[])[1]||'',(P[r.p]||[])[3]||''])");
-    rows.slice((n - 1) * 50, n * 50).forEach(([t, u, x], k) => put(M, u.replace('/960px-', '/500px-'), t + (x.startsWith('Shown') ? ' (' + x + ')' : ''), (n - 1) * 50 + k));
+  fr.onload = async () => {
+    /* Only recipes that have a photo. The rest show a drawing. */
+    const rows = fr.contentWindow.eval("R.map((r,k)=>P[r.p]?[r.t.replace(/&amp;/g,'&'),photoUrl(r.p,500),P[r.p][3]||'',k]:0).filter(Boolean)");
     fr.remove();
+    for (const [t, u, x, k] of rows.slice((n - 1) * 50, n * 50)) {
+      put(M, u, t + (x.startsWith('Shown') ? ' (' + x + ')' : ''), k);
+      const i = M.lastChild.firstChild;
+      for (let tries = 0; tries < 4; tries++) {
+        if (!i.complete) await new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 5000); });
+        if (i.naturalWidth) break;
+        await new Promise(r => setTimeout(r, 5000));
+        i.src = u + (u.includes('?') ? '&' : '?') + 't=' + tries;
+      }
+    }
+    document.title = 'Done';
   };
   document.body.append(fr);
 };
