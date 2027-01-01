@@ -59,11 +59,20 @@ const find = async q => {
 };
 /* Shows named Commons files, one at a time so the server isn't rushed: #see=12:File name.jpg|13:Another.jpg */
 const see = async l => {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
   for (const x of l) {
-    const [, k, n] = x.match(/^(\w+):(.*)$/);
-    put(M, 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(n) + '?width=330', n, k);
-    await new Promise(r => { const i = M.lastChild.firstChild; i.onload = i.onerror = r; setTimeout(r, 4000); });
+    const [, k, n] = x.match(/^(\w+):(.*)$/), u = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(n) + '?width=330';
+    put(M, u, n, k);
+    const i = M.lastChild.firstChild;
+    for (let t = 0; t < 4; t++) {
+      if (!i.complete) await new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 6000); });
+      if (i.naturalWidth) break;
+      await wait(8000);
+      i.src = u + '&t=' + t;
+    }
+    await wait(1500);
   }
+  document.title = 'Done';
 };
 const go = () => {
   M.innerHTML = '';
