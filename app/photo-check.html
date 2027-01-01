@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width">
+<title>KinCooks photo check</title>
+<!--
+  A helper page for whoever looks after KinCooks. Nothing links to it.
+  photo-check.html#1                     Recipes and their photos, 50 at a time. Change the number for more.
+  photo-check.html#find=tuna casserole|corn casserole
+                                         Free photos on Wikimedia Commons for each dish, with who took them.
+  Only photos at least 1,100 pixels wide with a license that allows reuse are shown.
+-->
+<style>
+body{margin:0;font:12px/14px Arial,sans-serif;color:#111;background:#fff}
+main{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+figure{margin:0;overflow:hidden}
+img{display:block;width:100%;height:150px;object-fit:cover;background:#ddd}
+b{color:#b00}
+figcaption{height:42px;overflow:hidden}
+h2{grid-column:1/-1;margin:2px 0;font:bold 13px/15px Arial}
+.f{grid-template-columns:repeat(9,1fr)}
+.f figcaption{height:28px;word-break:break-all}
+.f img{height:112px}
+</style>
+</head>
+<body>
+<main></main>
+<script>
+const M = document.querySelector('main'),
+  put = (h, img, cap, no) => {
+    const f = document.createElement('figure'), i = new Image(), c = document.createElement('figcaption'), b = document.createElement('b');
+    i.src = img; i.alt = ''; b.textContent = no + ' '; c.append(b, cap); f.append(i, c); h.append(f);
+  };
+const list = n => {
+  const fr = document.createElement('iframe');
+  fr.hidden = true;
+  fr.src = 'index.html';
+  fr.onload = () => {
+    const rows = fr.contentWindow.eval("R.map(r=>[r.t.replace(/&amp;/g,'&'),(art(r.p,'','').match(/src=\"([^\"]+)\"/)||[])[1]||'',(P[r.p]||[])[3]||''])");
+    rows.slice((n - 1) * 50, n * 50).forEach(([t, u, x], k) => put(M, u.replace('/960px-', '/330px-'), t + (x.startsWith('Shown') ? ' (' + x + ')' : ''), (n - 1) * 50 + k));
+    fr.remove();
+  };
+  document.body.append(fr);
+};
+const find = async q => {
+  M.className = 'f';
+  for (const [k, s] of q.entries()) {
+    const h = document.createElement('h2');
+    h.textContent = k + 1 + '. ' + s;
+    M.append(h);
+    const u = new URL('https://commons.wikimedia.org/w/api.php');
+    u.search = new URLSearchParams({ action: 'query', format: 'json', origin: '*', generator: 'search', gsrnamespace: 6, gsrlimit: 24, gsrsearch: s + ' filetype:bitmap', prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiurlwidth: 330, iiextmetadatafilter: 'LicenseShortName|Artist' });
+    const pages = Object.values((await (await fetch(u)).json()).query?.pages || {}).sort((a, b) => a.index - b.index);
+    pages.filter(p => { const i = p.imageinfo[0]; return i.width >= 1100 && /^(CC|Public domain|No restrictions)/i.test(i.extmetadata.LicenseShortName?.value || '') && !/NC|ND/.test(i.extmetadata.LicenseShortName.value); }).slice(0, 9).forEach((p, j) => put(M, p.imageinfo[0].thumburl, p.title.slice(5), j + 1));
+  }
+};
+const go = () => {
+  M.innerHTML = '';
+  M.className = '';
+  const h = decodeURIComponent(location.hash.slice(1));
+  h.startsWith('find=') ? find(h.slice(5).split('|')) : list(+h || 1);
+};
+addEventListener('hashchange', go);
+go();
+</script>
+</body>
+</html>
