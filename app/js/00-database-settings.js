@@ -13,8 +13,8 @@ const DB_URL = 'https://vgxnascdaeasnfbqhwzp.supabase.co',
 
 /* ============================================================================
    KINCOOKS PRO
-   Paste your Stripe links here to start charging. Each tool stays free for everyone until its three
-   links are all filled in, so you can switch on one at a time. The full guide is in database/README.md.
+   Paste your Stripe links here to start selling. Each tool is locked for everyone who hasn’t paid, and it
+   can’t be bought until its three links are all filled in. The full guide is in database/README.md.
    ============================================================================
      calc    Recipe Calculator: $5 a month, $5 for one month, or $60 a year.
      diet    What Can We Eat?: $8 a month, $8 for one month, or $96 a year.

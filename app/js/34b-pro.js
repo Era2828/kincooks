@@ -1,11 +1,12 @@
 /* ============================================================================
    KINCOOKS  |  KINCOOKS PRO
    The paid plans for the Recipe Calculator and What Can We Eat?. Stripe takes the payment, and our server
-   remembers who’s paid. Card numbers never touch this site. Everything in Kids Mode is free.
+   remembers who’s paid. Card numbers never touch this site. Both tools stay locked until they’re paid for,
+   in Kids Mode too.
    ============================================================================
    In this file:
      PRODS      The tools people can buy: prices, pages, and what each one does.
-     proOn      Is a tool’s plan switched on? It needs all three Stripe links in 00-database-settings.js.
+     proOn      Can people buy this tool yet? It needs all three Stripe links in 00-database-settings.js.
      pro        What this person has paid for, as the server last told us.
      proHas     Can this person use a tool right now?
      proLoad    Asks the server.
@@ -86,7 +87,7 @@ let pro = load('pro', {}),
   proWait = 0;
 const proMine = p => (acct && !acct.out && pro.uid === acct.uid && pro[p]) || {},
   proHas = p => Date.parse(proMine(p).until || 0) > Date.now(),
-  proNeeded = p => proOn(p) && !kids && !proHas(p);
+  proNeeded = p => !proHas(p);
 
 /* Asks the server what this person has. */
 const proLoad = async () => {
@@ -146,12 +147,12 @@ const proPage = p => {
       ['How do I cancel?', 'Open My account and choose Manage my plans. You keep it until the end of the time you’ve paid for. The one-month pass ends by itself.'],
       x.keep,
       ['Who sees my card?', 'Only Stripe, the company that takes the payment. KinCooks never sees or stores your card number.'],
-      ['What’s free?', 'Every recipe, your cookbook, What’s in My Fridge, My Family, timers and everything in Kids Mode. The Recipe Calculator and What Can We Eat? are sold separately.']
+      ['What’s free?', 'Every recipe, your cookbook, What’s in My Fridge, My Family, timers and the rest of Kids Mode. The Recipe Calculator and What Can We Eat? are sold separately.']
     ];
   return `<div class="w sec"><p class="ptag">KinCooks Pro</p><h1>${x.name}</h1><p>${x.lead}</p>${
     has
       ? `<section class="card mint" style="margin-top:20px"><h2>You have this one</h2><p>${m.renews ? `It renews on or around ${proDay(m.until)}.` : `It’s yours until ${proDay(m.until)}.`}</p><div class="row" style="margin-top:12px"><a class="btn pri" href="#${x.open}">Open ${x.name}</a>${proUrl(PRO_LINKS.manage) && m.renews ? `<a class="btn" href="${esc(proUrl(PRO_LINKS.manage))}" target="_blank" rel="noopener">Manage my plans</a>` : ''}</div></section>`
-      : `<div class="pplans" id="plans">${['month', 'year', 'once'].map(k => planCard(p, k)).join('')}</div><p class="small" style="margin-top:12px">${proOn(p) ? (inn ? 'You’ll pay on Stripe’s secure page, then come right back.' : 'First you’ll make a free account or sign in, then you’ll pay on Stripe’s secure page.') : `It’s free to use while we get ready. <a href="#${x.open}">Open ${x.name}</a>`} Prices are in US dollars, and tax may be added. By paying you agree to the <a href="#terms">terms</a>.</p>`
+      : `<div class="pplans" id="plans">${['month', 'year', 'once'].map(k => planCard(p, k)).join('')}</div><p class="small" style="margin-top:12px">${proOn(p) ? (inn ? 'You’ll pay on Stripe’s secure page, then come right back.' : 'First you’ll make a free account or sign in, then you’ll pay on Stripe’s secure page.') : 'This tool is locked until you have a plan. Plans aren’t on sale yet, and they’re coming soon.'} Prices are in US dollars, and tax may be added. By paying you agree to the <a href="#terms">terms</a>.</p>`
   }
 <section style="margin-top:40px"><h2>Problems it solves</h2><div class="g two" style="margin-top:14px">${x.solves().map(([h, t]) => `<div class="card"><h3>${h}</h3><p>${t}</p></div>`).join('')}</div></section>
 <section style="margin-top:40px"><h2>Everything it does</h2><div class="g two" style="margin-top:14px;align-items:start">${x.does().map(([h, l]) => `<div class="card"><h3>${h}</h3>${bul(l)}</div>`).join('')}</div></section>
@@ -179,13 +180,16 @@ Object.assign(V, {
   }
 });
 
+/* What kids see instead. No prices and nothing to buy. */
+const proKid = () => '<div class="w sec"><h1>This one’s locked</h1><p>Ask your grown-up about it. There’s lots more to do in your kitchen.</p><a class="btn pri" href="#kids" style="margin-top:18px">Back to my kitchen</a></div>';
+
 /* A Pro tool’s pages show its plans until someone has it. */
 for (const p in PRODS)
   for (const k of PRODS[p].pages) {
     const page = V[k];
     V[k] = function (...a) {
-      if (proOn(p) && proAt < Date.now() - 36e5) proLoad();
-      return proNeeded(p) ? proPage(p) : page.apply(V, a);
+      if (proAt < Date.now() - 36e5) proLoad();
+      return proNeeded(p) ? (kids ? proKid() : proPage(p)) : page.apply(V, a);
     };
   }
 
