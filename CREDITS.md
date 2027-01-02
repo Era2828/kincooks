@@ -629,8 +629,83 @@ The QR codes on recipe cards are made with [qrcode-generator](https://github.com
 
 ## Pictures made with AI
 
-We made these where we couldn’t find a free photo of the right dish. They are stored in the 910 Design Co. media library, and the last 18 on the KinCooks WordPress site.
+We made these where we couldn’t find a free photo of the right dish. They are stored in the 910 Design Co. and KinCooks WordPress media libraries and in `app/img/dishes`.
 
+- Fig and brie puff pastry bites
+- Fig jam and rosemary cream cheese spread
+- Smoked Gouda and fig grilled cheese
+- Fig and blue cheese pinwheels
+- Fig-glazed pork tenderloin
+- Fig and balsamic glazed meatballs
+- Fig and balsamic chicken thighs
+- Turkey, brie and fig sliders
+- Fig jam crumble bars
+- Fig thumbprint cookies
+- Turkey, Havarti and fig panini
+- Caramelized onion, fig and goat cheese tart
+- Hot pepper jelly cream cheese dip
+- Havarti baked in pastry with pepper jelly
+- Cheddar pepper jelly thumbprints
+- Pepper jelly glazed meatballs
+- Cream cheese wontons with pepper jelly
+- Sticky pepper jelly wings
+- Cheddar sausage balls with pepper jelly
+- Pepper jelly glazed salmon
+- Pepper jelly pork chops
+- Ham, cheddar and pepper jelly sliders
+- Bacon-wrapped shrimp with pepper jelly
+- Pimento cheese and pepper jelly crostini
+- Warm crab dip with pepper jelly
+- Pepper jelly and bacon deviled eggs
+- Pepper jack, bacon and pepper jelly grilled cheese
+- Broccoli cheddar soup
+- Southern pimento cheese
+- Southern cheese straws
+- Garlic cheddar drop biscuits
+- Beer cheese dip with soft pretzels
+- Havarti fondue
+- Creamy Havarti mac and cheese
+- Cucumber and dill Havarti tea sandwiches
+- Hot Jarlsberg dip
+- Jarlsberg and white wine fondue
+- Jarlsberg, leek and mushroom quiche
+- Classic Swiss fondue
+- Croque monsieur
+- Smoked Gouda mac and cheese with bacon
+- Warm goat cheese salad
+- Wedge salad with blue cheese and bacon
+- Grilled halloumi with honey and lemon
+- Burrata with roasted tomatoes and basil
+- Provoleta grilled provolone
+- Three-cheese grilled cheese with Parmesan crust
+- French onion grilled cheese
+- Brie, pear and prosciutto grilled cheese
+- Lobster and Gruyère grilled cheese
+- Steak, onion and provolone grilled cheese
+- Pesto caprese grilled cheese
+- Jalapeño popper grilled cheese
+- Mushroom, fontina and truffle grilled cheese
+- Kimchi and cheddar grilled cheese
+- Pizza grilled cheese with marinara dip
+- Apple, turkey and cheddar grilled cheese
+- Mac and cheese grilled cheese
+- Grilled cheese roll-ups with tomato soup
+- Ham, pineapple and Jarlsberg grilled cheese
+- Western omelet with ham and peppers
+- Mushroom and Gruyère omelet
+- Spinach, tomato and feta omelet
+- Smoked salmon and cream cheese omelet
+- Asparagus, ham and brie omelet
+- Loaded potato, bacon and cheddar omelet
+- Crab and Havarti omelet
+- Ham and Jarlsberg omelet
+- Chorizo, avocado and pepper jack omelet
+- Caprese omelet with mozzarella and basil
+- Fluffy soufflé omelet with cheese
+- Masala omelet
+- Thai crispy omelet over rice
+- Omurice, ketchup rice omelet
+- Pizza omelet
 - Baked brie with fig jam
 - Fig and goat cheese crostini
 - Fig, prosciutto and arugula flatbread
