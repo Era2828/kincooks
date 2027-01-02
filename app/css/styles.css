@@ -3404,3 +3404,38 @@ span.gup {
     gap: 12px 24px;
   }
 }
+
+/* Ingredient Inspo */
+.iiuse mark {
+  background: #ffe2a3;
+  color: #12352a;
+  padding: 0 3px;
+  border-radius: 4px;
+}
+.iih {
+  margin: 30px 0 14px;
+  font-size: 24px;
+}
+.iipair {
+  margin: 20px 0;
+  display: grid;
+  gap: 8px;
+}
+.iibar {
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+.iibar .chips {
+  flex: 1 1 420px;
+}
+.iipick summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.iipick h3 {
+  margin: 18px 0 8px;
+}
+#iiOut {
+  scroll-margin-top: 140px;
+}

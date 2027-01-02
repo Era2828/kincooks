@@ -112,6 +112,14 @@ const HTOOLS = [
     'You’ll waste less food and skip a trip to the store. It’s made for nights when the fridge looks empty but isn’t.'
   ],
   [
+    'inspo',
+    'Ingredient Inspo',
+    '#8E3B5E',
+    '<path d="M100 36c-28 0-46 19-46 43 0 17 9 27 17 36 5 6 7 11 7 17h44c0-6 2-11 7-17 8-9 17-19 17-36 0-24-18-43-46-43z" fill="#fff"/><path d="M82 144h36M87 158h26" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M100 112V86M100 88c-2-14-12-20-24-19 1 13 11 20 24 19zM100 96c2-12 11-18 23-17-1 12-11 18-23 17z" fill="#FFB938" stroke="#FFB938" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+    'Type one ingredient, like eggplant or tahini. It finds the recipes that show it off, and what it goes well with.',
+    'That jar in the back of the fridge finally gets used, and you find new ways to cook the things you love.'
+  ],
+  [
     'same',
     'Kitchen Travel Guide',
     '#2B5F8A',
