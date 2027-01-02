@@ -1,6 +1,6 @@
 /* ============================================================================
    KINCOOKS  |  SECTION PICTURES
-   Pictures for sections that used to be only words: our own dishes, or scenes. All were made with AI, and each says so.
+   Pictures for sections that used to be only words: our own dishes, or scenes. Tap one that was made with AI to see a note saying so.
    ============================================================================
    To add one: save it in app/img/scenes as <name>-500.jpg and <name>-1280.jpg, describe it in SCENES,
    then say where it goes in SPOTS. A section without a picture here just stays as it was.
@@ -48,6 +48,9 @@ const DISH_PIC = {
 /* The pictures that are ready. Add a name here once its two files are in app/img/scenes. */
 const SCENE_READY = new Set([]);
 
+/* All the scenes are made with AI, so tapping one says so. */
+for (const k in SCENES) AI['scene-' + k] = k;
+
 const SPOTS = {
   home: [['Who’s the cook', 'cook'], ['Cooking right now', 'stove'], ['Made something good', 'share']],
   today: [['h1', 'seat']],
@@ -90,7 +93,7 @@ const scene = (k, c = '') => {
     r = d && rec(d),
     src = d ? 'img/dishes/' + d : 'img/scenes/' + k,
     name = r ? esc(r.t) : '';
-  return `<figure class="scene ${c}" data-scene="${k}"><img src="${src}-1280.jpg" srcset="${src}-500.jpg 500w, ${src}-1280.jpg 1280w" sizes="(max-width: 700px) 92vw, 620px" width="1280" height="853" loading="lazy" decoding="async" alt="${r ? name : esc(SCENES[k])}"><figcaption class="small">${r ? (kids ? name : `<a href="#recipe-${d}">${name}</a>`) + '. ' : ''}Picture made with AI.</figcaption></figure>`;
+  return `<figure class="scene ${c}" data-scene="${k}"><img data-ph="${d || 'scene-' + k}" src="${src}-1280.jpg" srcset="${src}-500.jpg 500w, ${src}-1280.jpg 1280w" sizes="(max-width: 700px) 92vw, 620px" width="1280" height="853" loading="lazy" decoding="async" alt="${r ? name : esc(SCENES[k])}">${r ? `<figcaption class="small">${kids ? name : `<a href="#recipe-${d}">${name}</a>`}</figcaption>` : ''}${aiNote(d || 'scene-' + k, 'Picture made with AI.')}</figure>`;
 };
 
 const scenes = () => {

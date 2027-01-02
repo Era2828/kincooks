@@ -18,6 +18,7 @@
      FOLDER    Where each photo sits on Wikimedia’s image server.
      photoUrl  The web address of a photo.
      art       A food photo.
+     aiNote    “Picture made with AI,” shown when someone taps that picture.
      shot      The credit line under a photo.
      okId      Checks that an uploaded file’s id looks right.
      media     Shows a photo or video that a cook uploaded.
@@ -1636,9 +1637,22 @@ document.addEventListener(
 const art = (k, alt = '', c = 'art') =>
   `<img class="${c}" data-ph="${k}" src="${photoUrl(k)}" srcset="${[500, 960, 1280].map(w => `${photoUrl(k, w)} ${w}w`).join(', ')}" sizes="(max-width: 700px) 92vw, 440px" width="960" height="640" loading="lazy" decoding="async" alt="${esc(alt)}">`;
 
+/* The note for a picture made with AI. It stays hidden until someone taps that picture. Real photos never get one. */
+const aiNote = (k, t = 'Picture made with AI to show the finished dish.') => (AI[k] ? `<p class="small ainote" data-ai="${k}" role="status" hidden>${t}</p>` : '');
+document.addEventListener('click', e => {
+  const i = e.target.closest?.('img[data-ph]') || (!e.detail && e.target.matches?.('.tcard') && $('img[data-ph]', e.target));
+  /* In a link, the tap goes to the recipe. Its page has the note. */
+  if (!i || !AI[i.dataset.ph] || i.closest('a')) return;
+  const box = i.closest('figure,details,.fcard,.rec,.w') || document,
+    n = box.querySelector(`.ainote[data-ai="${CSS.escape(i.dataset.ph)}"]`);
+  if (!n) return;
+  if (i.closest('summary,button')) n.hidden = false;
+  else n.hidden = !n.hidden;
+});
+
 /* The credit line under a photo. */
 const shot = k =>
-  AI[k] ? '<p class="small">Picture made with AI to show the finished dish.</p>' : `<p class="small">${P[k][3] ? P[k][3] + '. ' : ''}Photo: <a href="${file(k)}" target="_blank" rel="noopener">${esc(P[k][1])}</a>, ${lic(P[k][2]) ? `<a href="${lic(P[k][2])}" target="_blank" rel="noopener">${P[k][2]}</a>` : P[k][2].toLowerCase()}, cropped.</p>`;
+  AI[k] ? aiNote(k) : `<p class="small">${P[k][3] ? P[k][3] + '. ' : ''}Photo: <a href="${file(k)}" target="_blank" rel="noopener">${esc(P[k][1])}</a>, ${lic(P[k][2]) ? `<a href="${lic(P[k][2])}" target="_blank" rel="noopener">${P[k][2]}</a>` : P[k][2].toLowerCase()}, cropped.</p>`;
 
 /* Checks that an uploaded file’s id looks right. */
 const okId = v => /^[\w-]{6,80}$/.test(String(v || ''));

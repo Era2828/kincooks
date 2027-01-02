@@ -3496,3 +3496,5 @@ span.gup {
 :has(> .scene.side) { display: flow-root; }
 .scene.side { float: right; width: 42%; margin: 0 0 14px 28px; }
 .scene.side img { aspect-ratio: 3 / 2; }
+/* The “made with AI” note, shown after a tap on the picture. */
+.ainote { margin-top: 6px; }

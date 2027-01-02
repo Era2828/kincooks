@@ -68,7 +68,7 @@ const cardPop = id => {
     c = r && cardData(r);
   if (!c) return;
   pop(
-    `<article class="fcard">${pic(r)}<h2 id="dlg2T">${r.t}</h2><p class="small">${[r.w, FOOD[r.f][0]].filter(Boolean).join(' · ')}</p><dl class="fct"><div><dt>Serves</dt><dd>${c.s}</dd></div>${c.p ? `<div><dt>Prep</dt><dd>${c.p}</dd></div><div><dt>Cook</dt><dd>${c.c}</dd></div>` : ''}<div><dt>Total</dt><dd>${c.total}</dd></div></dl>${c.w ? `<p class="small">${c.w[0].toUpperCase() + c.w.slice(1)}.</p>` : ''}<h3>What you’ll need</h3><ul class="fci">${c.i
+    `<article class="fcard">${pic(r)}${aiNote(r.p)}<h2 id="dlg2T">${r.t}</h2><p class="small">${[r.w, FOOD[r.f][0]].filter(Boolean).join(' · ')}</p><dl class="fct"><div><dt>Serves</dt><dd>${c.s}</dd></div>${c.p ? `<div><dt>Prep</dt><dd>${c.p}</dd></div><div><dt>Cook</dt><dd>${c.c}</dd></div>` : ''}<div><dt>Total</dt><dd>${c.total}</dd></div></dl>${c.w ? `<p class="small">${c.w[0].toUpperCase() + c.w.slice(1)}.</p>` : ''}<h3>What you’ll need</h3><ul class="fci">${c.i
       .map(x => `<li><label><input type="checkbox"><span>${x}</span></label></li>`)
       .join('')}</ul><p class="small"><b>Contains:</b> ${c.al ? c.al + '.' : 'we didn’t spot a major allergen.'} Broths, sauces and spice mixes can hide some, so check every label.</p><h3>Here’s how</h3><ol class="steps">${c.t.map(x => `<li><div>${kids ? kidLine(x.replace(/&amp;/g, '&')) : x}</div></li>`).join('')}</ol><div class="row" style="margin-top:16px">${kids ? '' : `<button class="pri" data-p="shop" data-v="r:${r.id}">Add to my shopping list</button>`}<button type="button" data-tprint="${r.id}">Print it</button>${r.url && !kids ? `<a class="btn" href="${r.url}" target="_blank" rel="noopener">See ${r.by}’s version</a>` : ''}</div><hr>${CARDNOTE(r)}</article>`
   );

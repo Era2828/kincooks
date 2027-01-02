@@ -210,7 +210,7 @@ Object.assign(V, {
       [
         [
           'How we use other people’s work',
-          `${bul(['The ingredients and steps on our recipe cards are our own versions of well-known dishes, in our own words. When we link to another cook’s recipe, we don’t copy their words or their photos. We only link to sites that welcome links.', 'Each linked recipe names its cook or site and links to the original.', 'Our photos come from Wikimedia Commons and Pexels, under the licenses shown beside them. Pictures made with AI say so.'])}<p>The full list is on the <a href="#credits">thank-you page</a>. Site design, logo, drawings, code and original writing © 2026 Emily Andres, 910 Design Co. All rights reserved.</p>`
+          `${bul(['The ingredients and steps on our recipe cards are our own versions of well-known dishes, in our own words. When we link to another cook’s recipe, we don’t copy their words or their photos. We only link to sites that welcome links.', 'Each linked recipe names its cook or site and links to the original.', 'Our photos come from Wikimedia Commons and Pexels, under the licenses shown beside them. Tap a picture that was made with AI and it says so.'])}<p>The full list is on the <a href="#credits">thank-you page</a>. Site design, logo, drawings, code and original writing © 2026 Emily Andres, 910 Design Co. All rights reserved.</p>`
         ],
         [
           'Ask us to take something down',
