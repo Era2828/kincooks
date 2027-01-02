@@ -79,7 +79,7 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/24-family-recipes.js` | The family recipe form and pages |
 | `app/js/25-legal-pages.js` | Privacy, terms, food safety, copyright and accessibility |
 | `app/js/26-recipe-box.js` | Files saved recipes behind the right divider |
-| `app/js/27-culture-night.js` | The Explore Different Cultures planner |
+| `app/js/27-culture-night.js` | The Culture Night Idea Generator |
 | `app/js/28-country-versions.js` | “Italian version” and “Moroccan twist” swaps at the bottom of every recipe |
 | `app/js/29-accounts.js` | Signing in, the profile menu and saving each cookbook to its account |
 | `app/js/30-fridge.js` | Fridge Assistant: usual ingredients for every dish, and the matching |

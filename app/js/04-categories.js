@@ -112,6 +112,22 @@ const HTOOLS = [
     'You’ll waste less food and skip a trip to the store. It’s made for nights when the fridge looks empty but isn’t.'
   ],
   [
+    'same',
+    'Culture Night Idea Generator',
+    '#2B5F8A',
+    '<circle cx="100" cy="100" r="58" fill="#fff"/><path d="M42 100h116M100 42c26 18 26 98 0 116M100 42c-26 18-26 98 0 116" fill="none" stroke="#2B5F8A" stroke-width="7"/><path d="M100 18l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z" fill="#FFB938"/>',
+    'Pick a theme, a country or one food made many ways. It fills the table with dishes, and you can swap any of them and share the plan.',
+    'You’ll never have to come up with a party menu from scratch. Everyone brings a dish and learns something new.'
+  ],
+  [
+    'hands',
+    'Meal Task Manager',
+    '#FFB938',
+    '<rect x="50" y="42" width="100" height="120" rx="13" fill="#fff"/><path d="M66 74l8 8 14-16M66 106l8 8 14-16M66 138l8 8 14-16" fill="none" stroke="#D6382B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M102 74h32M102 106h32M102 138h32" stroke="#12352A" stroke-width="8" stroke-linecap="round"/>',
+    'Tell it who’s in the kitchen and what you’re making, and it gives everyone a job. Kids get the safe ones.',
+    'Nobody gets stuck doing it all, and the big holiday meals go faster.'
+  ],
+  [
     'diet',
     'Restrictions Manager',
     '#D6382B',

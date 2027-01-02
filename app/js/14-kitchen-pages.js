@@ -66,7 +66,7 @@ const rcTop = (on, p) =>
     .map(([k, n]) => `<a class="btn" href="#${k}" ${k === on ? 'aria-current="page"' : ''}>${n}</a>`)
     .join('')}</nav>`;
 
-/* The Kitchen Tools: [page, name, what it does, drawing]. */
+/* The Kitchen Tools: [page, name, what it does, drawing]. For grown-ups, the two Pro tools have their own tabs in the top menu. */
 const TOOLS = () =>
     kids
       ? [
@@ -76,13 +76,8 @@ const TOOLS = () =>
         ]
       : [
           ['fridge', 'Fridge Assistant', 'Tell us what you have and get 10 ideas.', 'egg'],
-          ['diet', 'Restrictions Manager', 'Dishes that fit every dietary need at the table.', 'bowl'],
-          [
-            'measure',
-            'Recipe Calculator',
-            'Convert amounts, translate Grandma’s recipe, save her handful and ask cooks who’ve made it.',
-            'rice'
-          ],
+          ['same', 'Culture Night Idea Generator', 'Pick a theme and get a whole dinner from around the world.', 'dump'],
+          ['hands', 'Meal Task Manager', 'Split up a big cooking day so everyone has a job.', 'loaf'],
           ['skills', 'Kids’ How-To Guides', 'Safe jobs by age, with photos of every one.', 'cookie'],
           ['timers', 'Timers', 'One for the oven, one for the rice, all at once.', 'egg']
         ],
@@ -165,7 +160,7 @@ ${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !can('circ')) 
 
   /* ---- Kitchen Tools (#tools) ---- */
   tools() {
-    return `<div class="w sec"><h1>Kitchen Tools</h1><p>${kids ? 'Measure it, then time it.' : 'Measuring and timing, all in one place.'}</p><div class="kgrid tgrid">${TOOLS()
+    return `<div class="w sec"><h1>Kitchen Tools</h1><p>${kids ? 'Measure it, then time it.' : 'Little helpers for planning, cooking and timing.'}</p><div class="kgrid tgrid">${TOOLS()
       .map(([h, t, d, g]) => `<a href="#${h}">${plateSvg(g)}<b>${t}</b><span class="small">${d}</span></a>`)
       .join('')}</div></div>`;
   },
