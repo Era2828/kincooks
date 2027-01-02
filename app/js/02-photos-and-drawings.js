@@ -640,7 +640,6 @@ Object.assign(P, {
   "r-chicken-and-leek-pie": ["Chicken & leek pie with mushroom - The Kew Greenhouse Cafe 2025-05-14.jpg", "Andy Li", "CC0", ""],
   "C-raspberry-hand-pies-recipe": ["Mmm... raspberry hand pies.jpg", "jeffreyw", "CC BY 2.0", ""],
   "F-lemon-poppy-seed-cake": ["Zitronen-Mohn-Kuchen (6041916750).jpg", "Katrin Gilger", "CC BY-SA 2.0", ""],
-  "F-blueberry-cobbler": ["Cobbler (7303683612).jpg", "Leslie Seaton", "CC BY 2.0", ""],
   "F-lettuce-wraps": ["Slow Cooker Asian Chicken Lettuce Wraps (36167537862).jpg", "A Healthier Michigan", "CC BY-SA 2.0", ""],
   "r-greek-zucchini-tots-mini-fritters": ["Greek Zucchini Fritters.jpg", "Christin568", "CC BY-SA 4.0", ""],
   "F-chimichurri-shrimp": ["Chimichurri prawns at Deliberi Tapiola.jpg", "JIP", "CC BY-SA 4.0", ""],
@@ -664,6 +663,8 @@ Object.assign(P, {
  * To add one, put it in the list above with its folder in FOLDER, and take it out of here.
  */
 const WANTED = `
+  F-strawberry-cobbler
+  F-blueberry-cobbler
   w-pan-fried-wontons
   F-pan-fried-gnocchi
   F-vegetable-lasagna
@@ -1007,7 +1008,6 @@ const FOLDER = {
   "r-chicken-and-leek-pie": "09",
   "C-raspberry-hand-pies-recipe": "4f",
   "F-lemon-poppy-seed-cake": "83",
-  "F-blueberry-cobbler": "0f",
   "F-lettuce-wraps": "be",
   "r-greek-zucchini-tots-mini-fritters": "5a",
   "F-chimichurri-shrimp": "1e",
