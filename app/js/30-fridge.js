@@ -20,11 +20,11 @@
 const SHELF = [
   [
     'Meat, fish and tofu',
-    'chicken=chicken breast,chicken breasts,chicken thigh,chicken thighs,rotisserie chicken,drumsticks,chicken legs|chicken wings=wings|ground chicken|ground beef=mince,beef mince,minced beef,hamburger meat,hamburger|beef=steak,stew meat,chuck roast,sirloin,flank steak,brisket|short ribs|pork=pork chop,pork chops,pork shoulder,pork loin,pork belly|ground pork=pork mince,minced pork|sausage=sausages,italian sausage,kielbasa,hot dogs|chorizo|bacon|ham|turkey=leftover turkey,turkey breast|ground turkey|lamb=lamb chops,lamb leg|ground lamb=lamb mince,minced lamb|shrimp=prawns,prawn|fish=cod,tilapia,haddock,white fish,barramundi,catfish,halibut|salmon|smoked salmon=lox|tuna=canned tuna,tinned tuna|crab=crabmeat|oysters=oyster|mussels|clams|tofu'
+    'lobster|chicken=chicken breast,chicken breasts,chicken thigh,chicken thighs,rotisserie chicken,drumsticks,chicken legs|chicken wings=wings|ground chicken|ground beef=mince,beef mince,minced beef,hamburger meat,hamburger|beef=steak,stew meat,chuck roast,sirloin,flank steak,brisket|short ribs|pork=pork chop,pork chops,pork shoulder,pork loin,pork belly|ground pork=pork mince,minced pork|sausage=sausages,italian sausage,kielbasa,hot dogs|chorizo|bacon|ham|turkey=leftover turkey,turkey breast|ground turkey|lamb=lamb chops,lamb leg|ground lamb=lamb mince,minced lamb|shrimp=prawns,prawn|fish=cod,tilapia,haddock,white fish,barramundi,catfish,halibut|salmon|smoked salmon=lox|tuna=canned tuna,tinned tuna|crab=crabmeat|oysters=oyster|mussels|clams|tofu'
   ],
   [
     'Eggs and dairy',
-    'eggs=egg|milk|butter=margarine|cheese=american cheese,monterey jack,pepper jack,swiss cheese,gruyere,colby|cheddar|mozzarella|parmesan=parmigiano|feta|ricotta|cottage cheese|cream cheese|cream=heavy cream,whipping cream,half and half,double cream|sour cream=creme fraiche|yogurt=greek yogurt,yoghurt|buttermilk|condensed milk=sweetened condensed milk|evaporated milk|mascarpone|paneer|farmer’s cheese=farmers cheese,quark'
+    'eggs=egg|milk|butter=margarine|cheese=american cheese,monterey jack,pepper jack,swiss cheese,gruyere,colby|cheddar|mozzarella|parmesan=parmigiano|feta|ricotta|cottage cheese|cream cheese|brie=camembert|goat cheese=chèvre,chevre|blue cheese=gorgonzola,roquefort,stilton|havarti|jarlsberg|gouda=smoked gouda|halloumi|burrata|cream=heavy cream,whipping cream,half and half,double cream|sour cream=creme fraiche|yogurt=greek yogurt,yoghurt|buttermilk|condensed milk=sweetened condensed milk|evaporated milk|mascarpone|paneer|farmer’s cheese=farmers cheese,quark'
   ],
   [
     'Vegetables and herbs',
@@ -36,7 +36,7 @@ const SHELF = [
   ],
   [
     'Pantry',
-    'rice=cooked rice,leftover rice,white rice,brown rice,basmati|pasta=spaghetti,macaroni,penne,lasagna noodles,lasagna sheets,linguine,fettuccine|egg noodles=noodles,ramen noodles,ramen|rice noodles=rice vermicelli|gnocchi|bread=toast,sandwich bread,baguette,rolls,buns|tortillas=tortilla,wraps|pita=pita bread,flatbread|english muffins=english muffin|breadcrumbs=panko,bread crumbs|black beans|kidney beans=red beans,pinto beans|white beans=cannellini beans,navy beans|refried beans|chickpeas=garbanzo beans,garbanzos|lentils|black-eyed peas=black eyed peas|oats=oatmeal,rolled oats|cornmeal=polenta,corn flour|masa harina=masa|couscous|yeast|broth=stock,chicken stock,bouillon,chicken broth|coconut milk|coconut=shredded coconut,desiccated coconut,coconut flakes|peanut butter|peanuts=peanut|almonds=almond|walnuts=walnut|pecans=pecan|pistachios=pistachio|cashews=cashew|chocolate=chocolate chips,dark chocolate|cocoa=cocoa powder|honey|maple syrup|jam=jelly,preserves|coffee=espresso|soy sauce|fish sauce|curry paste|tahini|mayonnaise=mayo|hot sauce=sriracha,buffalo sauce|chia seeds=chia|pie crust=shortcrust pastry,empanada dough|puff pastry|phyllo=filo|dumpling wrappers=wonton wrappers,gyoza wrappers|rice paper=rice paper wrappers|graham crackers|almond flour=ground almonds|semolina|cornstarch=corn starch,cornflour|molasses|gelatin=gelatine|dried chiles=ancho,guajillo|corn husks|dried apricots|prunes|glass noodles=mung bean noodles|sourdough starter|ladyfingers'
+    'fig jam=fig preserves,fig spread|hot pepper jelly=pepper jelly,red pepper jelly,jalapeño jelly|pizza dough|rice=cooked rice,leftover rice,white rice,brown rice,basmati|pasta=spaghetti,macaroni,penne,lasagna noodles,lasagna sheets,linguine,fettuccine|egg noodles=noodles,ramen noodles,ramen|rice noodles=rice vermicelli|gnocchi|bread=toast,sandwich bread,baguette,rolls,buns|tortillas=tortilla,wraps|pita=pita bread,flatbread|english muffins=english muffin|breadcrumbs=panko,bread crumbs|black beans|kidney beans=red beans,pinto beans|white beans=cannellini beans,navy beans|refried beans|chickpeas=garbanzo beans,garbanzos|lentils|black-eyed peas=black eyed peas|oats=oatmeal,rolled oats|cornmeal=polenta,corn flour|masa harina=masa|couscous|yeast|broth=stock,chicken stock,bouillon,chicken broth|coconut milk|coconut=shredded coconut,desiccated coconut,coconut flakes|peanut butter|peanuts=peanut|almonds=almond|walnuts=walnut|pecans=pecan|pistachios=pistachio|cashews=cashew|chocolate=chocolate chips,dark chocolate|cocoa=cocoa powder|honey|maple syrup|jam=jelly,preserves|coffee=espresso|soy sauce|fish sauce|curry paste|tahini|mayonnaise=mayo|hot sauce=sriracha,buffalo sauce|chia seeds=chia|pie crust=shortcrust pastry,empanada dough|puff pastry|phyllo=filo|dumpling wrappers=wonton wrappers,gyoza wrappers|rice paper=rice paper wrappers|graham crackers|almond flour=ground almonds|semolina|cornstarch=corn starch,cornflour|molasses|gelatin=gelatine|dried chiles=ancho,guajillo|corn husks|dried apricots|prunes|glass noodles=mung bean noodles|sourdough starter|ladyfingers'
   ]
 ].map(([n, l]) => [
   n,
@@ -48,6 +48,9 @@ const SHELF = [
 
 /* The left one counts as the right one. */
 const IS = {
+  havarti: 'cheese',
+  jarlsberg: 'cheese',
+  gouda: 'cheese',
   cheddar: 'cheese',
   mozzarella: 'cheese',
   parmesan: '',
@@ -310,10 +313,10 @@ Chicken biryani|rice,chicken,yogurt,onion,herbs
 Beef bulgogi rice bowls|rice,beef,carrot/cucumber,soy sauce
 Portuguese chicken and rice|rice,chicken,bell pepper
 Jamaican rice and peas|rice,kidney beans,coconut milk
-One-pot Mexican chicken and rice|rice,chicken,tomato,corn,black beans
+One-pot Mexican chicken and rice|rice,chicken,tomato,corn,black beans,bell pepper
 Kimchi fried rice|rice,kimchi,eggs
 Pineapple fried rice|rice,pineapple,eggs,peas/carrot
-Oven-baked chicken and rice|rice,chicken,broth
+Oven-baked chicken and rice|rice,chicken,broth,onion,butter
 Chicken fried rice|rice,chicken,eggs,peas/carrot,soy sauce
 Thai fried rice|rice,chicken/shrimp,eggs,fish sauce
 Nasi goreng|rice,chicken/shrimp,eggs,soy sauce
@@ -326,7 +329,7 @@ Moussaka beef and rice pilaf|rice,ground beef,eggplant,tomato,chickpeas,feta
 Spanish rice|rice,tomato,onion
 Thai pineapple fried rice|rice,pineapple,cashews,bell pepper,eggs
 Veggie nasi goreng|rice,cabbage/carrot,eggs,soy sauce
-Middle Eastern rice|rice,chickpeas,onion
+Middle Eastern rice|rice,onion,lemon,herbs
 Persian chicken and rice|rice,chicken,saffron,yogurt
 One-pan Mexican chicken and rice|rice,chicken,tomato,black beans,cheese
 Ghana jollof rice|rice,tomato,bell pepper,onion
@@ -385,7 +388,7 @@ French apple tart|apple,butter,jam
 Blueberry almond tart|blueberries,almond flour,butter,eggs
 Pistachio pear tart|pear,pistachios,butter,eggs
 Salted caramel tart|cream,butter,eggs
-Peanut butter caramel pie|peanut butter,cream,cream cheese,chocolate
+Peanut butter caramel pie|peanut butter,condensed milk,cookies,chocolate,butter
 Vegan berry tart|berries,coconut milk,almonds
 Fresh fig tart|figs,butter,cream/mascarpone
 Lemon tart|lemon!,eggs,butter,cream
@@ -399,7 +402,7 @@ Tomato tart|tomato,puff pastry/pie crust,cheese
 Family meat pie|ground beef,pie crust,onion
 Chicken and leek pie|chicken,leek,puff pastry,cream/milk
 French mushroom tart|mushrooms,puff pastry/pie crust,cheese,eggs
-Asparagus tart|asparagus,puff pastry,cheese
+Asparagus tart|asparagus,puff pastry,cream cheese,cheese,eggs
 Aussie meat pie|beef/ground beef,puff pastry,onion,broth
 Party pies|ground beef,puff pastry,onion,broth
 Raspberry hand pies|raspberries,pie crust/butter
@@ -416,7 +419,7 @@ Mexican lasagna|tortillas,ground beef,black beans,cheese,tomato,corn
 Roasted vegetable lasagna|pasta,zucchini,bell pepper,tomato,mozzarella,ricotta
 Spinach and ricotta rotolo|pasta,spinach,ricotta,tomato,mozzarella
 Pastitsio|pasta,ground beef,tomato,milk,cheese
-Chicken pasta bake|pasta,chicken,cheese,tomato/cream
+Chicken pasta bake|pasta,chicken,bacon,mozzarella,tomato
 Baked mac and cheese|pasta,cheese,milk,butter
 Tuna noodle casserole|tuna,pasta,cheese,milk,peas/corn
 Baked mostaccioli with eggplant|pasta,eggplant,tomato,mozzarella,ricotta
@@ -429,7 +432,7 @@ Potato bake|potato,cream,cheese
 Scalloped potatoes|potato,milk/cream,cheese,butter
 Chicken cassoulet|chicken,white beans,sausage/bacon,tomato
 Breakfast casserole|eggs,bread/potato,sausage,cheese,milk
-Vegetarian enchilada casserole|tortillas,black beans,cheese,tomato,corn
+Vegetarian enchilada casserole|tortillas,black beans,cheese,tomato,corn,sweet potato
 Crispy eggplant Parmesan|eggplant,tomato,mozzarella,parmesan,breadcrumbs,eggs
 Bobotie|ground beef,eggs,milk,bread,raisins
 Hungarian goulash|beef,onion,bell pepper,potato,tomato
@@ -526,7 +529,7 @@ Bunny chow|lamb/chicken/beans,bread,potato,tomato
 Curried sausages|sausage,onion,peas,carrot
 Lamb tagine|lamb,dried apricots/prunes,chickpeas,tomato
 Beef tagine|beef,prunes/dried apricots,almonds,onion
-Moroccan baked chicken with chickpeas|chicken,chickpeas,tomato,olives/lemon!
+Moroccan baked chicken with chickpeas|chicken,chickpeas,lemon,garlic
 Tunisian chicken with couscous|chicken,couscous,chickpeas/tomato
 Chicken Kyiv|chicken,butter,breadcrumbs,eggs,herbs
 Chicken Parmesan|chicken,tomato,mozzarella,breadcrumbs,eggs
@@ -601,10 +604,10 @@ Baked eggs with spinach and mushrooms|eggs,spinach,mushrooms,cream
 Poached eggs|eggs
 Caprese baked eggs|eggs,tomato,mozzarella,herbs
 Turkish eggs|eggs,yogurt,butter
-Sheet-pan baked eggs|eggs,milk
+Sheet-pan baked eggs|eggs,potato,zucchini,bell pepper,tomato,feta
 Fluffy egg white omelette|eggs,cheese/spinach
 Sausage and egg muffin|eggs,sausage,english muffins,cheese
-Frittata egg muffins|eggs,cheese,bell pepper/spinach
+Frittata egg muffins|eggs,spinach,feta,tomato,bell pepper
 Egg foo young|eggs,bean sprouts,shrimp/pork,scallions
 Baked vegetable frittata|eggs,zucchini/bell pepper/potato,cheese
 Breakfast strata|eggs,bread,milk,cheese,mushrooms
@@ -615,7 +618,7 @@ Deviled eggs|eggs,mayonnaise
 Eggs Benedict|eggs,english muffins,ham/bacon,butter,lemon
 Scrambled eggs|eggs,butter/milk
 Perfect scrambled eggs|eggs,butter
-Bacon and egg breakfast muffins|eggs,bacon,cheese
+Bacon and egg breakfast muffins|eggs,bacon,cheddar,sour cream,milk
 Crispy fried eggs|eggs
 Egg sandwich|eggs,bread,mayonnaise
 Chilaquiles|tortillas,eggs,tomato/tomatillos,cheese
@@ -845,6 +848,7 @@ Waldorf salad|apple,celery,walnuts,mayonnaise
 Onion rings|onion,buttermilk,eggs,breadcrumbs
 Caponata|eggplant,tomato,celery,olives,onion
 Mexican street corn|corn,mayonnaise,cheese,lime,chili`
+    .concat('\n', STARUSUAL)
     .split('\n')
     .map(l => l.split('|'))
     .map(([t, l]) => [t, l.split(',').map(x => x.split('/'))])

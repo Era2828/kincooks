@@ -16,6 +16,8 @@
 /* name | other words for it. Grouped for the picker. */
 const II = {
   'Vegetables and herbs': `avocado|avocados
+artichokes|artichoke,artichoke hearts
+arugula|rocket
 asparagus
 basil
 beets|beet
@@ -71,6 +73,7 @@ pineapple
 plantains|plantain
 raisins|raisin
 raspberries|raspberry
+plums|plum
 rhubarb
 strawberries|strawberry`,
   'Meat, fish and eggs': `bacon
@@ -84,12 +87,15 @@ ham
 lamb
 lobster
 pork
+prosciutto
 salmon
 sausage|sausages
 shrimp|prawns,prawn
 tuna
 turkey`,
-  'Cheese and dairy': `butter
+  'Cheese and dairy': `blue cheese|gorgonzola,stilton
+brie
+butter
 buttermilk
 cheddar
 condensed milk
@@ -97,19 +103,27 @@ cream|heavy cream,whipping cream
 cream cheese
 feta
 goat cheese
+gouda
+gruyere|gruyère
+halloumi
 mozzarella
 Parmesan|parmesan cheese
+provolone
 ricotta
 sour cream
 yogurt|yoghurt,greek yogurt`,
   'Pantry and spices': `almonds|almond
+balsamic vinegar|balsamic,balsamic glaze
 black beans|black bean
+capers|caper
+cardamom
 chickpeas|chickpea,garbanzo beans,garbanzos
 chocolate|chocolate chips
 cinnamon
 coconut milk
 cornmeal
 cumin
+fig jam|fig preserves
 honey
 kimchi
 lentils|lentil
@@ -120,6 +134,8 @@ olives|olive
 paprika
 peanut butter
 peanuts|peanut
+pepper jelly|hot pepper jelly,red pepper jelly
+pine nuts|pine nut
 pecans|pecan
 pistachios|pistachio
 quinoa

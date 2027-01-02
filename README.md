@@ -40,7 +40,7 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 - **Family recipes:** a form that files each recipe under every category, meal and country it fits
 - **Recipe cards:** our own version of every dish, in a card at the top of its page that opens into the whole recipe and prints at 3 × 5
 - **Kids’ how-to guides:** safe jobs by age, with photos and steps
-- 610 recipes by country, meal and food, each with a credited photo and our own recipe card, plus job lists and holiday plans
+- 713 recipes by country, meal and food, each with our own recipe card, and **Star ingredients** pages for fig jam, hot pepper jelly, great cheeses, grilled cheeses and omelets, plus job lists and holiday plans
 
 ## Find your way around the code
 
@@ -93,6 +93,8 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/34-my-people.js` | My People: linking with a partner or friend, shared cookbooks, and switching adults on one device |
 | `app/js/34a-family.js` | My Family: grown-ups’ profiles, cooking levels, picks and the start-to-finish plan |
 | `app/js/34b-pro.js` | KinCooks Pro: plans, prices and the Pro labels |
+| `app/js/03c-stars.js` | Star ingredients: fig jam, hot pepper jelly, cheeses, grilled cheeses and omelets |
+| `app/js/34e-stars.js` | The star ingredient pages and home section |
 | `app/js/34c-busy.js` | Busy nights: times, few steps, familiar ingredients, low cost, one pot and hands-off |
 | `app/js/34d-billing.js` | Shopping List, My Plans, Payments and Order History |
 | `app/photo-check.html` | A helper page for checking that every photo matches its dish and finding free replacements. Nothing links to it |
