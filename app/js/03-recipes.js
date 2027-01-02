@@ -2696,7 +2696,7 @@ const PX = {
 
 /* Fill in the details each recipe needs. */
 R.forEach(r => {
-  if (PX[r.id]) r.p = PX[r.id];
+  if (PX[r.id] && !AI[r.id]) r.p = PX[r.id];
   if (!r.p && P[r.id]) r.p = r.id;
   if (WANTED.includes(r.id)) delete r.p;
   if (NH[r.id]) r.h = NH[r.id];

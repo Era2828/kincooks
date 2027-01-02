@@ -7,6 +7,7 @@
      WANTED    Dishes still waiting for a true photo.
      AI        Pictures made with AI, for dishes with no accurate free photo.
      AIKC      More of them, kept on the KinCooks WordPress site.
+     AIIMG     The newest ones, kept in app/img/dishes.
      lic       Link to a photo’s license.
      file      Link to a photo’s original page.
      G         The hand-drawn food. Each entry is an SVG picture seen from above.
@@ -664,24 +665,9 @@ Object.assign(P, {
  * To add one, put it in the list above with its folder in FOLDER, and take it out of here.
  */
 const WANTED = `
-  F-strawberry-cobbler
-  F-blueberry-cobbler
-  F-vegetable-lasagna
-  r-one-tray-moroccan-baked-chicken-with-chickpeas
   r-fluffy-egg-white-omelette
   r-baked-vegetable-frittata
-  F-strawberry-tiramisu
-  F-chicken-pot-pie-with-biscuits
-  r-peanut-butter-caramel-pie
-  r-baked-spinach-ricotta-rotolo
-  F-enchilada-casserole
-  F-sweet-potato-casserole
-  r-portuguese-chicken-and-rice-one-pot-recipe
-  r-one-pot-mexican-chicken-rice
-  r-oven-baked-chicken-and-rice
-  F-middle-eastern-rice
   F-mexican-chicken-and-rice
-  F-lasagna-soup
   r-singapore-vermicelli-noodles-with-chicken
   r-spicy-sichuan-pork-noodles
   m-homemade-beef-tamales-recipe
@@ -689,20 +675,13 @@ const WANTED = `
   m-empanadas-de-calabaza-pumpkin-turnover
   k-rhubarb-baked-empanadas
   C-vegetarian-breakfast-burritos-recipe
-  r-bacon-egg-breakfast-muffins
-  r-healthy-egg-muffins
-  F-baked-eggs
   C-egg-bites
   r-self-saucing-butterscotch-pudding
   B-creamy-mocha-chia-pudding
   B-vegan-tiramisu-pudding
   B-vegan-peanut-butter-banana-pudding
   B-overnight-chocolate-chia-seed-pudding
-  F-plum-galette
-  F-asparagus-tart
-  F-blueberry-coffee-cake
   F-huckleberry-cake
-  C-gluten-free-peach-crisp-recipe
   F-baked-feta-with-chickpeas
   r-hot-buffalo-chicken-dip
   r-homemade-french-onion-dip
@@ -710,20 +689,17 @@ const WANTED = `
   r-smoked-salmon-dip
   r-spinach-ricotta-puffs
   F-baked-eggplant-tikka-masala
-  F-tofu-shawarma-bowls
   r-african-chicken-curry-kuku-paka
   r-melting-afghani-chickpea-curry
   r-chicken-satay-curry
   r-brazilian-chickpea-curry
   i-red-redafrican-stewed-black-eyed-peas
-  r-easy-chickpea-potato-curry-chana-aloo-curry
   r-party-pies-mini-beef-pies
   r-easy-creamy-cheesy-potato-bake
   w-chinese-deep-fried-oysters
   o-39087
   o-67256
   o-85629
-  r-chicken-pasta-bake
 `
   .trim()
   .split(/\s+/);
@@ -776,10 +752,48 @@ const AIKC = {
   'r-one-pot-moussaka-beef-rice-pilaf': 'moussaka-beef-rice-pilaf',
   'o-68955': 'japanese-mums-chicken-plain'
 };
-for (const k in AIKC) {
-  AI[k] = AIKC[k];
-  P[k] = ['kc:' + AIKC[k], 'KinCooks', 'AI', ''];
-}
+
+/* Pictures made with AI that sit in app/img/dishes as <recipe id>-500.jpg and <recipe id>-1280.jpg. To add one, save both sizes and put its id here. */
+const AIIMG = `
+  r-oven-baked-chicken-and-rice
+  r-one-pot-mexican-chicken-rice
+  r-portuguese-chicken-and-rice-one-pot-recipe
+  C-gluten-free-peach-crisp-recipe
+  F-blueberry-coffee-cake
+  F-plum-galette
+  F-blueberry-cobbler
+  F-strawberry-cobbler
+  F-chicken-pot-pie-with-biscuits
+  F-strawberry-tiramisu
+  r-easy-chickpea-potato-curry-chana-aloo-curry
+  r-peanut-butter-caramel-pie
+  r-one-tray-moroccan-baked-chicken-with-chickpeas
+  r-chicken-pasta-bake
+  r-healthy-egg-muffins
+  r-bacon-egg-breakfast-muffins
+  F-baked-eggs
+  F-tofu-shawarma-bowls
+  r-baked-spinach-ricotta-rotolo
+  F-middle-eastern-rice
+  F-vegetable-lasagna
+  F-enchilada-casserole
+  F-sweet-potato-casserole
+  F-lasagna-soup
+  F-asparagus-tart
+`
+  .trim()
+  .split(/\s+/);
+const aiPics = () => {
+  for (const k in AIKC) {
+    AI[k] = AIKC[k];
+    P[k] = ['kc:' + AIKC[k], 'KinCooks', 'AI', ''];
+  }
+  for (const k of AIIMG) {
+    AI[k] = k;
+    P[k] = ['img:' + k, 'KinCooks', 'AI', ''];
+  }
+};
+aiPics();
 
 /* Link to a photo’s license. */
 const lic = l =>
@@ -1502,10 +1516,14 @@ const FOLDER = {
   "r-creamy-garlic-prawns-shrimp": "e8"
 };
 
+/* These go last, so an older photo can’t take their place. */
+aiPics();
+
 /* Where a photo loads from: Wikimedia Commons, Pexels, the 910 Design Co. site or the KinCooks WordPress site, at the width asked for. */
 const photoUrl = (k, w = 960) => {
   const f = P[k][0];
   if (f.startsWith('wp:')) return `https://910designco.wordpress.com/wp-content/uploads/2026/12/kincooks-${f.slice(3)}.jpg?w=${w}`;
+  if (f.startsWith('img:')) return `img/dishes/${f.slice(4)}-${w > 500 ? 1280 : 500}.jpg`;
   if (f.startsWith('kc:')) return `https://kincooks.wordpress.com/wp-content/uploads/2027/01/kincooks-${f.slice(3)}.jpg?w=${w}`;
   if (f.startsWith('pexels:')) {
     const id = f.slice(7);
@@ -1523,7 +1541,7 @@ document.addEventListener(
     const m = e.target;
     if (!m.matches?.('img[data-ph]')) return;
     const f = P[m.dataset.ph][0];
-    if (m.dataset.again || /^(pexels|wp|kc):/.test(f)) {
+    if (m.dataset.again || /^(pexels|wp|kc|img):/.test(f)) {
       m.outerHTML = drawn('mains', m.className);
       return;
     }

@@ -60,7 +60,7 @@ for (const [tags, names] of Object.entries({
   shellfish: 'shrimp|crab|mussels|clams|oysters|dried shrimp',
   'shellfish wheat soy': 'oyster sauce',
   egg: 'eggs|mayonnaise',
-  milk: 'milk|butter|cheese|cheddar|mozzarella|parmesan|feta|ricotta|cottage cheese|cream cheese|cream|sour cream|yogurt|buttermilk|mascarpone|paneer|farmer’s cheese|chocolate|white chocolate',
+  milk: 'milk|butter|cheese|cheddar|mozzarella|parmesan|feta|ricotta|cottage cheese|cream cheese|brie|goat cheese|blue cheese|havarti|jarlsberg|gouda|halloumi|burrata|cream|sour cream|yogurt|buttermilk|mascarpone|paneer|farmer’s cheese|chocolate|white chocolate',
   'milk carb': 'condensed milk|evaporated milk|dulce de leche',
   honey: 'honey',
   nut: 'almonds|almond flour|pecans|walnuts|pistachios|cashews|macadamias|hazelnuts|pine nuts',
@@ -226,8 +226,8 @@ const CARDTAGS = ['wheat', 'milk', 'egg', 'nut', 'peanut', 'soy', 'fish', 'shell
 for (const k of CARDTAGS) HAS['our card: ' + k] = new Set([k]);
 /* What’s in our own recipe card, read from its ingredients. */
 const CARDRE = {
-  wheat: /wheat|(?<!oat |almond )\bflour|bread|baguette|brioche|\bbuns?\b|\brolls?\b|hoagie|toast|pasta|noodle|spaghetti|linguine|fettuccine|tagliatelle|rigatoni|penne|ziti|bucatini|macaroni|ditalini|lasagna|vermicelli|ramen|soba|shells$|pasta shells|gnocchi|cracker|graham|couscous|bulgur|semolina|barley|pastry|phyllo|crust|dough|wrapper|biscuit|muffin|wafer|ladyfinger|cookies|cornflakes|crisp rice cereal|matzo|naan|pita|tortilla|injera|croissant|oats?\b|panko|soy sauce|oyster sauce|hoisin|gochujang|miso|worcestershire|\bbeer\b|seafood boil|hot dogs|empanada rounds|crispy fried onions|french rolls/,
-  milk: /milk|butter|cream|chee[sz]|yogurt|ghee|feta|parmesan|ricotta|mozzarella|cheddar|gruyère|provolone|monterey|cotija|mascarpone|paneer|kefir|pecorino|chocolate|caramel sauce|dulce de leche|tzatziki|ranch|yogurt sauce|biscuits|brioche|pastry|crust/,
+  wheat: /wheat|ciabatta|challah|croissant|pretzel|panko|focaccia|(?<!oat |almond )\bflour|bread|baguette|brioche|\bbuns?\b|\brolls?\b|hoagie|toast|pasta|noodle|spaghetti|linguine|fettuccine|tagliatelle|rigatoni|penne|ziti|bucatini|macaroni|ditalini|lasagna|vermicelli|ramen|soba|shells$|pasta shells|gnocchi|cracker|graham|couscous|bulgur|semolina|barley|pastry|phyllo|crust|dough|wrapper|biscuit|muffin|wafer|ladyfinger|cookies|cornflakes|crisp rice cereal|matzo|naan|pita|tortilla|injera|croissant|oats?\b|panko|soy sauce|oyster sauce|hoisin|gochujang|miso|worcestershire|\bbeer\b|seafood boil|hot dogs|empanada rounds|crispy fried onions|french rolls/,
+  milk: /milk|butter|cream|chee[sz]|\bbrie\b|havarti|jarlsberg|gouda|halloumi|burrata|fontina|provolone|emmental|gorgonzola|colby|\bjack\b|yogurt|ghee|feta|parmesan|ricotta|mozzarella|cheddar|gruyère|provolone|monterey|cotija|mascarpone|paneer|kefir|pecorino|chocolate|caramel sauce|dulce de leche|tzatziki|ranch|yogurt sauce|biscuits|brioche|pastry|crust/,
   egg: /\beggs?\b|mayonnaise|meringue|ladyfinger|custard|tartar sauce|rémoulade|ranch|egg noodle|lo mein|fresh ramen|hokkien|brioche|wrapper|ice cream/,
   nut: /almond|walnut|pecan|cashew|pistachio|hazelnut|macadamia|pine nuts|\bnuts\b|pesto|brazil nut/,
   peanut: /peanut/,
@@ -235,11 +235,11 @@ const CARDRE = {
   fish: /\bfish\b|fish sauce|salmon|tuna|anchov|haddock|catfish|barramundi|dashi|worcestershire|kimchi|caesar/,
   shellfish: /shrimp|prawn|crab|lobster|clam|mussel|oyster|squid|crayfish|crawfish|kimchi|curry paste|laksa paste|seafood broth|sambal/,
   sesame: /sesame|tahini|za’atar|hummus/,
-  meat: /chicken|beef|pork|lamb|goat|turkey|bacon|\bham\b|sausage|meat(?!y)|(?<!vegetable )broth|gelatin|lard|chorizo|chouriço|steak|ribs|andouille|prosciutto|pancetta|hot dogs|rib roast/,
-  pork: /pork|bacon|\bham\b|lard|chorizo|chouriço|sausage|prosciutto|pancetta|andouille|hot dogs|carnitas/,
+  meat: /chicken|beef|pork|lamb|goat(?! cheese|’s)|turkey|bacon|\bham\b|sausage|(?<!crab |lobster )meat(?!y)|(?<!vegetable )broth|gelatin|lard|chorizo|chouriço|steak|ribs|andouille|prosciutto|pancetta|hot dogs|rib roast|pepperoni|salami/,
+  pork: /pork|bacon|\bham\b|lard|chorizo|chouriço|sausage|prosciutto|pancetta|andouille|hot dogs|carnitas|pepperoni|salami/,
   beef: /beef|steak|ribeye|sirloin|brisket|short ribs|flank|rib roast/,
   honey: /honey/,
-  alcohol: /(?<!vinegar.*)\b(wine|beer|rum|brandy|bourbon|vodka|sherry|sake|marsala|ouzo)\b(?! vinegar)|liqueur|cooking wine/,
+  alcohol: /(?<!vinegar.*)\b(wine|beer|rum|brandy|bourbon|vodka|sherry|sake|marsala|ouzo)\b(?! vinegar)|liqueur|cooking wine|lager|kirsch/,
   gelatin: /gelatin|marshmallow/,
   night: /tomato|potato|pepper(?!corn)|chil[ie]|chiles|jalapeño|eggplant|aubergine|paprika|cayenne|salsa|ketchup|harissa|hot sauce|curry powder|tater|hash brown/,
   corn: /\bcorn|masa|polenta|hominy|grits|tostadas|tortilla chips/

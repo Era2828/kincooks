@@ -671,3 +671,31 @@ We made these where we couldn’t find a free photo of the right dish. They are 
 - Mexican lasagna
 - Moussaka beef and rice pilaf
 - Japanese Mum’s chicken
+
+These newer ones are in `app/img/dishes`, made with Google Gemini and ChatGPT:
+
+- Oven-baked chicken and rice
+- One-pot Mexican chicken and rice
+- Portuguese chicken and rice
+- Peach crisp
+- Blueberry coffee cake
+- Plum galette
+- Blueberry cobbler
+- Strawberry cobbler
+- Chicken pot pie with biscuits
+- Strawberry tiramisu
+- Chana aloo curry
+- Peanut butter caramel pie
+- Moroccan baked chicken with chickpeas
+- Chicken pasta bake
+- Frittata egg muffins
+- Bacon and egg breakfast muffins
+- Sheet-pan baked eggs
+- Tofu shawarma bowls
+- Spinach and ricotta rotolo
+- Middle Eastern rice
+- Roasted vegetable lasagna
+- Vegetarian enchilada casserole
+- Sweet potato casserole
+- Lasagna soup
+- Asparagus tart
