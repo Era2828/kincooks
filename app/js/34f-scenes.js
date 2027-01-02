@@ -63,6 +63,7 @@ const SPOTS = {
   pro: [['h1', 'measure']],
   diet: [['h1', 'diet']],
   prodiet: [['h1', 'diet']],
+  profridge: [['h1', 'fridge']],
   pass: [['Make it your own', 'spices'], ['Where dishes have been', 'travel']],
   hands: [['h1', 'helpers']],
   timers: [['When do I start', 'timer']],
