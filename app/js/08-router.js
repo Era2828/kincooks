@@ -82,7 +82,7 @@ function go(keep) {
                 ? 'measure'
                 : !kids && ['diet', 'prodiet'].includes(n)
                 ? 'diet'
-                : ['measure', 'timers', 'words', 'fridge'].includes(n) || (!kids && ['skills', 'skill', 'same', 'hands'].includes(n))
+                : ['measure', 'timers', 'words', 'fridge', 'inspo'].includes(n) || (!kids && ['skills', 'skill', 'same', 'hands'].includes(n))
                 ? 'tools'
                 : n === 'skill'
                   ? 'skills'

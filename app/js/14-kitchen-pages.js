@@ -76,7 +76,8 @@ const TOOLS = () =>
         ]
       : [
           ['fridge', 'Fridge Assistant', 'Tell us what you have and get 10 ideas.', 'egg'],
-          ['same', 'Kitchen Travel Guide', 'Pick a theme and get a whole dinner from around the world.', 'dump'],
+          ['inspo', 'Ingredient Inspo', 'Type one ingredient and see what to make with it.', 'soup'],
+          ['same', 'Kitchen Travel Guide', 'Tell your guide where you want to eat and get a whole menu.', 'dump'],
           ['hands', 'Meal Task Manager', 'Split up a big cooking day so everyone has a job.', 'loaf'],
           ['skills', 'Kids’ How-To Guides', 'Safe jobs by age, with photos of every one.', 'cookie'],
           ['timers', 'Timers', 'One for the oven, one for the rice, all at once.', 'egg']
