@@ -122,23 +122,23 @@ const HTOOLS = [
   [
     'measure',
     'Recipe Calculator',
-    '#2B5F8A',
-    '<path d="M58 56h74l-8 92H66z" fill="#fff"/><path d="M131 74q28 2 24 27t-30 18" fill="none" stroke="#fff" stroke-width="11"/><path d="M72 78h20M73 96h14M75 114h18" stroke="#2B5F8A" stroke-width="7" stroke-linecap="round"/>',
+    '#FFB938',
+    '<path d="M58 56h74l-8 92H66z" fill="#fff"/><path d="M131 74q28 2 24 27t-30 18" fill="none" stroke="#fff" stroke-width="11"/><path d="M72 78h20M73 96h14M75 114h18" stroke="#FFB938" stroke-width="7" stroke-linecap="round"/>',
     'Turns cups into grams, and pinches, dollops and glugs into real amounts. Paste in a whole family recipe and it writes one anyone can follow. Weigh Grandma’s handful once and it remembers it.',
     'You can finally follow the card that says “butter, the size of an egg.” It also saves the dishes that only live in someone’s head, so the next cook can make them too.'
   ],
   [
     'skills',
     'Kids’ How-To Guides',
-    '#D6382B',
-    '<path d="M62 92q-24-4-20-26 4-20 26-16 8-20 32-20t32 20q22-4 26 16 4 22-20 26v42H62z" fill="#fff"/><path d="M62 146h76" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M62 134h76" stroke="#D6382B" stroke-width="6"/>',
+    '#A9D3B0',
+    '<path d="M62 92q-24-4-20-26 4-20 26-16 8-20 32-20t32 20q22-4 26 16 4 22-20 26v42H62z" fill="#fff"/><path d="M62 146h76" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M62 134h76" stroke="#A9D3B0" stroke-width="6"/>',
     'Kitchen jobs for each age, with steps and a photo of every one.',
     'You’ll know what’s safe to hand over, so kids can really help.'
   ],
   [
     'timers',
     'Timers',
-    '#2B5F8A',
+    '#12352A',
     '<circle cx="100" cy="108" r="52" fill="#fff"/><path d="M84 38h32M100 40v14" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M100 108V78M100 108l20 12" stroke="#12352A" stroke-width="9" stroke-linecap="round"/><circle cx="100" cy="108" r="6" fill="#D6382B"/>',
     'Runs a timer for every pot at once. It can also work out when to start so dinner’s ready on time.',
     'The rice, the roast and the rolls all reach the table hot.'
