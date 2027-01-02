@@ -63,7 +63,7 @@ function go(keep) {
     start();
     $('#eat').oninput = $('#tak').oninput = start;
   }
-  $$('nav a').forEach(a => {
+  $$('nav:not(.chips) a').forEach(a => {
     const on =
       a.hash ===
       '#' +
