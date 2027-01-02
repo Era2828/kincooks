@@ -98,6 +98,7 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/34b-pro.js` | KinCooks Pro: plans, prices and the Pro labels |
 | `app/js/03c-stars.js` | Star ingredients: fig jam, hot pepper jelly, cheeses, grilled cheeses and omelets |
 | `app/js/34e-stars.js` | The star ingredient pages and home section |
+| `app/js/34f-scenes.js` | Pictures for sections that used to be only words |
 | `app/js/34c-busy.js` | Busy nights: times, few steps, familiar ingredients, low cost, one pot and hands-off |
 | `app/js/34d-billing.js` | Shopping List, My Plans, Payments and Order History |
 | `app/photo-check.html` | A helper page for checking that every photo matches its dish and finding free replacements. Nothing links to it |
