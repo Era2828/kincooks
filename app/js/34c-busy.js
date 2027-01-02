@@ -115,7 +115,7 @@ const busyOf = k => {
 /* One recipe, with its time. */
 const busyCard = r => {
   const m = MINS[busyName(r)];
-  return card(r).replace('<div class="in">', `<div class="in">${m ? `<p class="mins">About ${m} min</p>` : ''}`);
+  return card(r).replace('<div class="in">', `<div class="in">${m ? `<p class="mins">About ${mins(m)}</p>` : ''}`);
 };
 
 /* The page (#busy-15, #busy-easy and so on). */
