@@ -578,7 +578,7 @@ const NEWERPH = {
 };
 for (const [k, [f, by, l, note, d]] of Object.entries(NEWERPH)) {
   P[k] = [f, by, l, note];
-  FOLDER[k] = d;
+  FOLDER[k] = d.slice(-2);
 }
 
 /* Put it all together. */
