@@ -2997,3 +2997,10 @@ span.gup {
   font-weight: 700;
   font-size: 22px;
 }
+
+/* Kitchen Tools page: every tool on one row on wide screens. */
+@media (min-width: 1001px) {
+  .kgrid.tgrid {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+}
