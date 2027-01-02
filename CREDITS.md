@@ -629,7 +629,7 @@ The QR codes on recipe cards are made with [qrcode-generator](https://github.com
 
 ## Pictures made with AI
 
-We made these where we couldn’t find a free photo of the right dish. They are stored in the 910 Design Co. media library.
+We made these where we couldn’t find a free photo of the right dish. They are stored in the 910 Design Co. media library, and the last 18 on the KinCooks WordPress site.
 
 - Ricotta gnocchi with mushroom sauce
 - Malfatti, spinach ricotta dumplings
@@ -653,3 +653,21 @@ We made these where we couldn’t find a free photo of the right dish. They are 
 - Lemon bundt cake
 - Olive oil cake
 - Hazelnut-stuffed cookies
+- Baked mostaccioli with eggplant
+- Crispy pan-fried gnocchi with veggies
+- Jerk chicken and peach skewers
+- Berbere baked potatoes
+- Korean meatballs
+- Whipped feta dip
+- Pan-fried wontons
+- Peruvian burritos
+- Pistachio pear tart
+- Cuban mojo chicken
+- Breakfast strata
+- Vanilla Christmas cookies
+- Mexican wedding cookies
+- Monster cookies
+- Corn casserole
+- Mexican lasagna
+- Moussaka beef and rice pilaf
+- Japanese Mum’s chicken

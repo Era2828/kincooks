@@ -4,12 +4,13 @@
    Runs right after 03-recipes.js.
    ============================================================================
    The rules:
-     1. We only link to sites that say in writing that links are welcome (OKSITES).
+     1. We only link to sites that say in writing that links are welcome (OKSITES), plus the dishes in CREDIT.
      2. Every dish needs a true photo with a license that allows reuse.
      3. The dish has to be one people already look for. New ones rate 4.6 stars or better on the site we link to.
      4. Ingredients and steps are always our own version (03b-cards.js). We never copy the linked page.
    In this file:
      OKSITES  Sites that welcome links.
+     CREDIT   Dishes that are one cook’s own idea. Emily asked for these to name and link the cook they came from.
      SRC      Recipes that moved to a site that welcomes links: [id, site, address, new name, new country].
      GONE     Recipes we don’t show: near copies, or no true photo.
      NEWER     New recipes: [site, address, kind, name, country, meals].
@@ -24,6 +25,8 @@ const OKSITES = {
   B: 'https://minimalistbaker.com/',
   s: 'https://www.deepsouthdish.com/'
 };
+/* Dishes that are one cook’s own idea, so we always name and link them. */
+const CREDIT = new Set(['r-one-pot-moussaka-beef-rice-pilaf', 'o-68955']);
 SITE.s = ['Deep South Dish', 'https://www.deepsouthdish.com/'];
 const atSite = (s, slug) => SITE[s][1] + slug + (s === 's' ? '.html' : '/');
 
@@ -607,6 +610,7 @@ R.push(
   R.splice(0, R.length, ...R.filter(r => !GONE.has(r.id) && P[r.p]));
   /* Sites that don’t clearly welcome links: the dish stays as our own recipe, with no link. */
   R.forEach(r => {
+    if (CREDIT.has(r.id)) return;
     delete r.who;
     delete r.prof;
     delete r.rv;

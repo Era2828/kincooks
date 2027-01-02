@@ -2661,7 +2661,6 @@ const PX = {
   'w-chinese-chicken-dumplings': 'x-20522409',
   'r-spicy-wontons-in-chilli-sauce-din-tai-fung': 'x-955137',
   'w-sichuan-spicy-wontons': 'x-17725873',
-  'w-pan-fried-wontons': 'x-5848530',
   'w-steamed-shanghai-soup-dumplings-xiaolongbao': 'x-32083367',
   'w-pork-chive-dumplings': 'x-34912738',
   'w-pork-dill-dumplings': 'x-7287696',

@@ -6,6 +6,7 @@
      P         Photo credits: [file, photographer, license, caption].
      WANTED    Dishes still waiting for a true photo.
      AI        Pictures made with AI, for dishes with no accurate free photo.
+     AIKC      More of them, kept on the KinCooks WordPress site.
      lic       Link to a photo’s license.
      file      Link to a photo’s original page.
      G         The hand-drawn food. Each entry is an SVG picture seen from above.
@@ -665,8 +666,6 @@ Object.assign(P, {
 const WANTED = `
   F-strawberry-cobbler
   F-blueberry-cobbler
-  w-pan-fried-wontons
-  F-pan-fried-gnocchi
   F-vegetable-lasagna
   r-one-tray-moroccan-baked-chicken-with-chickpeas
   r-fluffy-egg-white-omelette
@@ -674,19 +673,12 @@ const WANTED = `
   F-strawberry-tiramisu
   F-chicken-pot-pie-with-biscuits
   r-peanut-butter-caramel-pie
-  r-christmas-cookies-vanilla-biscuits
-  C-mexican-wedding-cookies
-  C-monster-cookies-recipe
-  r-creamy-corn-casserole
-  r-mexican-lasagna-enchilada-stack
   r-baked-spinach-ricotta-rotolo
   F-enchilada-casserole
   F-sweet-potato-casserole
-  C-baked-mostaccioli
   r-portuguese-chicken-and-rice-one-pot-recipe
   r-one-pot-mexican-chicken-rice
   r-oven-baked-chicken-and-rice
-  r-one-pot-moussaka-beef-rice-pilaf
   F-middle-eastern-rice
   F-mexican-chicken-and-rice
   F-lasagna-soup
@@ -700,7 +692,6 @@ const WANTED = `
   r-bacon-egg-breakfast-muffins
   r-healthy-egg-muffins
   F-baked-eggs
-  F-breakfast-strata-with-mushrooms-caramelized-onions-goat-cheese-thyme
   C-egg-bites
   r-self-saucing-butterscotch-pudding
   B-creamy-mocha-chia-pudding
@@ -708,13 +699,10 @@ const WANTED = `
   B-vegan-peanut-butter-banana-pudding
   B-overnight-chocolate-chia-seed-pudding
   F-plum-galette
-  r-pistachio-pear-tart
   F-asparagus-tart
   F-blueberry-coffee-cake
   F-huckleberry-cake
   C-gluten-free-peach-crisp-recipe
-  F-korean-meatballs-recipe
-  F-whipped-feta
   F-baked-feta-with-chickpeas
   r-hot-buffalo-chicken-dip
   r-homemade-french-onion-dip
@@ -722,22 +710,17 @@ const WANTED = `
   r-smoked-salmon-dip
   r-spinach-ricotta-puffs
   F-baked-eggplant-tikka-masala
-  F-grilled-jerk-chicken-and-peach-skewers
-  F-cuban-chicken-with-chili-roasted-yams
   F-tofu-shawarma-bowls
-  F-berbere-potatoes
   r-african-chicken-curry-kuku-paka
   r-melting-afghani-chickpea-curry
   r-chicken-satay-curry
   r-brazilian-chickpea-curry
-  F-peruvian-burritos
   i-red-redafrican-stewed-black-eyed-peas
   r-easy-chickpea-potato-curry-chana-aloo-curry
   r-party-pies-mini-beef-pies
   r-easy-creamy-cheesy-potato-bake
   w-chinese-deep-fried-oysters
   o-39087
-  o-68955
   o-67256
   o-85629
   r-chicken-pasta-bake
@@ -771,6 +754,32 @@ const AI = {
   "r-nutella-stuffed-cookies": 'hazelnut-stuffed-cookies'
 };
 for (const k in AI) P[k] = ['wp:' + AI[k], 'KinCooks', 'AI', ''];
+
+/* More pictures made with AI, in January 2027: [photo key: file name on the KinCooks WordPress site]. That site has to stay public or “coming soon”, or these won’t load. */
+const AIKC = {
+  'C-baked-mostaccioli': 'baked-mostaccioli-with-eggplant',
+  'F-pan-fried-gnocchi': 'pan-fried-gnocchi',
+  'F-grilled-jerk-chicken-and-peach-skewers': 'jerk-chicken-and-peach-skewers',
+  'F-berbere-potatoes': 'berbere-baked-potatoes',
+  'F-korean-meatballs-recipe': 'korean-meatballs',
+  'F-whipped-feta': 'whipped-feta-dip',
+  'w-pan-fried-wontons': 'pan-fried-wontons',
+  'F-peruvian-burritos': 'peruvian-burritos',
+  'r-pistachio-pear-tart': 'pistachio-pear-tart',
+  'F-cuban-chicken-with-chili-roasted-yams': 'cuban-mojo-chicken',
+  'F-breakfast-strata-with-mushrooms-caramelized-onions-goat-cheese-thyme': 'breakfast-strata',
+  'r-christmas-cookies-vanilla-biscuits': 'vanilla-christmas-cookies',
+  'C-mexican-wedding-cookies': 'mexican-wedding-cookies',
+  'C-monster-cookies-recipe': 'monster-cookies',
+  'r-creamy-corn-casserole': 'corn-casserole',
+  'r-mexican-lasagna-enchilada-stack': 'mexican-lasagna',
+  'r-one-pot-moussaka-beef-rice-pilaf': 'moussaka-beef-rice-pilaf',
+  'o-68955': 'japanese-mums-chicken-plain'
+};
+for (const k in AIKC) {
+  AI[k] = AIKC[k];
+  P[k] = ['kc:' + AIKC[k], 'KinCooks', 'AI', ''];
+}
 
 /* Link to a photo’s license. */
 const lic = l =>
@@ -941,7 +950,6 @@ Object.assign(P, {
   "o-39087": ["Pasta chicken with cream sauce (2382791628).jpg", "Glen Edelson", "CC BY 2.0", "Shown: chicken pasta in a cream sauce"],
   "o-22782": ["Spaghetti with Meat Sauce in Plastic Container.jpg", "Kyu3", "CC BY-SA 4.0", ""],
   "o-54257": ["Meatloaf (1).jpg", "Renee Comet", "Public domain", ""],
-  "o-68955": ["Bankrueed fried chicken wings.jpg", "Vee Satayamas", "CC BY 4.0", "Shown: chicken wings with dipping sauce"],
   "o-67256": ["Vegan Cream Cheese Frosting cake (5644396833).jpg", "Veganbaking.net", "CC BY-SA 2.0", "Shown: a layer cake with cream cheese frosting"],
   "o-2886": ["Banana bread loaf, October 2008.jpg", "Whitney", "CC BY 2.0", ""],
   "o-99476": ["Beef and broccoli stir fry.jpg", "Joy", "CC BY 2.0", ""],
@@ -1046,7 +1054,6 @@ const FOLDER = {
   "o-39087": "84",
   "o-22782": "9b",
   "o-54257": "08",
-  "o-68955": "73",
   "o-67256": "e4",
   "o-2886": "64",
   "o-99476": "58",
@@ -1495,10 +1502,11 @@ const FOLDER = {
   "r-creamy-garlic-prawns-shrimp": "e8"
 };
 
-/* Where a photo loads from: Wikimedia Commons, Pexels or the 910 Design Co. site, at the width asked for. */
+/* Where a photo loads from: Wikimedia Commons, Pexels, the 910 Design Co. site or the KinCooks WordPress site, at the width asked for. */
 const photoUrl = (k, w = 960) => {
   const f = P[k][0];
   if (f.startsWith('wp:')) return `https://910designco.wordpress.com/wp-content/uploads/2026/12/kincooks-${f.slice(3)}.jpg?w=${w}`;
+  if (f.startsWith('kc:')) return `https://kincooks.wordpress.com/wp-content/uploads/2027/01/kincooks-${f.slice(3)}.jpg?w=${w}`;
   if (f.startsWith('pexels:')) {
     const id = f.slice(7);
     return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
@@ -1515,7 +1523,7 @@ document.addEventListener(
     const m = e.target;
     if (!m.matches?.('img[data-ph]')) return;
     const f = P[m.dataset.ph][0];
-    if (m.dataset.again || /^(pexels|wp):/.test(f)) {
+    if (m.dataset.again || /^(pexels|wp|kc):/.test(f)) {
       m.outerHTML = drawn('mains', m.className);
       return;
     }

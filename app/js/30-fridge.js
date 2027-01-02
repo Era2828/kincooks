@@ -233,7 +233,7 @@ Sichuan spicy wontons|dumpling wrappers,ground pork,chili
 Pan-fried wontons|dumpling wrappers,ground pork,bok choy/cabbage
 Shanghai pork zongzi|sticky rice,pork,bamboo leaves
 Homemade potato gnocchi|potato,eggs
-Crispy pan-fried gnocchi with veggies|gnocchi,tomato,zucchini/asparagus
+Crispy pan-fried gnocchi with veggies|gnocchi,tomato,zucchini,parmesan
 Baked gnocchi with kale and sausage|gnocchi,kale,sausage,mozzarella
 Gnocchi with fennel and mushrooms|gnocchi,fennel,mushrooms
 Cherry vareniki|cherries,eggs
@@ -322,7 +322,7 @@ Egg fried rice|rice,eggs,scallions,soy sauce
 Jewelled rice pilaf|rice,dried cranberries/raisins,pistachios/almonds,carrot
 Kedgeree|rice,smoked fish,eggs
 Beef fried rice|rice,beef/ground beef,eggs,soy sauce
-Moussaka beef and rice pilaf|rice,ground beef,eggplant,tomato
+Moussaka beef and rice pilaf|rice,ground beef,eggplant,tomato,chickpeas,feta
 Spanish rice|rice,tomato,onion
 Thai pineapple fried rice|rice,pineapple,cashews,bell pepper,eggs
 Veggie nasi goreng|rice,cabbage/carrot,eggs,soy sauce
@@ -412,14 +412,14 @@ Moussaka|eggplant,ground lamb/ground beef,tomato,milk,cheese
 Lasagna|pasta,ground beef,tomato,mozzarella,ricotta
 Classic lasagna|pasta,ground beef,tomato,mozzarella,ricotta/milk
 White chicken lasagna|pasta,chicken,spinach,mozzarella,milk/ricotta
-Mexican lasagna|tortillas,ground beef/black beans,cheese,tomato,corn
+Mexican lasagna|tortillas,ground beef,black beans,cheese,tomato,corn
 Roasted vegetable lasagna|pasta,zucchini,bell pepper,tomato,mozzarella,ricotta
 Spinach and ricotta rotolo|pasta,spinach,ricotta,tomato,mozzarella
 Pastitsio|pasta,ground beef,tomato,milk,cheese
 Chicken pasta bake|pasta,chicken,cheese,tomato/cream
 Baked mac and cheese|pasta,cheese,milk,butter
 Tuna noodle casserole|tuna,pasta,cheese,milk,peas/corn
-Baked mostaccioli with eggplant|pasta,eggplant,tomato,mozzarella
+Baked mostaccioli with eggplant|pasta,eggplant,tomato,mozzarella,ricotta
 Green bean casserole|green beans,mushrooms,milk/cream,onion
 Homemade green bean casserole|green beans,mushrooms,milk/cream,onion
 Corn casserole|corn,eggs,sour cream,butter,cornmeal
@@ -534,7 +534,7 @@ Japanese Mum’s chicken|chicken,soy sauce,garlic
 Beef bulgogi|beef,soy sauce,scallions,carrot
 Beef and broccoli stir-fry|beef,broccoli,soy sauce
 Bourbon chicken|chicken,soy sauce,apple juice/juice
-Korean meatballs|ground beef/ground pork,breadcrumbs,eggs,scallions,soy sauce
+Korean meatballs|ground beef,breadcrumbs,eggs,scallions,soy sauce
 Keftedes|ground beef/ground lamb,bread/breadcrumbs,eggs,herbs
 Kofta kebabs|ground lamb/ground beef,onion,herbs
 Kibbeh|ground lamb/ground beef,bulgur,onion,pine nuts
@@ -544,7 +544,7 @@ Sticky chicken wings|chicken wings,honey,soy sauce
 Crispy Thai pork bites|ground pork,rice paper/cornstarch,herbs
 Chorizo bites|chorizo,honey
 Jerk chicken and peach skewers|chicken,peach,scallions,lime
-Cuban mojo chicken|chicken,orange,lime,garlic
+Cuban mojo chicken|chicken,orange,lime,garlic,sweet potato,bell pepper
 Peruvian chicken with green sauce|chicken,herbs!,lime,chili,mayonnaise
 Sumac chicken|chicken,onion,lemon
 Galbi short ribs|short ribs,soy sauce,pear
@@ -557,7 +557,7 @@ Tandoori chicken|chicken,yogurt,lemon,ginger
 Chicken gyros|chicken,pita,yogurt,cucumber,tomato
 Bulgogi chicken tacos|chicken,tortillas,cabbage,soy sauce
 Tofu shawarma bowls|tofu,rice/pita,cucumber,tomato
-Peruvian burritos|tortillas,chicken/black beans,rice,herbs
+Peruvian burritos|tortillas,black beans,sweet potato,corn,herbs
 Pupusas with curtido|masa harina,cheese,black beans/kidney beans,cabbage
 Tuna tostadas|tuna,tortillas,avocado,lime
 Beef Wellington|beef,puff pastry,mushrooms,ham,eggs
@@ -588,7 +588,7 @@ Kelewele spicy plantains|plantain,ginger
 Zucchini slice|zucchini,eggs,bacon,cheese
 Potato latkes|potato,eggs,onion
 Baked jalapeño poppers|jalapeños,cream cheese,cheese,breadcrumbs/bacon
-Berbere baked potatoes|potato,yogurt
+Berbere baked potatoes|potato,tomato
 Patatas bravas|potato,tomato,mayonnaise
 Stuffed mushrooms|mushrooms,cream cheese/parmesan,breadcrumbs
 Spinach and ricotta puffs|spinach,ricotta,puff pastry,feta,eggs
@@ -607,7 +607,7 @@ Sausage and egg muffin|eggs,sausage,english muffins,cheese
 Frittata egg muffins|eggs,cheese,bell pepper/spinach
 Egg foo young|eggs,bean sprouts,shrimp/pork,scallions
 Baked vegetable frittata|eggs,zucchini/bell pepper/potato,cheese
-Breakfast strata|eggs,bread,milk,cheese,sausage/spinach
+Breakfast strata|eggs,bread,milk,cheese,mushrooms
 Egg bites|eggs,cottage cheese,cheese
 Frittata, your way|eggs,cheese,milk
 Kuku sabzi|eggs,herbs!,walnuts

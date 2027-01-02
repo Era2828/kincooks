@@ -267,6 +267,10 @@ header .w {
   transform-origin: 30% 50%;
   transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
+/* The dark green spoon gets a light edge in dark mode, so it doesn’t disappear. */
+.htool[style*='#12352A;'] summary {
+  filter: drop-shadow(1px 1px 0 light-dark(transparent, #a9d3b0)) drop-shadow(-1px -1px 0 light-dark(transparent, #a9d3b0));
+}
 .htool summary::-webkit-details-marker,
 .hpic summary::-webkit-details-marker {
   display: none;
