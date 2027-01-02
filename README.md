@@ -30,7 +30,7 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 - **Growing up:** at 18, a child can stay linked or move their whole cookbook into their own account
 - **Printing:** 3 x 5 recipe cards, and 6 x 9 softcover or hardcover books with family memories, gift notes, themes and your own cover photo. The PDFs follow Lulu's print sizes
 - **44 languages:** the button is at the bottom of every page
-- **What’s in My Fridge?** and **What Can We Eat? (Pro):** 10 ideas from different cultures that fit what you have and every dietary need at the table. Rules decide what fits, and AI only puts the ideas in order
+- **Fridge Assistant** and **Restrictions Manager (Pro):** 10 ideas from different cultures that fit what you have and every dietary need at the table. Rules decide what fits, and AI only puts the ideas in order
 - **My Family:** profiles for Dad, Mom and other grown-ups, linked to each other and the kids, with a cooking level that changes the recipes and the start-to-finish plan
 - **Recipe Calculator (Pro):** converts amounts, turns pinches and glugs into real ones, translates a whole family recipe, remembers your family's handfuls, and lets cooks who have made a dish fine-tune the amounts
 - **More kitchen tools:** kitchen timers, and how-to guides for kids
@@ -61,7 +61,7 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/10-family-circles.js` | Encrypted family sharing |
 | `app/js/11-kitchen-items.js` | Account syncing and saved recipes |
 | `app/js/12-popups.js` | Organize window, grown-up check and PIN |
-| `app/js/13-measuring.js` | Measuring calculator and recipe translator |
+| `app/js/13-measuring.js` | The math behind the Recipe Calculator |
 | `app/js/14-kitchen-pages.js` | My Cookbook, Kitchen Tools and Kids Mode pages |
 | `app/js/15-kids-setup.js` | Kids Mode setup and permission |
 | `app/js/16-kids-jobs.js` | Linked kids' profiles, shared recipes and jobs |
@@ -75,11 +75,11 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/24-family-recipes.js` | The family recipe form and pages |
 | `app/js/25-legal-pages.js` | Privacy, terms, food safety, copyright and accessibility |
 | `app/js/26-recipe-box.js` | Files saved recipes behind the right divider |
-| `app/js/27-culture-night.js` | The Culture Night planner |
+| `app/js/27-culture-night.js` | The Explore Different Cultures planner |
 | `app/js/28-country-versions.js` | “Italian version” and “Moroccan twist” swaps at the bottom of every recipe |
 | `app/js/29-accounts.js` | Signing in, the profile menu and saving each cookbook to its account |
-| `app/js/30-fridge.js` | What’s in My Fridge: usual ingredients for every dish, and the matching |
-| `app/js/30a-diets.js` | What Can We Eat?: dietary needs, easy trades and hidden ingredients. Add new recipes’ flour, soy or wine here |
+| `app/js/30-fridge.js` | Fridge Assistant: usual ingredients for every dish, and the matching |
+| `app/js/30a-diets.js` | Restrictions Manager: dietary needs, easy trades and hidden ingredients. Add new recipes’ flour, soy or wine here |
 | `app/js/31-holidays.js` | Holiday Features: every holiday, its dates, recipes and plan |
 | `app/js/32-circles.js` | My Circles: who’s in them, what’s new, and nominating the best cooks |
 | `app/js/33-kids-additions.js` | Kids Mode game: type a dish, get ideas for what to add |
@@ -100,7 +100,7 @@ To work on it in GitHub Codespaces, press **Code**, then **Codespaces**, then **
 
 To share it, use the public address above. A codespace is a private workspace that goes to sleep, so its link only works for the person who made it.
 
-Photo uploads and the AI translator need the version hosted in Claude. In this copy, libraries, lists, jobs and Kids Mode save in the browser, and the recipe translator uses its measuring chart. The menus are translated into every language, and Google Translate or the browser does the rest of each page.
+Quick photo uploads on a recipe’s page need the version hosted in Claude. In this copy, libraries, lists, jobs and Kids Mode save in the browser, and the Recipe Calculator uses its measuring chart. The menus are translated into every language, and Google Translate or the browser does the rest of each page.
 
 Kids Mode is a parental gate. It does not verify anyone's identity or age. Anyone launching it to the public should have a lawyer review children's privacy rules, such as COPPA in the United States, first.
 

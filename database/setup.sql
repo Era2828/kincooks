@@ -697,7 +697,7 @@ grant execute on function public.kin_me(text, text), public.kin_read(), public.k
 
 -- ============================================================================
 -- KINCOOKS PRO
--- Who has paid for which tool, and until when. “calc” is the Recipe Calculator and “diet” is What Can We Eat?.
+-- Who has paid for which tool, and until when. “calc” is the Recipe Calculator and “diet” is Restrictions Manager.
 -- Only the pro-pay function can change it, and only after Stripe signs the message. People can read only their own.
 -- ============================================================================
 create table if not exists public.pro_members (

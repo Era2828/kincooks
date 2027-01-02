@@ -552,7 +552,7 @@ header .w {
   }
 }
 
-/* What Can We Eat?, and the dietary needs in What’s in My Fridge. */
+/* Restrictions Manager, and the dietary needs in Fridge Assistant. */
 .dbox {
   display: grid;
   gap: 8px;
@@ -1729,7 +1729,7 @@ dialog h3 {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
-/* ---- Family circles, calculator results and the translator ---- */
+/* ---- Family circles, and calculator results ---- */
 .cir {
   border-bottom: 1px solid var(--line);
   padding-bottom: 14px;
@@ -2643,7 +2643,7 @@ span.gup {
 .bxin .rc .art {
   aspect-ratio: 3 / 2;
 }
-/* ---- Culture Night ---- */
+/* ---- Explore Different Cultures ---- */
 .cnf {
   display: grid;
   gap: 14px;
@@ -3004,3 +3004,7 @@ span.gup {
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   }
 }
+
+/* Problems it solves, on the plan pages: a picture beside each one. */
+.psolve { display: flex; gap: 16px; align-items: flex-start }
+.pico { width: 56px; height: 56px; flex: none }

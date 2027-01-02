@@ -104,7 +104,7 @@ let shown = 48;
 const HTOOLS = [
   [
     'fridge',
-    'What’s in My Fridge?',
+    'Fridge Assistant',
     '#1F7A4D',
     '<rect x="62" y="38" width="76" height="124" rx="10" fill="#fff"/><path d="M62 86h76" stroke="#1F7A4D" stroke-width="7"/><path d="M78 56v16M78 100v24" stroke="#FFB938" stroke-width="9" stroke-linecap="round"/>',
     'Tick or type what you have. It gives you 10 dishes from different cultures, shows what’s missing and works around allergies.',
@@ -112,7 +112,7 @@ const HTOOLS = [
   ],
   [
     'diet',
-    'What Can We Eat?',
+    'Restrictions Manager',
     '#D6382B',
     '<rect x="54" y="46" width="92" height="112" rx="13" fill="#fff"/><rect x="78" y="34" width="44" height="24" rx="9" fill="#FFB938"/><path d="M76 104l17 18 32-38" fill="none" stroke="#D6382B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>',
     'Pick every dietary need at your table, like gluten-free, nut-free or halal-friendly. Then choose a meal, a time of day and a country.',

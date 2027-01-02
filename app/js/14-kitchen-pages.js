@@ -1,6 +1,6 @@
 /* ============================================================================
    KINCOOKS  |  MY COOKBOOK: PAGES
-   My Cookbook, libraries, recipe translator, the Recipe Calculator, and every Kids Mode page.
+   My Cookbook, libraries, the Recipe Calculator, and every Kids Mode page.
    ============================================================================
    In this file:
      SURE          How sure we are about a measurement.
@@ -75,8 +75,8 @@ const TOOLS = () =>
           ['timers', 'Timers', 'Set one, or lots.', 'egg']
         ]
       : [
-          ['fridge', 'What’s in My Fridge?', 'Tell us what you have and get 10 ideas.', 'egg'],
-          ['diet', 'What Can We Eat?', 'Dishes that fit every dietary need at the table.', 'bowl'],
+          ['fridge', 'Fridge Assistant', 'Tell us what you have and get 10 ideas.', 'egg'],
+          ['diet', 'Restrictions Manager', 'Dishes that fit every dietary need at the table.', 'bowl'],
           [
             'measure',
             'Recipe Calculator',

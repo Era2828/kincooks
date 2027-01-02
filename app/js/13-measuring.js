@@ -1,6 +1,6 @@
 /* ============================================================================
    KINCOOKS  |  MEASURING
-   Ingredient weights, the measuring calculator, and the AI recipe translator with its no-AI fallback.
+   Ingredient weights, the measuring calculator, and the AI family recipes in her words with its no-AI fallback.
    ============================================================================
    In this file:
      DEN        Grams in one US cup, and the words that match each ingredient.

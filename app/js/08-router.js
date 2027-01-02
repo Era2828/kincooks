@@ -126,7 +126,7 @@ function drawHome() {
       ...Object.entries(CATS).map(([k, v]) => [k, ...v]),
       ['timers', 'Kitchen clock', 'Timers for every pot, and when to start.', 'loaf'],
       ['kitchen', 'My Cookbook', 'Your own libraries, lists and family circles.', 'borscht'],
-      ['fridge', 'What’s in My Fridge?', 'Dinner ideas from what you already have.', 'tortilla'],
+      ['fridge', 'Fridge Assistant', 'Dinner ideas from what you already have.', 'tortilla'],
       ['kids', 'Little KinCooks', 'A kitchen just for kids, with a grown-up’s OK.', 'treecookies']
     ]
       .map(

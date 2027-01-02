@@ -1239,7 +1239,7 @@ const cnAsk = () => {
 
 /* The whole plan as a message to send. */
 const cnText = () =>
-  `${cn.n || 'Culture Night'}\nFor ${cn.g} ${cn.g === 1 ? 'person' : 'people'}\n\n${cnDishes()
+  `${cn.n || 'Explore Different Cultures'}\nFor ${cn.g} ${cn.g === 1 ? 'person' : 'people'}\n\n${cnDishes()
     .map(
       ({ d, x }) =>
         `• ${x.t}${x.w ? ` (${x.w})` : ''}: ${howMuch(x)}${d.who ? `, from ${d.who}` : ', who wants this one?'}${x.h?.startsWith('#recipe') ? `\n  ${APP}${x.h}` : ''}${d.v && vidOf(d.v) ? `\n  Video: ${vidOf(d.v).u}` : ''}`
@@ -1248,9 +1248,9 @@ const cnText = () =>
 
 /* More pages, added to V from 06-pages.js. */
 Object.assign(V, {
-  /* ---- Culture Night (#same) ---- */
+  /* ---- Explore Different Cultures (#same) ---- */
   same() {
-    return `<div class="w sec"><h1>Culture Night</h1><p>Every family has a dish that says where they’re from. Invite a few friends, have everyone bring theirs, and let the table do the talking. Pick one food made many ways, one country, or a little of everything.</p>
+    return `<div class="w sec"><h1>Explore Different Cultures</h1><p>Every family has a dish that says where they’re from. Invite a few friends, have everyone bring theirs, and let the table do the talking. Pick one food made many ways, one country, or a little of everything.</p>
 <section class="card g" style="margin-top:22px"><h2>Start with an idea</h2><div class="cnf"><label>Theme<select id="cnIdea"><option value="">Choose a theme</option><optgroup label="Mix it up">${opts(
       Object.entries(IDEAS),
       cn.idea
@@ -1272,7 +1272,7 @@ Object.assign(V, {
 <div class="cnh g"><h3>Or add a whole holiday spread</h3><div class="cnf"><label>Which holiday?<select id="cnHol"><option value="">Choose a holiday table</option>${nightOpts('holiday')}</select></label><button type="button" data-cn="spread">Add the whole spread</button></div><p class="small" id="cnHolMsg" role="status"></p></div>
 <form id="cnOwn" class="cnh g"><h3>Add your own dish</h3><label>What’s the dish?<input name="t" required maxlength="70" placeholder="Auntie’s pancit"></label><div class="cnf"><label>Where’s it from?<input name="w" list="cnNations" maxlength="40" value="${cn.place === '~' ? esc(cn.placeT || '') : ''}" placeholder="Type any country" autocomplete="off"></label><label>What kind of food?<select name="f">${kindOpts('mains')}<option value="~">Type a kind of food…</option></select></label><label hidden data-typed="own">Type the kind of food<input name="fl" maxlength="40" placeholder="Street food"></label></div><label>Got a photo?<input name="file" type="file" accept="image/*"></label><label>YouTube or TikTok video<input name="v" type="url" inputmode="url" maxlength="300" placeholder="Paste a link, if there is one"></label><button class="pri">Add my dish</button><p class="small" role="status" id="cnOwnMsg"></p><p class="small">Your photos stay on this device. Use your own, and leave children’s faces out. Want everyone to have the recipe? <a href="#box">Share it in the family recipe box</a>.</p></form><datalist id="cnNations">${NATIONS.map(c => `<option value="${esc(c)}"></option>`).join('')}</datalist></section>
 <section class="card mint g"><h2>Stories to pass around</h2><div id="cnAsk">${cnAsk()}</div><div class="row"><button type="button" data-cn="ask">Different questions</button></div></section></div>
-<section class="card g" style="margin-top:20px"><h2>Tonight’s table</h2><div class="cnf"><label>What are you calling it?<input id="cnName" maxlength="60" value="${esc(cn.n)}" placeholder="Our Culture Night"></label><label>How many are coming?<input id="gn" type="number" min="1" max="200" value="${cn.g}"></label><label>How hungry?<select id="cnHun">${opts(
+<section class="card g" style="margin-top:20px"><h2>Tonight’s table</h2><div class="cnf"><label>What are you calling it?<input id="cnName" maxlength="60" value="${esc(cn.n)}" placeholder="Our culture dinner"></label><label>How many are coming?<input id="gn" type="number" min="1" max="200" value="${cn.g}"></label><label>How hungry?<select id="cnHun">${opts(
       [
         ['0.75', 'Just a taste of each'],
         ['1', 'A regular dinner'],
@@ -1297,7 +1297,7 @@ const cnDraw = () => {
   $('[data-cn=back]').hidden = !cn.old;
 };
 
-/* Culture Night’s buttons. */
+/* Explore Different Cultures’ buttons. */
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-cn]');
   if (!b) return;
@@ -1384,7 +1384,7 @@ document.addEventListener('click', e => {
   cnDraw();
 });
 
-/* Culture Night’s dropdowns. */
+/* Explore Different Cultures’ dropdowns. */
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.cnf) {

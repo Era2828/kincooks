@@ -17,7 +17,7 @@ const DB_URL = 'https://vgxnascdaeasnfbqhwzp.supabase.co',
    can’t be bought until its three links are all filled in. The full guide is in database/README.md.
    ============================================================================
      calc    Recipe Calculator: $5 a month, $6 for one month, or $48 a year.
-     diet    What Can We Eat?: $6 a month, $8 for one month, or $60 a year.
+     diet    Restrictions Manager: $6 a month, $8 for one month, or $60 a year.
      manage  Your Stripe customer portal link, where members change cards or cancel.
    In each one, month renews every month, once never renews, and year renews every year.
    These links are meant to be seen. Never paste a Stripe key (sk_… or rk_…) or a whsec_ secret in this file.

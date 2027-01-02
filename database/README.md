@@ -43,7 +43,7 @@ Two adults can link their profiles with an invite that works once, for 7 days. N
 
 ## KinCooks Pro
 
-The Recipe Calculator and What Can We Eat? are sold separately through [Stripe](https://stripe.com). Each one is locked until someone pays, and can't be bought until its three links are in `app/js/00-database-settings.js`. **About 30 minutes.** Start in Stripe's test mode, then do the same steps again in live mode.
+The Recipe Calculator and Restrictions Manager are sold separately through [Stripe](https://stripe.com). Each one is locked until someone pays, and can't be bought until its three links are in `app/js/00-database-settings.js`. **About 30 minutes.** Start in Stripe's test mode, then do the same steps again in live mode.
 
 1. Make a Stripe account and finish its business details, so it can pay you.
 2. Under **Product catalog**, add two products, each with three prices in US dollars:
@@ -51,7 +51,7 @@ The Recipe Calculator and What Can We Eat? are sold separately through [Stripe](
    | Product | Monthly (recurring) | Yearly (recurring) | One month (one-off) |
    | --- | --- | --- | --- |
    | Recipe Calculator | $5 | $48 | $6 |
-   | What Can We Eat? | $6 | $60 | $8 |
+   | Restrictions Manager | $6 | $60 | $8 |
 
 3. Make a **Payment Link** for each of the six prices. In each one:
    - Under **After payment**, choose to redirect to `https://era2828.github.io/kincooks/app/#prothanks`.

@@ -1,6 +1,6 @@
 /* ============================================================================
    KINCOOKS  |  WHICH RECIPES SOUND LIKE THIS?
-   Runs on Supabase. What’s in My Fridge and What Can We Eat? send what sounds good, like
+   Runs on Supabase. Fridge Assistant and Restrictions Manager send what sounds good, like
    “cozy and spicy for a cold night,” and get back how close each recipe is.
    ============================================================================
    How it works:

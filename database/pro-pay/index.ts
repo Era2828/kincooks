@@ -29,7 +29,7 @@ export const signed = async (body: string, header: string, secret: string, now =
   });
 };
 
-/* Each price, in cents. $6 is one month of the Recipe Calculator, or What Can We Eat? every month. */
+/* Each price, in cents. $6 is one month of the Recipe Calculator, or Restrictions Manager every month. */
 const PRICES: Record<string, string> = {
   'payment 600': 'calc',
   'subscription 500': 'calc',

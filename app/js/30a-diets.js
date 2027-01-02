@@ -1,12 +1,12 @@
 /* ============================================================================
    KINCOOKS  |  WHAT CAN WE EAT?
-   Dietary needs, used by the What Can We Eat? page and by What’s in My Fridge.
+   Dietary needs, used by the Restrictions Manager page and by Fridge Assistant.
    ============================================================================
    In this file:
      DIET      The needs in the dropdown: [name, what to keep out, other words for it].
      HAS       What’s in each ingredient: wheat, milk, egg and so on.
      SUB       Easy trades. Soy sauce has wheat, so gluten-free cooks use tamari.
-     HID       Ingredients that What’s in My Fridge doesn’t list, like flour and wine.
+     HID       Ingredients that Fridge Assistant doesn’t list, like flour and wine.
      FREE      Recipes whose cooks say they’re vegan, vegetarian or gluten-free.
      dn        The needs you picked. They stay on this device and are never sent anywhere.
      fits      Does a recipe fit? Says what to trade, or returns nothing.
@@ -480,7 +480,7 @@ const mix = (rows, n, spread = 3) => {
   return out;
 };
 
-/* ---- The What Can We Eat? page (#diet) ---- */
+/* ---- The Restrictions Manager page (#diet) ---- */
 
 /* Times of day, and the meals that suit them. */
 const TIMES = {
@@ -554,7 +554,7 @@ const dtOut = () => {
 V.diet = () => {
   setTimeout(dtOut);
   const op = (v, n, on) => `<option value="${esc(v)}" ${on ? 'selected' : ''}>${n}</option>`;
-  return `<div class="w sec"><h1>What Can We Eat?</h1><p>Somebody’s gluten-free, somebody’s vegan and Dad can’t have nuts. Pick everything you need to work around, and we’ll find dishes the whole table can share.</p><section class="card mint" style="margin-top:20px">${dietBox()}<div class="g dgrid"><label>Meal<select data-dt="meal">${op('', 'Any meal', !dt.meal)}${Object.entries(
+  return `<div class="w sec"><h1>Restrictions Manager</h1><p>Somebody’s gluten-free, somebody’s vegan and Dad can’t have nuts. Pick everything you need to work around, and we’ll find dishes the whole table can share.</p><section class="card mint" style="margin-top:20px">${dietBox()}<div class="g dgrid"><label>Meal<select data-dt="meal">${op('', 'Any meal', !dt.meal)}${Object.entries(
     MEAL
   )
     .map(([k, v]) => op(k, v[0], dt.meal === k))
