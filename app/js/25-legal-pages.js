@@ -5,6 +5,7 @@
    In this file:
      CONTACT     Where people can reach you.
      legal       The layout every legal page shares.
+     legalPart   One section. Long ones are dropdowns.
 
    These describe what the site really does. If you add analytics, ads, accounts or a mailing
    list, change the privacy page first, then TERMS_DATE below. Have a lawyer in your state review all of them.
@@ -16,7 +17,14 @@ const TERMS_DATE = '2027-01-01';
 /* Where people can reach you. */
 const CONTACT = 'https://910designco.wordpress.com/contact/';
 
-/* The layout every legal page shares: title, introduction and [heading, text] sections. */
+/* A section with a long text folds into a dropdown. Short ones stay open, and so does any section marked “stay”:
+   the ones about safety, money and limits that people shouldn’t have to tap to see. */
+const legalPart = ([h, b, stay]) =>
+  !stay && b.replace(/<[^>]+>/g, '').length > 450
+    ? `<details class="region"><summary><h2>${h}</h2></summary><div class="more">${b}</div></details>`
+    : `<section><h2>${h}</h2>${b}</section>`;
+
+/* The layout every legal page shares: title, introduction and [heading, text, stay] sections. */
 const legal = (id, t, intro, parts) =>
   `<div class="w sec legal"><nav class="chips" aria-label="Legal pages">${[
     ['privacy', 'Privacy'],
@@ -30,7 +38,7 @@ const legal = (id, t, intro, parts) =>
     .map(([k, n]) => `<a class="btn" href="#${k}" ${k === id ? 'aria-current="page"' : ''}>${n}</a>`)
     .join(
       ''
-    )}</nav><h1>${t}</h1><p class="small">In effect from ${new Date(TERMS_DATE + 'T12:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p><p>${intro}</p>${parts.map(([h, b]) => `<section><h2>${h}</h2>${b}</section>`).join('')}</div>`;
+    )}</nav><h1>${t}</h1><p class="small">In effect from ${new Date(TERMS_DATE + 'T12:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p><p>${intro}</p>${parts.map(legalPart).join('')}</div>`;
 
 /* A bulleted list. */
 const bul = a => `<ul class="plainl">${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
@@ -106,7 +114,8 @@ Object.assign(V, {
         ],
         [
           'Cooking is at your own risk',
-          `<p>Kitchens have heat, blades, allergens and germs. You’re responsible for your cooking, your kitchen, the people you feed and the children you supervise. Recipes, amounts, conversions, timers, translations and age suggestions are general information, not professional, medical or nutrition advice. Our recipe cards are our own versions, written with help from AI. We haven’t tested every one in a kitchen, and we don’t test family recipes or recipes on other sites. Please read <a href="#foodsafety">food safety and allergies</a> and <a href="#safety">kids’ safety</a> before you cook.</p>`
+          `<p>Kitchens have heat, blades, allergens and germs. You’re responsible for your cooking, your kitchen, the people you feed and the children you supervise. Recipes, amounts, conversions, timers, translations and age suggestions are general information, not professional, medical or nutrition advice. Our recipe cards are our own versions, written with help from AI. We haven’t tested every one in a kitchen, and we don’t test family recipes or recipes on other sites. Please read <a href="#foodsafety">food safety and allergies</a> and <a href="#safety">kids’ safety</a> before you cook.</p>`,
+          'stay'
         ],
         ...(dbOn()
           ? [
@@ -120,7 +129,8 @@ Object.assign(V, {
           ? [
               [
                 'KinCooks Pro',
-                `<p>Two tools are paid, and each is sold separately. Everything else on KinCooks is free.</p>${bul(Object.keys(PRODS).filter(proOn).map(p => `<b>${PRODS[p].name}:</b> $${PRODS[p].month} a month, charged today and every month until you cancel. Or $${PRODS[p].year} a year, charged today and every year until you cancel. Or $${PRODS[p].once} once for one month, which doesn’t renew.`))}<p>Cancel any time from <a href="#myplans">My Plans</a>. You keep the tool until the end of the time you’ve paid for. Deleting your KinCooks account doesn’t cancel a plan, so cancel it first. If a charge looks wrong, <a href="${CONTACT}" target="_blank" rel="noopener">contact us</a> and we’ll sort it out. If we change a price, we’ll tell you before your next payment.</p><p>Restrictions Manager helps you find ideas. It isn’t medical advice, and it can’t promise that a dish is safe for an allergy.</p><p>Stripe handles every payment under its own <a href="https://stripe.com/legal/consumer" target="_blank" rel="noopener">terms</a>. We never see your card number.</p>`
+                `<p>Two tools are paid, and each is sold separately. Everything else on KinCooks is free.</p>${bul(Object.keys(PRODS).filter(proOn).map(p => `<b>${PRODS[p].name}:</b> $${PRODS[p].month} a month, charged today and every month until you cancel. Or $${PRODS[p].year} a year, charged today and every year until you cancel. Or $${PRODS[p].once} once for one month, which doesn’t renew.`))}<p>Cancel any time from <a href="#myplans">My Plans</a>. You keep the tool until the end of the time you’ve paid for. Deleting your KinCooks account doesn’t cancel a plan, so cancel it first. If a charge looks wrong, <a href="${CONTACT}" target="_blank" rel="noopener">contact us</a> and we’ll sort it out. If we change a price, we’ll tell you before your next payment.</p><p>Restrictions Manager helps you find ideas. It isn’t medical advice, and it can’t promise that a dish is safe for an allergy.</p><p>Stripe handles every payment under its own <a href="https://stripe.com/legal/consumer" target="_blank" rel="noopener">terms</a>. We never see your card number.</p>`,
+                'stay'
               ]
             ]
           : []),
@@ -138,11 +148,13 @@ Object.assign(V, {
         ],
         [
           'No promises about the site',
-          '<p><b>KINCOOKS IS FREE AND PROVIDED “AS IS” AND “AS AVAILABLE.” TO THE FULLEST EXTENT THE LAW ALLOWS, WE GIVE NO WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY AND NON-INFRINGEMENT.</b></p><p>The site may have mistakes, go down or lose what you saved. Keep your own copy of any recipe that matters to you.</p>'
+          '<p><b>KINCOOKS IS FREE AND PROVIDED “AS IS” AND “AS AVAILABLE.” TO THE FULLEST EXTENT THE LAW ALLOWS, WE GIVE NO WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY AND NON-INFRINGEMENT.</b></p><p>The site may have mistakes, go down or lose what you saved. Keep your own copy of any recipe that matters to you.</p>',
+          'stay'
         ],
         [
           'Limits on what we owe',
-          '<p><b>TO THE FULLEST EXTENT THE LAW ALLOWS, WE AREN’T LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR ILLNESS, ALLERGIC REACTION, INJURY OR PROPERTY DAMAGE THAT COMES FROM USING THE SITE OR A RECIPE. OUR TOTAL LIABILITY FOR ANY CLAIM IS LIMITED TO US$50.</b></p><p>Some places don’t allow some of these limits, so parts may not apply to you. Nothing here takes away rights that the law says you can’t give up.</p>'
+          '<p><b>TO THE FULLEST EXTENT THE LAW ALLOWS, WE AREN’T LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR ILLNESS, ALLERGIC REACTION, INJURY OR PROPERTY DAMAGE THAT COMES FROM USING THE SITE OR A RECIPE. OUR TOTAL LIABILITY FOR ANY CLAIM IS LIMITED TO US$50.</b></p><p>Some places don’t allow some of these limits, so parts may not apply to you. Nothing here takes away rights that the law says you can’t give up.</p>',
+          'stay'
         ],
         [
           'If your post causes a claim',
@@ -165,11 +177,13 @@ Object.assign(V, {
       [
         [
           'Allergies',
-          '<p>Allergen notes are a help, not a guarantee. They can be missing or wrong, brands change their ingredients, and home kitchens mix things together. Read every label, every time. If someone has a serious allergy, check each ingredient yourself and ask their doctor what’s safe. For a serious reaction, call 911 or your local emergency number right away.</p>'
+          '<p>Allergen notes are a help, not a guarantee. They can be missing or wrong, brands change their ingredients, and home kitchens mix things together. Read every label, every time. If someone has a serious allergy, check each ingredient yourself and ask their doctor what’s safe. For a serious reaction, call 911 or your local emergency number right away.</p>',
+          'stay'
         ],
         [
           'Cook it through',
-          `<p>Use a food thermometer. The US government’s ${ext('https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures', 'safe temperature chart')} lists the right number for each food. Don’t taste raw dough or batter, since raw flour and raw eggs can make you sick. Raw oysters and other shellfish carry the same kind of risk, so serve them cooked to anyone who gets sick easily.</p>`
+          `<p>Use a food thermometer. The US government’s ${ext('https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures', 'safe temperature chart')} lists the right number for each food. Don’t taste raw dough or batter, since raw flour and raw eggs can make you sick. Raw oysters and other shellfish carry the same kind of risk, so serve them cooked to anyone who gets sick easily.</p>`,
+          'stay'
         ],
         [
           'Canning and preserving',

@@ -429,58 +429,11 @@ header .w {
   }
 }
 
-/* Home page: busy nights. */
-.busy {
-  display: grid;
-  gap: 18px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.busy a {
-  display: flex;
-  flex-direction: column;
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--card);
-  text-decoration: none;
-}
-.busy img,
-.busy a > svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4/3;
-  object-fit: cover;
-}
-.busy b {
-  padding: 14px 16px 0;
-  font-size: 19px;
-  line-height: 1.2;
-}
-.busy span {
-  padding: 4px 16px 0;
-  font-size: 16px;
-}
-.busy i {
-  margin-top: auto;
-  padding: 10px 16px 14px;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--soft);
-}
-.busy a:hover b {
-  text-decoration: underline;
-}
+/* The time on a recipe in the busy night lists. */
 .mins {
   font-weight: 700;
   font-size: 14px;
   color: var(--redt);
-}
-@media (max-width: 1000px) {
-  .busy {
-    gap: 12px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 /* Home page: the Share and join in photos. */
@@ -3038,6 +2991,8 @@ span.gup {
 .region summary { display: grid; grid-template-columns: 96px 1fr 24px; gap: 16px; align-items: center; padding-right: 18px; cursor: pointer; list-style: none }
 .region summary::-webkit-details-marker { display: none }
 .region summary img, .region summary .drawn { width: 96px; height: 84px; object-fit: cover; display: block }
+.region summary img { align-self: stretch; height: 0; min-height: max(84px, 100%) }
+.region summary small i { font-style: normal; white-space: nowrap }
 .region summary .drawn { display: grid; place-items: center }
 .region summary .drawn svg { width: 66px }
 .region summary b, .region summary small { display: block }
@@ -3047,6 +3002,15 @@ span.gup {
 .region[open] summary::after { transform: rotate(-135deg) }
 .region .more { padding: 6px 16px 18px }
 .region .ctry { margin: 12px 0 16px }
+
+/* Longer sections on other pages, as dropdowns. Without a photo, the title takes the whole width. */
+.drops { align-items: start; margin-top: 14px }
+.drops .region[open] { flex-basis: 340px }
+.region .more .plainl { margin-bottom: 12px }
+.legal > .region { max-width: 72ch; margin-top: 14px }
+.legal > .region summary { grid-template-columns: 1fr 24px; padding: 16px 18px }
+.legal > .region summary h2 { margin: 0; font-size: 22px }
+.legal > .region .more p { margin-top: 10px }
 
 /* The recipe card at the top of every recipe page, and its pop-up. */
 .tcard { display: block; width: 100%; padding: 0; border: 2px solid var(--line); border-radius: 22px; overflow: hidden; background: #fff; color: var(--ink); text-align: left; font-weight: 400; cursor: pointer; transition: transform .2s, box-shadow .2s }

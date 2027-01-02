@@ -34,7 +34,7 @@ const PICO = {
 };
 const pico = k => `<svg class="pico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${PICO[k][0]}"/>${PICO[k][1]}</svg>`;
 
-/* The tools people can buy. “pages” are the ones that need it, and “open” is where its button goes. */
+/* The tools people can buy. Each group in “does” is a dropdown: [name, list, photo]. “pages” are the ones that need it, and “open” is where its button goes. */
 const PRODS = {
   calc: {
     name: 'Recipe Calculator',
@@ -57,12 +57,12 @@ const PRODS = {
       ['“Is that too much salt?”', 'Post the recipe and ask cooks who’ve made it, before you ruin a pot.', 'salt']
     ],
     does: () => [
-      ['Convert amounts', [`${Object.keys(DEN).length} ingredients, from masa harina to cocoa`, `${Object.keys(UN).length} units in: ${Object.values(UN).map(u => u[1].replace(/ \(.*/, '')).join(', ')}`, 'Every answer in grams, cups, tablespoons, teaspoons, ounces and milliliters', 'Tells you which measuring cups and spoons to reach for', 'Oven temperatures from 100 to 600°F']],
-      ['Pinches and dollops', [`Knows ${WORDS.length} old measuring words, with the usual range for each`, 'Works on one line or a whole recipe', 'Halves, doubles, triples or quadruples as it goes', 'Explains oven words, like “slow” and “moderate”', 'Save your conversions, or copy them out']],
-      ['Translate a recipe', ['Type a family recipe in her words', 'Get cups, spoons and grams for every line', 'Change any amount before you save it', 'Save it to your cookbook, or ask other cooks to check it', 'Uses your own family’s handfuls when they match', 'A built-in measuring chart does the work, and AI helps in the version hosted in Claude']],
-      ['Our family’s handfuls', ['Save as many family measures as you like: handfuls, mugs, ladles, pinches', 'Step-by-step help for weighing one', 'Resize from any number of people to any other', 'Converts a whole recipe written in her words', 'Your measures show up in the converter too']],
-      ['Ask other cooks', ['Post a recipe and ask if the amounts look right', 'See who’d use less, more or the same', 'Read tips from cooks who’ve made it', 'Save any shared recipe to your own cookbook']],
-      ['The details', ['Works in any modern browser on a phone, tablet or computer', 'Nothing to install or update', 'Your family measures save to your account and follow you to every device', 'Menus in 44 languages', 'Weights are kitchen averages, so scoop gently and level it off']]
+      ['Convert amounts', [`${Object.keys(DEN).length} ingredients, from masa harina to cocoa`, `${Object.keys(UN).length} units in: ${Object.values(UN).map(u => u[1].replace(/ \(.*/, '')).join(', ')}`, 'Every answer in grams, cups, tablespoons, teaspoons, ounces and milliliters', 'Tells you which measuring cups and spoons to reach for', 'Oven temperatures from 100 to 600°F'], 'sk-measure2'],
+      ['Pinches and dollops', [`Knows ${WORDS.length} old measuring words, with the usual range for each`, 'Works on one line or a whole recipe', 'Halves, doubles, triples or quadruples as it goes', 'Explains oven words, like “slow” and “moderate”', 'Save your conversions, or copy them out'], 'sk-knead2'],
+      ['Translate a recipe', ['Type a family recipe in her words', 'Get cups, spoons and grams for every line', 'Change any amount before you save it', 'Save it to your cookbook, or ask other cooks to check it', 'Uses your own family’s handfuls when they match', 'A built-in measuring chart does the work, and AI helps in the version hosted in Claude'], 'sk-stir2'],
+      ['Our family’s handfuls', ['Save as many family measures as you like: handfuls, mugs, ladles, pinches', 'Step-by-step help for weighing one', 'Resize from any number of people to any other', 'Converts a whole recipe written in her words', 'Your measures show up in the converter too'], 'sk-measure'],
+      ['Ask other cooks', ['Post a recipe and ask if the amounts look right', 'See who’d use less, more or the same', 'Read tips from cooks who’ve made it', 'Save any shared recipe to your own cookbook'], 'sk-decorate2'],
+      ['The details', ['Works in any modern browser on a phone, tablet or computer', 'Nothing to install or update', 'Your family measures save to your account and follow you to every device', 'Menus in 44 languages', 'Weights are kitchen averages, so scoop gently and level it off'], 'sk-sift']
     ],
     keep: ['What happens to our handfuls if I stop?', 'They stay saved. If you come back, they’re right where you left them.']
   },
@@ -85,10 +85,10 @@ const PRODS = {
       ['Hidden ingredients', 'It knows that soy sauce has wheat, and that many tamales have lard.', 'look']
     ],
     does: () => [
-      ['Dietary needs', [`${Object.keys(DIET).length} choices: ${Object.values(DIET).map(d => d[0].replace(/ \(.*/, '').toLowerCase()).join(', ')}`, 'Type in anything else, like kiwi or mushrooms', 'Fixes typos, and warns you when it can’t check for something', 'Pick as many as you need at once']],
-      ['Finding dishes', [`Checks ${R.length} recipes`, 'Choose a meal, a time of day, a country or a whole culture', 'Every match, 25 to a page, with filters for the kind of food and the time you have', 'Tell it what sounds good, and AI puts the closest ones first', 'Suits the cooking level you pick in My Family']],
-      ['Making it work', ['Shows the trade to make when a dish needs one', 'Links to every full recipe', 'Save any idea to your cookbook', 'New ideas each day']],
-      ['The details', ['Works in any modern browser on a phone, tablet or computer', 'Nothing to install or update', 'Dietary needs stay on your device and are never sent to us', 'Menus in 44 languages', 'It goes by the ingredients a dish usually has, so always read the full recipe and every label']]
+      ['Dietary needs', [`${Object.keys(DIET).length} choices: ${Object.values(DIET).map(d => d[0].replace(/ \(.*/, '').toLowerCase()).join(', ')}`, 'Type in anything else, like kiwi or mushrooms', 'Fixes typos, and warns you when it can’t check for something', 'Pick as many as you need at once'], 'sk-produce2'],
+      ['Finding dishes', [`Checks ${R.length} recipes`, 'Choose a meal, a time of day, a country or a whole culture', 'Every match, 25 to a page, with filters for the kind of food and the time you have', 'Tell it what sounds good, and AI puts the closest ones first', 'Suits the cooking level you pick in My Family'], 'sk-table'],
+      ['Making it work', ['Shows the trade to make when a dish needs one', 'Links to every full recipe', 'Save any idea to your cookbook', 'New ideas each day'], 'sk-tear'],
+      ['The details', ['Works in any modern browser on a phone, tablet or computer', 'Nothing to install or update', 'Dietary needs stay on your device and are never sent to us', 'Menus in 44 languages', 'It goes by the ingredients a dish usually has, so always read the full recipe and every label'], 'sk-produce']
     ],
     keep: ['Can I rely on it for a serious allergy?', 'Use it to find ideas, and never as the final word. It can’t see the brands in your kitchen or changes in a recipe. Read the whole recipe and every label each time.']
   }
@@ -180,7 +180,7 @@ const proPage = p => {
       : `<div class="pplans" id="plans">${['month', 'year', 'once'].map(k => planCard(p, k)).join('')}</div><p class="small" style="margin-top:12px">${proOn(p) ? (inn ? 'You’ll pay on Stripe’s secure page, then come right back.' : 'First you’ll make a free account or sign in, then you’ll pay on Stripe’s secure page.') : 'This tool is locked until you have a plan. Plans aren’t on sale yet, and they’re coming soon.'} Prices are in US dollars, and tax may be added. By paying you agree to the <a href="#terms">terms</a>.</p>`
   }
 <section style="margin-top:40px"><h2>Problems it solves</h2><div class="g two" style="margin-top:14px">${x.solves().map(([h, t, k]) => `<div class="card psolve">${pico(k)}<div><h3>${h}</h3><p>${t}</p></div></div>`).join('')}</div></section>
-<section style="margin-top:40px"><h2>Everything it does</h2><div class="g two" style="margin-top:14px;align-items:start">${x.does().map(([h, l]) => `<div class="card"><h3>${h}</h3>${bul(l)}</div>`).join('')}</div></section>
+<section style="margin-top:40px"><h2>Everything it does</h2><div class="regions drops">${x.does().map(([h, l, k]) => drop(art(k, '', ''), h, '', bul(l))).join('')}</div></section>
 <section style="margin-top:40px"><h2>FAQs</h2><div class="g" style="gap:10px;margin-top:14px">${asks.map(([q, a]) => `<details class="card"><summary><b>${q}</b></summary><p style="margin-top:10px">${a}</p></details>`).join('')}</div></section><div class="row" style="margin-top:30px">${has ? '' : '<button class="pri" data-pro="up">See the plans</button>'}<a class="btn" href="#${PRODS[other].page}">Look at ${PRODS[other].name}</a></div></div>`;
 };
 

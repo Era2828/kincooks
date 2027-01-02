@@ -12,6 +12,7 @@
      BUSY      The eight sections: [name, short line, which recipes, photo].
      busyOf    Every recipe in one section.
      V.busy    The page for each one.
+     busyHome  The home page dropdowns.
 
    When you add a recipe, add it to MINS with an honest time. The others work out from there.
    ============================================================================ */
@@ -131,17 +132,18 @@ V.busy = k => {
     .join('')}</nav><div id="rsBusy" style="margin-top:22px"></div><p class="small" style="margin-top:28px">Times are our best estimates and include prep. Yours may run longer the first time, so check the full recipe before you start.</p></div>`;
 };
 
-/* The home page section. Each tile gets its own photo. */
+/* The home page section: a dropdown for each kind of night, with its own photo and six dishes to start with. */
 const busyHome = () => {
   const b = $('#busyBox');
   if (!b || b.innerHTML) return;
   const used = new Set();
   b.innerHTML = Object.entries(BUSY)
-    .map(([k, [n, line, , want]]) => {
+    .map(([k, [n, line, , want, intro]]) => {
       const l = busyOf(k),
-        r = (want && l.find(x => x.id === want)) || l.find(x => P[x.p] && !used.has(x.p) && !used.has(x.f) && !x.m.includes('dessert')) || l.find(x => P[x.p] && !used.has(x.p));
-      if (r) used.add(r.p).add(r.f);
-      return `<a href="#busy-${k}">${r ? art(r.p, '', '') : drawn('bowl', '')}<b>${n}</b><span>${line}</span><i>${l.length} recipes</i></a>`;
+        r = (want && l.find(x => x.id === want)) || l.find(x => P[x.p] && !used.has(x.p) && !used.has(x.f) && x.m.includes('dinner')) || l.find(x => P[x.p] && !used.has(x.p)) || l[0];
+      used.add(r.p).add(r.f);
+      const some = mix(l.filter(x => x !== r && P[x.p] && !x.m.includes('dessert')).map(x => ({ r: x, f: x.f, cs: x.cs, score: daily(x.id) * 2 + (x.m.includes('dinner') ? 2 : 0) })), 5, 1.5).map(x => x.r);
+      return drop(tile([r]), n, `${line} <i>${l.length} recipes</i>`, `<p>${intro}</p>${dishes([r, ...some])}<a class="btn pri" href="#busy-${k}">See all ${l.length}<span class="sr">: ${n}</span></a>`, 'busy');
     })
     .join('');
 };

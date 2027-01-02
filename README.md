@@ -33,6 +33,7 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 - **Printing:** 3 x 5 recipe cards, and 6 x 9 softcover or hardcover books with family memories, gift notes, themes and your own cover photo. The PDFs follow Lulu's print sizes
 - **44 languages:** the button is at the bottom of every page
 - **Fridge Assistant** and **Restrictions Manager (Pro):** every recipe in the collection that fits what you have and every dietary need at the table. Rules decide what fits, and AI only puts the ideas in order
+- **Photo dropdowns:** busy nights, star ingredients and other long lists open with a tap (`drop` in `app/js/02-photos-and-drawings.js`)
 - **Results pages:** every tool that finds recipes shows all its matches, 25 to a page, with a count, page numbers and filters for kind of food, meal, country and time (`app/js/30c-results.js`)
 - **Ingredient Muse:** type one ingredient and see the recipes that show it off, what it goes well with, and ways to use it by meal and time
 - **My Family:** profiles for Dad, Mom and other grown-ups, linked to each other and the kids, with a cooking level that changes the recipes and the start-to-finish plan

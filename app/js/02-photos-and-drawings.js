@@ -24,6 +24,8 @@
      drawn     A drawing, for recipes with no photo.
      pic       Picks the best picture for a recipe: the cook’s, ours, a family photo, or a drawing.
      tile      A small picture for a country tile.
+     drop      A dropdown with a photo, a title and a short line.
+     dishes    Recipe links with small photos, for inside a dropdown.
    ============================================================================ */
 
 /* Photo credits: [file, photographer, license, caption]. */
@@ -1666,3 +1668,11 @@ const tile = a => {
   const r = a.find(x => P[x.p]);
   return r ? art(r.p, '', '') : drawn(a[0]?.f || 'bread', '');
 };
+
+/* A dropdown with a photo, a title and a short line. Ones that share a group close each other. */
+const drop = (img, t, line, body, group = '') =>
+  `<details class="region" ${group ? `name="${group}"` : ''}><summary>${img}<span><b>${t}</b>${line ? `<small>${line}</small>` : ''}</span></summary><div class="more">${body}</div></details>`;
+
+/* Recipe links with small photos, for inside a dropdown. */
+const dishes = l =>
+  `<div class="ctry">${l.map(r => `<a href="#recipe-${r.id}">${tile([r])}<span><b>${r.t}</b></span></a>`).join('')}</div>`;

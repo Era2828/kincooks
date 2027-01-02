@@ -4,7 +4,7 @@
    ============================================================================
    In this file:
      V.star    The page (#star-fig, #star-omelet and so on).
-     starHome  The home page section. A section shows up there once one of its own dishes has a photo.
+     starHome  The home page dropdowns. A section shows up there once one of its own dishes has a photo.
    ============================================================================ */
 V.star = k => {
   if (!STAR[k]) k = 'grilled';
@@ -24,12 +24,13 @@ const starHome = () => {
   if (!b || b.innerHTML) return;
   const used = new Set();
   b.innerHTML = Object.entries(STAR)
-    .map(([k, [n, line]]) => {
+    .map(([k, [n, line, , intro]]) => {
       const l = starOf(k),
         r = l.find(x => P[x.p] && !used.has(x.p) && (x.star?.includes(k) || ['cheddar', 'cream', 'fancy'].includes(k)));
       if (!r) return '';
       used.add(r.p);
-      return `<a href="#star-${k}">${art(r.p, '', '')}<b>${n}</b><span>${line}</span><i>${l.length} recipes</i></a>`;
+      const some = l.filter(x => x !== r && P[x.p]).slice(0, 5);
+      return drop(tile([r]), n, `${line} <i>${l.length} recipes</i>`, `<p>${intro}</p>${dishes([r, ...some])}<a class="btn pri" href="#star-${k}">See all ${l.length}<span class="sr">: ${n}</span></a>`, 'star');
     })
     .join('');
 };
