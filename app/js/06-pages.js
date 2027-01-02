@@ -86,7 +86,10 @@ const V = {
     if (!c) return V.recipes();
     const g = cuisine(c),
       n = WORLD[g].filter(x => x !== c);
-    return `<div class="w sec"><a href="#world">All countries</a><h1 style="margin-top:12px">${c}</h1><p>${g} cooking. Open a dish to read where it came from.</p><div class="cards" style="margin-top:24px">${[...famIn({ country: c }).map(fam), ...inC(c).map(card)].join('')}</div>${n.length ? `<h2 style="margin-top:40px">Nearby kitchens</h2><div class="ctry">${n.map(x => `<a href="#country-${slug(x)}">${tile(inC(x))}<b>${x}</b></a>`).join('')}</div>` : ''}</div>`;
+    setTimeout(() =>
+      results('rsCountry', [...famIn({ country: c }).map(x => ({ t: x.t, w: x.w, f: x.k, fs: famFoods(x), m: x.m || [], cs: x.cs || [], html: () => fam(x) })), ...inC(c).map(r => ({ r, html: () => card(r) }))], { skip: ['where'] })
+    );
+    return `<div class="w sec"><a href="#world">All countries</a><h1 style="margin-top:12px">${c}</h1><p>${g} cooking. Open a dish to read where it came from.</p><div id="rsCountry" style="margin-top:24px"></div>${n.length ? `<h2 style="margin-top:40px">Nearby kitchens</h2><div class="ctry">${n.map(x => `<a href="#country-${slug(x)}">${tile(inC(x))}<b>${x}</b></a>`).join('')}</div>` : ''}</div>`;
   },
 
   /* ---- Thank-yous and photo credits (#credits) ---- */

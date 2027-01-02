@@ -67,18 +67,14 @@ function list() {
               [x.t, x.n, x.w, x.y, 'family', ...famFoods(x).map(k => FOOD[k][0]), ...(x.m || []), ...(x.cs || [])].join(' ')
             )
         );
-  const n = a.length + fm.length;
-  $('#cnt').textContent = n + (n === 1 ? ' recipe' : ' recipes');
-  const all2 = [...fm.map(fam), ...a.map(card)],
-    co = cols($('#list')) || 1;
-  let cut = Math.min(shown, all2.length);
-  if (cut < all2.length) cut -= cut % co;
-  $('#list').innerHTML =
-    all2.slice(0, cut).join('') ||
-    '<p>Nothing like that yet. Try another word, or be the one who adds it.</p>';
-  $('#more').hidden = cut >= all2.length;
-  famPics();
-  fill();
+  results(
+    'list',
+    [
+      ...fm.map(x => ({ t: x.t, w: x.w, f: x.k, fs: famFoods(x), m: x.m || [], cs: x.cs || [], html: () => fam(x) })),
+      ...a.map(r => ({ r, html: () => card(r) }))
+    ],
+    { skip: ['q', 'meal', 'food', 'where'], best: 'Photos first', none: '<p role="status">Nothing like that yet. Try another word, or be the one who adds it.</p>' }
+  );
 }
 
 /* How many columns the grid has. */
@@ -110,7 +106,7 @@ let rz;
 /* Refits the recipe grid when the window changes size. */
 addEventListener('resize', () => {
   clearTimeout(rz);
-  rz = setTimeout(() => ($('#list') ? list() : fill()), 120);
+  rz = setTimeout(fill, 120);
 });
 
 /* Her Handful: turns handfuls into grams for any crowd. */

@@ -259,9 +259,6 @@ document.addEventListener('click', async e => {
       kstep = { s: 'new' };
       go();
     }
-  } else if (p === 'kmore') {
-    kmore += 48;
-    go(1);
   } else if (p === 'kback') {
     kstep = { s: kstep.s };
     go();

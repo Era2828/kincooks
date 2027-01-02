@@ -79,14 +79,14 @@ const PRODS = {
     solves: () => [
       ['You’re cooking three dinners a night', 'Put in everybody’s needs at once and get dishes that work for all of them.', 'pots'],
       ['Gluten-free, nut-free and a vegan walk in', 'Stack as many needs as you like. Every dish has to pass every one.', 'list'],
-      ['Guests are coming and you’re nervous', 'Pick the meal and the time of day, and have 10 ideas before you’ve found a pen.', 'serve'],
+      ['Guests are coming and you’re nervous', 'Pick the meal and the time of day, and have pages of ideas before you’ve found a pen.', 'serve'],
       ['The safe list got boring', `Dishes from ${Object.values(WORLD).flat().filter(c => inC(c).length).length} countries, mixed so you don’t get the same cuisine over and over.`, 'globe'],
       ['“I can’t have that one”', 'Easy trades turn a no into a yes, like tamari for soy sauce or cornstarch for flour.', 'swap'],
       ['Hidden ingredients', 'It knows that soy sauce has wheat, and that many tamales have lard.', 'look']
     ],
     does: () => [
       ['Dietary needs', [`${Object.keys(DIET).length} choices: ${Object.values(DIET).map(d => d[0].replace(/ \(.*/, '').toLowerCase()).join(', ')}`, 'Type in anything else, like kiwi or mushrooms', 'Fixes typos, and warns you when it can’t check for something', 'Pick as many as you need at once']],
-      ['Finding dishes', [`Checks ${R.length} recipes`, 'Choose a meal, a time of day, a country or a whole culture', '10 ideas at a time, from as many countries as it can', 'Tell it what sounds good, and AI puts the closest ones first', 'Suits the cooking level you pick in My Family']],
+      ['Finding dishes', [`Checks ${R.length} recipes`, 'Choose a meal, a time of day, a country or a whole culture', 'Every match, 25 to a page, with filters for the kind of food and the time you have', 'Tell it what sounds good, and AI puts the closest ones first', 'Suits the cooking level you pick in My Family']],
       ['Making it work', ['Shows the trade to make when a dish needs one', 'Links to every full recipe', 'Save any idea to your cookbook', 'New ideas each day']],
       ['The details', ['Works in any modern browser on a phone, tablet or computer', 'Nothing to install or update', 'Dietary needs stay on your device and are never sent to us', 'Menus in 44 languages', 'It goes by the ingredients a dish usually has, so always read the full recipe and every label']]
     ],

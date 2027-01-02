@@ -11,7 +11,7 @@
      fr       What’s in your fridge, saved on this device and in your account.
      frWords  Finds known ingredients in anything typed.
      frRows   Works out what you can make, and keeps to your dietary needs (see 30a-diets.js).
-     frTen    Picks 10 ideas from different cultures.
+     frRank   Puts everything in order, closest to what you have first.
      frOut    Draws the answers.
      V.fridge The page.
    ============================================================================ */
@@ -856,7 +856,6 @@ Mexican street corn|corn,mayonnaise,cheese,lime,chili`
 
 /* What’s in your fridge. “use” is something to use up, “meal” narrows the answers. */
 let fr = { have: [], use: '', meal: '', ...load('fridge', {}) },
-  frShow = {},
   frAi = null,
   frMood = '';
 PARTS.fridge = v => (fr = { have: [], use: '', meal: '', ...v });
@@ -1025,24 +1024,24 @@ const frRows = () => {
     );
 };
 
-/* Ten ideas, closest to what you have first, from as many cultures as it can. */
-const frTen = rows =>
-  mix(
-    rows
-      .filter(o => o.miss.length <= 3)
+/* Everything that uses what you have, closest first. Inside each group, the countries take turns. */
+const FRNEED = ['You can make these now', 'Just one thing short', 'Two things short', 'Worth a bigger shop'];
+const frRank = rows =>
+  FRNEED.flatMap((h, k) => {
+    const l = rows
+      .filter(o => Math.min(o.miss.length, 3) === k)
       .map(o => ({
         ...o,
         score:
           lift(o.id) * 0.5 +
           Math.min(o.big, 4) * 0.8 -
-          o.miss.length * 1.6 -
+          o.miss.length * 0.8 -
           o.swap.length * 0.3 -
           o.tips.length * 0.2 +
           (frAi ? (frAi[o.id] || 0) * 4 : 0)
-      })),
-    10,
-    2.5
-  );
+      }));
+    return mix(l, l.length, k === 3 ? 1 : 2.5);
+  });
 
 /* One answer. */
 const frCard = o =>
@@ -1066,24 +1065,24 @@ const frOut = () => {
     b.innerHTML = '';
     return;
   }
-  const a = frRows(),
-    ten = frTen(a),
-    lands = new Set(ten.flatMap(o => (o.cs || []).slice(0, 1))).size,
-    used = new Set(ten.map(o => o.h)),
-    rest = a.filter(o => !used.has(o.h)),
-    part = (id, h, p, l) => {
-      const n = frShow[id] || 9;
-      return l.length
-        ? `<section style="margin-top:34px"><h2>${h}</h2><p>${p}</p><div class="cards grid" style="margin-top:14px">${l.slice(0, n).map(frCard).join('')}</div>${l.length > n ? `<button data-fr="more" data-v="${id}" style="margin-top:16px">Show more (${l.length - n} left)</button>` : ''}</section>`
-        : '';
-    },
-    now = rest.filter(o => !o.miss.length),
-    one = rest.filter(o => o.miss.length === 1),
-    two = rest.filter(o => o.miss.length === 2 && o.big >= 2),
-    can = a.filter(o => !o.miss.length).length;
-  b.innerHTML = ten.length
-    ? `<section style="margin-top:34px"><h2>${ten.length === 1 ? 'One idea' : `${ten.length} ideas`} for you</h2><p role="status">${can ? `You can make ${can} dish${can === 1 ? '' : 'es'} right now.` : 'These are the closest matches.'}${lands > 1 ? ` These ideas come from ${lands} countries.` : ''}${frAi ? ' AI helped put them in order.' : ''}${ten.length < 10 ? ' Add a few more ingredients to see more.' : ''}</p><div class="cards grid" style="margin-top:14px">${ten.map(frCard).join('')}</div></section>${part('now', 'More you can make now', 'You have the main ingredients.', now)}${part('one', 'Just one thing short', 'One quick stop, or ask a neighbor.', one)}${part('two', 'Two things short', 'Worth a grocery run.', two)}`
-    : `<div class="card mint" style="margin-top:22px"><h3>Nothing fits just yet</h3><p>${dnOn() ? 'Add more ingredients, or look through <a href="#diet">everything that fits your dietary needs</a>.' : fr.use || fr.meal ? 'Try a different meal, or set “Use up first” to Anything.' : 'Tick a few more things. Eggs, rice, potatoes, cheese and canned beans open up a lot.'}</p></div>`;
+  const a = frRank(frRows()),
+    can = a.filter(o => !o.miss.length).length,
+    lands = new Set(a.flatMap(o => (o.cs || []).slice(0, 1))).size;
+  results(
+    'frOut',
+    a.map(o => {
+      const k = Math.min(o.miss.length, 3);
+      return { r: o.id && rec(o.id), t: o.t, w: o.w, f: o.f, m: o.m, cs: o.cs, tag: String(k), group: FRNEED[k], html: () => frCard(o) };
+    }),
+    {
+      h: 'What you can cook',
+      note: `${can ? `You can make ${can} dish${can === 1 ? '' : 'es'} right now.` : 'These are the closest matches.'}${lands > 1 ? ` They come from ${lands} countries.` : ''}${frAi ? ' The closest to what you typed comes first.' : ''}`,
+      skip: ['meal'],
+      best: 'Closest first',
+      extra: ['What’s missing?', 'Show everything', { 0: 'Nothing, I can make it now', 1: 'Just one thing', 2: 'Two things', 3: 'Three or more' }],
+      none: `<div class="card mint" style="margin-top:22px"><h3>Nothing fits just yet</h3><p>${dnOn() ? 'Add more ingredients, or look through <a href="#diet">everything that fits your dietary needs</a>.' : fr.use || fr.meal ? 'Try a different meal, or set “Use up first” to Anything.' : 'Tick a few more things. Eggs, rice, potatoes, cheese and canned beans open up a lot.'}</p></div>`
+    }
+  );
 };
 
 /* Puts the ticks back in step with the list. */
@@ -1092,16 +1091,16 @@ const frTicks = () => $$('[data-frc]').forEach(x => (x.checked = fr.have.include
 /* The page. */
 V.fridge = () => {
   setTimeout(frOut);
-  return `<div class="w sec"><h1>Fridge Assistant</h1><p>Tell us what you’ve got and we’ll give you 10 ideas from different cultures. We’ll assume you have salt, pepper, oil, flour, sugar, spices and baking powder.</p><form class="row nw" id="frForm" style="max-width:640px;margin-top:20px"><input name="q" maxlength="400" autocomplete="off" aria-label="Type what you have" placeholder="Chicken, rice, half an onion…"><button class="pri">Add</button></form><p role="status" class="small" id="frMsg" style="min-height:1.5em;margin-top:6px"></p><section class="card mint"><h2>You have</h2><div class="chips wrap" id="frGot" style="margin-top:8px"></div><div class="row" style="margin-top:16px;align-items:end"><label style="flex:1 1 200px;max-width:280px">Use up first<select id="frUse"></select></label><label style="flex:1 1 200px;max-width:280px">For which meal?<select id="frMeal"><option value="">Any meal</option>${Object.entries(
+  return `<div class="w sec"><h1>Fridge Assistant</h1><p>Tell us what you’ve got and we’ll find every dish you can make, from all over the world. We’ll assume you have salt, pepper, oil, flour, sugar, spices and baking powder.</p><form class="row nw" id="frForm" style="max-width:640px;margin-top:20px"><input name="q" maxlength="400" autocomplete="off" aria-label="Type what you have" placeholder="Chicken, rice, half an onion…"><button class="pri">Add</button></form><p role="status" class="small" id="frMsg" style="min-height:1.5em;margin-top:6px"></p><section class="card mint"><h2>You have</h2><div class="chips wrap" id="frGot" style="margin-top:8px"></div><div class="row" style="margin-top:16px;align-items:end"><label style="flex:1 1 200px;max-width:280px">Use up first<select id="frUse"></select></label><label style="flex:1 1 200px;max-width:280px">For which meal?<select id="frMeal"><option value="">Any meal</option>${Object.entries(
     MEAL
   )
     .map(([k, v]) => `<option value="${k}" ${fr.meal === k ? 'selected' : ''}>${v[0]}</option>`)
-    .join('')}</select></label></div><div style="margin-top:20px">${dietBox()}</div><form id="frAsk" class="dmood"><label for="frMood">What sounds good? (optional)</label><div class="row nw"><input id="frMood" name="q" maxlength="160" autocomplete="off" value="${esc(frMood)}" placeholder="Quick and cozy, a little spicy"><button class="pri">Get my 10 ideas</button></div><p role="status" class="small" id="frAsked"></p></form></section><div class="g" style="gap:10px;margin-top:20px">${SHELF.map(
+    .join('')}</select></label></div><div style="margin-top:20px">${dietBox()}</div><form id="frAsk" class="dmood"><label for="frMood">What sounds good? (optional)</label><div class="row nw"><input id="frMood" name="q" maxlength="160" autocomplete="off" value="${esc(frMood)}" placeholder="Quick and cozy, a little spicy"><button class="pri">Show my ideas</button></div><p role="status" class="small" id="frAsked"></p></form></section><div class="g" style="gap:10px;margin-top:20px">${SHELF.map(
     ([n, l], i) =>
       `<details class="card" ${i < 3 && !fr.have.length ? 'open' : ''}><summary><b>${n}</b></summary><div class="pills" style="margin-top:12px">${l.map(x => `<label><input type="checkbox" data-frc="${esc(x.n)}" ${fr.have.includes(x.n) ? 'checked' : ''}><span>${x.n}</span></label>`).join('')}</div></details>`
   ).join(
     ''
-  )}</div><div id="frOut"></div>${SAFE}<p class="small" style="margin-top:12px">If something in your fridge looks or smells off, or you aren’t sure how old it is, throw it out.</p></div>`;
+  )}</div><div id="frOut" style="margin-top:34px"></div>${SAFE}<p class="small" style="margin-top:12px">If something in your fridge looks or smells off, or you aren’t sure how old it is, throw it out.</p></div>`;
 };
 
 /* Ticking and choosing. */
@@ -1152,7 +1151,7 @@ document.addEventListener('submit', e => {
   q.focus();
 });
 
-/* Taking things out, showing more, and the shopping list. */
+/* Taking things out, and the shopping list. */
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-fr]');
   if (!b) return;
@@ -1160,17 +1159,6 @@ document.addEventListener('click', e => {
   if (a === 'drop') fr.have = fr.have.filter(x => x !== v);
   else if (a === 'clear') {
     fr = { have: [], use: '', meal: fr.meal };
-    frShow = {};
-  } else if (a === 'more') {
-    frShow[v] = (frShow[v] || 9) + 12;
-    const n = $$('.frc', b.closest('section')).length;
-    frOut();
-    $$(`[data-fr="more"][data-v="${v}"]`).length;
-    $$('#frOut section')
-      .find(s => $$('.frc', s).length > n)
-      ?.querySelectorAll('.frc .go')
-      [n]?.focus();
-    return;
   } else if (a === 'shop') {
     const s = st();
     let l = s.lists.find(x => x.n === 'Shopping');

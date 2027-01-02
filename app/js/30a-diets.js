@@ -539,7 +539,6 @@ const TIMES = {
 
 /* Your answers on the page. */
 let dt = { meal: '', time: '', country: '', culture: '', mood: '', ...load('dietpage', {}) },
-  dtShow = 10,
   dtAi = null;
 const dtSave = () => save('dietpage', dt);
 
@@ -589,11 +588,20 @@ const dtOut = () => {
   const b = $('#dtOut');
   if (!b) return;
   const all = dtRows(),
-    l = mix(all, dtShow, dtAi ? 1.5 : 3),
+    l = mix(all, all.length, dtAi ? 1.5 : 3),
     n = new Set(l.flatMap(x => x.cs.slice(0, 1))).size;
-  b.innerHTML = all.length
-    ? `<h2>${dtShow > 10 ? 'Your ideas' : l.length === 1 ? 'One idea' : `${l.length} ideas`}</h2><p role="status">${all.length} recipe${all.length === 1 ? ' fits' : 's fit'}.${n > 1 ? ` These come from ${n} countries.` : ''}${dtAi ? ' AI put the closest to what you typed first.' : ''}</p><div class="cards grid" style="margin-top:14px">${l.map(dtCard).join('')}</div>${all.length > l.length ? '<button data-dn="more" style="margin-top:18px">Show 10 more</button>' : ''}`
-    : `<div class="card mint"><h3>Nothing fits all of that yet</h3><p>${dt.country || dt.culture ? 'Try another country or culture, or choose Anywhere.' : dt.meal || dt.time ? 'Try a different meal or time of day.' : 'Try taking off one of your picks, if it’s safe to.'} Know a dish that would fit? <a href="#box">Add it</a> for the next family.</p></div>`;
+  results(
+    'dtOut',
+    l.map(x => ({ r: x.r, tag: x.tips.length ? 'swap' : 'none', html: () => dtCard(x) })),
+    {
+      h: dnOn() ? 'Everything that fits' : 'Every recipe',
+      note: `${n > 1 ? `From ${n} countries. ` : ''}${dtAi ? 'The closest to what you typed comes first. ' : ''}Use the menus to narrow it down.`,
+      skip: ['meal', 'where'],
+      best: dtAi ? 'Closest first' : 'Best match',
+      extra: dnOn() ? ['Changes needed', 'With or without changes', { none: 'No changes needed', swap: 'With an easy trade' }] : null,
+      none: `<div class="card mint"><h3>Nothing fits all of that yet</h3><p>${dt.country || dt.culture ? 'Try another country or culture, or choose Anywhere.' : dt.meal || dt.time ? 'Try a different meal or time of day.' : 'Try taking off one of your picks, if it’s safe to.'} Know a dish that would fit? <a href="#box">Add it</a> for the next family.</p></div>`
+    }
+  );
 };
 
 /* The page. */
@@ -627,7 +635,7 @@ const dtCountries = () =>
 const SAFE =
   '<p class="small dsafe"><b>Cooking for an allergy?</b> We sort by the ingredients each dish usually has. The recipe you open may use something different, and packaged foods can hide allergens or be made beside them. Read the whole recipe and every label before you cook. Your dietary picks stay on this device.</p>';
 
-/* Picking, dropping and showing more. */
+/* Picking and dropping. */
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'dnPick') {
@@ -638,7 +646,6 @@ document.addEventListener('change', e => {
     }
     if (t.value && !dn.d.includes(t.value)) {
       dn.d.push(t.value);
-      dtShow = 10;
       dnDraw(`Added ${DIET[t.value][0]}.`);
     }
   } else if (t.dataset?.dt) {
@@ -647,7 +654,6 @@ document.addEventListener('change', e => {
       if (dt.country && dt.culture && cuisine(dt.country) !== dt.culture) dt.country = '';
       $('#dtCountry').innerHTML = dtCountries();
     }
-    dtShow = 10;
     dtSave();
     dtOut();
   }
@@ -658,13 +664,11 @@ document.addEventListener('submit', async e => {
     e.preventDefault();
     const said = other(f.q.value);
     f.q.value = '';
-    dtShow = 10;
     dnDraw(said.length ? `Added ${said.join(', ')}.` : 'Type a food or a diet, like kiwi or celiac.');
     $('#dnForm').q.focus();
   } else if (f.id === 'dtForm') {
     e.preventDefault();
     dt.mood = f.q.value.trim();
-    dtShow = 10;
     dtSave();
     const m = $('#dtMsg');
     dtAi = null;
@@ -682,17 +686,9 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-dn]');
   if (!b) return;
   const { dn: a, v } = b.dataset;
-  if (a === 'more') {
-    const n = dtShow;
-    dtShow += 10;
-    dtOut();
-    $$('#dtOut .frc .go')[n]?.focus();
-    return;
-  }
   if (a === 'drop') dn.d = dn.d.filter(x => x !== v);
   else if (a === 'dropo') dn.o.splice(+v, 1);
   else if (a === 'clear') dn = { d: [], o: [] };
-  dtShow = 10;
   dnDraw();
   $('#dnPick')?.focus({ preventScroll: true });
 });

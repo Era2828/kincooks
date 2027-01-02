@@ -79,11 +79,7 @@ document.addEventListener('click', e => {
   } else if ('copy' in d) copy(b, b.closest('[data-sid]')?.dataset.sid || shareId);
   else if ('kind' in d) {
     flt.food = d.kind;
-    shown = 48;
     $$('[data-kind]').forEach(x => x.setAttribute('aria-pressed', x.dataset.kind === flt.food));
-    list();
-  } else if ('more' in d) {
-    shown += 48;
     list();
   } else if ('nom' in d) {
     pre = { k: d.nom, d: d.dish || '' };
@@ -203,7 +199,6 @@ document.addEventListener('change', e => {
     d = t.dataset;
   if (d.f) {
     flt[d.f] = t.value;
-    shown = 48;
     list();
   } else if (d.ok) {
     crew.jobs[d.ok].ok = t.checked ? 1 : 0;

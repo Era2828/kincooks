@@ -38,9 +38,10 @@ function go(keep) {
   $('#home').hidden = !home;
   $('#view').hidden = home;
   const sy = scrollY;
+  /* Coming back from a recipe keeps your page and filters. Anything else starts fresh. */
+  if (!keep && !['recipe', 'family', 'card'].includes(prev) && !['recipe', 'family', 'card'].includes(n)) RS = {};
   if (home) drawHome();
   else $('#view').innerHTML = V[n](id);
-  if (!keep) shown = 48;
   if (['recipes', 'meal', 'food', 'region'].includes(n)) {
     if (n === 'recipes' && !keep && prev !== 'recipe' && (flt.food || flt.meal || flt.country || flt.only)) {
       Object.assign(flt, { meal: '', food: '', country: '', only: '' });
@@ -51,10 +52,7 @@ function go(keep) {
       homeQ = '';
     }
     list();
-    $('#q').oninput = () => {
-      shown = 48;
-      list();
-    };
+    $('#q').oninput = list;
   }
   if (n === 'handful' && $('#cm')) {
     calc();

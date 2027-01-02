@@ -111,8 +111,6 @@ const busyOf = k => {
     return !seen.has(t) && seen.add(t) && BUSY[k][2](r);
   });
 };
-let busyMeal = '',
-  busyShow = 24;
 
 /* One recipe, with its time. */
 const busyCard = r => {
@@ -124,36 +122,14 @@ const busyCard = r => {
 V.busy = k => {
   if (!BUSY[k]) k = '15';
   const [n, , , , intro] = BUSY[k],
-    all = busyOf(k),
-    meals = Object.keys(MEAL).filter(m => ['breakfast', 'lunch', 'dinner', 'appetizers', 'dessert'].includes(m) && all.some(r => r.m.includes(m)));
-  if (!meals.includes(busyMeal)) busyMeal = '';
-  const l = all.filter(r => !busyMeal || r.m.includes(busyMeal)),
-    rows = mix(
-      l.map(r => ({ r, f: r.f, cs: r.cs, score: daily(r.id) * 2 + lift(r.id) * 0.5 })),
-      busyShow,
-      1.5
-    );
+    l = busyOf(k).map(r => ({ r, f: r.f, cs: r.cs, score: daily(r.id) * 2 + lift(r.id) * 0.5 }));
+  setTimeout(() => results('rsBusy', mix(l, l.length, 1.5), { skip: k === '15' ? ['time'] : [], best: 'A good mix' }));
   return `<div class="w sec"><p class="ptag">Busy nights</p><h1>${n}</h1><p>${intro}</p><nav class="chips wrap rct" aria-label="Busy nights">${Object.entries(
     BUSY
   )
     .map(([x, v]) => `<a class="btn" href="#busy-${x}" ${x === k ? 'aria-current="page"' : ''}>${v[0]}</a>`)
-    .join('')}</nav><label style="max-width:280px;display:block;margin-top:20px">Meal<select id="busyMeal" data-v="${k}"><option value="">Any meal</option>${meals
-    .map(m => `<option value="${m}" ${busyMeal === m ? 'selected' : ''}>${MEAL[m][0]}</option>`)
-    .join('')}</select></label><p role="status" class="cnt">${l.length} recipe${l.length === 1 ? '' : 's'}</p><div class="cards grid">${rows.map(x => busyCard(x.r)).join('')}</div>${l.length > busyShow ? `<div style="text-align:center;margin-top:26px"><button class="pri" data-busy="more">Show more recipes</button></div>` : ''}<p class="small" style="margin-top:28px">Times are our best estimates and include prep. Yours may run longer the first time, so check the full recipe before you start.</p></div>`;
+    .join('')}</nav><div id="rsBusy" style="margin-top:22px"></div><p class="small" style="margin-top:28px">Times are our best estimates and include prep. Yours may run longer the first time, so check the full recipe before you start.</p></div>`;
 };
-document.addEventListener('change', e => {
-  if (e.target.id !== 'busyMeal') return;
-  busyMeal = e.target.value;
-  busyShow = 24;
-  go(1);
-  $('#busyMeal')?.focus();
-});
-document.addEventListener('click', e => {
-  if (e.target.closest('[data-busy]')) {
-    busyShow += 24;
-    go(1);
-  } else if (e.target.closest('a[href^="#busy-"]')) busyShow = 24;
-});
 
 /* The home page section. Each tile gets its own photo. */
 const busyHome = () => {

@@ -8,13 +8,16 @@
    ============================================================================ */
 V.star = k => {
   if (!STAR[k]) k = 'grilled';
-  const l = starOf(k),
-    row = l => `<div class="cards grid">${l.map(busyCard).join('')}</div>`,
-    kid = k === 'grilled' ? l.filter(r => r.star?.includes('kid')) : [],
-    rest = l.filter(r => !kid.includes(r));
+  setTimeout(() =>
+    results(
+      'rsStar',
+      starOf(k).map(r => ({ r, tag: r.star?.includes('kid') ? 'kid' : 'fancy' })),
+      { extra: k === 'grilled' ? ['Who’s it for?', 'Everybody', { kid: 'Kids’ picks', fancy: 'Grown-ups, or anyone feeling fancy' }] : null }
+    )
+  );
   return `<div class="w sec"><p class="ptag">Star ingredients</p><h1>${STAR[k][0]}</h1><p>${STAR[k][3]}</p><nav class="chips wrap rct" aria-label="Star ingredients">${Object.entries(STAR)
     .map(([x, v]) => `<a class="btn" href="#star-${x}" ${x === k ? 'aria-current="page"' : ''}>${v[0]}</a>`)
-    .join('')}</nav><p role="status" class="cnt">${l.length} recipes</p>${kid.length ? `<h2>For grown-ups, and anyone feeling fancy</h2>` : ''}${row(rest)}${kid.length ? `<h2 style="margin-top:34px">Kids’ picks</h2><p>Dippable, stackable and lunchbox-friendly.</p>${row(kid)}` : ''}</div>`;
+    .join('')}</nav><div id="rsStar" style="margin-top:22px"></div></div>`;
 };
 const starHome = () => {
   const b = $('#starBox');

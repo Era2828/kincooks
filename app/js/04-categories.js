@@ -10,7 +10,6 @@
      slug, cuisine  Turns a country name into a web address, and finds its region.
      inC            All recipes from one country.
      flt            The filters in use on the recipe page.
-     shown          How many recipes to show before “Show more.”
      HTOOLS         The Kitchen Tools section on the home page, with its icons.
      CIRC           The Share and join in photos on the home page.
    ============================================================================ */
@@ -95,8 +94,6 @@ const inC = c => R.filter(x => x.cs.includes(c));
 /* The filters in use on the recipe page. */
 const flt = { meal: '', food: '', country: '', only: '' };
 
-/* How many recipes to show before “Show more.” */
-let shown = 48;
 
 /*
  * Home page, Kitchen Tools: [page, name, spoon color, icon, what it does, why to try it].
@@ -108,7 +105,7 @@ const HTOOLS = [
     'Fridge Assistant',
     '#1F7A4D',
     '<rect x="62" y="38" width="76" height="124" rx="10" fill="#fff"/><path d="M62 86h76" stroke="#1F7A4D" stroke-width="7"/><path d="M78 56v16M78 100v24" stroke="#FFB938" stroke-width="9" stroke-linecap="round"/>',
-    'Tick or type what you have. It gives you 10 dishes from different cultures, shows what’s missing and works around allergies.',
+    'Tick or type what you have. It finds every dish you can make or come close to, shows what’s missing and works around allergies.',
     'You’ll waste less food and skip a trip to the store. It’s made for nights when the fridge looks empty but isn’t.'
   ],
   [

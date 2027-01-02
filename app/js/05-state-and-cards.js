@@ -156,7 +156,7 @@ const browse = (h, p, o = {}) => {
       ['linked', 'With another cook’s version']
     ],
     flt.only
-  )}</select></label></div><p id="cnt" role="status" class="cnt"></p><div class="cards grid" id="list"></div><div style="text-align:center;margin-top:26px"><button id="more" class="pri" data-more hidden>Show more recipes</button></div>${o.after || ''}</div>`;
+  )}</select></label></div><div id="list" style="margin-top:22px"></div>${o.after || ''}</div>`;
 };
 
 /* Shows 0.5 as ½. */

@@ -243,19 +243,11 @@ const iiPairs = (x, uses) => {
     .slice(0, 7);
 };
 
-/* Ways to use it: [name, which recipes]. */
-const IIWAYS = {
-  main: ['Dinners', r => ['mains', 'dinners', 'casseroles', 'rice', 'wraps', 'dumplings'].includes(r.f)],
-  soup: ['Soups and stews', r => r.f === 'soups'],
-  start: ['Starters and salads', r => r.f === 'apps'],
-  morning: ['Breakfast', r => r.m.includes('breakfast')],
-  bread: ['Breads', r => r.f === 'bread'],
-  sweet: ['Sweets', r => isSweet(r) || ['cakes', 'cookies', 'sweets'].includes(r.f)]
-};
+/* How much of a part it plays. */
+const IIPART = ['', 'A little goes in', 'A big part of the flavor', 'It takes the lead'];
 
 /* What’s being looked up now. Kept on this device. */
-let ii = { q: '', way: '', fast: 0, and: '', ...load('inspo', {}) },
-  iiShow = 12;
+let ii = { q: '', and: '', ...load('inspo', {}) };
 const iiSave = () => save('inspo', ii);
 
 /* Mixes up kinds of food, so the first few ideas aren’t all soup. */
@@ -293,24 +285,16 @@ const iiOut = () => {
   }
   const and = ii.and && iiFind(ii.and),
     both = and && !and.none ? new Set(iiUses(and).map(u => u.r.id)) : null,
-    base = all.filter(u => (!both || both.has(u.r.id)) && (!ii.fast || (c => c && c.p + c.c <= ii.fast && waitOf(c) <= ii.fast)(cardFor(u.r)))),
-    ways = Object.entries(IIWAYS)
-      .map(([k, [n, f]]) => [k, n, base.filter(u => f(u.r)).length])
-      .filter(w => w[2]),
-    way = ways.some(w => w[0] === ii.way) ? ii.way : '',
-    l = iiMix(way ? base.filter(u => IIWAYS[way][1](u.r)) : base),
-    top = l.slice(0, iiShow),
+    base = iiMix(all.filter(u => !both || both.has(u.r.id))),
     pairs = iiPairs(x, all),
-    lands = new Set(all.flatMap(u => u.r.cs.slice(0, 1))).size,
-    part = (lv, h) => {
-      const a = top.filter(u => u.lv === lv);
-      return a.length ? `<h3 class="iih">${h}</h3><div class="cards grid">${a.map(u => iiCard(u, x)).join('')}</div>` : '';
-    };
-  b.innerHTML = `${x.like ? `<p>Showing ideas for <b>${name}</b>. You typed “${esc(x.like)}.”</p>` : x.close ? `<p>We don’t have recipes that list ${esc(x.close)}, so here’s <b>${name}</b>, which is close.</p>` : ''}<h2>What to make with ${name}</h2><p role="status">${all.length} recipe${all.length === 1 ? '' : 's'}${lands > 1 ? ` from ${lands} countries` : ''}.${both ? ` ${base.length} also use${base.length === 1 ? 's' : ''} ${esc(and.n)}.` : ''}</p>
-${pairs.length ? `<div class="iipair"><b>Goes well with</b><div class="chips wrap">${pairs.map(p => `<button type="button" data-ii="and" data-v="${esc(p[2])}" aria-pressed="${!!and && and.n === p[2]}">${esc(p[2])}</button>`).join('')}</div><p class="small">These show up together most in our recipes. Tap one to see dishes with both.</p></div>` : ''}
-<div class="row iibar"><div class="chips wrap" role="group" aria-label="Ways to use it"><button type="button" data-ii="way" data-v="" aria-pressed="${!way}">Every way (${base.length})</button>${ways.map(w => `<button type="button" data-ii="way" data-v="${w[0]}" aria-pressed="${w[0] === way}">${w[1]} (${w[2]})</button>`).join('')}</div><label>Time<select id="iiFast">${opts([['0', 'Any amount of time'], ['30', '30 minutes or less'], ['60', 'Under an hour']], String(ii.fast))}</select></label></div>
-${l.length ? part(3, x.n[0].toUpperCase() + x.n.slice(1).replace(/</g, '') + (/s$/.test(x.n) ? ' take the lead' : ' takes the lead')) + part(2, 'A big part of the flavor') + part(1, 'A little goes in') : `<div class="card mint"><h3>Nothing matches all of that</h3><p>Try a longer cooking time${both ? `, or take off ${esc(and.n)}` : ''}.</p></div>`}${l.length > top.length ? '<button type="button" data-ii="more" style="margin-top:20px">Show me more ideas</button>' : ''}`;
-  famPics();
+    lands = new Set(all.flatMap(u => u.r.cs.slice(0, 1))).size;
+  b.innerHTML = `${x.like ? `<p>Showing ideas for <b>${name}</b>. You typed “${esc(x.like)}.”</p>` : x.close ? `<p>We don’t have recipes that list ${esc(x.close)}, so here’s <b>${name}</b>, which is close.</p>` : ''}<h2>What to make with ${name}</h2><p>${all.length} recipe${all.length === 1 ? '' : 's'}${lands > 1 ? ` from ${lands} countries` : ''}.${both ? ` ${base.length} also use${base.length === 1 ? 's' : ''} ${esc(and.n)}.` : ''}</p>
+${pairs.length ? `<div class="iipair"><b>Goes well with</b><div class="chips wrap">${pairs.map(p => `<button type="button" data-ii="and" data-v="${esc(p[2])}" aria-pressed="${!!and && and.n === p[2]}">${esc(p[2])}</button>`).join('')}</div><p class="small">These show up together most in our recipes. Tap one to see dishes with both.</p></div>` : ''}<div id="rsInspo" style="margin-top:22px"></div>`;
+  results(
+    'rsInspo',
+    base.map(u => ({ r: u.r, tag: String(u.lv), group: IIPART[u.lv], html: () => iiCard(u, x) })),
+    { best: 'Where it shines most', extra: ['How it’s used', 'Every way', { 3: IIPART[3], 2: IIPART[2], 1: IIPART[1] }] }
+  );
 };
 
 /* Ingredients to try when they aren’t sure. A new set each day. */
@@ -342,8 +326,8 @@ Object.assign(V, {
 
 /* Looks something up and shows it. */
 const iiGo = q => {
-  ii = { ...ii, q: clip(q, 40), way: '', and: '' };
-  iiShow = 12;
+  ii = { q: clip(q, 40), and: '' };
+  delete RS.rsInspo;
   iiSave();
   $('#iiQ').value = ii.q;
   iiOut();
@@ -363,21 +347,8 @@ document.addEventListener('click', e => {
     const l = IIALL.filter(x => iiUses(x).length > 3 && x.n !== ii.q);
     return iiGo(l[Math.floor(Math.random() * l.length)].n);
   }
-  if (a === 'more') iiShow += 12;
-  else {
-    if (a === 'way') ii.way = v;
-    else ii.and = ii.and === v ? '' : v;
-    iiShow = 12;
-    iiSave();
-  }
-  iiOut();
-  if (a !== 'more') $(`#iiOut [data-ii="${a}"][data-v="${CSS.escape(v)}"]`)?.focus({ preventScroll: true });
-});
-document.addEventListener('change', e => {
-  if (e.target.id !== 'iiFast') return;
-  ii.fast = +e.target.value;
-  iiShow = 12;
+  ii.and = ii.and === v ? '' : v;
   iiSave();
   iiOut();
-  $('#iiFast').focus({ preventScroll: true });
+  $(`#iiOut [data-ii="${a}"][data-v="${CSS.escape(v)}"]`)?.focus({ preventScroll: true });
 });

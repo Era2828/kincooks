@@ -3421,14 +3421,6 @@ span.gup {
   display: grid;
   gap: 8px;
 }
-.iibar {
-  align-items: end;
-  justify-content: space-between;
-  gap: 14px 24px;
-}
-.iibar .chips {
-  flex: 1 1 420px;
-}
 .iipick summary {
   cursor: pointer;
   font-weight: 700;
@@ -3438,4 +3430,84 @@ span.gup {
 }
 #iiOut {
   scroll-margin-top: 140px;
+}
+
+/* ---- Recipe results: filters, counts and page numbers ---- */
+.rsbar {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 20px;
+}
+.rssel {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+}
+.rsbar label span {
+  display: block;
+}
+.rsbar input {
+  width: 100%;
+  max-width: 560px;
+}
+.rstop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.rsout {
+  scroll-margin-top: 150px;
+  outline: none;
+}
+.chips.rspg {
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+  gap: 8px;
+  margin: 30px 0 8px;
+}
+.rspg button {
+  min-width: 46px;
+  min-height: 46px;
+  padding: 8px 14px;
+}
+.rspg button[aria-current] {
+  background: var(--green, #12352a);
+  color: #fff;
+  border-color: transparent;
+}
+.rspg button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.rsof {
+  text-align: center;
+  margin-inline: auto;
+}
+@media (max-width: 700px) {
+  .rssel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rspg button {
+    padding: 8px 10px;
+    min-width: 44px;
+  }
+}
+@media (min-width: 1200px) {
+  .rs .cards.grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+@media (max-width: 700px) {
+  .chips.rspg {
+    gap: 6px;
+  }
+}
+.rc .frd .row {
+  padding-inline: 0;
 }

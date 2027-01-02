@@ -31,7 +31,8 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 - **Growing up:** at 18, a child can stay linked or move their whole cookbook into their own account
 - **Printing:** 3 x 5 recipe cards, and 6 x 9 softcover or hardcover books with family memories, gift notes, themes and your own cover photo. The PDFs follow Lulu's print sizes
 - **44 languages:** the button is at the bottom of every page
-- **Fridge Assistant** and **Restrictions Manager (Pro):** 10 ideas from different cultures that fit what you have and every dietary need at the table. Rules decide what fits, and AI only puts the ideas in order
+- **Fridge Assistant** and **Restrictions Manager (Pro):** every recipe in the collection that fits what you have and every dietary need at the table. Rules decide what fits, and AI only puts the ideas in order
+- **Results pages:** every tool that finds recipes shows all its matches, 25 to a page, with a count, page numbers and filters for kind of food, meal, country and time (`app/js/30c-results.js`)
 - **Ingredient Inspo:** type one ingredient and see the recipes that show it off, what it goes well with, and ways to use it by meal and time
 - **My Family:** profiles for Dad, Mom and other grown-ups, linked to each other and the kids, with a cooking level that changes the recipes and the start-to-finish plan
 - **Recipe Calculator (Pro):** converts amounts, turns pinches and glugs into real ones, translates a whole family recipe, remembers your family's handfuls, and lets cooks who have made a dish fine-tune the amounts

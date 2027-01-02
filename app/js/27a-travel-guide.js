@@ -260,7 +260,6 @@ const tourFill = t => {
   cn.n = t.to ? (t.to[0] === '@' ? `A tour of ${t.to.slice(1)} kitchens` : `A trip to ${/^(United|Philippines)/.test(t.to) ? 'the ' : ''}${t.to}`) : 'A trip around the world';
   cn.place = t.to;
   cn.food = cn.meal = '';
-  cn.see = 0;
   if (t.g) cn.g = t.g;
   delete cn.trip.g;
   cnSave();

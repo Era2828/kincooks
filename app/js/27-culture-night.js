@@ -1199,18 +1199,13 @@ const cnSee = () => {
       .map(r => [(n[r.cs[0] || '?'] = (n[r.cs[0] || '?'] || 0) + 1), r])
       .sort((x, y) => x[0] - y[0])
       .map(x => x[1]),
-    at = ((cn.see || 0) * 8) % Math.max(1, turn.length),
     what = [
       cnPlace() === cn.place ? cn.place.replace('@', '') : cn.placeT,
       cn.food === '~' ? cn.foodT : kindName(cn.food),
       cn.meal && MEAL[cn.meal][0]
     ].filter(Boolean);
-  return turn.length
-    ? `<div class="row" style="justify-content:space-between"><h2>${what.length ? 'While you’re there: ' + esc(what.join(', ')) : 'Explore dishes from everywhere'}</h2>${turn.length > 8 ? '<button type="button" data-cn="see">Show me others</button>' : ''}</div><div class="cards grid sk" style="margin-top:14px">${turn
-        .slice(at, at + 8)
-        .map(card)
-        .join('')}</div>`
-    : '';
+  setTimeout(() => results('rsTrip', turn.map(r => ({ r, html: () => card(r) })), { best: 'A good mix', none: ' ' }));
+  return turn.length ? `<h2>${what.length ? 'While you’re there: ' + esc(what.join(', ')) : 'Explore dishes from everywhere'}</h2><div id="rsTrip" style="margin-top:14px"></div>` : '';
 };
 
 /* Five questions that suit tonight’s dishes. */
@@ -1318,10 +1313,6 @@ document.addEventListener('click', e => {
     cn.trip = null;
     cn.d = [];
     cn.n = '';
-  } else if (a === 'see') {
-    cn.see = (cn.see || 0) + 1;
-    $('#cnSee').innerHTML = cnSee();
-    return cnSave();
   } else if (a === 'ask') cn.q++;
   else if (a === 'copy') return clipTo(b, cnText());
   cnDraw();
@@ -1337,7 +1328,6 @@ document.addEventListener('change', e => {
       typed.hidden = t.value !== '~';
       if (t.value === '~') $('input', typed).focus();
     }
-    cn.see = 0;
     $('#cnSee').innerHTML = cnSee();
     cnSave();
     $('#cnPick').innerHTML = cnPicker();
@@ -1374,7 +1364,6 @@ document.addEventListener('input', e => {
   if (t.dataset.cnw !== undefined && cn.d[+t.dataset.cnw]) cn.d[+t.dataset.cnw].who = t.value;
   else if (t.dataset.cnt) {
     cn[t.dataset.cnt] = t.value;
-    cn.see = 0;
     $('#cnPick').innerHTML = cnPicker();
     $('#cnSee').innerHTML = cnSee();
     if (t.dataset.cnt === 'placeT') $('#cnOwn [name=w]').value = t.value;
