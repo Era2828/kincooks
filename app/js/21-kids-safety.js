@@ -7,7 +7,7 @@
      FINE      Phrases that sound risky and aren’t.
      risks     Finds the risks in a job.
      minAge    The youngest age for a job: 5, 8 or 13.
-     ageOf     A kid’s age, from their age group. We never ask for a birthday.
+     ageOf     The age we use for jobs. A parent can hold back hot and sharp jobs at 13 and up in Manage Kids.
      canDo     Is this job right for this kid?
      SKILLS    The how-to guides: photos, what to ask for, steps and safety rules.
      skillFor  Finds the guide that fits a job.
@@ -79,8 +79,8 @@ const minAge = t =>
       ? 8
       : 5;
 
-/* A kid’s age, from their age group. We never ask for a birthday. */
-const ageOf = k => ({ '5-7': 5, '8-10': 8, '11-12': 11, '13+': 13 })[k?.a] || 5;
+/* The age we use for jobs. If a parent keeps hot and sharp jobs off at 13 and up, the under-13 rules stay on. */
+const ageOf = k => (realAge(k) >= 13 && !can('hot', k) ? 11 : realAge(k));
 
 /* Is this job right for this kid? */
 const canDo = (t, k) => ageOf(k) >= minAge(t);
@@ -792,6 +792,6 @@ Object.assign(V, {
 
   /* ---- Safety and privacy for families (#safety) ---- */
   safety() {
-    return `<div class="w sec legal"><h1>Safety and privacy for families</h1><p>What Kids Mode does, what it doesn’t do, and what we need from you.</p><div class="g" style="margin-top:22px"><section class="card"><h2>How we choose jobs by age</h2>${SAFETY}</section><section class="card"><h2>Your part</h2><ul class="plainl"><li>Stay in the kitchen the whole time a child is cooking.</li><li>Read the recipe and the job before they start. Our checker looks for risky words, and it can miss some.</li><li>Check every ingredient against your child’s allergies.</li><li>You know your child. If a job doesn’t feel right for them yet, skip it.</li></ul></section><section class="card"><h2>What we keep about a child</h2><p>A nickname, an age group, saved recipes, badges and jobs. They’re stored on your device, or in your own private account if you open KinCooks inside Claude. We don’t ask for a birthday, a photo or a last name.</p><p style="margin-top:10px">Kids Mode can’t post recipes, photos or reviews, and nothing a child types there goes to our public recipe box. To erase a child’s profile, open Kids Mode, choose Grown-up settings and delete it.</p></section><section class="card"><h2>Recipes from other families</h2><p>Family recipes are written by home cooks. We don’t test them. Use your own judgment, cook meat and eggs all the way through, and follow a tested recipe for canning.</p></section><section class="card"><h2>The full policies</h2><p>Read our <a href="#privacy">privacy policy</a>${kids ? '' : ', <a href="#terms">terms of use</a> and <a href="#foodsafety">food safety and allergies</a>'}.</p></section></div></div>`;
+    return `<div class="w sec legal"><h1>Safety and privacy for families</h1><p>What Kids Mode does, what it doesn’t do, and what we need from you.</p><div class="g" style="margin-top:22px"><section class="card"><h2>How we choose jobs by age</h2>${SAFETY}</section><section class="card"><h2>Your part</h2><ul class="plainl"><li>Stay in the kitchen the whole time a child is cooking.</li><li>Read the recipe and the job before they start. Our checker looks for risky words, and it can miss some.</li><li>Check every ingredient against your child’s allergies.</li><li>You know your child. If a job doesn’t feel right for them yet, skip it.</li></ul></section><section class="card"><h2>What we keep about a child</h2><p>A nickname, an age group, saved recipes, badges and jobs. They’re stored on your device, or in your own private account if you open KinCooks inside Claude. We don’t ask for a birthday, a photo or a last name.</p><p style="margin-top:10px">Kids Mode can’t post recipes, photos or reviews, and nothing a child types there goes to our public recipe box. To erase a child’s profile, open <a href="#managekids">Manage Kids</a> and choose Remove.</p></section><section class="card"><h2>Recipes from other families</h2><p>Family recipes are written by home cooks. We don’t test them. Use your own judgment, cook meat and eggs all the way through, and follow a tested recipe for canning.</p></section><section class="card"><h2>The full policies</h2><p>Read our <a href="#privacy">privacy policy</a>${kids ? '' : ', <a href="#terms">terms of use</a> and <a href="#foodsafety">food safety and allergies</a>'}.</p></section></div></div>`;
   }
 });

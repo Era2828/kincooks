@@ -44,7 +44,7 @@ const PRICES: Record<string, string> = {
 export const meaning = (e: any) => {
   const o = e?.data?.object || {};
   const id = (x: unknown) => (typeof x === 'string' ? x : ((x as { id?: string })?.id ?? null));
-  const base = { event: String(e.id), who: null as string | null, item: null as string | null, plan_is: null as string | null, sub: null as string | null, customer: id(o.customer), ends: null as string | null };
+  const base = { event: String(e.id), who: null as string | null, item: null as string | null, plan_is: null as string | null, sub: null as string | null, customer: id(o.customer), ends: null as string | null, cents: null as number | null, money: String(o.currency || 'usd'), link: null as string | null };
   switch (e.type) {
     case 'checkout.session.completed':
     case 'checkout.session.async_payment_succeeded': {
@@ -54,7 +54,7 @@ export const meaning = (e: any) => {
       const cents = o.amount_subtotal ?? o.amount_total ?? 0;
       const item = ['calc', 'diet'].includes(o.metadata?.product) ? o.metadata.product : PRICES[`${o.mode} ${cents}`] ?? null;
       if (!item) console.warn('Which tool is this payment for? Add a “product” label to the Payment Link.', base.event);
-      if (o.mode === 'payment') return { ...base, kind: 'once', who, item, plan_is: 'once' };
+      if (o.mode === 'payment') return { ...base, kind: 'once', who, item, plan_is: 'once', cents: o.amount_total ?? cents };
       if (o.mode !== 'subscription') return null;
       const plan = ['month', 'year'].includes(o.metadata?.plan) ? o.metadata.plan : cents >= 3000 ? 'year' : 'month';
       return { ...base, kind: 'sub', who, item, plan_is: plan, sub: id(o.subscription) };
@@ -62,7 +62,7 @@ export const meaning = (e: any) => {
     case 'invoice.paid': {
       const sub = id(o.subscription) || id(o.parent?.subscription_details?.subscription);
       const end = Math.max(0, ...(o.lines?.data || []).map((l: { period?: { end?: number } }) => l.period?.end || 0));
-      return sub && end ? { ...base, kind: 'paid', sub, ends: new Date(end * 1000).toISOString() } : null;
+      return sub && end ? { ...base, kind: 'paid', sub, ends: new Date(end * 1000).toISOString(), cents: o.amount_paid ?? null, link: /^https:\/\/invoice\.stripe\.com\//.test(o.hosted_invoice_url || '') ? o.hosted_invoice_url : null } : null;
     }
     case 'customer.subscription.updated':
       return { ...base, kind: o.cancel_at_period_end || o.cancel_at ? 'stops' : 'renews', sub: id(o) };

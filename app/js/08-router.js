@@ -24,7 +24,7 @@ function go(keep) {
     h = location.hash.slice(1) || 'home',
     g = h.match(/^(recipe|food|country|meal|wall|lib|card|family|skill|cook|join|plan|busy|region)-(.+)$/);
   let [n, id] = g ? [g[1], g[2]] : [h, ''];
-  if (kids && !(KOK.has(n) && (n !== 'recipe' || rec(id)?.ing))) {
+  if (kids && !(KOK.has(n) && (n !== 'recipe' || rec(id)?.ing || (can('all') && rec(id) && !cardTags(rec(id)).includes('alcohol'))) && (!['games', 'write', 'mine'].includes(n) || can(n === 'games' ? 'games' : 'write')))) {
     n = 'kids';
     id = '';
   }
@@ -76,7 +76,7 @@ function go(keep) {
           ? kids
             ? 'krec'
             : 'recipes'
-          : ['lib', 'card', 'mykids', 'linkkid', 'memories', 'mine', 'cards', 'books', 'book', 'movein', 'cook', 'join'].includes(n)
+          : ['lib', 'card', 'mykids', 'linkkid', 'managekids', 'shopping', 'memories', 'mine', 'cards', 'books', 'book', 'movein', 'cook', 'join'].includes(n)
               ? 'kitchen'
               : ['measure', 'handful', 'timers', 'words', 'weigh', 'fridge', 'diet', 'pro', 'prodiet', 'prothanks'].includes(n) || (!kids && ['skills', 'skill'].includes(n)) || (n === 'write' && !kids)
                 ? 'tools'
@@ -254,6 +254,8 @@ const refresh = () => {
 /* Turns Kids Mode on or off. */
 const setK = () => {
   document.body.classList.toggle('kids', kids);
+  document.body.classList.toggle('bigk', !!(kids && kid()?.big));
+  if (kids) mkOpen = 0;
   const b = $('#kidsBtn');
   b.setAttribute('aria-pressed', kids);
   b.textContent = kids ? 'Grown-ups' : 'Kids Mode';

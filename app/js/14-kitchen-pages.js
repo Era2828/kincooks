@@ -88,7 +88,7 @@ const TOOLS = () =>
         ],
   kTabs = () =>
     `<div class="chips" style="margin-top:18px;flex-wrap:wrap;overflow:visible">${COOKTABS.filter(
-      ([k]) => !kids || (!['kin', 'mk', 'us'].includes(k) && (k !== 'fam' || kp.share))
+      ([k]) => !kids || (!['kin', 'mk', 'us'].includes(k) && (k !== 'fam' || can('circ')))
     )
       .map(([k, n]) => `<button data-p="ktab" data-v="${k}" aria-pressed="${ktab === k}">${n}</button>`)
       .join('')}</div>`;
@@ -98,6 +98,9 @@ const listTab = () => {
   const s = st();
   return `<form class="row nw" data-pf="newlist" style="max-width:520px;margin:6px 0 20px"><input name="n" required maxlength="40" aria-label="New list name" placeholder="${kids ? 'Things to try' : 'Shopping for Saturday'}"><button class="pri">New list</button></form><div class="g two">${s.lists.map(l => `<section class="card"><div class="row" style="justify-content:space-between"><h2>${esc(l.n)}</h2><button data-p="dellist" data-l="${l.id}" aria-label="Delete the list ${esc(l.n)}">Delete</button></div>${l.i.map((x, n) => `<div class="li"><label class="row ck ${x.ok ? 'done' : ''}"><input type="checkbox" data-pc="tick" data-l="${l.id}" data-v="${n}" ${x.ok ? 'checked' : ''}> ${x.k && item(x.k) ? `<a href="${item(x.k).h}">${esc(x.t)}</a>` : esc(x.t)}</label><button data-p="delli" data-l="${l.id}" data-v="${n}" aria-label="Remove ${esc(x.t)}">×</button></div>`).join('') || '<p class="small">Nothing on it yet.</p>'}<form class="row nw" data-pf="addli" data-l="${l.id}" style="margin-top:12px"><input name="t" required maxlength="100" aria-label="Add to ${esc(l.n)}" placeholder="${kids ? 'Make pancakes' : '2 onions'}"><button>Add</button></form></section>`).join('') || `<div class="card mint"><h3>No lists yet</h3><p>${kids ? 'Make one for things you want to cook.' : 'Keep a shopping list, a “want to make” list, or the menu for Sunday.'}</p></div>`}</div>`;
 };
+
+/* How many recipes Kids Mode shows at once. */
+let kmore = 48;
 
 /* More pages, added to V from 06-pages.js. */
 Object.assign(V, {
@@ -133,7 +136,7 @@ ${
       }</div>`
     : ''
 }
-${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? famTab() : ''}${ktab === 'kin' && !kids ? kinTab() : ''}${ktab === 'us' && !kids ? usTab() : ''}${ktab === 'mk' && !kids ? kidsTab() : ktab === 'us' && !kids ? '' : `<div style="margin-top:26px">${kidsCard()}</div>${printCard()}`}</div>`;
+${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !can('circ')) ? famTab() : ''}${ktab === 'kin' && !kids ? kinTab() : ''}${ktab === 'us' && !kids ? usTab() : ''}${ktab === 'mk' && !kids ? kidsTab() : ktab === 'us' && !kids ? '' : `<div style="margin-top:26px">${kidsCard()}</div>${printCard()}`}</div>`;
   },
 
   /* ---- One library (#lib) ---- */
@@ -232,6 +235,7 @@ ${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? f
         jobsOf(kcur, ['todo']).length ? `My Jobs (${jobsOf(kcur, ['todo']).length})` : 'My Jobs'
       ]
     ]
+      .filter(([h]) => !['write', 'games'].includes(h) || can(h))
       .map(([h, g, t]) => `<a href="#${h}">${plateSvg(g)}<b>${t}</b></a>`)
       .join(
         ''
@@ -244,19 +248,18 @@ ${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !kp.share) ? f
       )
       .join(
         ''
-      )}</div></section>${kp.share && feed.length ? `<section class="card mint" style="margin-top:20px"><h2>From your family</h2><p>${feed.length} recipe${feed.length > 1 ? 's' : ''} shared with you.</p><button class="man" data-p="ktab" data-v="fam" data-go="kitchen" style="margin-top:10px">Take a look</button></section>` : ''}</div>`;
+      )}</div></section>${can('circ') && feed.length ? `<section class="card mint" style="margin-top:20px"><h2>From your family</h2><p>${feed.length} recipe${feed.length > 1 ? 's' : ''} shared with you.</p><button class="man" data-p="ktab" data-v="fam" data-go="kitchen" style="margin-top:10px">Take a look</button></section>` : ''}</div>`;
   },
 
   /* ---- Kids’ recipes (#krec) ---- */
   krec() {
-    return `<div class="w sec"><h1>Pick a recipe</h1><p>Every one has jobs just for you. Read it together before you start.</p><div class="cards grid" style="margin-top:22px">${R.filter(
-      r => r.ing
-    )
+    return `<div class="w sec"><h1>Pick a recipe</h1><p>${can('all') ? 'Your whole collection. Read it together before you start, and keep your grown-up close for anything hot or sharp.' : 'Every one has jobs just for you. Read it together before you start.'}</p><div class="cards grid" style="margin-top:22px">${kidPicks(kid())
+      .slice(0, kmore)
       .map(
         r =>
-          `<article class="rc"><a class="go" href="#recipe-${r.id}">${pic(r)}<div class="in"><h3>${r.t}</h3><p class="small">${(n => n + (n === 1 ? ' kid job' : ' kid jobs'))(r.st.filter(x => x[2]).length)}</p></div></a><div class="row">${keepBtn('r:' + r.id)}</div></article>`
+          `<article class="rc"><a class="go" href="#recipe-${r.id}">${pic(r)}<div class="in"><h3>${r.t}</h3><p class="small">${r.ing ? (n => n + (n === 1 ? ' kid job' : ' kid jobs'))(r.st.filter(x => x[2]).length) : ['Easy to start with', 'Takes a little practice', 'A big project'][hard(r) - 1]}</p></div></a><div class="row">${keepBtn('r:' + r.id)}</div></article>`
       )
-      .join('')}</div></div>`;
+      .join('') || '<div class="card mint"><h3>Nothing here fits just yet</h3><p>Ask your grown-up to help you find one.</p></div>'}</div>${kidPicks(kid()).length > kmore ? '<button data-p="kmore" style="margin-top:22px">Show more</button>' : ''}</div>`;
   },
 
   /* ---- Kids’ games (#games) ---- */

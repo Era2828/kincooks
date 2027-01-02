@@ -32,7 +32,7 @@ function keepPop(k, msg = '') {
   const s = st(),
     on = s.put[k] || [];
   const cs = ST.me.circles,
-    can = kids ? kp.share && cs.length && !acctOn() : cs.length,
+    can = kids ? can('circ') && cs.length && !acctOn() : cs.length,
     sendable = x.c || x.r?.ing || (x.r && cardFor(x.r));
   pop(`<h2 id="dlg2T">${x.r ? x.r.t : esc(x.t)}</h2><p class="small" role="status">${esc(msg) || (kids ? 'Where should it live?' : 'Put it wherever makes sense to you. It can live in more than one place.')}</p>
  ${movePick(x)}

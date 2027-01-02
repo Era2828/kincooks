@@ -3068,3 +3068,50 @@ span.gup {
 .fci input:checked + span { text-decoration: line-through; opacity: .6 }
 .fcard h3 { margin-top: 18px }
 .fcard hr { margin: 20px 0 12px }
+
+/* Manage Kids */
+.mkfs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 14px 26px;
+}
+.mkf,
+.mklv label {
+  align-items: flex-start;
+  flex-wrap: nowrap;
+}
+.mkf input,
+.mklv input {
+  flex: none;
+  margin-top: 4px;
+}
+.mkf.off b {
+  opacity: 0.65;
+}
+.mksay {
+  margin-top: 16px;
+}
+.bigk #view {
+  zoom: 1.15;
+}
+
+/* Order History */
+.ordt {
+  border-collapse: collapse;
+  width: 100%;
+}
+.ordt th,
+.ordt td {
+  border-bottom: 1px solid var(--line, #cfe3d1);
+  padding: 10px 12px 10px 0;
+  text-align: left;
+  vertical-align: top;
+}
+.ttabs a[aria-current='page'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.rec > .g {
+  align-content: start;
+}

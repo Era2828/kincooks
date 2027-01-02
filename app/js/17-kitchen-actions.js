@@ -23,8 +23,8 @@ const addLib = (n, w) => {
 };
 
 /* Finds a list, or makes it. */
-const listFor = (id, n) => {
-  const s = st();
+const listFor = (id, n, w = wid()) => {
+  const s = st(w);
   let l = s.lists.find(x => x.id === id) || s.lists.find(x => x.n === n);
   if (!l) {
     l = { id: nid(), n, i: [] };
@@ -62,7 +62,7 @@ document.addEventListener('click', async e => {
   if (a && kids && (a.target === '_blank' || /^(https?|mailto|sms):/.test(a.getAttribute('href') || ''))) {
     e.preventDefault();
     const h = a.href;
-    if (await askPin('This link leaves KinCooks. A grown-up can open it.')) {
+    if (can('links') || (await askPin('This link leaves KinCooks. A grown-up can open it.'))) {
       D2().close();
       window.open(h, '_blank', 'noopener');
     }
@@ -95,14 +95,15 @@ document.addEventListener('click', async e => {
     keepPop(v, `Added to ${q.n}.`);
   } else if (p === 'shop') {
     const c = cardOf(v),
-      q = listFor('', 'Shopping');
+      ours = kids && can('groc'),
+      q = listFor('', 'Shopping', ours ? 'me' : wid());
     (c.m?.length ? c.m.map(y => `${y.o}${y.v ? ` (${y.v})` : ''}`) : c.i.split('\n'))
       .map(y => y.trim())
       .filter(Boolean)
       .forEach(t => q.i.push({ t: clip(t, 140) }));
     q.i = q.i.slice(-150);
-    keepSt();
-    say(b, 'Added to your list');
+    keepSt(ours ? 'me' : wid());
+    say(b, ours ? 'Added to our family list' : 'Added to your list');
   } else if (p === 'copytext') clipTo(b, asText(cardOf(v)));
   else if (p === 'copycode') clipTo(b, pack(cardOf(v)));
   else if (p === 'ktab') {
@@ -258,8 +259,9 @@ document.addEventListener('click', async e => {
       kstep = { s: 'new' };
       go();
     }
-  } else if (p === 'kset') {
-    if (await askPin('Type your PIN to open the settings.')) kSettings();
+  } else if (p === 'kmore') {
+    kmore += 48;
+    go(1);
   } else if (p === 'kback') {
     kstep = { s: kstep.s };
     go();
@@ -277,7 +279,6 @@ document.addEventListener('click', async e => {
       } catch {}
       kp.list = kp.list.filter(k => k.id !== v);
       keepKp();
-      kSettings();
       go(1);
     } else {
       b.dataset.sure = 1;
@@ -286,7 +287,7 @@ document.addEventListener('click', async e => {
   } else if (p === 'forgot') {
     const back = ask;
     ask = null;
-    const ok = await askGrown('Answer these and we’ll let you in. Then set a new PIN in Grown-up settings.');
+    const ok = await askGrown('Answer these and we’ll let you in. Then set a new PIN in Manage Kids.');
     if (ok) {
       kp.pin = '';
       kp.salt = '';
@@ -324,9 +325,6 @@ document.addEventListener('change', e => {
       keepSt();
       t.closest('label').classList.toggle('done', t.checked);
     }
-  } else if (pc === 'kshare') {
-    kp.share = t.checked ? 1 : 0;
-    keepKp();
   }
 });
 
@@ -410,7 +408,7 @@ document.addEventListener('submit', async e => {
       keepPop(D.v, 'Private sharing doesn’t work in this browser. Try copying the recipe instead.');
       return;
     }
-    if (kids && !(await askPin(`${esc(kid().n)} wants to send “${esc(c.t)}” to ${esc(ci.n)}.`))) return;
+    if (kids && !can('send') && !(await askPin(`${esc(kid().n)} wants to send “${esc(c.t)}” to ${esc(ci.n)}.`))) return;
     b.disabled = true;
     const ok = await sendFam(ci, c, v.note, kids ? kid().n : c.n);
     keepPop(
@@ -507,8 +505,7 @@ document.addEventListener('submit', async e => {
     D2().close();
     if (!kp.pin) await setPin(v.p1);
     const id = nid();
-    kp.list.push({ id, n: kstep.n, a: kstep.age, ok: Date.now() });
-    kp.share = v.share ? 1 : 0;
+    kp.list.push({ id, n: kstep.n, a: kstep.age, ok: Date.now(), fr: { circ: v.share ? 1 : 0 } });
     keepKp();
     ST['k-' + id] = blank();
     kcur = id;

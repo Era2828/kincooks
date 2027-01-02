@@ -64,6 +64,7 @@ The Recipe Calculator and Restrictions Manager are sold separately through [Stri
 8. Buy one yourself in test mode with Stripe's test card, and check that the tool unlocks.
 
 - **Who has it:** the `pro_members` table. To give someone free access, add a row with their `user_id`, `calc` or `diet`, `once` and a date.
+- **Payments:** the `pro_orders` table, which fills Order History. If your project was set up before it existed, run the KinCooks Pro part of `setup.sql` again and redeploy `pro-pay`.
 - **Refunds:** refund in Stripe, then delete the person's row in `pro_members`.
 - **Good to know:** KinCooks runs in the browser and its code is public, so a determined programmer could get around the lock. It's the normal trade-off for a site on GitHub Pages.
 - **Before you launch:** have a lawyer look at the Pro part of the terms. Many states have rules about plans that renew.

@@ -169,7 +169,7 @@ const proPage = p => {
     other = Object.keys(PRODS).find(k => k !== p),
     asks = [
       ['Do I need an account?', 'Yes, a free one. It’s how Pro follows you to your phone, tablet and laptop.'],
-      ['How do I cancel?', 'Open My account and choose Manage my plans. You keep it until the end of the time you’ve paid for. The one-month pass ends by itself.'],
+      ['How do I cancel?', 'Open My Plans in the menu under your name and choose Manage my plans. You keep it until the end of the time you’ve paid for. The one-month pass ends by itself.'],
       x.keep,
       ['Who sees my card?', 'Only Stripe, the company that takes the payment. KinCooks never sees or stores your card number.'],
       ['What’s free?', 'Every recipe, your cookbook, writing down your own recipes, Fridge Assistant, My Family, timers and the rest of Kids Mode. The Recipe Calculator and Restrictions Manager are sold separately.']

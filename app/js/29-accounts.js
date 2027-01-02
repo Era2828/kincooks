@@ -336,6 +336,12 @@ const COOKTABS = [
   ['kin', 'My People'],
   ['fam', 'My Circles']
 ];
+/* Plans and payments, in the same menu. The pages are in 34d-billing.js. */
+const BILLS = [
+  ['myplans', 'My Plans'],
+  ['payments', 'Payments'],
+  ['orders', 'Order History']
+];
 const drawMe = () => {
   const b = $('#meBtn');
   if (!b) return;
@@ -387,7 +393,7 @@ const meMenu = on => {
     )
     .join(
       ''
-    )}<a href="#box">Add a Recipe</a>${circMenu()}${acctOn() ? `<hr>${inn ? `<a href="#account">My Account</a>${acct.out ? '<a href="#account">Sign In Again</a>' : '<button data-me="out">Sign Out</button>'}` : '<a href="#account">Sign In or Create an Account</a>'}` : ''}`;
+    )}<a href="#shopping"${cur === 'shopping' ? ' aria-current="page"' : ''}>Shopping List</a><a href="#box">Add a Recipe</a>${circMenu()}${acctOn() ? `<hr>${BILLS.map(([h, n]) => `<a href="#${h}"${cur === h ? ' aria-current="page"' : ''}>${n}</a>`).join('')}${inn ? `<a href="#account">My Account</a>${acct.out ? '<a href="#account">Sign In Again</a>' : '<button data-me="out">Sign Out</button>'}` : '<a href="#account">Sign In or Create an Account</a>'}` : ''}`;
   m.hidden = false;
   const r = b.getBoundingClientRect(),
     w = document.documentElement.clientWidth;

@@ -731,8 +731,33 @@ returns jsonb language sql stable security definer set search_path = '' as $$
     '{}'::jsonb);
 $$;
 
--- Handles one message from Stripe. Kinds: once, sub (a new plan), paid (a renewal), renews, stops, ended.
-create or replace function public.pro_apply(event text, kind text, who uuid, item text, plan_is text, sub text, customer text, ends timestamptz)
+-- Every payment, for Order History. An invoice can arrive before we know whose plan it is, so user_id can start empty.
+create table if not exists public.pro_orders (
+  id text primary key,
+  user_id uuid references auth.users (id) on delete cascade,
+  product text check (product in ('calc', 'diet')),
+  plan text check (plan in ('month', 'year', 'once')),
+  cents int not null,
+  currency text not null default 'usd',
+  stripe_sub text,
+  link text,
+  at timestamptz not null default now()
+);
+create index if not exists pro_orders_user on public.pro_orders (user_id, at desc);
+create index if not exists pro_orders_sub on public.pro_orders (stripe_sub);
+alter table public.pro_orders enable row level security;
+revoke all on public.pro_orders from public, anon, authenticated;
+
+-- The signed-in person's payments, newest first.
+create or replace function public.pro_orders_read()
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_agg(jsonb_build_object('at', o.at, 'product', o.product, 'plan', o.plan, 'cents', o.cents, 'currency', o.currency, 'link', o.link) order by o.at desc), '[]'::jsonb)
+  from (select * from public.pro_orders x where x.user_id = auth.uid() order by x.at desc limit 100) o;
+$$;
+
+-- Handles one message from Stripe, and writes down each payment. Kinds: once, sub (a new plan), paid (a renewal), renews, stops, ended.
+drop function if exists public.pro_apply(text, text, uuid, text, text, text, text, timestamptz);
+create or replace function public.pro_apply(event text, kind text, who uuid, item text, plan_is text, sub text, customer text, ends timestamptz, cents int default null, money text default 'usd', link text default null)
 returns text language plpgsql security definer set search_path = '' as $$
 declare
   long interval := case when plan_is = 'year' then interval '1 year' else interval '1 month' end;
@@ -747,16 +772,27 @@ begin
       values (who, item, 'once', now() + interval '1 month', customer)
       on conflict (user_id, product) do update set until = greatest(m.until, now()) + interval '1 month',
         plan = case when m.renews then m.plan else 'once' end, updated_at = now();
+      if cents > 0 then
+        insert into public.pro_orders (id, user_id, product, plan, cents, currency, link) values (event, who, item, 'once', cents, coalesce(money, 'usd'), link) on conflict do nothing;
+      end if;
     else
       -- Three extra days, so a slow renewal never locks anyone out.
       insert into public.pro_members as m (user_id, product, plan, until, renews, stripe_sub, stripe_customer)
       values (who, item, plan_is, now() + long + interval '3 days', true, sub, customer)
       on conflict (user_id, product) do update set plan = plan_is, until = greatest(m.until, now() + long + interval '3 days'),
         renews = true, stripe_sub = sub, stripe_customer = customer, updated_at = now();
+      -- The first invoice may have come in before this message. Now we know whose it is.
+      update public.pro_orders o set user_id = who, product = item, plan = plan_is where o.stripe_sub = sub and o.user_id is null;
     end if;
     return 'ok';
   end if;
   if sub is null then return 'nobody'; end if;
+  if kind = 'paid' and cents > 0 then
+    insert into public.pro_orders (id, user_id, product, plan, cents, currency, stripe_sub, link)
+    select event, m.user_id, m.product, m.plan, cents, coalesce(money, 'usd'), sub, link
+    from (select 1) one left join public.pro_members m on m.stripe_sub = sub limit 1
+    on conflict do nothing;
+  end if;
   update public.pro_members m set
     until = case kind when 'paid' then greatest(m.until, ends + interval '3 days') when 'ended' then least(m.until, now()) else m.until end,
     renews = case kind when 'paid' then m.renews when 'renews' then true else false end,
@@ -764,6 +800,6 @@ begin
   where m.stripe_sub = sub;
   return case when found then 'ok' else 'nobody' end;
 end $$;
-revoke all on function public.pro_read(), public.pro_apply(text, text, uuid, text, text, text, text, timestamptz) from public, anon, authenticated;
-grant execute on function public.pro_read() to authenticated;
-grant execute on function public.pro_apply(text, text, uuid, text, text, text, text, timestamptz) to service_role;
+revoke all on function public.pro_read(), public.pro_orders_read(), public.pro_apply(text, text, uuid, text, text, text, text, timestamptz, int, text, text) from public, anon, authenticated;
+grant execute on function public.pro_read(), public.pro_orders_read() to authenticated;
+grant execute on function public.pro_apply(text, text, uuid, text, text, text, text, timestamptz, int, text, text) to service_role;

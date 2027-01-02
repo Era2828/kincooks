@@ -148,7 +148,7 @@ const steps = (t, edit) =>
 
 /* A job, as the parent sees it. */
 const jobCard =
-  t => `<article class="card job2 ${t.st}"><div class="row" style="justify-content:space-between"><span class="tag">${KINDS[t.kind] || 'Task'}</span>${t.due && t.st !== 'done' ? `<span class="tag ${late(t) ? 'late' : 'low'}">${dueText(t.due)}</span>` : ''}</div><h3>${esc(t.t)}</h3>${t.note ? `<p>${esc(t.note)}</p>` : ''}${t.rt ? `<p class="small">Recipe: ${esc(t.rt)}</p>` : ''}${steps(t)}${t.again && t.st === 'todo' ? `<p class="small"><b>You asked for another go:</b> ${esc(t.again)}</p>` : ''}
+  t => `<article class="card job2 ${t.st}"><div class="row" style="justify-content:space-between"><span class="tag">${KINDS[t.kind] || 'Task'}</span>${t.due && t.st !== 'done' ? `<span class="tag ${late(t) ? 'late' : 'low'}">${dueText(t.due)}</span>` : ''}</div><h3>${esc(t.t)}</h3>${t.own ? '<p class="small">They picked this one themselves.</p>' : ''}${t.note ? `<p>${esc(t.note)}</p>` : ''}${t.rt ? `<p class="small">Recipe: ${esc(t.rt)}</p>` : ''}${steps(t)}${t.again && t.st === 'todo' ? `<p class="small"><b>You asked for another go:</b> ${esc(t.again)}</p>` : ''}
 ${t.st === 'check' ? `<form class="g" data-pf2="again" data-v="${t.id}" style="gap:10px"><button type="button" class="pri" data-j="ok" data-v="${t.id}">Looks great, all done</button><label>Needs another go? Say what to try<input name="m" maxlength="140" placeholder="Wipe the counter too, please"></label><button>Send it back</button></form>` : `<div class="row">${t.st === 'todo' ? `<button data-j="edit" data-v="${t.id}">Edit</button>` : `<button class="man" data-b="memjob" data-v="${t.id}">Save a memory</button><button data-j="redo" data-v="${t.id}">Assign it again</button>`}<button data-j="del" data-v="${t.id}">Delete</button></div>`}</article>`;
 
 /* A job, as the kid sees it. */
@@ -167,7 +167,7 @@ const kidsCard = () =>
                   c = jobsOf(k.id, ['check']).length;
                 return `<a href="#mykids" data-j="pick" data-v="${k.id}">${plateSvg(['cookie', 'bowl', 'cake', 'egg', 'dump', 'pie'][n % 6])}<b>${esc(k.n)}</b><span class="small">${k.y18 && k.y18 <= new Date().getFullYear() ? 'All grown up this year' : c ? `${c} to check` : a ? `${a} to do` : 'No jobs right now'}</span></a>`;
               })
-              .join('')}</div><a class="btn" href="#linkkid">Link Another Kid</a>`
+              .join('')}</div><div class="row"><a class="btn" href="#linkkid">Link Another Kid</a><a class="btn" href="#managekids">Manage Kids</a></div>`
           : '<a class="btn pri" href="#linkkid">Link my kid’s profile</a>'
       }</section>`;
 
@@ -200,7 +200,7 @@ const kidsTab = () => {
           .map(x => item(x, 'k-' + jkid))
           .filter(Boolean)) ||
       [];
-  return `<h2 style="margin-top:20px">My Kids</h2><div class="chips ttabs" role="group" aria-label="Choose a kid">${kp.list.map(x => `<button data-j="pick" data-v="${x.id}" aria-pressed="${x.id === jkid}">${esc(x.n)}${jobsOf(x.id, ['check']).length ? ` (${jobsOf(x.id, ['check']).length} to check)` : ''}</button>`).join('')}<a href="#linkkid">Link Another Kid</a></div>
+  return `<h2 style="margin-top:20px">My Kids</h2><div class="chips ttabs" role="group" aria-label="Choose a kid">${kp.list.map(x => `<button data-j="pick" data-v="${x.id}" aria-pressed="${x.id === jkid}">${esc(x.n)}${jobsOf(x.id, ['check']).length ? ` (${jobsOf(x.id, ['check']).length} to check)` : ''}</button>`).join('')}<a href="#linkkid">Link Another Kid</a><a href="#managekids">Manage Kids</a></div>
 <div class="row" style="margin-bottom:26px"><button class="man" data-p="enter" data-v="${jkid}">Open ${esc(k.n)}’s Kids Mode</button><p class="small" style="flex:1 1 280px">${pdb ? `On another device, open KinCooks signed in to your account and choose Kids Mode, then ${esc(k.n)}. Jobs show up in both places.` : 'Jobs are saved on this device. To use them on two devices, open KinCooks signed in to Claude.'}</p></div>
 ${c.length ? `<section class="jsec"><h2>Ready for you to check</h2><div class="jg">${c.map(jobCard).join('')}</div></section>` : ''}
 <div class="g two" style="align-items:start"><form class="card g" data-pf2="task" id="jobForm"><h2>${jd.id ? 'Change this job' : `Give ${esc(k.n)} a job`}</h2><label>What kind?<select name="kind">${Object.entries(
@@ -228,7 +228,7 @@ ${
 Object.assign(V, {
   /* ---- Link a kid’s profile (#linkkid) ---- */
   linkkid() {
-    return `<div class="w sec kg">${crumbs('kitchen', 'My Cookbook')}<h1 style="margin-top:12px">Link your kid’s profile</h1><p>This page is for a parent or guardian. Their profile lives inside your account, so you stay in charge of it.</p><form class="card g" data-pf2="link" style="margin-top:22px;max-width:640px"><label>What should we call them?<input name="n" required maxlength="16" autocomplete="off" placeholder="A nickname, like Bean"></label><p class="small">Just a nickname, please. No last names.</p><fieldset><legend>How old are they?</legend><div class="ages">${AGES.filter(
+    return `<div class="w sec kg">${crumbs('kitchen', 'My Cookbook')}<h1 style="margin-top:12px">Link your kid’s profile</h1><p>This page is for a parent or guardian. Their profile sits under yours, so you stay in charge of it.</p><form class="card g" data-pf2="link" style="margin-top:22px;max-width:640px"><label>What should we call them?<input name="n" required maxlength="16" autocomplete="off" placeholder="A nickname, like Bean"></label><p class="small">Just a nickname, please. No last names.</p><fieldset><legend>How old are they?</legend><div class="ages">${AGES.filter(
       a => a[0] !== '0'
     )
       .map(([v, t]) => `<label><input type="radio" name="a" value="${v}" required><span>${t}</span></label>`)
@@ -252,7 +252,7 @@ Object.assign(V, {
     const t = jobsOf(kcur, ['todo']),
       c = jobsOf(kcur, ['check']),
       d = jobsOf(kcur, ['done']).sort((a, b) => b.at - a.at);
-    return `<div class="w sec"><h1>My Jobs</h1><p>${t.length ? `${t.length} to do. Start with whichever one you like.` : c.length ? 'All handed in. Nice going!' : 'No jobs right now. Go cook something fun.'}</p><div class="jg" style="margin-top:22px">${[...t, ...c].map(myJob).join('')}</div>${d.length ? `<section class="jsec"><h2>Stars: ${d.length}</h2><div class="jg">${d.slice(0, 12).map(myJob).join('')}</div></section>` : ''}</div>`;
+    return `<div class="w sec"><h1>My Jobs</h1><p>${t.length ? `${t.length} to do. Start with whichever one you like.` : c.length ? 'All handed in. Nice going!' : 'No jobs right now. Go cook something fun.'}</p><div class="jg" style="margin-top:22px">${[...t, ...c].map(myJob).join('')}</div>${can('plan') ? `<form class="card g" data-kj="add" style="max-width:640px;margin-top:22px"><h2>Give yourself a job</h2><label>What will you do?<input name="t" required maxlength="80" placeholder="Make the fruit salad"></label><label>Steps, one on each line<textarea name="s" rows="3" maxlength="800" placeholder="Wash the berries"></textarea></label><button class="pri">Add it</button><p class="small" role="status" id="kjMsg"></p></form>` : ''}${d.length ? `<section class="jsec"><h2>Stars: ${d.length}</h2><div class="jg">${d.slice(0, 12).map(myJob).join('')}</div></section>` : ''}</div>`;
   }
 });
 
@@ -265,7 +265,7 @@ document.addEventListener('click', async e => {
   if (kids) {
     if (!t || t.kid !== kcur) return;
     if (j === 'did' && t.st === 'todo') {
-      t.st = 'check';
+      t.st = can('done') ? 'done' : 'check';
       t.again = '';
       putTask(t);
       badge('job');
@@ -455,4 +455,42 @@ document.addEventListener('submit', async e => {
       go(1);
     }
   }
+});
+
+/* A kid gives themselves a job, if their grown-up allows it. The same safety rules apply. */
+document.addEventListener('submit', e => {
+  const f = e.target;
+  if (f.dataset?.kj !== 'add') return;
+  e.preventDefault();
+  if (!kids || !can('plan')) return;
+  const x = clip(f.t.value, 80),
+    c = jobSplit(x, f.s.value, kid());
+  if (!x) return;
+  if (ageOf(kid()) < 13 && !c.title && !c.ok.length) {
+    $('#kjMsg').textContent = 'That one needs a grown-up. Add a step you can do, like “Wash the berries.”';
+    return;
+  }
+  putTask({
+    id: nid(),
+    kid: kcur,
+    kind: 'task',
+    t: x,
+    note: '',
+    due: '',
+    src: '',
+    rid: '',
+    rt: '',
+    steps: f.s.value
+      .split('\n')
+      .map(q => clip(q, 120))
+      .filter(Boolean)
+      .slice(0, 30)
+      .map(q => ({ x: q, d: 0 })),
+    st: 'todo',
+    again: '',
+    own: 1,
+    made: Date.now()
+  });
+  document.activeElement?.blur();
+  go(1);
 });

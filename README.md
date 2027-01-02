@@ -27,6 +27,7 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 - **My Cookbook:** personal recipe libraries, favorites, lists and private family circles, saved to a free account so it's there on every device
 - **My People:** link your profile with a partner or friend, open each other’s cookbooks, and send single recipes. Adults who share a device can each have a profile and switch between them
 - **My Kids:** a tab in My Cookbook and in the menu at the top. Link a child's profile, share recipes with them, and give them tasks, projects and cooking assignments to finish and hand in
+- **Manage Kids:** change a kid's nickname, age group, cooking level and likes, leave out foods they skip, and decide what they can do on their own as they grow. Safety rules by age always stay on
 - **Growing up:** at 18, a child can stay linked or move their whole cookbook into their own account
 - **Printing:** 3 x 5 recipe cards, and 6 x 9 softcover or hardcover books with family memories, gift notes, themes and your own cover photo. The PDFs follow Lulu's print sizes
 - **44 languages:** the button is at the bottom of every page
@@ -66,6 +67,7 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/14-kitchen-pages.js` | My Cookbook, Kitchen Tools and Kids Mode pages |
 | `app/js/15-kids-setup.js` | Kids Mode setup and permission |
 | `app/js/16-kids-jobs.js` | Linked kids' profiles, shared recipes and jobs |
+| `app/js/16a-manage-kids.js` | Manage Kids: cooking levels, likes, foods to skip and what each kid may do |
 | `app/js/17-kitchen-actions.js` | Taps and forms in My Cookbook and Kids Mode |
 | `app/js/18-cookbook-maker.js` | Memories, growing up, recipe cards and printed books |
 | `app/js/19-languages.js` | The language button and translations |
@@ -89,6 +91,7 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/34a-family.js` | My Family: grown-ups’ profiles, cooking levels, picks and the start-to-finish plan |
 | `app/js/34b-pro.js` | KinCooks Pro: plans, prices and the Pro labels |
 | `app/js/34c-busy.js` | Busy nights: times, few steps, familiar ingredients, low cost, one pot and hands-off |
+| `app/js/34d-billing.js` | Shopping List, My Plans, Payments and Order History |
 | `app/photo-check.html` | A helper page for checking that every photo matches its dish and finding free replacements. Nothing links to it |
 | `app/data/recipe-words.json` | The recipe list the AI reads. Made by `database/recipe-ideas/make-words.js` |
 | `app/js/35-actions-and-start.js` | Taps, forms and start-up |
