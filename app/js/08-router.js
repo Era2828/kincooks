@@ -121,7 +121,7 @@ const HEADS = {
   wheel: {
     at: [-35, -20, 40],
     d: (c, f, s) =>
-      `<circle cx="-15" cy="0" r="32" fill="${c}"/><circle cx="-15" cy="0" r="33" fill="none" stroke="${c}" stroke-width="5" stroke-dasharray="6.910 3.458"/><circle cx="-15" cy="0" r="25" fill="${f}"/><path fill="${s}" d="M-15 25A25 25 0 0 0 10 0Q4 18-15 25Z"/><path fill="${c}" d="M59-6.800C46-6.800 42-9 36-17C29-26 18-34-2-34.500Q11-21 12.500 0T-2 34.500C18 34 29 26 36 17C42 9 46 6.800 59 6.800Z"/>`
+      `<circle cx="-15" cy="0" r="32" fill="${c}"/><circle cx="-15" cy="0" r="33" fill="none" stroke="${c}" stroke-width="5" stroke-dasharray="6.910 3.458"/><path fill="${c}" d="M-3-33.400A35.500 35.500 0 0 1-3 33.400Z"/><circle cx="-15" cy="0" r="25" fill="${f}"/><path fill="${s}" d="M-15 25A25 25 0 0 0 10 0Q4 18-15 25Z"/><path fill="${c}" d="M59-6.800C46-6.800 42-9 36-17C29-26 18-34-2-34.500Q11-21 12.500 0T-2 34.500C18 34 29 26 36 17C42 9 46 6.800 59 6.800Z"/>`
   },
   turner: {
     at: [-21, -20, 40],
