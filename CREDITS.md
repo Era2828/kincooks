@@ -631,6 +631,9 @@ The QR codes on recipe cards are made with [qrcode-generator](https://github.com
 
 We made these where we couldn’t find a free photo of the right dish. They are stored in the 910 Design Co. media library, and the last 18 on the KinCooks WordPress site.
 
+- Baked brie with fig jam
+- Fig and goat cheese crostini
+- Fig, prosciutto and arugula flatbread
 - Ricotta gnocchi with mushroom sauce
 - Malfatti, spinach ricotta dumplings
 - Stovetop rice pudding

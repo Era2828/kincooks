@@ -733,6 +733,9 @@ for (const k in AI) P[k] = ['wp:' + AI[k], 'KinCooks', 'AI', ''];
 
 /* More pictures made with AI, in January 2027: [photo key: file name on the KinCooks WordPress site]. That site has to stay public or “coming soon”, or these won’t load. */
 const AIKC = {
+  'k-baked-brie-with-fig-jam': 'baked-brie-with-fig-jam.png',
+  'k-fig-and-goat-cheese-crostini': 'fig-and-goat-cheese-crostini.png',
+  'k-fig-prosciutto-and-arugula-flatbread': 'fig-prosciutto-and-arugula-flatbread.png',
   'C-baked-mostaccioli': 'baked-mostaccioli-with-eggplant',
   'F-pan-fried-gnocchi': 'pan-fried-gnocchi',
   'F-grilled-jerk-chicken-and-peach-skewers': 'jerk-chicken-and-peach-skewers',
@@ -1524,7 +1527,7 @@ const photoUrl = (k, w = 960) => {
   const f = P[k][0];
   if (f.startsWith('wp:')) return `https://910designco.wordpress.com/wp-content/uploads/2026/12/kincooks-${f.slice(3)}.jpg?w=${w}`;
   if (f.startsWith('img:')) return `img/dishes/${f.slice(4)}-${w > 500 ? 1280 : 500}.jpg`;
-  if (f.startsWith('kc:')) return `https://kincooks.wordpress.com/wp-content/uploads/2027/01/kincooks-${f.slice(3)}.jpg?w=${w}`;
+  if (f.startsWith('kc:')) return `https://kincooks.wordpress.com/wp-content/uploads/2027/01/kincooks-${f.slice(3)}${f.endsWith('.png') ? '' : '.jpg'}?w=${w}`;
   if (f.startsWith('pexels:')) {
     const id = f.slice(7);
     return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
