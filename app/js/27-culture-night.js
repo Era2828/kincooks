@@ -1,6 +1,6 @@
 /* ============================================================================
-   KINCOOKS  |  CULTURE NIGHT
-   Plan a dinner with dishes from anywhere: pick a place, a kind of food and a dish, say who’s
+   KINCOOKS  |  KITCHEN TRAVEL GUIDE: THE PLANNER
+   The guide itself and its page are in 27a-travel-guide.js. This part plans a dinner with dishes from anywhere: pick a place, a kind of food and a dish, say who’s
    bringing it, and see how much to make.
    ============================================================================
    In this file:
@@ -19,7 +19,6 @@
      cnFound    Dishes that match the place, kind and meal chosen.
      cnSee      Recipe cards that match those choices.
      cnFill     Fills the menu from an idea.
-     cnMenu     The menu, with who’s bringing what.
      cnText     The whole plan as a message to send.
    ============================================================================ */
 
@@ -1115,6 +1114,7 @@ const cnFill = v => {
   if (!a.length) return;
   cn.old = cn.d;
   cn.oldN = cn.n;
+  cn.oldT = cn.trip;
   cn.d = a.map(r => ({ k: 'r:' + r.id, who: '' }));
   cn.n = name;
   cnSave();
@@ -1173,7 +1173,7 @@ const cnPicker = () => {
         )
         .join(
           ''
-        )}</select></label><div class="row"><button type="button" class="pri" data-cn="add">Add it to the table</button><button type="button" data-cn="lucky">Surprise me</button></div>${cn.food === 'oysters' ? '<p class="gup">Raw oysters can make people very sick. Serve cooked ones to anyone who’s pregnant, older, very young or gets sick easily.</p>' : ''}`
+        )}</select></label><div class="row"><button type="button" class="pri" data-cn="add">Add this stop</button><button type="button" data-cn="lucky">Surprise me</button></div>${cn.food === 'oysters' ? '<p class="gup">Raw oysters can make people very sick. Serve cooked ones to anyone who’s pregnant, older, very young or gets sick easily.</p>' : ''}`
     : `<p><b>Nothing matches all of that yet.</b> Try a wider choice, or add your own dish below and be the first.</p>`;
 };
 
@@ -1191,21 +1191,6 @@ const cnThumb = (d, x) => {
         : drawn(x.f, 'cnth');
 };
 
-/* The menu, with who’s bringing what. */
-const cnMenu = () => {
-  const a = cnDishes();
-  return a.length
-    ? `<ul class="cnl">${a
-        .map(({ d, n, x }) => {
-          const t = esc(x.t);
-          return `<li>${cnThumb(d, x)}<div class="cnd"><b>${x.h ? `<a href="${x.h}">${t}</a>` : t}</b><span class="small">${esc([x.w, x.kl || FOOD[x.f][0]].filter(Boolean).join(' · '))}</span></div><p class="cnq">Make ${howMuch(x)}</p><label class="cnwho"><span class="sr">Who’s bringing ${t}?</span><input data-cnw="${n}" maxlength="40" value="${esc(d.who || '')}" placeholder="Who’s bringing it?"></label><button type="button" data-cn="del" data-v="${n}" aria-label="Take ${t} off the table">Remove</button><div class="cnm">${vidBox(d, x.t)}${dbOn() && String(d.k).startsWith('x:') ? `<button type="button" data-cn="share" data-v="${n}" style="justify-self:start">Share the recipe with everyone</button>` : ''}<details><summary>${cnPix[d.k] || d.v ? 'Change the photo or video' : 'Add your photo or a video'}</summary><div class="g" style="margin-top:12px"><label>Your photo of ${t}<input type="file" accept="image/*" data-cnp="${n}"></label>${cnPix[d.k] ? `<button type="button" data-cn="nopic" data-v="${n}" style="justify-self:start">Take my photo off</button>` : ''}<label>YouTube or TikTok link<input type="url" inputmode="url" data-cnv="${n}" maxlength="300" value="${esc(d.v || '')}" placeholder="https://www.youtube.com/…"></label><p class="small" role="status" data-cnx="${n}"></p></div></details></div></li>`;
-        })
-        .join(
-          ''
-        )}</ul><p class="small">These are friendly guesses for ${cn.g} ${cn.g === 1 ? 'person' : 'people'}, with everyone trying a bit of everything. Check what each recipe makes before you shop.</p>`
-    : `<div class="card mint"><h3>The table’s empty</h3><p>Pick a theme above, or add dishes one at a time.</p></div>`;
-};
-
 /* Recipe photos that match the choices above, from as many countries as possible. */
 const cnSee = () => {
   const a = R.filter(cnOk),
@@ -1221,7 +1206,7 @@ const cnSee = () => {
       cn.meal && MEAL[cn.meal][0]
     ].filter(Boolean);
   return turn.length
-    ? `<div class="row" style="justify-content:space-between"><h2>${what.length ? 'Explore: ' + esc(what.join(', ')) : 'Explore dishes from everywhere'}</h2>${turn.length > 8 ? '<button type="button" data-cn="see">Show me others</button>' : ''}</div><div class="cards grid sk" style="margin-top:14px">${turn
+    ? `<div class="row" style="justify-content:space-between"><h2>${what.length ? 'While you’re there: ' + esc(what.join(', ')) : 'Explore dishes from everywhere'}</h2>${turn.length > 8 ? '<button type="button" data-cn="see">Show me others</button>' : ''}</div><div class="cards grid sk" style="margin-top:14px">${turn
         .slice(at, at + 8)
         .map(card)
         .join('')}</div>`
@@ -1246,57 +1231,6 @@ const cnText = () =>
     )
     .join('\n')}\n\nBring your dish and the story behind it. Tell us about any food allergies, too.`;
 
-/* More pages, added to V from 06-pages.js. */
-Object.assign(V, {
-  /* ---- Kitchen Travel Guide (#same) ---- */
-  same() {
-    return `<div class="w sec"><h1>Kitchen Travel Guide</h1><p>Every family has a dish that says where they’re from. Invite a few friends, have everyone bring theirs, and let the table do the talking. Pick one food made many ways, one country, or a little of everything.</p>
-<section class="card g" style="margin-top:22px"><h2>Start with an idea</h2><div class="cnf"><label>Theme<select id="cnIdea"><option value="">Choose a theme</option><optgroup label="Mix it up">${opts(
-      Object.entries(IDEAS),
-      cn.idea
-    )}</optgroup><optgroup label="Themed cooking nights">${nightOpts('cook')}</optgroup><optgroup label="Cuisine nights">${nightOpts('cuisine')}</optgroup><optgroup label="Holiday spreads">${nightOpts('holiday')}</optgroup><optgroup label="By part of the world">${opts(
-      Object.keys(WORLD)
-        .filter(g => WORLD[g].length > 1)
-        .map(g => ['area:' + g, g + ' night']),
-      cn.idea
-    )}</optgroup><optgroup label="One food, many countries">${opts(
-      Object.entries(FOOD)
-        .filter(([f]) => new Set(R.filter(r => r.f === f && r.cs[0]).map(r => r.cs[0])).size > 2)
-        .map(([f, v]) => ['same:' + f, v[0] + ' from everywhere']),
-      cn.idea
-    )}</optgroup>${placeOpts(cn.idea, 'trip:')}</select></label><div class="row"><button type="button" class="pri" data-cn="fill">Fill my table</button><button type="button" data-cn="back" ${cn.old ? '' : 'hidden'}>Put my old menu back</button></div></div><p id="cnTip" class="cntip" role="status">${esc(ideaTip(cn.idea))}</p><p class="small">Tap it again for different dishes. This replaces the menu below, and you can put your old one back.</p></section>
-<div class="g two" style="margin-top:20px;align-items:start"><section class="card g"><h2>Add a dish</h2><div class="cnf"><div class="g cnt"><label>Where’s it from?<select data-cnf="place"><option value="">Anywhere in the world</option><option value="~" ${cn.place === '~' ? 'selected' : ''}>Type a country or place…</option>${placeOpts(cn.place)}</select></label><label data-typed="place" ${cn.place === '~' ? '' : 'hidden'}>Type the country or place<input data-cnt="placeT" list="cnNations" maxlength="40" value="${esc(cn.placeT || '')}" placeholder="The Philippines" autocomplete="off"></label></div><div class="g cnt"><label>What kind of food?<select data-cnf="food"><option value="">Any kind</option><option value="~" ${cn.food === '~' ? 'selected' : ''}>Type a kind of food…</option>${kindOpts(cn.food)}</select></label><label data-typed="food" ${cn.food === '~' ? '' : 'hidden'}>Type the kind of food<input data-cnt="foodT" maxlength="40" value="${esc(cn.foodT || '')}" placeholder="Noodles, pancakes, street food" autocomplete="off"></label></div><label>For which meal?<select data-cnf="meal"><option value="">Any meal</option>${opts(
-      Object.entries(MEAL).map(([k, v]) => [k, v[0]]),
-      cn.meal
-    )}</select></label></div><div id="cnPick" class="g">${cnPicker()}</div>
-<div class="cnh g"><h3>Or add a whole holiday spread</h3><div class="cnf"><label>Which holiday?<select id="cnHol"><option value="">Choose a holiday table</option>${nightOpts('holiday')}</select></label><button type="button" data-cn="spread">Add the whole spread</button></div><p class="small" id="cnHolMsg" role="status"></p></div>
-<form id="cnOwn" class="cnh g"><h3>Add your own dish</h3><label>What’s the dish?<input name="t" required maxlength="70" placeholder="Auntie’s pancit"></label><div class="cnf"><label>Where’s it from?<input name="w" list="cnNations" maxlength="40" value="${cn.place === '~' ? esc(cn.placeT || '') : ''}" placeholder="Type any country" autocomplete="off"></label><label>What kind of food?<select name="f">${kindOpts('mains')}<option value="~">Type a kind of food…</option></select></label><label hidden data-typed="own">Type the kind of food<input name="fl" maxlength="40" placeholder="Street food"></label></div><label>Got a photo?<input name="file" type="file" accept="image/*"></label><label>YouTube or TikTok video<input name="v" type="url" inputmode="url" maxlength="300" placeholder="Paste a link, if there is one"></label><button class="pri">Add my dish</button><p class="small" role="status" id="cnOwnMsg"></p><p class="small">Your photos stay on this device. Use your own, and leave children’s faces out. Want everyone to have the recipe? <a href="#box">Share it in the family recipe box</a>.</p></form><datalist id="cnNations">${NATIONS.map(c => `<option value="${esc(c)}"></option>`).join('')}</datalist></section>
-<section class="card mint g"><h2>Stories to pass around</h2><div id="cnAsk">${cnAsk()}</div><div class="row"><button type="button" data-cn="ask">Different questions</button></div></section></div>
-<section class="card g" style="margin-top:20px"><h2>Tonight’s table</h2><div class="cnf"><label>What are you calling it?<input id="cnName" maxlength="60" value="${esc(cn.n)}" placeholder="Our culture dinner"></label><label>How many are coming?<input id="gn" type="number" min="1" max="200" value="${cn.g}"></label><label>How hungry?<select id="cnHun">${opts(
-      [
-        ['0.75', 'Just a taste of each'],
-        ['1', 'A regular dinner'],
-        ['1.3', 'Very hungry']
-      ],
-      String(cn.h)
-    )}</select></label></div><div id="cnMenu">${cnMenu()}</div><div class="row"><button type="button" class="man" data-cn="copy">Copy the plan to send</button><button type="button" data-cn="clear">Clear the table</button></div></section>
-<section id="cnSee" style="margin-top:40px">${cnSee()}</section>
-<section class="kid" style="margin-top:20px"><h2>Tasting bingo</h2><p>Tap a square when you’ve done it. Three in a row wins the last bite.</p><div class="bingo">${['I tried a new dish', 'I tried two countries', 'I asked for a story', 'I liked a surprise', 'I said thank you in a new language', 'I found it on a map', 'I helped set the table', 'I guessed an ingredient', 'I’d eat it again'].map(t => `<button aria-pressed="false" data-bingo>${t}</button>`).join('')}</div><p id="bingoMsg" role="status" style="font-weight:700;margin-top:10px"></p></section></div>`;
-  }
-});
-
-/* Redraws the parts that change, so nobody loses what they’re typing. */
-const cnDraw = () => {
-  cnSave();
-  if (cur !== 'same') return;
-  $('#cnMenu').innerHTML = cnMenu();
-  $('#cnPick').innerHTML = cnPicker();
-  famPics();
-  $('#cnAsk').innerHTML = cnAsk();
-  $('#cnName').value = cn.n;
-  $('[data-cn=back]').hidden = !cn.old;
-};
-
 /* Kitchen Travel Guide’s buttons. */
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-cn]');
@@ -1307,12 +1241,19 @@ document.addEventListener('click', e => {
     const v = $('#cnIdea').value;
     if (!v) return $('#cnIdea').focus();
     cn.idea = v;
+    cn.trip = null;
+    cn.at = 0;
     cnFill(v);
+    $('#ktForm').open = false;
+    setTimeout(() => $('#ktRoute').scrollIntoView());
   } else if (a === 'back') {
     cn.d = cn.old || cn.d;
     cn.n = cn.oldN || '';
+    cn.trip = cn.oldT || null;
+    cn.at = 0;
     delete cn.old;
     delete cn.oldN;
+    delete cn.oldT;
   } else if (a === 'add') {
     const v = $('#cnDish').value;
     if (!v) return $('#cnDish').focus();
@@ -1331,9 +1272,9 @@ document.addEventListener('click', e => {
     if (!cn.n) cn.n = NIGHTS[v][0];
     m.textContent = l.length
       ? room < l.length
-        ? 'Your table holds 20 dishes, so we added what fit.'
-        : `Added ${l.length} dishes to your table. ${NIGHTS[v][1]}`
-      : 'Those are already on your table.';
+        ? 'Your route holds 20 dishes, so we added what fit.'
+        : `Added ${l.length} dishes to your route. ${NIGHTS[v][1]}`
+      : 'Those are already on your route.';
   } else if (a === 'play') {
     const [site, id] = b.dataset.v.split(':'),
       f = document.createElement('iframe');
@@ -1373,6 +1314,8 @@ document.addEventListener('click', e => {
     if (!cn.d.length) return;
     cn.old = cn.d;
     cn.oldN = cn.n;
+    cn.oldT = cn.trip;
+    cn.trip = null;
     cn.d = [];
     cn.n = '';
   } else if (a === 'see') {
@@ -1472,7 +1415,7 @@ document.addEventListener('submit', async e => {
     vid = v.v.trim() && vidOf(v.v);
   if (!v.t.trim()) return;
   if (cn.d.length >= 20) {
-    m.textContent = 'Your table holds 20 dishes. Take one off first.';
+    m.textContent = 'Your route holds 20 dishes. Take one off first.';
     return;
   }
   if (v.v.trim() && !vid) {
@@ -1497,5 +1440,5 @@ document.addEventListener('submit', async e => {
   f.reset();
   $('[data-typed=own]').hidden = true;
   cnDraw();
-  m.textContent = `${d.t} is on your table.`;
+  m.textContent = `${d.t} is on your route.`;
 });
