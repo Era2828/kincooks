@@ -3511,3 +3511,24 @@ span.gup {
 .rc .frd .row {
   padding-inline: 0;
 }
+
+/* ---- Section pictures (34f-scenes.js) ---- */
+.scene { margin: 0; }
+.scene img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; }
+.scene figcaption { margin-top: 6px; color: inherit; opacity: 0.85; }
+.scene.wide { margin-top: 18px; max-width: 620px; }
+.scene.wide img { aspect-ratio: 2 / 1; }
+.scene.top { margin-bottom: 14px; max-width: 620px; }
+.scene.top img { aspect-ratio: 2 / 1; }
+.haspic .scene { margin-top: 20px; max-width: 460px; }
+@media (min-width: 900px) {
+  .nomb.haspic .w { display: grid; grid-template-columns: 1fr 400px; column-gap: 40px; align-items: start; }
+  .nomb.haspic .w > * { grid-column: 1; }
+  .nomb.haspic .scene { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+  .haspic .w.g { grid-template-columns: 1fr auto 360px; }
+  .haspic .w.g .scene { margin-top: 0; }
+}
+/* In a wide box, the picture sits beside the words. */
+:has(> .scene.side) { display: flow-root; }
+.scene.side { float: right; width: 42%; margin: 0 0 14px 28px; }
+.scene.side img { aspect-ratio: 3 / 2; }
