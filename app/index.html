@@ -14,7 +14,7 @@
 <meta name="claude:search" content="KinCooks is a family cooking app and website for sharing recipes around the world. Browse recipes by food, meal, country and cuisine, read short dish histories, scale servings, weigh a grandmother's handful, pass a recipe on, plan a culture night, split up kitchen jobs, plan a festival, run cooking timers, rate recipes and leave additions. My Cookbook has personal recipe libraries, favorites, lists and private family circles. A Parents can print 3 by 5 recipe cards or a bound cookbook with family memories, and the whole site can switch languages. A Kitchen Tools tab holds the timers and a paid Recipe Calculator that converts amounts, turns pinches and handfuls into cups and grams for a whole recipe, and lets other cooks weigh in. Kids Mode, Little KinCooks in Training, has its own parent-approved space, where parents can share recipes and hand out jobs. Green, mango and red with script lettering and photos of dishes on a clickable table.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Raleway:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=20270101-names9">
+<link rel="stylesheet" href="css/styles.css?v=20270101-home10">
 </head><body>
 
 
@@ -24,7 +24,7 @@
 <button id="meBtn" aria-haspopup="true" aria-expanded="false"><span id="meFace" aria-hidden="true"></span><span id="meName"><span class="mycb">My </span>Cookbook</span><i id="meDot" hidden></i></button>
 <button id="kidsBtn" aria-pressed="false">Kids Mode</button>
 </div>
-<nav class="top adult" aria-label="Main"><a href="#recipes">Recipes</a><a href="#tools" class="dd" aria-haspopup="true" aria-expanded="false">Kitchen Tools</a><a href="#world">Countries</a><a href="#pass">Traveling Dishes</a><a href="#same">Explore Different Cultures</a><a href="#hands">Meal Task Manager</a><a href="#festival">Holiday Features</a></nav>
+<nav class="top adult" aria-label="Main"><a href="#home">Home</a><a href="#recipes">Search</a><a href="#tools" class="dd" aria-haspopup="true" aria-expanded="false">Kitchen Tools</a><a href="#pass">Traveling Dishes</a><a href="#same">Explore Different Cultures</a><a href="#hands">Meal Task Manager</a><a href="#festival">Holiday Features</a></nav>
 <nav class="top forkids" aria-label="Kids menu"><a href="#kids">Start</a><a href="#krec">Recipes</a><a href="#kitchen">My Cookbook</a><a href="#mine">Write It</a><a href="#tools" class="dd" aria-haspopup="true" aria-expanded="false">Kitchen Tools</a><a href="#jobs">My Jobs</a><a href="#skills">Show Me How</a><a href="#games">Games</a></nav><div id="toolMenu" role="group" aria-label="Kitchen Tools" hidden></div><div id="meMenu" role="group" aria-label="My Cookbook and account" hidden></div></header>
 
 <!-- ===== TIMER ALARM BAR ===== -->
@@ -54,6 +54,9 @@
 
 <!-- ===== Home: nominate a cook ===== -->
 <section class="nomb"><div class="w"><h2>Who’s the cook in your family?</h2><p>The one everybody calls for instructions. Nominate them, and their recipe could have the best seat at the table for a day.</p><div class="chips wrap"><button data-nom="Grandma" data-dish="">My grandma</button><button data-nom="Grandpa" data-dish="">My grandpa</button><button data-nom="Mom" data-dish="">My mom</button><button data-nom="Dad" data-dish="">My dad</button><button data-nom="Aunt" data-dish="">My aunt</button><button data-nom="Uncle" data-dish="">My uncle</button><button data-nom="Cousin" data-dish="">My cousin</button><button data-nom="My kid" data-dish="">My kid</button><button data-nom="" data-dish="">Someone else</button></div></div></section>
+<!-- ===== Home: countries ===== -->
+<section class="w sec" id="countries"><h2>Around the world</h2><p style="margin-bottom:20px">Food doesn’t care much for borders, and plenty of these dishes have more than one home. Open a part of the world, then pick a country.</p><div class="regions" id="regions"></div><p style="margin-top:18px">Don’t see your country? <a href="#box">Add a recipe from home</a> and help fill the map.</p></section>
+
 <!-- ===== Home: pick a plate ===== -->
 <section class="spread"><div class="w"><h2>Pick a plate</h2><p>Tap whatever looks good and we’ll take you there.</p></div><div class="setting"><nav class="table" id="table" aria-label="Pick a kind of food"></nav><div id="arms"></div></div></section>
 <section class="w sec"><h2>Everybody’s favorites</h2><p style="margin-bottom:20px">Beautiful, much-loved cooking from two blogs we adore. Make one this week, then show us how yours turned out.</p><div class="cards grid" id="favs"></div><div class="row" style="margin-top:22px"><a class="btn pri" href="#recipes">Search all the recipes</a><a class="btn" href="#box">Add your own</a></div></section>
@@ -85,7 +88,7 @@
 <div id="langBar" role="status" hidden><span></span><button translate="no">OK</button></div>
 
 <!-- ===== PHONE MENU: bottom of the screen ===== -->
-<nav class="bot" aria-label="Quick links"><a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a><a href="#recipes"><svg viewBox="0 0 24 24"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg>Recipes</a><a href="#world"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Countries</a><a href="#hands"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M15 15c4 0 6 2 6 5"/></svg>Jobs</a><a href="#tools"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Tools</a></nav>
+<nav class="bot" aria-label="Quick links"><a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a><a href="#recipes"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>Search</a><a href="#world"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Countries</a><a href="#hands"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M15 15c4 0 6 2 6 5"/></svg>Jobs</a><a href="#tools"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Tools</a></nav>
 
 <!-- ===== POP-UPS ===== -->
 <dialog id="dlg2" aria-labelledby="dlg2T"></dialog>
@@ -93,45 +96,45 @@
 <dialog id="dlg" aria-labelledby="dlgT"><button type="button" class="popx" aria-label="Close">×</button><h2 id="dlgT">Pass it on</h2><p id="dlgP"></p><div class="share" id="dlgS"></div><div class="row" style="margin-top:16px"><button id="dlgX">Close</button></div></dialog>
 
 <!-- ===== SCRIPTS (they build on each other, so keep this order) ===== -->
-<script src="js/00-database-settings.js?v=20270101-names9"></script>
-<script src="js/01-helpers.js?v=20270101-names9"></script>
-<script src="js/02-photos-and-drawings.js?v=20270101-names9"></script>
-<script src="js/03-recipes.js?v=20270101-names9"></script>
-<script src="js/04-categories.js?v=20270101-names9"></script>
-<script src="js/05-state-and-cards.js?v=20270101-names9"></script>
-<script src="js/06-pages.js?v=20270101-names9"></script>
-<script src="js/07-page-tools.js?v=20270101-names9"></script>
-<script src="js/08-router.js?v=20270101-names9"></script>
-<script src="js/09-kitchen-data.js?v=20270101-names9"></script>
-<script src="js/10-family-circles.js?v=20270101-names9"></script>
-<script src="js/11-kitchen-items.js?v=20270101-names9"></script>
-<script src="js/12-popups.js?v=20270101-names9"></script>
-<script src="js/13-measuring.js?v=20270101-names9"></script>
-<script src="js/14-kitchen-pages.js?v=20270101-names9"></script>
-<script src="js/15-kids-setup.js?v=20270101-names9"></script>
-<script src="js/16-kids-jobs.js?v=20270101-names9"></script>
-<script src="js/17-kitchen-actions.js?v=20270101-names9"></script>
-<script src="js/18-cookbook-maker.js?v=20270101-names9"></script>
-<script src="js/19-languages.js?v=20270101-names9"></script>
-<script src="js/vendor/qrcode.js?v=20270101-names9"></script>
-<script src="js/20-grandmas-words.js?v=20270101-names9"></script>
-<script src="js/21-kids-safety.js?v=20270101-names9"></script>
-<script src="js/22-recipe-cards.js?v=20270101-names9"></script>
-<script src="js/23-database.js?v=20270101-names9"></script>
-<script src="js/24-family-recipes.js?v=20270101-names9"></script>
-<script src="js/25-legal-pages.js?v=20270101-names9"></script>
-<script src="js/26-recipe-box.js?v=20270101-names9"></script>
-<script src="js/27-culture-night.js?v=20270101-names9"></script>
-<script src="js/28-country-versions.js?v=20270101-names9"></script>
-<script src="js/29-accounts.js?v=20270101-names9"></script>
-<script src="js/30-fridge.js?v=20270101-names9"></script>
-<script src="js/30a-diets.js?v=20270101-names9"></script>
-<script src="js/31-holidays.js?v=20270101-names9"></script>
-<script src="js/32-circles.js?v=20270101-names9"></script>
-<script src="js/33-kids-additions.js?v=20270101-names9"></script>
-<script src="js/34-my-people.js?v=20270101-names9"></script>
-<script src="js/34a-family.js?v=20270101-names9"></script>
-<script src="js/34b-pro.js?v=20270101-names9"></script>
-<script src="js/34c-busy.js?v=20270101-names9"></script>
-<script src="js/35-actions-and-start.js?v=20270101-names9"></script>
+<script src="js/00-database-settings.js?v=20270101-home10"></script>
+<script src="js/01-helpers.js?v=20270101-home10"></script>
+<script src="js/02-photos-and-drawings.js?v=20270101-home10"></script>
+<script src="js/03-recipes.js?v=20270101-home10"></script>
+<script src="js/04-categories.js?v=20270101-home10"></script>
+<script src="js/05-state-and-cards.js?v=20270101-home10"></script>
+<script src="js/06-pages.js?v=20270101-home10"></script>
+<script src="js/07-page-tools.js?v=20270101-home10"></script>
+<script src="js/08-router.js?v=20270101-home10"></script>
+<script src="js/09-kitchen-data.js?v=20270101-home10"></script>
+<script src="js/10-family-circles.js?v=20270101-home10"></script>
+<script src="js/11-kitchen-items.js?v=20270101-home10"></script>
+<script src="js/12-popups.js?v=20270101-home10"></script>
+<script src="js/13-measuring.js?v=20270101-home10"></script>
+<script src="js/14-kitchen-pages.js?v=20270101-home10"></script>
+<script src="js/15-kids-setup.js?v=20270101-home10"></script>
+<script src="js/16-kids-jobs.js?v=20270101-home10"></script>
+<script src="js/17-kitchen-actions.js?v=20270101-home10"></script>
+<script src="js/18-cookbook-maker.js?v=20270101-home10"></script>
+<script src="js/19-languages.js?v=20270101-home10"></script>
+<script src="js/vendor/qrcode.js?v=20270101-home10"></script>
+<script src="js/20-grandmas-words.js?v=20270101-home10"></script>
+<script src="js/21-kids-safety.js?v=20270101-home10"></script>
+<script src="js/22-recipe-cards.js?v=20270101-home10"></script>
+<script src="js/23-database.js?v=20270101-home10"></script>
+<script src="js/24-family-recipes.js?v=20270101-home10"></script>
+<script src="js/25-legal-pages.js?v=20270101-home10"></script>
+<script src="js/26-recipe-box.js?v=20270101-home10"></script>
+<script src="js/27-culture-night.js?v=20270101-home10"></script>
+<script src="js/28-country-versions.js?v=20270101-home10"></script>
+<script src="js/29-accounts.js?v=20270101-home10"></script>
+<script src="js/30-fridge.js?v=20270101-home10"></script>
+<script src="js/30a-diets.js?v=20270101-home10"></script>
+<script src="js/31-holidays.js?v=20270101-home10"></script>
+<script src="js/32-circles.js?v=20270101-home10"></script>
+<script src="js/33-kids-additions.js?v=20270101-home10"></script>
+<script src="js/34-my-people.js?v=20270101-home10"></script>
+<script src="js/34a-family.js?v=20270101-home10"></script>
+<script src="js/34b-pro.js?v=20270101-home10"></script>
+<script src="js/34c-busy.js?v=20270101-home10"></script>
+<script src="js/35-actions-and-start.js?v=20270101-home10"></script>
 </body></html>

@@ -254,7 +254,7 @@ document.addEventListener('submit', async e => {
   } else if (f.id === 'pForm') {
     mine.p = [
       ...(mine.p || []),
-      { n: v.n.trim(), w: v.w.trim(), c: v.c.trim(), y: v.y.trim(), k: v.k.trim(), at: Date.now() }
+      { d: v.d.trim(), n: v.n.trim(), w: v.w.trim(), c: v.c.trim(), y: v.y.trim(), k: v.k.trim(), at: Date.now() }
     ].slice(-20);
     const ok = await pushMine();
     go(1);

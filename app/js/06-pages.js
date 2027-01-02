@@ -42,7 +42,7 @@ const V = {
   /* ---- All recipes (#recipes) ---- */
   recipes() {
     return browse(
-      'What sounds good?',
+      'Search recipes',
       'Well-loved recipes from cooks around the world, plus the ones your families bring. Tap a photo, make it, then show us yours.'
     );
   },
@@ -68,23 +68,14 @@ const V = {
     });
   },
 
-  /* ---- Countries (#world) ---- */
-  world() {
-    return `<div class="w sec"><h1>Around the world</h1><p style="margin-bottom:26px">Food doesn’t care much for borders, and plenty of these dishes have more than one home. Pick a place to start.</p>${Object.entries(
-      WORLD
-    )
-      .map(
-        ([g, c]) =>
-          `<h2>${g}</h2><div class="ctry">${c
-            .map(x => {
-              const a = inC(x);
-              return `<a href="#country-${slug(x)}">${tile([...a].reverse())}<span><b>${x}</b><br><span class="small">${a.length} recipe${a.length > 1 ? 's' : ''}</span></span></a>`;
-            })
-            .join('')}</div>`
-      )
-      .join(
-        ''
-      )}<div class="card mint"><h2>Don’t see your country?</h2><p style="margin-bottom:14px">We’re only getting started. Add a recipe from home and help fill the map.</p><a class="btn pri" href="#box">Add your recipe</a></div></div>`;
+  /* ---- One part of the world, such as African (#region) ---- */
+  region(id) {
+    const g = Object.keys(WORLD).find(x => slug(x) === id);
+    if (!g) return V.recipes();
+    Object.assign(flt, { meal: '', food: '', country: '@' + g, only: '' });
+    return browse(`${g} recipes`, `Dishes from ${[...WORLD[g]].filter(x => inC(x).length).join(', ')}. Search them, or pick one kind of food.`, {
+      back: '<a href="#world">All countries</a>'
+    });
   },
 
   /* ---- One country (#country) ---- */
@@ -92,7 +83,7 @@ const V = {
     const c = Object.values(WORLD)
       .flat()
       .find(x => slug(x) === id);
-    if (!c) return V.world();
+    if (!c) return V.recipes();
     const g = cuisine(c),
       n = WORLD[g].filter(x => x !== c);
     return `<div class="w sec"><a href="#world">All countries</a><h1 style="margin-top:12px">${c}</h1><p>${g} cooking. Open a dish to read where it came from.</p><div class="cards" style="margin-top:24px">${[...famIn({ country: c }).map(fam), ...inC(c).map(card)].join('')}</div>${n.length ? `<h2 style="margin-top:40px">Nearby kitchens</h2><div class="ctry">${n.map(x => `<a href="#country-${slug(x)}">${tile(inC(x))}<b>${x}</b></a>`).join('')}</div>` : ''}</div>`;
@@ -185,9 +176,10 @@ const V = {
   /* ---- Traveling Dishes (#pass) ---- */
   pass() {
     const p = all()
-      .flatMap(u => (u.p || []).map(x => ({ ...x, me: u.id === (uid || 'me') })))
-      .sort((a, b) => (+a.at || 0) - (+b.at || 0));
-    return `<div class="w sec"><h1>Traveling Dishes</h1><p>We start with <a href="#recipe-rice-pudding">plain rice pudding</a>. You cook it, change one thing, tell us why, and hand it on. Let’s see where it ends up.</p><section class="card mint" style="margin-top:22px"><h2>Make it your own</h2><p>Keep the tradition going and let’s find new ways to make the food we love even more exciting! That’s what this community is all about. We want you to feel comfortable to experiment in the kitchen, and sharing your family’s way of making it encourages others to spice things up too!</p><p style="margin-top:10px">Tell us if there is a trick to it. You can upload photos and even a video if needed to illustrate. The more information the better, so don’t hold back! We love to see your ideas. Let’s change the way people see food together!</p><div class="row" style="margin-top:14px"><a class="btn pri" href="#box" data-ver="rice-pudding">Share your version with photos or a video</a><a class="btn" href="#recipes">Pick another dish to change</a></div><p class="small" style="margin-top:10px">Add up to 10 photos and a YouTube link. Open any recipe and tap “Write up your own version” to do the same for that dish.</p></section><div class="g two" style="margin-top:22px"><form class="card g" id="pForm"><h2>Your turn with the spoon</h2><label>Your name or family name<input id="pn" name="n" required maxlength="40"></label><label>Where are you cooking?<input id="pw" name="w" required maxlength="50" placeholder="Leeds, England"></label><label>The one thing you changed<input id="pc" name="c" required maxlength="120" placeholder="Coconut milk instead of dairy"></label><label>Why?<textarea id="py" name="y" rows="2" maxlength="300" placeholder="It’s how my auntie made it on rainy days."></textarea></label><label>Is there a trick to it?<textarea id="pk" name="k" rows="2" maxlength="300" placeholder="Stir it the whole time, and take it off the heat early."></textarea></label><button class="pri">Pass it on</button><span id="pMsg" role="status" class="small"></span></form><section><h2>The spoon’s journey</h2><div class="chain"><div class="card mint"><b>The KinCooks kitchen</b><p>Plain rice pudding, with cinnamon on top.</p></div>${p.map(x => `<div class="card"><b>${esc(x.n)}${x.me ? ' (you)' : ''}</b> <span class="small">${esc(x.w)}</span><p><b>Changed:</b> ${esc(x.c)}</p>${x.y ? `<p>${esc(x.y)}</p>` : ''}${x.k ? `<p><b>The trick:</b> ${esc(x.k)}</p>` : ''}</div>`).join('') || '<p class="small">The spoon’s still on our counter. Come and take it.</p>'}</div><div class="row" style="margin-top:14px"><button class="man" data-share="rice-pudding">Invite the next cook</button></div></section></div>${(v => (v.length ? `<section style="margin-top:40px"><h2>Whole recipes families shared</h2><div class="cards grid" style="margin-top:14px">${v.map(fam).join('')}</div></section>` : ''))(from('f').filter(x => x.of === 'rice-pudding'))}${more('pass')}</div>`;
+        .flatMap(u => (u.p || []).map(x => ({ ...x, me: u.id === (uid || 'me') })))
+        .sort((a, b) => (+b.at || 0) - (+a.at || 0)),
+      v = from('f').filter(x => x.of);
+    return `<div class="w sec"><h1>Traveling Dishes</h1><p>Pick any dish you love. Cook it, change something, tell us why, and pass it on to the next kitchen. Breakfast, dinner, dessert or a midnight snack, it all counts.</p><section class="card mint" style="margin-top:22px"><h2>Make it your own</h2><p>Keep the tradition going and let’s find new ways to make the food we love even more exciting! That’s what this community is all about. We want you to feel comfortable to experiment in the kitchen, and sharing your family’s way of making it encourages others to spice things up too!</p><p style="margin-top:10px">Tell us if there is a trick to it. You can upload photos and even a video if needed to illustrate. The more information the better, so don’t hold back! We love to see your ideas. Let’s change the way people see food together!</p><div class="row" style="margin-top:14px"><a class="btn pri" href="#box">Share a recipe with photos or a video</a><a class="btn" href="#recipes">Find a dish to change</a></div><p class="small" style="margin-top:10px">Add up to 10 photos and a YouTube link. You can also open any recipe and tap “Write up your own version.”</p></section><h2 style="margin-top:34px">Need an idea?</h2><p>Hover over either side to move along, or swipe on a phone. Tap a dish to see how it’s made.</p></div>${slides(INSPIRE)}<div class="w sec" style="padding-top:26px"><div class="g two"><form class="card g" id="pForm"><h2>What did you change?</h2><label>What dish did you make?<input id="pd" name="d" required maxlength="70" placeholder="Chicken enchiladas"></label><label>Your name or family name<input id="pn" name="n" required maxlength="40"></label><label>Where are you cooking?<input id="pw" name="w" required maxlength="50" placeholder="Leeds, England"></label><label>What did you change?<input id="pc" name="c" required maxlength="120" placeholder="Roasted sweet potato instead of chicken"></label><label>Why?<textarea id="py" name="y" rows="2" maxlength="300" placeholder="My sister stopped eating meat, and now everybody asks for these."></textarea></label><label>Is there a trick to it?<textarea id="pk" name="k" rows="2" maxlength="300" placeholder="Warm the tortillas first so they don’t crack."></textarea></label><button class="pri">Pass it on</button><span id="pMsg" role="status" class="small"></span></form><section><h2>Where dishes have been</h2><div class="chain">${p.map(x => `<div class="card"><b>${esc(x.d || 'A family dish')}</b> <span class="small">${esc(x.n)}${x.me ? ' (you)' : ''}, ${esc(x.w)}</span><p><b>Changed:</b> ${esc(x.c)}</p>${x.y ? `<p>${esc(x.y)}</p>` : ''}${x.k ? `<p><b>The trick:</b> ${esc(x.k)}</p>` : ''}</div>`).join('') || '<div class="card mint"><b>Nobody’s passed one on yet</b><p>Go first. Swap a spice, trade a filling or try your grandma’s shortcut, then tell us how it went.</p></div>'}</div><div class="row" style="margin-top:14px"><button class="man" data-share="">Invite the next cook</button></div></section></div>${v.length ? `<section style="margin-top:40px"><h2>Family versions</h2><div class="cards grid" style="margin-top:14px">${v.map(fam).join('')}</div></section>` : ''}</div>`;
   },
 
   /* ---- Meal Task Manager (#hands) ---- */
@@ -206,6 +198,65 @@ const V = {
     return `<div class="w sec"><h1>Kitchen clock</h1><p>One timer for the oven, one for the rice, one for whoever is hogging the mixer. Keep this page open so you can hear them.</p><div class="g two" style="margin-top:22px"><form class="card g" id="tForm" style="align-content:start"><h2>Start a timer</h2><label>What’s cooking?<input id="tl" name="l" maxlength="40" placeholder="Bread in the oven"></label><div class="row" style="flex-wrap:nowrap"><label>Hours<input id="th" name="h" type="number" min="0" max="23" value="0"></label><label>Minutes<input id="tmn" name="m" type="number" min="0" max="59" value="10"></label></div><button class="pri">Start</button><div class="row">${[1, 5, 10, 15, 30, 45].map(n => `<button type="button" data-timer="${n}" data-label="${n} minute timer">${n} min</button>`).join('')}</div></form><div class="g" style="align-content:start"><div id="tList" class="g"></div><section class="card mint"><h2>When do I start?</h2><div class="row" style="flex-wrap:nowrap;margin-top:8px"><label>Eat at<input id="eat" type="time" value="18:30"></label><label>It takes (min)<input id="tak" type="number" min="1" value="75"></label></div><p class="big" style="font-size:clamp(30px,6vw,44px);margin-top:12px" id="startAt"></p><p class="small">We added 10 minutes, because somebody always calls right when you start.</p></section></div></div></div>`;
   }
 };
+
+/* The dishes in the Traveling Dishes photo row: different countries, and every time of day. */
+const INSPIRE = [
+  ['F-turkish-eggs', 'Breakfast'],
+  ['F-korean-tacos', 'Lunch'],
+  ['F-moroccan-lamb-tagine', 'Dinner'],
+  ['F-berry-tart-with-shortbread-crust', 'Dessert'],
+  ['F-pineapple-fried-rice', 'Dinner'],
+  ['C-best-frittata-recipe', 'Brunch'],
+  ['F-shrimp-ceviche-verde', 'Appetizer'],
+  ['F-thai-green-curry', 'Dinner'],
+  ['F-strawberry-shortcake', 'Dessert'],
+  ['borscht', 'Lunch'],
+  ['F-how-to-make-pupusas', 'Dinner'],
+  ['C-veggie-breakfast-sandwich-recipe', 'Breakfast'],
+  ['F-spanakopita-pie', 'Lunch'],
+  ['F-chicken-korma', 'Dinner'],
+  ['C-crispy-falafel-recipe', 'Snack'],
+  ['F-mini-pavlovas-with-strawberry-rhubarb-mint', 'Dessert'],
+  ['F-brazilian-fish-stew-aka-moqueca', 'Dinner'],
+  ['F-longevity-noodles', 'Lunch'],
+  ['F-cioppino-recipe', 'Dinner'],
+  ['F-tiramisu', 'Dessert']
+];
+
+/* A row of photos that slides when you hover over either side. */
+const slides = a =>
+  `<section class="slides" aria-label="Dishes for inspiration"><button type="button" class="sl-l" data-slide="-1" aria-label="See earlier dishes">‹</button><div class="strip" id="strip" tabindex="0" role="group" aria-label="Dishes for inspiration">${a
+    .map(([id, when]) => [rec(id), when])
+    .filter(([r]) => r && P[r.p])
+    .map(([r, when]) => `<a href="#recipe-${r.id}">${art(r.p, r.t, '')}<span><b>${r.t}</b><small>${r.w ? r.w + ' · ' : ''}${when}</small></span></a>`)
+    .join('')}</div><button type="button" class="sl-r" data-slide="1" aria-label="See more dishes">›</button></section>`;
+
+/* Hovering moves the row, faster near the edge. A tap or Enter jumps along. */
+let slideBy = 0;
+const slideStep = () => {
+  const s = $('#strip');
+  if (!slideBy || !s) return (slideBy = 0);
+  s.scrollLeft += slideBy;
+  requestAnimationFrame(slideStep);
+};
+document.addEventListener('pointermove', e => {
+  const b = e.pointerType === 'mouse' && e.target.closest?.('[data-slide]'),
+    was = slideBy;
+  if (!b || matchMedia('(prefers-reduced-motion: reduce)').matches) return (slideBy = 0);
+  const r = b.getBoundingClientRect(),
+    d = +b.dataset.slide,
+    near = d > 0 ? (e.clientX - r.left) / r.width : (r.right - e.clientX) / r.width;
+  slideBy = d * (3 + 9 * Math.min(1, Math.max(0, near)));
+  if (!was) requestAnimationFrame(slideStep);
+});
+document.addEventListener('pointerleave', () => (slideBy = 0));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-slide]'),
+    s = $('#strip');
+  if (!b || !s) return;
+  slideBy = 0;
+  s.scrollBy({ left: b.dataset.slide * s.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
 
 /* One plate on the home page table. */
 const plate = ([k, f]) => `<a class="pl" href="#food-${k}"><span>${plateSvg(DRAW[k])}</span>${f[0]}</a>`;

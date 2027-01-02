@@ -22,11 +22,16 @@ let cur = '',
 function go(keep) {
   const prev = cur,
     h = location.hash.slice(1) || 'home',
-    g = h.match(/^(recipe|food|country|meal|wall|lib|card|family|skill|cook|join|plan|busy)-(.+)$/);
+    g = h.match(/^(recipe|food|country|meal|wall|lib|card|family|skill|cook|join|plan|busy|region)-(.+)$/);
   let [n, id] = g ? [g[1], g[2]] : [h, ''];
   if (kids && !(KOK.has(n) && (n !== 'recipe' || rec(id)?.ing))) {
     n = 'kids';
     id = '';
+  }
+  /* The countries live on the home page now, so old links go there. */
+  if (n === 'world' && !kids) {
+    jump = 'countries';
+    n = 'home';
   }
   cur = n;
   const home = n === 'home' || !V[n];
@@ -36,7 +41,7 @@ function go(keep) {
   if (home) drawHome();
   else $('#view').innerHTML = V[n](id);
   if (!keep) shown = 48;
-  if (['recipes', 'meal', 'food'].includes(n)) {
+  if (['recipes', 'meal', 'food', 'region'].includes(n)) {
     if (n === 'recipes' && !keep && prev !== 'recipe' && (flt.food || flt.meal || flt.country || flt.only)) {
       Object.assign(flt, { meal: '', food: '', country: '', only: '' });
       return go(1);
@@ -67,13 +72,11 @@ function go(keep) {
     const on =
       a.hash ===
       '#' +
-        (['recipe', 'box', 'meal', 'food', 'family', 'plan', 'busy'].includes(n)
+        (['recipe', 'box', 'meal', 'food', 'family', 'plan', 'busy', 'country', 'region'].includes(n)
           ? kids
             ? 'krec'
             : 'recipes'
-          : n === 'country'
-            ? 'world'
-            : ['lib', 'card', 'mykids', 'linkkid', 'memories', 'mine', 'cards', 'books', 'book', 'movein', 'cook', 'join'].includes(n)
+          : ['lib', 'card', 'mykids', 'linkkid', 'memories', 'mine', 'cards', 'books', 'book', 'movein', 'cook', 'join'].includes(n)
               ? 'kitchen'
               : ['measure', 'handful', 'timers', 'words', 'weigh', 'fridge', 'diet', 'pro', 'prodiet', 'prothanks'].includes(n) || (!kids && ['skills', 'skill'].includes(n)) || (n === 'write' && !kids)
                 ? 'tools'
@@ -100,6 +103,25 @@ function go(keep) {
 const SPOON = (c, icon) =>
   `<svg class="bowl" viewBox="-51 -36 110 72" aria-hidden="true"><g transform="rotate(-90)"><path fill="${c}" d="M-6.800 59C-6.800 46-12 43-19 37C-31 27-32 10-29-8C-25-33-13-49 0-49C13-49 25-33 29-8C32 10 31 27 19 37C12 43 6.800 46 6.800 59Z"/><path fill="#DDF1DC" d="M0 29C-12 29-21 20-21 5C-21-15-11-38 0-38C11-38 21-15 21 5C21 20 12 29 0 29Z"/><path fill="#A9D3B0" d="M0 29C-12 29-21 20-21 5C-21-2-20-9-18-15C-17 6-9 20 12 26C8 28 4 29 0 29Z"/></g><g class="ic"><svg x="-28" y="-22" width="44" height="44" viewBox="18 18 164 164">${icon.replaceAll(c, '@').replaceAll('#fff', c).replaceAll('@', '#DDF1DC')}</svg></g></svg>`;
 
+/* Home page: one dropdown for each part of the world, with its countries inside. One that’s open stays open. */
+const worldHome = () => {
+  const open = $('#regions details[open]')?.id;
+  $('#regions').innerHTML = Object.entries(WORLD)
+    .map(([g, c]) => [g, c.filter(x => inC(x).length)])
+    .filter(([, c]) => c.length)
+    .map(([g, c]) => {
+      const n = new Set(c.flatMap(x => inC(x).map(r => r.id))).size,
+        id = 'rg-' + slug(g);
+      return `<details class="region" id="${id}" name="region" ${open === id ? 'open' : ''}><summary>${tile(c.flatMap(x => [...inC(x)].reverse()))}<span><b>${g}</b><small>${c.length === 1 ? c[0] : c.length + ' countries'}, ${n} recipe${n === 1 ? '' : 's'}</small></span></summary><div class="more"><div class="ctry">${c
+        .map(x => {
+          const a = inC(x);
+          return `<a href="#country-${slug(x)}">${tile([...a].reverse())}<span><b>${x}</b><br><span class="small">${a.length} recipe${a.length === 1 ? '' : 's'}</span></span></a>`;
+        })
+        .join('')}</div>${c.length > 1 ? `<a class="btn pri" href="#region-${slug(g)}">Search all ${g} recipes</a>` : ''}</div></details>`;
+    })
+    .join('');
+};
+
 /* Fills in the home page. */
 function drawHome() {
   flt.meal = '';
@@ -116,6 +138,7 @@ function drawHome() {
   }
   fmHome();
   busyHome();
+  worldHome();
   if (!$('#table').innerHTML) {
     $('#table').innerHTML = Object.entries(FOOD).map(plate).join('') + '' + LUCKY + '';
     $('#arms').innerHTML = ARMS;
@@ -200,6 +223,7 @@ const refresh = () => {
       'meal',
       'food',
       'country',
+      'region',
       'recipe',
       'pass',
       'box',
