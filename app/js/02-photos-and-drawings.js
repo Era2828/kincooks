@@ -679,7 +679,6 @@ const WANTED = `
   r-portuguese-chicken-and-rice-one-pot-recipe
   r-one-pot-mexican-chicken-rice
   r-oven-baked-chicken-and-rice
-  r-one-pot-moussaka-beef-rice-pilaf
   F-middle-eastern-rice
   F-mexican-chicken-and-rice
   F-lasagna-soup
@@ -722,7 +721,6 @@ const WANTED = `
   r-easy-creamy-cheesy-potato-bake
   w-chinese-deep-fried-oysters
   o-39087
-  o-68955
   o-67256
   o-85629
   r-chicken-pasta-bake
@@ -774,7 +772,9 @@ const AIKC = {
   'C-mexican-wedding-cookies': 'mexican-wedding-cookies',
   'C-monster-cookies-recipe': 'monster-cookies',
   'r-creamy-corn-casserole': 'corn-casserole',
-  'r-mexican-lasagna-enchilada-stack': 'mexican-lasagna'
+  'r-mexican-lasagna-enchilada-stack': 'mexican-lasagna',
+  'r-one-pot-moussaka-beef-rice-pilaf': 'moussaka-beef-rice-pilaf',
+  'o-68955': 'japanese-mums-chicken-plain'
 };
 for (const k in AIKC) {
   AI[k] = AIKC[k];
@@ -950,7 +950,6 @@ Object.assign(P, {
   "o-39087": ["Pasta chicken with cream sauce (2382791628).jpg", "Glen Edelson", "CC BY 2.0", "Shown: chicken pasta in a cream sauce"],
   "o-22782": ["Spaghetti with Meat Sauce in Plastic Container.jpg", "Kyu3", "CC BY-SA 4.0", ""],
   "o-54257": ["Meatloaf (1).jpg", "Renee Comet", "Public domain", ""],
-  "o-68955": ["Bankrueed fried chicken wings.jpg", "Vee Satayamas", "CC BY 4.0", "Shown: chicken wings with dipping sauce"],
   "o-67256": ["Vegan Cream Cheese Frosting cake (5644396833).jpg", "Veganbaking.net", "CC BY-SA 2.0", "Shown: a layer cake with cream cheese frosting"],
   "o-2886": ["Banana bread loaf, October 2008.jpg", "Whitney", "CC BY 2.0", ""],
   "o-99476": ["Beef and broccoli stir fry.jpg", "Joy", "CC BY 2.0", ""],
@@ -1055,7 +1054,6 @@ const FOLDER = {
   "o-39087": "84",
   "o-22782": "9b",
   "o-54257": "08",
-  "o-68955": "73",
   "o-67256": "e4",
   "o-2886": "64",
   "o-99476": "58",

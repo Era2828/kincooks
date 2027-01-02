@@ -322,7 +322,7 @@ Egg fried rice|rice,eggs,scallions,soy sauce
 Jewelled rice pilaf|rice,dried cranberries/raisins,pistachios/almonds,carrot
 Kedgeree|rice,smoked fish,eggs
 Beef fried rice|rice,beef/ground beef,eggs,soy sauce
-Moussaka beef and rice pilaf|rice,ground beef,eggplant,tomato
+Moussaka beef and rice pilaf|rice,ground beef,eggplant,tomato,chickpeas,feta
 Spanish rice|rice,tomato,onion
 Thai pineapple fried rice|rice,pineapple,cashews,bell pepper,eggs
 Veggie nasi goreng|rice,cabbage/carrot,eggs,soy sauce
