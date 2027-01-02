@@ -15,7 +15,7 @@
      famMore   The rest of a recipe’s photos.
      famStars  A shared recipe’s average rating.
      famRate   The stars you tap to rate a shared recipe.
-     famPre    A dish on its way from Culture Night Idea Generator to the form.
+     famPre    A dish on its way from Kitchen Travel Guide to the form.
      ADD_NO    What to say when a recipe can’t be added.
      VID_NO    What to say when a video can’t be added.
      famNote   The message shown after you add a recipe.
@@ -117,7 +117,7 @@ const famRate = (x, m = '') => {
   return `<section class="card" id="fRate" data-id="${esc(x.rid)}"><h2>${x.me ? 'What cooks think' : 'Did you make it?'}</h2>${a ? `<p class="stars">${a}</p>` : `<p>${x.me ? 'No ratings yet. Share it with someone who’d love it.' : 'Be the first to rate it.'}</p>`}${x.me ? '' : `<fieldset class="rate"><legend>${s ? 'Your rating. Tap to change it' : 'Tap a star to rate it'}</legend>${[1, 2, 3, 4, 5].map(n => `<label class="${n <= s ? 'f' : ''}"><input type="radio" name="fstar" value="${n}" ${n === s ? 'checked' : ''} aria-label="${n} star${n > 1 ? 's' : ''}">${starSvg}</label>`).join('')}</fieldset>`}<p class="small" role="status">${esc(m)}</p></section>`;
 };
 
-/* A dish on its way from Culture Night Idea Generator to the form. */
+/* A dish on its way from Kitchen Travel Guide to the form. */
 let famPre = null;
 
 /* What to say when a recipe can’t be added. */

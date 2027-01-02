@@ -113,7 +113,7 @@ const HTOOLS = [
   ],
   [
     'same',
-    'Culture Night Idea Generator',
+    'Kitchen Travel Guide',
     '#2B5F8A',
     '<circle cx="100" cy="100" r="58" fill="#fff"/><path d="M42 100h116M100 42c26 18 26 98 0 116M100 42c-26 18-26 98 0 116" fill="none" stroke="#2B5F8A" stroke-width="7"/><path d="M100 18l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z" fill="#FFB938"/>',
     'Pick a theme, a country or one food made many ways. It fills the table with dishes, and you can swap any of them and share the plan.',

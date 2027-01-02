@@ -1239,7 +1239,7 @@ const cnAsk = () => {
 
 /* The whole plan as a message to send. */
 const cnText = () =>
-  `${cn.n || 'Culture Night'}\nFor ${cn.g} ${cn.g === 1 ? 'person' : 'people'}\n\n${cnDishes()
+  `${cn.n || 'Kitchen Travel Guide'}\nFor ${cn.g} ${cn.g === 1 ? 'person' : 'people'}\n\n${cnDishes()
     .map(
       ({ d, x }) =>
         `• ${x.t}${x.w ? ` (${x.w})` : ''}: ${howMuch(x)}${d.who ? `, from ${d.who}` : ', who wants this one?'}${x.h?.startsWith('#recipe') ? `\n  ${APP}${x.h}` : ''}${d.v && vidOf(d.v) ? `\n  Video: ${vidOf(d.v).u}` : ''}`
@@ -1248,9 +1248,9 @@ const cnText = () =>
 
 /* More pages, added to V from 06-pages.js. */
 Object.assign(V, {
-  /* ---- Culture Night Idea Generator (#same) ---- */
+  /* ---- Kitchen Travel Guide (#same) ---- */
   same() {
-    return `<div class="w sec"><h1>Culture Night Idea Generator</h1><p>Every family has a dish that says where they’re from. Invite a few friends, have everyone bring theirs, and let the table do the talking. Pick one food made many ways, one country, or a little of everything.</p>
+    return `<div class="w sec"><h1>Kitchen Travel Guide</h1><p>Every family has a dish that says where they’re from. Invite a few friends, have everyone bring theirs, and let the table do the talking. Pick one food made many ways, one country, or a little of everything.</p>
 <section class="card g" style="margin-top:22px"><h2>Start with an idea</h2><div class="cnf"><label>Theme<select id="cnIdea"><option value="">Choose a theme</option><optgroup label="Mix it up">${opts(
       Object.entries(IDEAS),
       cn.idea
@@ -1297,7 +1297,7 @@ const cnDraw = () => {
   $('[data-cn=back]').hidden = !cn.old;
 };
 
-/* Culture Night Idea Generator’s buttons. */
+/* Kitchen Travel Guide’s buttons. */
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-cn]');
   if (!b) return;
@@ -1384,7 +1384,7 @@ document.addEventListener('click', e => {
   cnDraw();
 });
 
-/* Culture Night Idea Generator’s dropdowns. */
+/* Kitchen Travel Guide’s dropdowns. */
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.cnf) {

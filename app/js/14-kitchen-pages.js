@@ -76,7 +76,7 @@ const TOOLS = () =>
         ]
       : [
           ['fridge', 'Fridge Assistant', 'Tell us what you have and get 10 ideas.', 'egg'],
-          ['same', 'Culture Night Idea Generator', 'Pick a theme and get a whole dinner from around the world.', 'dump'],
+          ['same', 'Kitchen Travel Guide', 'Pick a theme and get a whole dinner from around the world.', 'dump'],
           ['hands', 'Meal Task Manager', 'Split up a big cooking day so everyone has a job.', 'loaf'],
           ['skills', 'Kids’ How-To Guides', 'Safe jobs by age, with photos of every one.', 'cookie'],
           ['timers', 'Timers', 'One for the oven, one for the rice, all at once.', 'egg']
