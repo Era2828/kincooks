@@ -243,7 +243,7 @@ header .w {
 #home {
   scroll-margin-top: 140px;
 }
-/* Home page: kitchen tools, each one a spoon like the one in the logo. Tap it and the words slide out of the handle. */
+/* My Utensils, on the home page and its own page. Tap one and the words slide out of the handle. */
 .htools {
   --bowl: 184px;
   display: grid;
@@ -267,7 +267,7 @@ header .w {
   transform-origin: 30% 50%;
   transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
-/* The dark green spoon gets a light edge in dark mode, so it doesn’t disappear. */
+/* The dark green utensil gets a light edge in dark mode, so it doesn’t disappear. */
 .htool[style*='#12352A;'] summary {
   filter: drop-shadow(1px 1px 0 light-dark(transparent, #a9d3b0)) drop-shadow(-1px -1px 0 light-dark(transparent, #a9d3b0));
 }
@@ -3002,7 +3002,7 @@ span.gup {
   font-size: 22px;
 }
 
-/* Kitchen Tools page: every tool on one row on wide screens. */
+/* Printed Cookbooks page: the choices on one row on wide screens. */
 @media (min-width: 1001px) {
   .kgrid.tgrid {
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));

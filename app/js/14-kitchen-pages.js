@@ -8,7 +8,7 @@
      askCard       One recipe on the Weigh in page, with its advice form.
      crumbs        A “back” link.
      rcTop         The top of the Recipe Calculator, with its three parts.
-     TOOLS, kTabs  The Kitchen Tools: [page, name, what it does, drawing].
+     TOOLS, kTabs  My Utensils: the menu’s list, and the kids’ names for them.
      listTab       The Lists tab.
    ============================================================================ */
 
@@ -66,22 +66,18 @@ const rcTop = (on, p) =>
     .map(([k, n]) => `<a class="btn" href="#${k}" ${k === on ? 'aria-current="page"' : ''}>${n}</a>`)
     .join('')}</nav>`;
 
-/* The Kitchen Tools: [page, name, what it does, drawing]. For grown-ups, the two Pro tools have their own tabs in the top menu. */
+/*
+ * My Utensils. Kids get their own names and words: [page, name, what it does].
+ * Grown-ups get everything in HTOOLS (04-categories.js). In their menu, the two Pro tools have their own tabs, so they’re left out here.
+ */
 const TOOLS = () =>
     kids
       ? [
-          ...(proNeeded('calc') ? [] : [['measure', 'Measuring Lab', 'See what cups, spoons and dollops turn into.', 'rice']]),
-          ['skills', 'Show Me How', 'Step-by-step pictures for kitchen jobs.', 'cookie'],
-          ['timers', 'Timers', 'Set one, or lots.', 'egg']
+          ['skills', 'Show Me How', 'Step-by-step pictures for kitchen jobs.'],
+          ['timers', 'Timers', 'Set one, or lots.'],
+          ...(proNeeded('calc') ? [] : [['measure', 'Measuring Lab', 'See what cups, spoons and dollops turn into.']])
         ]
-      : [
-          ['fridge', 'Fridge Assistant', 'Tell us what you have and see what you can make.', 'egg'],
-          ['inspo', 'Ingredient Muse', 'Type one ingredient and see what to make with it.', 'soup'],
-          ['same', 'Kitchen Travel Guide', 'Tell your guide where you want to eat and get a whole menu.', 'dump'],
-          ['hands', 'Meal Task Manager', 'Split up a big cooking day so everyone has a job.', 'loaf'],
-          ['skills', 'Kids’ How-To Guides', 'Safe jobs by age, with photos of every one.', 'cookie'],
-          ['timers', 'Timers', 'One for the oven, one for the rice, all at once.', 'egg']
-        ],
+      : HTOOLS.filter(([k]) => !proOf(k)),
   kTabs = () =>
     `<div class="chips" style="margin-top:18px;flex-wrap:wrap;overflow:visible">${COOKTABS.filter(
       ([k]) => !kids || (!['kin', 'mk', 'us'].includes(k) && (k !== 'fam' || can('circ')))
@@ -157,11 +153,15 @@ ${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !can('circ')) 
     }</p></section>${kids ? '' : `<section class="card mint"><h3>Not sure about the amounts?</h3><p>Ask cooks who’ve made this dish to weigh in.</p><div class="row" style="margin-top:12px"><button data-p="askcooks" data-v="${id}">Ask the cooks</button></div></section>`}<button data-p="delcard" data-v="${id}" style="justify-self:start">Delete this recipe</button></div></div></div>`;
   },
 
-  /* ---- Kitchen Tools (#tools) ---- */
+  /* ---- My Utensils (#tools): the same utensils as the home page ---- */
   tools() {
-    return `<div class="w sec"><h1>Kitchen Tools</h1><p>${kids ? 'Measure it, then time it.' : 'Little helpers for planning, cooking and timing.'}</p><div class="kgrid tgrid">${TOOLS()
-      .map(([h, t, d, g]) => `<a href="#${h}">${plateSvg(g)}<b>${t}</b><span class="small">${d}</span></a>`)
-      .join('')}</div></div>`;
+    const list = kids
+      ? TOOLS().map(([k, n, what]) => {
+          const [, , c, kind, svg] = HTOOLS.find(t => t[0] === k);
+          return [k, n, c, kind, svg, what];
+        })
+      : HTOOLS;
+    return `<div class="w sec"><h1>My Utensils</h1><p style="margin-bottom:20px">${kids ? 'Tap one to see what it does.' : 'Work smarter, not harder, with smart kitchen tools designed to optimize your cooking experience! Tap one to see what it does.'}</p><div class="htools">${utensils(list)}</div></div>`;
   },
 
   /* ---- Recipe Calculator: convert amounts (#measure) ---- */
@@ -219,7 +219,7 @@ ${ktab === 'lists' ? listTab() : ''}${ktab === 'fam' && !(kids && !can('circ')) 
       ['krec', 'bowl', 'Pick a recipe'],
       ['kitchen', 'cookie', 'My Cookbook'],
       ['write', 'loaf', 'Write a recipe'],
-      ['tools', 'rice', 'Kitchen Tools'],
+      ['tools', 'rice', 'My Utensils'],
       ['timers', 'soup', 'Set a timer'],
       ['skills', 'dump', 'Show me how'],
       ['games', 'ball', 'Play a game'],

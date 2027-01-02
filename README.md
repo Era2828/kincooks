@@ -16,6 +16,7 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 | --- | --- |
 | Brand kit (PDF) | [brand/KinCooks_Brand_Kit.pdf](brand/KinCooks_Brand_Kit.pdf) |
 | Logos and profile pictures | [brand/logo](brand/logo) |
+| My Utensils pictures | [brand/utensils](brand/utensils) |
 | Marketing campaign | [PDF](marketing/KinCooks_Marketing_Campaign.pdf) and [PowerPoint](marketing/KinCooks_Marketing_Campaign.pptx) |
 | Recipe video | [marketing/KinCooks_Soda_Bread_Reel.mp4](marketing/KinCooks_Soda_Bread_Reel.mp4) (AI-generated animation) |
 | Social media graphics | [social-graphics](social-graphics) |
@@ -36,7 +37,7 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 - **Ingredient Muse:** type one ingredient and see the recipes that show it off, what it goes well with, and ways to use it by meal and time
 - **My Family:** profiles for Dad, Mom and other grown-ups, linked to each other and the kids, with a cooking level that changes the recipes and the start-to-finish plan
 - **Recipe Calculator (Pro):** converts amounts, turns pinches and glugs into real ones, translates a whole family recipe, remembers your family's handfuls, and lets cooks who have made a dish fine-tune the amounts
-- **More kitchen tools:** kitchen timers, and how-to guides for kids
+- **My Utensils:** every kitchen tool in one place, each drawn as its own utensil, with kitchen timers, and how-to guides for kids
 - **Little KinCooks in Training:** a separate kids' space, set up by a parent and locked with a PIN
 - **Family recipes:** a form that files each recipe under every category, meal and country it fits
 - **Recipe cards:** our own version of every dish, in a card at the top of its page that opens into the whole recipe and prints at 3 × 5
@@ -66,7 +67,7 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/11-kitchen-items.js` | Account syncing and saved recipes |
 | `app/js/12-popups.js` | Organize window, grown-up check and PIN |
 | `app/js/13-measuring.js` | The math behind the Recipe Calculator |
-| `app/js/14-kitchen-pages.js` | My Cookbook, Kitchen Tools and Kids Mode pages |
+| `app/js/14-kitchen-pages.js` | My Cookbook, My Utensils and Kids Mode pages |
 | `app/js/15-kids-setup.js` | Kids Mode setup and permission |
 | `app/js/16-kids-jobs.js` | Linked kids' profiles, shared recipes and jobs |
 | `app/js/16a-manage-kids.js` | Manage Kids: cooking levels, likes, foods to skip and what each kid may do |

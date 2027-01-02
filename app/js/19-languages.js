@@ -46,7 +46,7 @@
 const MENU = [
   'Recipes',
   'My Cookbook',
-  'Kitchen Tools',
+  'My Utensils',
   'Countries',
   'Weigh In',
   'Traveling Dishes',
@@ -55,7 +55,7 @@ const MENU = [
   'Holiday Features',
   'Home',
   'Jobs',
-  'Tools',
+  'Utensils',
   'Kids Mode',
   'Language',
   'Search',

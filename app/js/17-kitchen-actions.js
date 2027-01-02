@@ -10,7 +10,7 @@
      clipTo    Copies text.
      postAsk   Posts a recipe and asks other cooks to weigh in.
      afterGo   Sets up a page once it’s drawn.
-     toolMenu  The Kitchen Tools dropdown in the top menu.
+     toolMenu  The My Utensils dropdown in the top menu.
    ============================================================================ */
 
 /* Makes a new library. */
@@ -630,7 +630,7 @@ const afterGo = n => {
   if (n === 'games') ['kg', 'kr'].forEach(x => $('#' + x).addEventListener('input', guess));
 };
 
-/* The Kitchen Tools dropdown in the top menu. */
+/* The My Utensils dropdown in the top menu. */
 const toolMenu = on => {
   const m = $('#toolMenu'),
     t = $$('nav.top a.dd').find(a => a.offsetParent);
@@ -641,7 +641,7 @@ const toolMenu = on => {
     return;
   }
   const h = location.hash.slice(1);
-  m.innerHTML = [['tools', 'All Tools'], ...TOOLS()]
+  m.innerHTML = [['tools', 'All My Utensils'], ...TOOLS()]
     .map(([k, n]) => `<a href="#${k}"${k === h ? ' aria-current="page"' : ''}>${n}</a>`)
     .join('');
   m.hidden = false;
@@ -650,7 +650,7 @@ const toolMenu = on => {
   m.style.left = Math.max(8, Math.min(r.left - 14, w - m.offsetWidth - 8)) + 'px';
 };
 
-/* Opens and closes the Kitchen Tools dropdown. */
+/* Opens and closes the My Utensils dropdown. */
 document.addEventListener(
   'click',
   e => {
@@ -664,7 +664,7 @@ document.addEventListener(
   true
 );
 
-/* Opens and closes the Kitchen Tools dropdown. */
+/* Opens and closes the My Utensils dropdown. */
 document.addEventListener('keydown', e => {
   const m = $('#toolMenu'),
     t = $$('nav.top a.dd').find(a => a.offsetParent);
@@ -682,10 +682,10 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* Opens and closes the Kitchen Tools dropdown. */
+/* Opens and closes the My Utensils dropdown. */
 document.addEventListener('focusin', e => {
   if (!e.target.closest('#toolMenu,nav.top a.dd')) toolMenu(0);
 });
 
-/* Opens and closes the Kitchen Tools dropdown. */
+/* Opens and closes the My Utensils dropdown. */
 addEventListener('resize', () => toolMenu(0));
