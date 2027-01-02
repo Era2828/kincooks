@@ -1,5 +1,5 @@
 /* ============================================================================
-   KINCOOKS  |  INGREDIENT INSPO (#inspo)
+   KINCOOKS  |  INGREDIENT MUSE (#inspo)
    Type one ingredient and see what to make with it, best uses first. It reads the ingredient list on every
    KinCooks recipe card. Everything happens on this device.
    ============================================================================
@@ -305,10 +305,10 @@ const iiTry = () => {
 };
 
 Object.assign(V, {
-  /* ---- Ingredient Inspo (#inspo) ---- */
+  /* ---- Ingredient Muse (#inspo) ---- */
   inspo() {
     setTimeout(iiOut);
-    return `<div class="w sec"><h1>Ingredient Inspo</h1><p>Got something you don’t know what to do with? Type it in, and we’ll show you where it shines.</p><section class="card mint g" style="margin-top:22px"><form id="iiForm" class="find"><label class="sr" for="iiQ">Ingredient</label><input id="iiQ" name="q" list="iiList" maxlength="40" autocomplete="off" value="${esc(ii.q)}" placeholder="Eggplant, tahini, buttermilk"><button class="pri">Inspire me</button></form><datalist id="iiList">${IIALL.filter(x => iiUses(x).length).map(x => `<option value="${esc(x.n)}"></option>`).join('')}</datalist><div><p class="small" style="margin-bottom:8px">Not sure? Try one of these:</p><div class="chips wrap">${iiTry()
+    return `<div class="w sec"><h1>Ingredient Muse</h1><p>Got something you don’t know what to do with? Type it in, and we’ll show you where it shines.</p><section class="card mint g" style="margin-top:22px"><form id="iiForm" class="find"><label class="sr" for="iiQ">Ingredient</label><input id="iiQ" name="q" list="iiList" maxlength="40" autocomplete="off" value="${esc(ii.q)}" placeholder="Eggplant, tahini, buttermilk"><button class="pri">Inspire me</button></form><datalist id="iiList">${IIALL.filter(x => iiUses(x).length).map(x => `<option value="${esc(x.n)}"></option>`).join('')}</datalist><div><p class="small" style="margin-bottom:8px">Not sure? Try one of these:</p><div class="chips wrap">${iiTry()
       .map(x => `<button type="button" data-ii="q" data-v="${esc(x.n)}">${esc(x.n)}</button>`)
       .join('')}<button type="button" data-ii="lucky">Surprise me</button></div></div><details class="iipick"><summary>Browse ingredients</summary>${Object.entries(II)
       .map(

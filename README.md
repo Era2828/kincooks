@@ -33,7 +33,7 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 - **44 languages:** the button is at the bottom of every page
 - **Fridge Assistant** and **Restrictions Manager (Pro):** every recipe in the collection that fits what you have and every dietary need at the table. Rules decide what fits, and AI only puts the ideas in order
 - **Results pages:** every tool that finds recipes shows all its matches, 25 to a page, with a count, page numbers and filters for kind of food, meal, country and time (`app/js/30c-results.js`)
-- **Ingredient Inspo:** type one ingredient and see the recipes that show it off, what it goes well with, and ways to use it by meal and time
+- **Ingredient Muse:** type one ingredient and see the recipes that show it off, what it goes well with, and ways to use it by meal and time
 - **My Family:** profiles for Dad, Mom and other grown-ups, linked to each other and the kids, with a cooking level that changes the recipes and the start-to-finish plan
 - **Recipe Calculator (Pro):** converts amounts, turns pinches and glugs into real ones, translates a whole family recipe, remembers your family's handfuls, and lets cooks who have made a dish fine-tune the amounts
 - **More kitchen tools:** kitchen timers, and how-to guides for kids
@@ -87,7 +87,7 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/29-accounts.js` | Signing in, the profile menu and saving each cookbook to its account |
 | `app/js/30-fridge.js` | Fridge Assistant: usual ingredients for every dish, and the matching |
 | `app/js/30a-diets.js` | Restrictions Manager: dietary needs, easy trades and hidden ingredients. Add new recipes’ flour, soy or wine here |
-| `app/js/30b-ingredient-inspo.js` | Ingredient Inspo |
+| `app/js/30b-ingredient-inspo.js` | Ingredient Muse |
 | `app/js/31-holidays.js` | Holiday Features: every holiday, its dates, recipes and plan |
 | `app/js/32-circles.js` | My Circles: who’s in them, what’s new, and nominating the best cooks |
 | `app/js/33-kids-additions.js` | Kids Mode game: type a dish, get ideas for what to add |
