@@ -60,7 +60,7 @@ const SPOTS = {
   write: [['h1', 'measure']],
   handful: [['h1', 'measure']],
   weigh: [['h1', 'measure']],
-  pro: [['h1', 'measure']],
+  procalc: [['h1', 'measure']],
   diet: [['h1', 'diet']],
   prodiet: [['h1', 'diet']],
   profridge: [['h1', 'fridge']],
