@@ -96,7 +96,7 @@ const V = {
   credits() {
     const by = {};
     R.filter(x => x.url).forEach(x => (by[x.by] ??= []).push(x));
-    return `<div class="w sec"><h1>Thank you, cooks</h1><p>KinCooks wouldn’t be much of a table without these people. Our recipe cards are our own versions, in our own words. These cooks make the same dishes their way, and every linked recipe belongs to the cook or site that wrote it. Please visit them, leave them a kind comment and buy their cookbooks.</p><div class="g two" style="margin-top:24px;align-items:start"><section class="card"><h2>Recipes</h2><ul class="cred">${Object.entries(
+    return `<div class="w sec"><h1>Thank you, cooks</h1><p>KinCooks wouldn’t be much of a table without these people. Our recipe cards are our own versions, in our own words. These cooks make the same dishes their way, and every linked recipe belongs to the cook or site that wrote it. Please visit them, leave them a kind comment and buy their cookbooks.</p><div class="regions drops">${drop(art('sk-knead', '', ''), 'Recipes', 'Every cook and site we link to', `<ul class="cred">${Object.entries(
       by
     )
       .sort((a, b) => a[0].localeCompare(b[0]))
@@ -108,7 +108,7 @@ const V = {
       .map(x => `<a href="#recipe-${x.id}">${x.t}</a>`)
       .join(
         ', '
-      )}</li></ul><p class="small" style="margin-top:14px">KinCooks isn’t connected to or endorsed by these sites. Is one of these yours, and you’d like it changed or taken down? Just ask.</p></section><section class="card"><h2>Photos</h2><h3 style="margin-top:20px">From Wikimedia Commons</h3><p>Shared by the photographers under the licenses shown. We cropped them to fit, and the cropped versions carry the same license. They show the dish or a close relative, not our exact recipe.</p><ul class="cred">${Object.keys(
+      )}</li></ul>`)}${drop(art('jollof', '', ''), 'Photos from Wikimedia Commons', 'Every photographer, with the license', `<p>Shared by the photographers under the licenses shown. We cropped them to fit, and the cropped versions carry the same license. They show the dish or a close relative, not our exact recipe.</p><ul class="cred">${Object.keys(
       P
     )
       .filter(k => !/^(pexels|wp):/.test(P[k][0]))
@@ -118,7 +118,7 @@ const V = {
       )
       .join(
         ''
-      )}</ul><h3 style="margin-top:20px">From Pexels</h3><p>Used under the Pexels License. They show the dish or a close relative, not our exact recipe.</p><ul class="cred">${Object.keys(
+      )}</ul>`)}${drop(art('header', '', ''), 'Photos from Pexels', 'Every photographer', `<p>Used under the Pexels License. They show the dish or a close relative, not our exact recipe.</p><ul class="cred">${Object.keys(
       P
     )
       .filter(k => P[k][0].startsWith('pexels:'))
@@ -128,9 +128,9 @@ const V = {
       )
       .join(
         ''
-      )}</ul><h3 style="margin-top:20px">Made with AI</h3><p>Where we couldn’t find a free photo of the right dish, we made a picture of it with AI.</p><ul class="cred">${R.filter(r => AI[r.p])
+      )}</ul>`)}${drop(art('F-lasagna-soup', '', ''), 'Pictures made with AI', 'Every dish that has one', `<p>Where we couldn’t find a free photo of the right dish, we made a picture of it with AI.</p><ul class="cred">${R.filter(r => AI[r.p])
       .map(r => `<li><a href="#recipe-${r.id}">${esc(r.t)}</a></li>`)
-      .join('')}</ul></section></div><p class="small" style="margin-top:20px">The dish histories are short on purpose. Food stories get retold and argued over, so where something’s a legend, we say so.</p></div>`;
+      .join('')}</ul>`)}</div><p class="small" style="margin-top:20px">KinCooks isn’t connected to or endorsed by these sites. Is one of these yours, and you’d like it changed or taken down? Just ask.</p><p class="small" style="margin-top:12px">The dish histories are short on purpose. Food stories get retold and argued over, so where something’s a legend, we say so.</p></div>`;
   },
 
   /* ---- A single recipe (#recipe) ---- */
