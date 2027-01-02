@@ -20,7 +20,7 @@
 const CATS = {
   handful: ['Recipe Calculator', 'For the recipes nobody ever measured.', 'chapati'],
   pass: ['Traveling Dishes', 'One recipe, handed from home to home.', 'sutlac'],
-  same: ['Kitchen Travel Guide', 'Plan a dinner with dishes from anywhere.', 'momo'],
+  same: ['Kitchen Travel Guide', 'Tell your guide where you want to eat, and go.', 'momo'],
   hands: ['Meal Task Manager', 'Big cooking days with a job for everyone.', 'pierogi'],
   festival: ['Holiday Features', 'The dishes that make a day a holiday.', 'maamoul']
 };

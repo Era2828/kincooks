@@ -116,8 +116,8 @@ const HTOOLS = [
     'Kitchen Travel Guide',
     '#2B5F8A',
     '<circle cx="100" cy="100" r="58" fill="#fff"/><path d="M42 100h116M100 42c26 18 26 98 0 116M100 42c-26 18-26 98 0 116" fill="none" stroke="#2B5F8A" stroke-width="7"/><path d="M100 18l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z" fill="#FFB938"/>',
-    'Pick a theme, a country or one food made many ways. It fills the table with dishes, and you can swap any of them and share the plan.',
-    'You’ll never have to come up with a party menu from scratch. Everyone brings a dish and learns something new.'
+    'Say where you’d like to eat, like “Thai dinner for 4.” Your guide plans each stop, teaches you to say hello and puts it all on your shopping list.',
+    'You get a whole menu from another country without looking anything up, and a passport stamp for every place you cook.'
   ],
   [
     'hands',
