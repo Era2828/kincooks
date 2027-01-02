@@ -39,7 +39,7 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 - **Family recipes:** a form that files each recipe under every category, meal and country it fits
 - **Recipe cards:** our own version of every dish, in a card at the top of its page that opens into the whole recipe and prints at 3 × 5
 - **Kids’ how-to guides:** safe jobs by age, with photos and steps
-- 592 recipes by country, meal and food, each with a credited photo and our own recipe card, plus job lists and holiday plans
+- 608 recipes by country, meal and food, each with a credited photo and our own recipe card, plus job lists and holiday plans
 
 ## Find your way around the code
 
