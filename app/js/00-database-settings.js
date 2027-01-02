@@ -13,17 +13,19 @@ const DB_URL = 'https://vgxnascdaeasnfbqhwzp.supabase.co',
 
 /* ============================================================================
    KINCOOKS PRO
-   Paste your Stripe links here to start selling. Each tool is locked for everyone who hasn’t paid, and it
-   can’t be bought until its three links are all filled in. The full guide is in database/README.md.
+   Paste your Stripe links here to start selling. One plan opens all three Pro tools: Fridge Assistant, Recipe
+   Calculator and Restrictions Manager. They’re locked for everyone who hasn’t paid, and nobody can buy the plan
+   until its three links are all filled in. The full guide is in database/README.md.
    ============================================================================
-     calc    Recipe Calculator: $5 a month, $6 for one month, or $48 a year.
-     diet    Restrictions Manager: $6 a month, $8 for one month, or $60 a year.
+     once    $10 for one month. It never renews.
+     month   $9 a month. It renews every month.
+     year    $96 a year, paid at once, which is $8 a month. It renews every year.
      manage  Your Stripe customer portal link, where members change cards or cancel.
-   In each one, month renews every month, once never renews, and year renews every year.
    These links are meant to be seen. Never paste a Stripe key (sk_… or rk_…) or a whsec_ secret in this file.
    ============================================================================ */
 const PRO_LINKS = {
-  calc: { month: '', once: '', year: '' },
-  diet: { month: '', once: '', year: '' },
+  once: '',
+  month: '',
+  year: '',
   manage: ''
 };

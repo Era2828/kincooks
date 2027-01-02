@@ -137,7 +137,7 @@ const kinTab = () => {
   if (!kinGot)
     return `${intro}<p role="status" style="margin-top:18px">${esc(kinSay) || 'Finding your people…'}</p>${kinSay ? '<button data-kn="again" style="margin-top:10px">Try again</button>' : ''}`;
   if (!kin.me || kinEdit)
-    return `${intro}<form class="card mint g" data-kf="me" style="margin-top:18px;max-width:560px"><h3>${kin.me ? 'Change your profile' : 'What should people call you?'}</h3><p class="small">Only people you link with, or send an invite to, can see this. They never see your username.</p>${kinNameBoxes(kin.me)}<div class="row"><button class="pri">Save my profile</button>${kin.me ? '<button type="button" data-kn="noedit">Cancel</button>' : ''}</div><p class="small" role="status"></p></form>`;
+    return `${intro}<form class="card mint g" data-kf="me" style="margin-top:18px;max-width:560px"><h3>${kin.me ? 'Change your profile' : 'What should people call you?'}</h3><p class="small">Only people you link with, or send an invite to, can see this. They never see your email or username.</p>${kinNameBoxes(kin.me)}<div class="row"><button class="pri">Save my profile</button>${kin.me ? '<button type="button" data-kn="noedit">Cancel</button>' : ''}</div><p class="small" role="status"></p></form>`;
   setTimeout(kinSeen);
   const others = Object.values(load('accts', {}));
   return `${intro}${kinSay ? `<p role="status" class="small">${esc(kinSay)}</p>` : ''}<div class="g kins">${kin.people.map(kinCard).join('')}</div>${
@@ -277,7 +277,7 @@ const adultsBox = () => {
   const a = Object.values(load('accts', {})),
     inn = acct && !acct.out;
   if (!inn && !a.length) return '';
-  return `<section class="card" id="adults"><h2>Adults on this device</h2><p>Share a tablet or computer? Everyone gets their own profile and cookbook, and you can switch without typing a password.</p>${inn ? `<div class="li"><b>${NM(acct.n)}</b><span class="small">Cooking now</span></div>` : ''}${a.map(o => `<div class="li"><b>${NM(o.n)}</b><span class="row"><button data-kn="switch" data-u="${esc(o.uid)}">Switch</button><button data-kn="forget" data-u="${esc(o.uid)}" aria-label="Remove ${esc(o.n)} from this device">Remove</button></span></div>`).join('')}${inn ? '<div class="row" style="margin-top:14px"><button data-kn="adult">Add another adult</button></div><p class="small" style="margin-top:10px">Anyone using this device can open the profiles listed here, so only do this at home. To keep yours locked, sign out.</p>' : ''}<p class="small" role="status" id="adMsg"></p></section>`;
+  return `<section class="card" id="adults"><h2>Adults on this device</h2><p>Share a tablet or computer? Everyone gets their own profile and cookbook, and you can switch without typing a password.</p>${inn ? `<div class="li"><b>${NM(acctName())}</b><span class="small">Cooking now</span></div>` : ''}${a.map(o => `<div class="li"><b>${NM(acctName(o.n))}</b><span class="row"><button data-kn="switch" data-u="${esc(o.uid)}">Switch</button><button data-kn="forget" data-u="${esc(o.uid)}" aria-label="Remove ${esc(acctName(o.n))} from this device">Remove</button></span></div>`).join('')}${inn ? '<div class="row" style="margin-top:14px"><button data-kn="adult">Add another adult</button></div><p class="small" style="margin-top:10px">Anyone using this device can open the profiles listed here, so only do this at home. To keep yours locked, sign out.</p>' : ''}<p class="small" role="status" id="adMsg"></p></section>`;
 };
 
 /* Puts this person’s profile aside, still signed in, and opens another one or the sign-in page. */
@@ -291,7 +291,7 @@ const swapTo = async (uid2, hash) => {
   const a = load('accts', {}),
     to = uid2 ? a[uid2] : null;
   if (uid2 && !to) return false;
-  if (acct && !acct.out) a[acct.uid] = { n: acct.n, uid: acct.uid, a: acct.a, r: acct.r, x: acct.x };
+  if (acct && !acct.out) a[acct.uid] = { n: acct.n, uid: acct.uid, a: acct.a, r: acct.r, x: acct.x, i: acct.i };
   if (to) delete a[uid2];
   wipe();
   acct = to ? { ...to, rev: {}, dirty: {}, at: 0 } : null;

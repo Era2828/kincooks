@@ -218,7 +218,7 @@ grant execute on function public.submit_recipe(jsonb, text) to service_role;
 -- ACCOUNTS: signing in and keeping each person’s cookbook
 -- ============================================================================
 
--- A username and a scrambled recovery code. No email. Only the “account” function can read this.
+-- An email (or a username, for accounts made before emails) and a scrambled recovery code. Only the “account” function can read this.
 create table if not exists public.accounts (
   user_id uuid primary key references auth.users on delete cascade,
   username text not null unique check (username ~ '^[a-z0-9][a-z0-9._-]{1,18}[a-z0-9]$'),
@@ -307,6 +307,123 @@ $$;
 revoke all on function public.save_item(text, jsonb, bigint), public.account_try(text, int, int), public.account_sign_out(uuid) from public, anon, authenticated;
 grant execute on function public.save_item(text, jsonb, bigint) to authenticated;
 grant execute on function public.account_try(text, int, int), public.account_sign_out(uuid) to service_role;
+
+-- ============================================================================
+-- SIGNING IN WITH AN EMAIL
+-- email_ok means the person typed in a code we sent there. “reminded” is in the KinCooks Pro part below.
+-- ============================================================================
+alter table public.accounts alter column username drop not null;
+alter table public.accounts add column if not exists email text;
+alter table public.accounts add column if not exists email_ok boolean not null default false;
+create unique index if not exists accounts_email on public.accounts (email);
+do $$ begin
+  if not exists (select 1 from pg_catalog.pg_constraint where conname = 'accounts_login') then
+    alter table public.accounts add constraint accounts_login check (
+      (username is not null or email is not null)
+      and (email is null or (email = lower(email) and char_length(email) <= 254 and email ~ '^[^@[:space:]]+@[^@[:space:]]+[.][^@[:space:]]+$')));
+  end if;
+end $$;
+
+-- Codes we’ve emailed, scrambled. Each one works once, for 15 minutes, with 5 tries.
+create table if not exists public.account_codes (
+  kind text not null check (kind in ('signup', 'reset', 'email')),
+  email text not null,
+  user_id uuid references auth.users on delete cascade,
+  code_hash text not null,
+  tries int not null default 0,
+  made_at timestamptz not null default now(),
+  primary key (kind, email)
+);
+alter table public.account_codes enable row level security;
+revoke all on public.account_codes from public, anon, authenticated;
+
+-- Finds an account by its email or username.
+create or replace function public.account_find(login text)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object('user_id', a.user_id, 'email', a.email, 'email_ok', a.email_ok, 'username', a.username, 'code_hash', a.code_hash,
+    'two', exists (select 1 from auth.mfa_factors f where f.user_id = a.user_id and f.status = 'verified'))
+  from public.accounts a
+  where case when position('@' in login) > 0 then a.email = lower(login) else a.username = lower(login) end;
+$$;
+
+create or replace function public.account_add(who uuid, mail text, hash text, ok boolean)
+returns void language sql security definer set search_path = '' as $$
+  insert into public.accounts (user_id, email, code_hash, email_ok) values (who, mail, hash, ok);
+$$;
+
+-- A sign-in with this email that never became a KinCooks account. Someone may have typed in an address that isn’t theirs.
+create or replace function public.account_stray(mail text)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object('user_id', u.id, 'confirmed', u.email_confirmed_at is not null)
+  from auth.users u where lower(u.email) = mail and not exists (select 1 from public.accounts a where a.user_id = u.id) limit 1;
+$$;
+
+create or replace function public.account_set(who uuid, hash text default null, mail text default null, ok boolean default null)
+returns void language sql security definer set search_path = '' as $$
+  update public.accounts a set code_hash = coalesce(hash, a.code_hash), email = coalesce(mail, a.email), email_ok = coalesce(ok, a.email_ok) where a.user_id = who;
+$$;
+
+create or replace function public.account_code_put(kind_is text, mail text, who uuid, hash text)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  delete from public.account_codes c where c.made_at < now() - interval '1 day';
+  insert into public.account_codes as c (kind, email, user_id, code_hash) values (kind_is, mail, who, hash)
+    on conflict (kind, email) do update set user_id = excluded.user_id, code_hash = excluded.code_hash, tries = 0, made_at = now();
+end $$;
+
+-- Checks a code. Every wrong try counts, and a right one is used up.
+create or replace function public.account_code_use(kind_is text, mail text, who uuid, hash text)
+returns boolean language plpgsql security definer set search_path = '' as $$
+declare
+  c public.account_codes;
+begin
+  select * into c from public.account_codes x where x.kind = kind_is and x.email = mail for update;
+  if not found or c.tries >= 5 or c.made_at < now() - interval '15 minutes' or c.user_id is distinct from who then return false; end if;
+  if c.code_hash <> hash then
+    update public.account_codes x set tries = x.tries + 1 where x.kind = kind_is and x.email = mail;
+    return false;
+  end if;
+  delete from public.account_codes x where x.kind = kind_is and x.email = mail;
+  return true;
+end $$;
+
+-- Turns off two-step sign-in. Used when someone gets back in with their recovery code.
+create or replace function public.account_two_off(who uuid)
+returns void language sql security definer set search_path = '' as $$
+  delete from auth.mfa_factors f where f.user_id = who;
+$$;
+
+-- What the account page shows, for the person who’s signed in.
+create or replace function public.account_read()
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object('email', a.email, 'ok', a.email_ok, 'username', a.username,
+    'two', exists (select 1 from auth.mfa_factors f where f.user_id = a.user_id and f.status = 'verified'))
+  from public.accounts a where a.user_id = auth.uid();
+$$;
+
+revoke all on function public.account_find(text), public.account_add(uuid, text, text, boolean), public.account_stray(text), public.account_set(uuid, text, text, boolean), public.account_code_put(text, text, uuid, text), public.account_code_use(text, text, uuid, text), public.account_two_off(uuid), public.account_read() from public, anon, authenticated;
+grant execute on function public.account_find(text), public.account_add(uuid, text, text, boolean), public.account_stray(text), public.account_set(uuid, text, text, boolean), public.account_code_put(text, text, uuid, text), public.account_code_use(text, text, uuid, text), public.account_two_off(uuid) to service_role;
+grant execute on function public.account_read() to authenticated;
+
+-- Runs before every request from the site. A pass stops working the moment its person signs out or changes their password,
+-- and anyone with two-step sign-in has to have finished the second step.
+create or replace function public.api_gate()
+returns void language plpgsql stable security definer set search_path = '' as $$
+declare
+  j jsonb := nullif(current_setting('request.jwt.claims', true), '')::jsonb;
+begin
+  if j->>'role' is distinct from 'authenticated' then return; end if;
+  if not exists (select 1 from auth.sessions s where s.id::text = j->>'session_id' and s.user_id::text = j->>'sub')
+    or (j->>'aal' is distinct from 'aal2' and exists (select 1 from auth.mfa_factors f where f.user_id::text = j->>'sub' and f.status = 'verified')) then
+    raise sqlstate 'PGRST' using
+      message = json_build_object('code', 'signin', 'message', 'Please sign in again.')::text,
+      detail = json_build_object('status', 401, 'headers', json_build_object())::text;
+  end if;
+end $$;
+revoke all on function public.api_gate() from public;
+grant execute on function public.api_gate() to anon, authenticated, service_role;
+alter role authenticator set pgrst.db_pre_request = 'public.api_gate';
+notify pgrst, 'reload config';
 
 -- ============================================================================
 -- CIRCLES: private sharing between the people who have a circle’s code
@@ -697,12 +814,12 @@ grant execute on function public.kin_me(text, text), public.kin_read(), public.k
 
 -- ============================================================================
 -- KINCOOKS PRO
--- Who has paid for which tool, and until when. “calc” is the Recipe Calculator and “diet” is Restrictions Manager.
+-- Who has paid, and until when. “pro” is the one plan, and it opens every Pro tool. “calc” and “diet” are from before, when tools were sold separately.
 -- Only the pro-pay function can change it, and only after Stripe signs the message. People can read only their own.
 -- ============================================================================
 create table if not exists public.pro_members (
   user_id uuid not null references auth.users (id) on delete cascade,
-  product text not null check (product in ('calc', 'diet')),
+  product text not null check (product in ('pro', 'calc', 'diet')),
   plan text not null check (plan in ('month', 'year', 'once')),
   until timestamptz not null,
   renews boolean not null default false,
@@ -712,6 +829,24 @@ create table if not exists public.pro_members (
   primary key (user_id, product)
 );
 create index if not exists pro_members_sub on public.pro_members (stripe_sub);
+
+-- Databases from before the one plan. Everyone who had a tool gets all of them, until the latest date they had.
+do $$
+declare t text;
+begin
+  foreach t in array array['pro_members', 'pro_orders'] loop
+    if to_regclass('public.' || t) is not null then
+      execute format('alter table public.%I drop constraint if exists %I', t, t || '_product_check');
+      execute format('alter table public.%I add constraint %I check (product in (''pro'', ''calc'', ''diet''))', t, t || '_product_check');
+    end if;
+  end loop;
+end $$;
+-- The renewal date we last emailed a yearly member about, so nobody hears twice.
+alter table public.pro_members add column if not exists reminded timestamptz;
+insert into public.pro_members (user_id, product, plan, until)
+  select m.user_id, 'pro', 'once', max(m.until) from public.pro_members m
+  where m.product in ('calc', 'diet') and m.until > now() group by m.user_id
+  on conflict do nothing;
 
 -- Messages from Stripe we've already handled, so a repeat never adds a second month.
 create table if not exists public.pro_events (
@@ -735,7 +870,7 @@ $$;
 create table if not exists public.pro_orders (
   id text primary key,
   user_id uuid references auth.users (id) on delete cascade,
-  product text check (product in ('calc', 'diet')),
+  product text check (product in ('pro', 'calc', 'diet')),
   plan text check (plan in ('month', 'year', 'once')),
   cents int not null,
   currency text not null default 'usd',
@@ -803,3 +938,24 @@ end $$;
 revoke all on function public.pro_read(), public.pro_orders_read(), public.pro_apply(text, text, uuid, text, text, text, text, timestamptz, int, text, text) from public, anon, authenticated;
 grant execute on function public.pro_read(), public.pro_orders_read() to authenticated;
 grant execute on function public.pro_apply(text, text, uuid, text, text, text, text, timestamptz, int, text, text) to service_role;
+
+-- Yearly members whose plan renews in the next 30 days and who haven’t been told. Asking marks them as told, so two runs never send two emails.
+-- “until” has three extra days on it, so the real renewal is three days sooner.
+create or replace function public.pro_remind_take()
+returns jsonb language sql security definer set search_path = '' as $$
+  with due as (
+    update public.pro_members m set reminded = m.until
+    from public.accounts a
+    where a.user_id = m.user_id and a.email_ok and m.product = 'pro' and m.plan = 'year' and m.renews
+      and m.until - interval '3 days' between now() and now() + interval '30 days'
+      and m.reminded is distinct from m.until
+    returning m.user_id, a.email, m.until - interval '3 days' as renews_on)
+  select coalesce(jsonb_agg(to_jsonb(due)), '[]'::jsonb) from due;
+$$;
+-- The email didn’t go out, so try again tomorrow.
+create or replace function public.pro_remind_undo(who uuid)
+returns void language sql security definer set search_path = '' as $$
+  update public.pro_members m set reminded = null where m.user_id = who and m.product = 'pro';
+$$;
+revoke all on function public.pro_remind_take(), public.pro_remind_undo(uuid) from public, anon, authenticated;
+grant execute on function public.pro_remind_take(), public.pro_remind_undo(uuid) to service_role;

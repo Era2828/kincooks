@@ -167,7 +167,7 @@ document.addEventListener('click', async e => {
     }
   } else if (p === 'askcooks') {
     if (proNeeded('calc')) {
-      location.hash = 'pro';
+      location.hash = 'procalc';
       return;
     }
     const c = s.cards[v];
@@ -609,7 +609,7 @@ document.addEventListener('submit', async e => {
     if (v.pub && !kids) {
       /* The recipe is saved either way. Asking other cooks is part of Pro. */
       if (proNeeded('calc')) {
-        location.hash = 'pro';
+        location.hash = 'procalc';
         return;
       }
       await postAsk(c, as);

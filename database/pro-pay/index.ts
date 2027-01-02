@@ -29,14 +29,11 @@ export const signed = async (body: string, header: string, secret: string, now =
   });
 };
 
-/* Each price, in cents. $6 is one month of the Recipe Calculator, or Restrictions Manager every month. */
+/* Each price, in cents: $10 for one month, $9 every month, or $96 every year. */
 const PRICES: Record<string, string> = {
-  'payment 600': 'calc',
-  'subscription 500': 'calc',
-  'subscription 4800': 'calc',
-  'payment 800': 'diet',
-  'subscription 600': 'diet',
-  'subscription 6000': 'diet'
+  'payment 1000': 'pro',
+  'subscription 900': 'pro',
+  'subscription 9600': 'pro'
 };
 
 /* What happened, in pro_apply’s words, or nothing if it doesn’t matter to us. */
@@ -50,10 +47,10 @@ export const meaning = (e: any) => {
     case 'checkout.session.async_payment_succeeded': {
       if (!['paid', 'no_payment_required'].includes(o.payment_status)) return null;
       const who = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(o.client_reference_id || '') ? o.client_reference_id : null;
-      /* Which tool? From the link’s “product” label, or else from the price before tax, in cents. */
+      /* Is it KinCooks Pro? From the link’s “product” label, or else from the price before tax, in cents. */
       const cents = o.amount_subtotal ?? o.amount_total ?? 0;
-      const item = ['calc', 'diet'].includes(o.metadata?.product) ? o.metadata.product : PRICES[`${o.mode} ${cents}`] ?? null;
-      if (!item) console.warn('Which tool is this payment for? Add a “product” label to the Payment Link.', base.event);
+      const item = o.metadata?.product === 'pro' ? 'pro' : PRICES[`${o.mode} ${cents}`] ?? null;
+      if (!item) console.warn('Is this payment for KinCooks Pro? Add a “product” label of “pro” to the Payment Link.', base.event);
       if (o.mode === 'payment') return { ...base, kind: 'once', who, item, plan_is: 'once', cents: o.amount_total ?? cents };
       if (o.mode !== 'subscription') return null;
       const plan = ['month', 'year'].includes(o.metadata?.plan) ? o.metadata.plan : cents >= 3000 ? 'year' : 'month';

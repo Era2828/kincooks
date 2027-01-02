@@ -77,11 +77,11 @@ function go(keep) {
             : 'recipes'
           : ['lib', 'card', 'mykids', 'linkkid', 'managekids', 'shopping', 'memories', 'mine', 'cards', 'books', 'book', 'movein', 'cook', 'join'].includes(n)
               ? 'kitchen'
-              : !kids && ['measure', 'handful', 'words', 'weigh', 'write', 'pro'].includes(n)
+              : !kids && ['measure', 'handful', 'words', 'weigh', 'write', 'procalc'].includes(n)
                 ? 'measure'
                 : !kids && ['diet', 'prodiet'].includes(n)
                 ? 'diet'
-                : ['measure', 'timers', 'words', 'fridge', 'inspo'].includes(n) || (!kids && ['skills', 'skill', 'same', 'hands'].includes(n))
+                : ['measure', 'timers', 'words', 'fridge', 'profridge', 'inspo'].includes(n) || (!kids && ['skills', 'skill', 'same', 'hands'].includes(n))
                 ? 'tools'
                 : n === 'skill'
                   ? 'skills'

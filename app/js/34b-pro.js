@@ -1,16 +1,17 @@
 /* ============================================================================
    KINCOOKS  |  KINCOOKS PRO
-   The paid plans for the Recipe Calculator and Restrictions Manager. Stripe takes the payment, and our server
-   remembers who’s paid. Card numbers never touch this site. Both tools stay locked until they’re paid for,
-   in Kids Mode too.
+   One paid plan opens all three Pro tools: Fridge Assistant, Recipe Calculator and Restrictions Manager.
+   Stripe takes the payment, and our server remembers who’s paid. Card numbers never touch this site.
+   The tools stay locked until they’re paid for, in Kids Mode too.
    ============================================================================
    In this file:
-     PRODS      The tools people can buy: prices, pages, and what each one does.
-     proOn      Can people buy this tool yet? It needs all three Stripe links in 00-database-settings.js.
+     PLAN       What it costs.
+     PRODS      The three tools: their pages, and what each one does.
+     proOn      Can people buy the plan yet? It needs all three Stripe links in 00-database-settings.js.
      pro        What this person has paid for, as the server last told us.
-     proHas     Can this person use a tool right now?
+     proHas     Do they have Pro right now?
      proLoad    Asks the server.
-     proPage    What you get, what it costs and the buttons (#pro and #prodiet).
+     proPage    What you get, what it costs and the buttons (#pro, and one page for each tool).
      proCard    The membership box on the account page.
      proTags    Puts “Pro” beside every link and button that leads to a Pro tool.
    ============================================================================ */
@@ -34,14 +35,34 @@ const PICO = {
 };
 const pico = k => `<svg class="pico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${PICO[k][0]}"/>${PICO[k][1]}</svg>`;
 
-/* The tools people can buy. Each group in “does” is a dropdown: [name, list, photo]. “pages” are the ones that need it, and “open” is where its button goes. */
+/* What it costs, in dollars: one month by itself, every month, or a whole year at once. */
+const PLAN = { once: 10, month: 9, year: 96 };
+
+/* The three Pro tools. Each group in “does” is a dropdown: [name, list, photo]. “pages” are the ones that need it, and “open” is where its button goes. */
 const PRODS = {
+  fridge: {
+    name: 'Fridge Assistant',
+    page: 'profridge',
+    open: 'fridge',
+    pages: ['fridge'],
+    lead: 'Dinner from what you already have, with no trip to the store.',
+    short: 'Finds every dish you can make from what’s in your kitchen.',
+    solves: () => [
+      ['“There’s nothing to eat”', 'Tick what’s in the fridge and see every dish you can make right now.', 'look'],
+      ['You’re one ingredient short', 'It shows what’s missing from each dish, and puts it on your shopping list with a tap.', 'list'],
+      ['That half bag of spinach', 'Pick what needs using up first, and it finds dishes that use it.', 'pots'],
+      ['Same five dinners again', `It checks ${R.length} recipes from all over the world, so the same chicken can go somewhere new.`, 'globe']
+    ],
+    does: () => [
+      ['Your kitchen', ['Type a whole list at once, or tick things off the shelves', 'Your list is there the next time you open it', 'It knows you have basics, like salt, oil and flour'], 'sk-produce2'],
+      ['Finding dishes', ['Every match, sorted by how little you’re missing', 'Choose a meal, a country, a kind of food or how much time you have', 'Tell it what sounds good, and AI puts the closest ones first', 'Works around the dietary needs at your table'], 'sk-table'],
+      ['The details', ['Works in any modern browser on a phone, tablet or computer', 'Menus in 44 languages', 'It goes by the ingredients a dish usually has, so always read the full recipe and every label'], 'sk-sift']
+    ],
+    keep: ['What happens to my fridge list if I stop?', 'It stays saved on your device, and it’s there if you come back.']
+  },
   calc: {
     name: 'Recipe Calculator',
-    once: 6,
-    month: 5,
-    year: 48,
-    page: 'pro',
+    page: 'procalc',
     open: 'measure',
     pages: ['measure', 'words', 'write', 'handful', 'weigh'],
     lead: 'Every amount in every recipe, in numbers you can use. Even the ones your grandma never wrote down.',
@@ -68,9 +89,6 @@ const PRODS = {
   },
   diet: {
     name: 'Restrictions Manager',
-    once: 8,
-    month: 6,
-    year: 60,
     page: 'prodiet',
     open: 'diet',
     pages: ['diet'],
@@ -96,49 +114,49 @@ const PRODS = {
 
 /* The three ways to pay: [name, price, how it renews, button, what you save, how that’s worked out]. */
 const PAYS = {
-  month: x => ['Monthly', `$${x.month}<small> a month</small>`, 'Renews every month until you cancel.', 'Start monthly', `Save $${x.once - x.month} a month`, `That’s $${(x.once - x.month) * 12} over a year, compared with buying one month at a time.`],
-  year: x => ['Yearly', `$${x.year / 12}<small> a month</small>`, `Billed once a year at $${x.year}. Renews every year until you cancel.`, 'Start yearly', `Best value: save $${x.once * 12 - x.year} a year`, `That’s ${Math.floor(((x.once * 12 - x.year) / (x.once * 12)) * 100)}% less than buying 12 single months, and $${x.month * 12 - x.year} less than a year of the monthly plan.`],
-  once: x => ['Just one month', `$${x.once}<small> one time</small>`, 'No renewal and nothing to cancel. It simply ends after a month.', 'Get one month']
+  once: ['Just one month', `$${PLAN.once}<small> one time</small>`, 'No renewal and nothing to cancel. It simply ends after a month.', 'Get one month'],
+  month: ['Monthly', `$${PLAN.month}<small> a month</small>`, `$${PLAN.month} today, then $${PLAN.month} every month by automatic payment until you cancel.`, 'Start monthly', `Save $${PLAN.once - PLAN.month} a month`, 'Compared with buying one month at a time.'],
+  year: ['Yearly', `$${PLAN.year / 12}<small> a month</small>`, `$${PLAN.year} today for the whole year, then $${PLAN.year} every year by automatic payment until you cancel. We’ll email you about 30 days before it renews.`, 'Start yearly', `Best value: save $${PLAN.once * 12 - PLAN.year} a year`, `Compared with 12 single months. It’s $${PLAN.month * 12 - PLAN.year} less than a year of the monthly plan.`]
 };
 const proUrl = u => (/^https:\/\/(buy|billing)\.stripe\.com\/[\w/-]+$/.test(u || '') ? u : ''),
-  proLink = (p, k) => proUrl(PRO_LINKS[p]?.[k]),
-  proOn = p => acctOn() && Object.keys(PAYS).every(k => proLink(p, k)),
-  proAny = () => Object.keys(PRODS).some(proOn),
-  proOf = n => Object.keys(PRODS).find(p => PRODS[p].pages.includes(n));
+  proLink = k => proUrl(PRO_LINKS[k]),
+  proOn = () => acctOn() && Object.keys(PAYS).every(proLink),
+  proOf = n => Object.keys(PRODS).find(p => PRODS[p].pages.includes(n)),
+  /* “Fridge Assistant, Recipe Calculator and Restrictions Manager” */
+  proNames = () => Object.values(PRODS).map(x => x.name).join(', ').replace(/, ([^,]*)$/, ' and $1');
 
-/* What the server last told us, for this account: { calc: { plan, until, renews }, diet: … }. */
+/* What the server last told us, for this account: { pro: { plan, until, renews } }. */
 let pro = load('pro', {}),
   proAt = 0,
   proWait = 0;
-const proMine = p => (acct && !acct.out && pro.uid === acct.uid && pro[p]) || {},
-  proHas = p => Date.parse(proMine(p).until || 0) > Date.now(),
-  proNeeded = p => !proHas(p);
+const proMine = () => (acct && !acct.out && pro.uid === acct.uid && pro.pro) || {},
+  proHas = () => Date.parse(proMine().until || 0) > Date.now(),
+  proNeeded = () => !proHas(),
+  /* A plan that renews has three extra days on it, in case a payment is slow. */
+  proEnds = () => new Date(Date.parse(proMine().until || 0) - (proMine().renews ? 3 * 864e5 : 0)),
+  proWhen = () => (proMine().renews ? `It renews on or around ${proDay(proEnds())}.` : `It’s yours until ${proDay(proEnds())}.`);
 
 /* Asks the server what this person has. */
 const proLoad = async () => {
   if (!acctOn() || !acct || acct.out) return;
-  const was = Object.keys(PRODS).map(proHas).join();
+  const was = proHas();
   proAt = Date.now();
   try {
     pro = { ...(await acctAsk('rpc/pro_read', {})), uid: acct.uid };
     save('pro', pro);
   } catch {}
-  if (was !== Object.keys(PRODS).map(proHas).join() && (proOf(cur) || ['pro', 'prodiet', 'account'].includes(cur)) && !typing()) go(1);
+  if (was !== proHas() && (proOf(cur) || ['pro', 'procalc', 'prodiet', 'profridge', 'myplans', 'account'].includes(cur)) && !typing()) go(1);
 };
 const proDay = d => new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-
-/* Which tool they just paid for. Remembered when they tap a plan. */
-const proBuying = () => (PRODS[load('proBuying', '')] ? load('proBuying', '') : 'calc');
 
 /* After paying, Stripe sends people back to #prothanks. The payment can take a few seconds to arrive. */
 const proPoll = async () => {
   if (proWait) return;
-  const p = proBuying();
-  for (proWait = 1; proWait <= 15 && !proHas(p); proWait++) {
+  for (proWait = 1; proWait <= 15 && !proHas(); proWait++) {
     await proLoad();
-    if (!proHas(p)) await new Promise(r => setTimeout(r, 2000));
+    if (!proHas()) await new Promise(r => setTimeout(r, 2000));
   }
-  const late = !proHas(p);
+  const late = !proHas();
   proWait = 0;
   if (cur === 'prothanks') {
     save('proLate', late);
@@ -146,96 +164,103 @@ const proPoll = async () => {
   }
 };
 
-/* One plan. */
-const planCard = (p, k) => {
-  const [n, price, what, btn, saves, why] = PAYS[k](PRODS[p]),
+/* One plan. Paying needs a confirmed email, because that’s where the renewal reminder goes. */
+const planCard = k => {
+  const [n, price, what, btn, saves, why] = PAYS[k],
     inn = acct && !acct.out;
-  return `<article class="card pplan${k === 'year' ? ' mint' : ''}"><h3>${n}</h3><p class="pprice">${price}</p>${saves ? `<p class="psave">${saves}</p><p class="small">${why}</p>` : ''}<p>${what}</p>${
-    !proOn(p)
+  return `<article class="card pplan${k === 'year' ? ' mint' : ''}"><h3>${n}</h3><p class="pprice">${price}</p>${saves ? `<p class="psave">${saves}</p><p class="small">${why}</p>` : ''}<p>${what}</p><p><b>All three tools, with no limits.</b></p>${
+    !proOn()
       ? '<button disabled>Opening soon</button>'
-      : inn
-        ? `<a class="btn pri" data-pay="${p}" href="${esc(proLink(p, k))}?client_reference_id=${encodeURIComponent(acct.uid)}">${btn}</a>`
-        : `<button class="pri" data-pro="join" data-v="${p}">${btn}</button>`
+      : !inn
+        ? `<button class="pri" data-pro="join">${btn}</button>`
+        : !acct.i?.ok
+          ? '<a class="btn pri" href="#account">Confirm your email first</a>'
+          : `<a class="btn pri" data-pay="${k}" href="${esc(proLink(k))}?client_reference_id=${encodeURIComponent(acct.uid)}&amp;locked_prefilled_email=${encodeURIComponent(acct.i.email)}">${btn}</a>`
   }</article>`;
 };
+
+/* The plans, or what they have. “open” is the tool to offer first. */
+const proPlans = open => {
+  const inn = acct && !acct.out;
+  if (proHas())
+    return `<section class="card mint" style="margin-top:20px"><h2>You have KinCooks Pro</h2><p>${proWhen()} All three tools are open.</p><div class="row" style="margin-top:12px">${Object.values(PRODS)
+      .map(x => `<a class="btn${!open || open === x ? ' pri' : ''}" href="#${x.open}">Open ${x.name}</a>`)
+      .join('')}${proUrl(PRO_LINKS.manage) && proMine().renews ? `<a class="btn" href="${esc(proUrl(PRO_LINKS.manage))}" target="_blank" rel="noopener">Change or cancel</a>` : ''}</div></section>`;
+  return `<div class="pplans" id="plans">${Object.keys(PAYS).map(planCard).join('')}</div><p class="small" style="margin-top:12px">${proOn() ? (inn ? 'You’ll pay on Stripe’s secure page, then come right back.' : 'First you’ll make a free account or sign in, then you’ll pay on Stripe’s secure page.') : 'These tools are locked until you have a plan. Plans aren’t on sale yet, and they’re coming soon.'} Cancel any time in <a href="#myplans">My Plans</a>. Prices are in US dollars, and tax may be added. By paying you agree to the <a href="#terms">terms</a>.</p>`;
+};
+const proAsks = more => [
+  ['What do I get?', `All three Pro tools, whichever way you pay: ${proNames()}. Use them as much as you like.`],
+  ['Do I need an account?', 'Yes, a free one with your email and a password. It’s how Pro follows you to your phone, tablet and laptop.'],
+  ['Will you warn me before a yearly plan renews?', 'Yes. We email the address on your account about 30 days before, with the date and the price.'],
+  ['How do I cancel?', 'Open My Plans in the menu under your name and choose Manage my plans. You keep Pro until the end of the time you’ve paid for. The one-month pass ends by itself.'],
+  ...more,
+  ['Who sees my card?', 'Only Stripe, the company that takes the payment. KinCooks never sees or stores your card number.'],
+  ['What’s free?', 'Every recipe, your cookbook, writing down your own recipes, Ingredient Muse, Kitchen Travel Guide, My Family, timers and the rest of Kids Mode.']
+];
+const proFaq = more =>
+  `<section style="margin-top:40px"><h2>FAQs</h2><div class="g" style="gap:10px;margin-top:14px">${proAsks(more).map(([q, a]) => `<details class="card"><summary><b>${q}</b></summary><p style="margin-top:10px">${a}</p></details>`).join('')}</div></section>`;
 
 /* The page for one tool. */
 const proPage = p => {
   if (proAt < Date.now() - 60000) proLoad();
-  const x = PRODS[p],
-    has = proHas(p),
-    m = proMine(p),
-    inn = acct && !acct.out,
-    other = Object.keys(PRODS).find(k => k !== p),
-    asks = [
-      ['Do I need an account?', 'Yes, a free one. It’s how Pro follows you to your phone, tablet and laptop.'],
-      ['How do I cancel?', 'Open My Plans in the menu under your name and choose Manage my plans. You keep it until the end of the time you’ve paid for. The one-month pass ends by itself.'],
-      x.keep,
-      ['Who sees my card?', 'Only Stripe, the company that takes the payment. KinCooks never sees or stores your card number.'],
-      ['What’s free?', 'Every recipe, your cookbook, writing down your own recipes, Fridge Assistant, My Family, timers and the rest of Kids Mode. The Recipe Calculator and Restrictions Manager are sold separately.']
-    ];
-  return `<div class="w sec"><p class="ptag">KinCooks Pro</p><h1>${x.name}</h1><p>${x.lead}</p>${
-    has
-      ? `<section class="card mint" style="margin-top:20px"><h2>You have this one</h2><p>${m.renews ? `It renews on or around ${proDay(m.until)}.` : `It’s yours until ${proDay(m.until)}.`}</p><div class="row" style="margin-top:12px"><a class="btn pri" href="#${x.open}">Open ${x.name}</a>${proUrl(PRO_LINKS.manage) && m.renews ? `<a class="btn" href="${esc(proUrl(PRO_LINKS.manage))}" target="_blank" rel="noopener">Manage my plans</a>` : ''}</div></section>`
-      : `<div class="pplans" id="plans">${['month', 'year', 'once'].map(k => planCard(p, k)).join('')}</div><p class="small" style="margin-top:12px">${proOn(p) ? (inn ? 'You’ll pay on Stripe’s secure page, then come right back.' : 'First you’ll make a free account or sign in, then you’ll pay on Stripe’s secure page.') : 'This tool is locked until you have a plan. Plans aren’t on sale yet, and they’re coming soon.'} Prices are in US dollars, and tax may be added. By paying you agree to the <a href="#terms">terms</a>.</p>`
-  }
+  if (acct && !acct.i) acctInfo();
+  const x = PRODS[p];
+  return `<div class="w sec"><p class="ptag">KinCooks Pro</p><h1>${x.name}</h1><p>${x.lead}</p>${proHas() ? '' : `<p style="margin-top:10px">It comes with ${Object.values(PRODS).filter(y => y !== x).map(y => `<a href="#${y.page}">${y.name}</a>`).join(' and ')} in one plan.</p>`}${proPlans(x)}
 <section style="margin-top:40px"><h2>Problems it solves</h2><div class="g two" style="margin-top:14px">${x.solves().map(([h, t, k]) => `<div class="card psolve">${pico(k)}<div><h3>${h}</h3><p>${t}</p></div></div>`).join('')}</div></section>
-<section style="margin-top:40px"><h2>Everything it does</h2><div class="regions drops">${x.does().map(([h, l, k]) => drop(art(k, '', ''), h, '', bul(l))).join('')}</div></section>
-<section style="margin-top:40px"><h2>FAQs</h2><div class="g" style="gap:10px;margin-top:14px">${asks.map(([q, a]) => `<details class="card"><summary><b>${q}</b></summary><p style="margin-top:10px">${a}</p></details>`).join('')}</div></section><div class="row" style="margin-top:30px">${has ? '' : '<button class="pri" data-pro="up">See the plans</button>'}<a class="btn" href="#${PRODS[other].page}">Look at ${PRODS[other].name}</a></div></div>`;
+<section style="margin-top:40px"><h2>Everything it does</h2><div class="regions drops">${x.does().map(([h, l, k]) => drop(art(k, '', ''), h, '', bul(l))).join('')}</div></section>${proFaq([x.keep])}${proHas() ? '' : '<div class="row" style="margin-top:30px"><button class="pri" data-pro="up">See the plans</button></div>'}</div>`;
 };
 
 Object.assign(V, {
-  /* ---- KinCooks Pro (#pro and #prodiet) ---- */
-  pro: () => proPage('calc'),
+  /* ---- KinCooks Pro: the plan (#pro), and a page for each tool ---- */
+  pro() {
+    if (proAt < Date.now() - 60000) proLoad();
+    if (acct && !acct.i) acctInfo();
+    return `<div class="w sec"><p class="ptag">KinCooks Pro</p><h1>One plan, all three tools</h1><p>${proNames()}, with no limits on how much you use them. Pick how you’d like to pay.</p>${proPlans()}<section style="margin-top:40px"><h2>What’s in it</h2><div class="pplans">${Object.values(PRODS)
+      .map(x => `<article class="card pplan"><h3>${x.name}</h3><p>${x.short}</p><a class="btn" href="#${x.page}">See what it does</a></article>`)
+      .join('')}</div></section>${proFaq(Object.values(PRODS).map(x => x.keep))}</div>`;
+  },
+  profridge: () => proPage('fridge'),
+  procalc: () => proPage('calc'),
   prodiet: () => proPage('diet'),
 
   /* ---- Back from paying (#prothanks) ---- */
   prothanks() {
-    const p = proBuying(),
-      x = PRODS[p];
-    if (proHas(p)) {
+    if (proHas()) {
       save('proLate', false);
-      return `<div class="w sec"><h1>You’re in</h1><p>Thank you for supporting KinCooks. ${x.name} is unlocked on every device where you sign in.</p><a class="btn pri" href="#${x.open}" style="margin-top:18px">Open ${x.name}</a></div>`;
+      return `<div class="w sec"><h1>You’re in</h1><p>Thank you for supporting KinCooks. All three Pro tools are open on every device where you sign in.</p><div class="row" style="margin-top:18px">${Object.values(PRODS).map(x => `<a class="btn pri" href="#${x.open}">Open ${x.name}</a>`).join('')}</div></div>`;
     }
     const late = load('proLate', false);
     if (!late) setTimeout(proPoll);
     return late
       ? `<div class="w sec"><h1>We’re still waiting on your payment</h1><p>If you’ve paid, please don’t pay again. Some payments take a few minutes. <a href="${CONTACT}" target="_blank" rel="noopener">Tell us</a> if it isn’t here soon, and include the email on your receipt.</p><button class="pri" data-pro="again" style="margin-top:18px">Check again</button></div>`
-      : `<div class="w sec"><h1>Thank you!</h1><p role="status">Unlocking ${x.name}. This takes a few seconds…</p></div>`;
+      : '<div class="w sec"><h1>Thank you!</h1><p role="status">Opening your Pro tools. This takes a few seconds…</p></div>';
   }
 });
 
 /* What kids see instead. No prices and nothing to buy. */
 const proKid = () => '<div class="w sec"><h1>This one’s locked</h1><p>Ask your grown-up about it. There’s lots more to do in your kitchen.</p><a class="btn pri" href="#kids" style="margin-top:18px">Back to my kitchen</a></div>';
 
-/* A Pro tool’s pages show its plans until someone has it. */
+/* A Pro tool’s pages show the plans until someone has Pro. */
 for (const p in PRODS)
   for (const k of PRODS[p].pages) {
     const page = V[k];
     V[k] = function (...a) {
       if (proAt < Date.now() - 36e5) proLoad();
-      return proNeeded(p) ? (kids ? (k === 'write' ? V.mine() : proKid()) : proPage(p)) : page.apply(V, a);
+      return proNeeded() ? (kids ? (k === 'write' ? V.mine() : proKid()) : proPage(p)) : page.apply(V, a);
     };
   }
 
 /* The membership box on the account page. */
 const proCard = () => {
-  if (!proAny() || !acct || acct.out) return '';
-  const on = Object.keys(PRODS).filter(proOn),
-    renews = on.some(p => proHas(p) && proMine(p).renews);
-  return `<section class="card mint" style="margin-top:20px"><h2>KinCooks Pro</h2>${on
-    .map(p => {
-      const x = PRODS[p],
-        m = proMine(p);
-      return `<div class="li"><div><b>${x.name}</b><p class="small">${proHas(p) ? (m.renews ? `Renews on or around ${proDay(m.until)}` : `Yours until ${proDay(m.until)}`) : x.short}</p></div>${proHas(p) ? `<a class="btn" href="#${x.open}">Open it</a>` : `<a class="btn pri" href="#${x.page}">See the plans</a>`}</div>`;
-    })
-    .join(
-      ''
-    )}${renews ? `${proUrl(PRO_LINKS.manage) ? `<a class="btn" href="${esc(proUrl(PRO_LINKS.manage))}" target="_blank" rel="noopener" style="margin-top:14px">Manage my plans</a>` : ''}<p class="small" style="margin-top:10px">Deleting your KinCooks account doesn’t stop the payments. Cancel your plans first.</p>` : ''}</section>`;
+  if (!acct || acct.out || (!proOn() && !proHas())) return '';
+  const has = proHas(),
+    renews = has && proMine().renews;
+  return `<section class="card mint" style="margin-top:20px"><h2>KinCooks Pro</h2><p>${has ? proWhen() : `${proNames()}, in one plan.`}</p><div class="row" style="margin-top:12px">${has ? Object.values(PRODS).map(x => `<a class="btn" href="#${x.open}">${x.name}</a>`).join('') : '<a class="btn pri" href="#pro">See the plans</a>'}${renews && proUrl(PRO_LINKS.manage) ? `<a class="btn" href="${esc(proUrl(PRO_LINKS.manage))}" target="_blank" rel="noopener">Manage my plans</a>` : ''}</div>${renews ? '<p class="small" style="margin-top:10px">Deleting your KinCooks account doesn’t stop the payments. Cancel your plan first.</p>' : ''}</section>`;
 };
 const accountPage = V.account;
 V.account = () => {
-  if (proAny() && proAt < Date.now() - 60000) proLoad();
+  if (proAt < Date.now() - 60000) proLoad();
+  if (acct && !acct.i) acctInfo();
   const h = accountPage(),
     i = h.lastIndexOf('</div>');
   return h.slice(0, i) + proCard() + h.slice(i);
@@ -245,7 +270,6 @@ V.account = () => {
 document.addEventListener('click', e => {
   const pay = e.target.closest('[data-pay]');
   if (pay) {
-    save('proBuying', pay.dataset.pay);
     save('proLate', false);
     return;
   }
@@ -253,7 +277,7 @@ document.addEventListener('click', e => {
   if (!b) return;
   const a = b.dataset.pro;
   if (a === 'join') {
-    save('prowant', PRODS[b.dataset.v].page);
+    save('prowant', 'pro');
     location.hash = 'account';
   } else if (a === 'up') $('#plans')?.scrollIntoView({ behavior: 'smooth' });
   else if (a === 'again') {

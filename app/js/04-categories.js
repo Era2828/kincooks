@@ -102,15 +102,6 @@ const flt = { meal: '', food: '', country: '', only: '' };
  */
 const HTOOLS = [
   [
-    'fridge',
-    'Fridge Assistant',
-    '#1F7A4D',
-    'spoon',
-    '<rect x="62" y="38" width="76" height="124" rx="10" fill="#fff"/><path d="M62 86h76" stroke="#1F7A4D" stroke-width="7"/><path d="M78 56v16M78 100v24" stroke="#FFB938" stroke-width="9" stroke-linecap="round"/>',
-    'Tick or type what you have. It finds every dish you can make or come close to, shows what’s missing and works around allergies.',
-    'You’ll waste less food and skip a trip to the store. It’s made for nights when the fridge looks empty but isn’t.'
-  ],
-  [
     'inspo',
     'Ingredient Muse',
     '#F0806A',
@@ -154,6 +145,15 @@ const HTOOLS = [
     '<path d="M62 92q-24-4-20-26 4-20 26-16 8-20 32-20t32 20q22-4 26 16 4 22-20 26v42H62z" fill="#fff"/><path d="M62 146h76" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M62 134h76" stroke="#A9D3B0" stroke-width="6"/>',
     'Kitchen jobs for each age, with steps and a photo of every one.',
     'You’ll know what’s safe to hand over, so kids can really help.'
+  ],
+  [
+    'fridge',
+    'Fridge Assistant',
+    '#1F7A4D',
+    'spoon',
+    '<rect x="62" y="38" width="76" height="124" rx="10" fill="#fff"/><path d="M62 86h76" stroke="#1F7A4D" stroke-width="7"/><path d="M78 56v16M78 100v24" stroke="#FFB938" stroke-width="9" stroke-linecap="round"/>',
+    'Tick or type what you have. It finds every dish you can make or come close to, shows what’s missing and works around allergies.',
+    'You’ll waste less food and skip a trip to the store. It’s made for nights when the fridge looks empty but isn’t.'
   ],
   [
     'diet',

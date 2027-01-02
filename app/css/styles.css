@@ -602,6 +602,56 @@ header .w {
   font-weight: 700;
   font-size: 16px;
 }
+.pwnew {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.pwnew > label {
+  justify-self: stretch;
+}
+.sugs {
+  display: grid;
+  gap: 8px;
+  justify-self: stretch;
+}
+.sugs:empty {
+  display: none;
+}
+.sugs button {
+  justify-content: start;
+  text-align: left;
+  font:
+    600 16px/1.4 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.sugs button[aria-pressed='true'] {
+  background: var(--mango);
+  color: #12352a;
+}
+.stepf {
+  max-width: 560px;
+  margin-top: 20px;
+}
+.codein {
+  font-size: 24px;
+  letter-spacing: 0.15em;
+}
+.qrb {
+  width: 220px;
+  max-width: 100%;
+  background: #fff;
+  border-radius: 12px;
+}
+.qrb svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .rct a.btn[aria-current] {
   background: var(--green, #1f7a4d);
   border-color: var(--green, #1f7a4d);

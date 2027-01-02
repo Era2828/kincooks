@@ -68,7 +68,7 @@ const rcTop = (on, p) =>
 
 /*
  * My Utensils. Kids get their own names and words: [page, name, what it does].
- * Grown-ups get everything in HTOOLS (04-categories.js). In their menu, the two Pro tools have their own tabs, so they’re left out here.
+ * Grown-ups get everything in HTOOLS (04-categories.js). Two Pro tools have their own tabs in the menu at the top, so they’re left out here.
  */
 const TOOLS = () =>
     kids
@@ -77,7 +77,7 @@ const TOOLS = () =>
           ['timers', 'Timers', 'Set one, or lots.'],
           ...(proNeeded('calc') ? [] : [['measure', 'Measuring Lab', 'See what cups, spoons and dollops turn into.']])
         ]
-      : HTOOLS.filter(([k]) => !proOf(k)),
+      : HTOOLS.filter(([k]) => !['measure', 'diet'].includes(k)),
   kTabs = () =>
     `<div class="chips" style="margin-top:18px;flex-wrap:wrap;overflow:visible">${COOKTABS.filter(
       ([k]) => !kids || (!['kin', 'mk', 'us'].includes(k) && (k !== 'fam' || can('circ')))
