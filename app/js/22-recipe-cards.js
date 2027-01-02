@@ -13,8 +13,8 @@
      bigCard    The enlarged card.
      printFaces Prints at true size: 5 x 3 inches, or on a regular sheet.
 
-   Linked recipes belong to the cooks who wrote them, so their ingredients and steps are never
-   copied onto a card. The card says whose it is and where to find it, with room for your own notes.
+   Linked recipes belong to the cooks who wrote them, so their words are never copied onto a card.
+   The card prints KinCooks’ own version from 03b-cards.js.
    ============================================================================ */
 
 /* Your own notes for linked recipes, kept on this device only. */
@@ -29,8 +29,9 @@ const cardInfo = k => {
   }
   const x = item(k);
   if (!x) return null;
-  if (x.r?.url) return { r: x.r, u: x.r.url };
-  return { c: cardOf(k), u: x.r ? APP + '#recipe-' + x.r.id : '' };
+  const c = cardOf(k);
+  if (!c && x.r?.url) return { r: x.r, u: x.r.url };
+  return { c, u: x.r ? APP + '#recipe-' + x.r.id : '' };
 };
 
 /* Draws a QR code. */

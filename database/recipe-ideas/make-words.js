@@ -7,7 +7,7 @@ const none = new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitiv
 const box = { console, document: none, localStorage: { getItem: () => null, setItem() {} }, location: { hash: '', href: '' }, setTimeout() {}, setInterval() {} };
 box.window = box;
 vm.createContext(box);
-const code = ['01-helpers', '02-photos-and-drawings', '03-recipes', '04-categories', '05-state-and-cards']
+const code = ['01-helpers', '02-photos-and-drawings', '03-recipes', '03a-sources', '03b-cards', '04-categories', '05-state-and-cards']
   .map(f => fs.readFileSync(path.join(app, 'js', f + '.js'), 'utf8'))
   .join('\n');
 const usual = fs.readFileSync(path.join(app, 'js/30-fridge.js'), 'utf8').match(/const USUAL = [\s\S]*?\n\);/)[0];

@@ -36,10 +36,9 @@ Designed by Emily Andres, [910 Design Co.](https://910designco.wordpress.com)
 - **More kitchen tools:** kitchen timers, and how-to guides for kids
 - **Little KinCooks in Training:** a separate kids' space, set up by a parent and locked with a PIN
 - **Family recipes:** a form that files each recipe under every category, meal and country it fits
-- **Recipe cards:** a printable 3 × 5 card on every recipe
-- **Grandma’s words:** turns pinches, dollops and glugs into real amounts, for one line or a whole recipe
+- **Recipe cards:** our own version of every dish, in a card at the top of its page that opens into the whole recipe and prints at 3 × 5
 - **Kids’ how-to guides:** safe jobs by age, with photos and steps
-- 516 recipes by country, meal and food, each with a photo, plus job lists and holiday plans
+- 592 recipes by country, meal and food, each with a credited photo and our own recipe card, plus job lists and holiday plans
 
 ## Find your way around the code
 
@@ -51,7 +50,9 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/css/styles.css` | All styles, in four numbered sections |
 | `app/js/01-helpers.js` | Shortcuts used everywhere |
 | `app/js/02-photos-and-drawings.js` | Photo credits, AI-made pictures and the illustrated plates |
-| `app/js/03-recipes.js` | Every recipe |
+| `app/js/03-recipes.js` | The first recipes |
+| `app/js/03a-sources.js` | New recipes, which sites we link to, and which dishes don’t show. The rules for adding a recipe are at the top |
+| `app/js/03b-cards.js` | Our own ingredients, steps and times for every dish |
 | `app/js/04-categories.js` | Foods, meals and countries |
 | `app/js/05-state-and-cards.js` | Saved data, recipe cards, sharing and reviews |
 | `app/js/06-pages.js` | The main pages |
@@ -71,6 +72,7 @@ Every file opens with a short description and a list of what's inside. Files loa
 | `app/js/20-grandmas-words.js` | The word converter and guide |
 | `app/js/21-kids-safety.js` | Safe jobs by age, and the how-to guides |
 | `app/js/22-recipe-cards.js` | The index card on every recipe |
+| `app/js/22a-our-cards.js` | The recipe card at the top of each page and its pop-up |
 | `app/js/23-database.js` | The shared recipe database (settings are in `00-database-settings.js`) |
 | `app/js/24-family-recipes.js` | The family recipe form and pages |
 | `app/js/25-legal-pages.js` | Privacy, terms, food safety, copyright and accessibility |

@@ -149,7 +149,7 @@ Garlic bread|bread,butter,garlic,herbs
 Cheese and garlic pull-apart bread|bread,cheese,butter,garlic
 Easy soft flatbread|milk,butter
 Aloo paratha|potato,herbs,chili
-No-knead cinnamon rolls|yeast,milk,butter,eggs
+Cinnamon rolls|yeast,milk,butter,eggs
 Soft dinner rolls|yeast,milk,butter,eggs
 Focaccia|yeast,herbs
 Man’oushe with za’atar|yeast
@@ -161,7 +161,7 @@ Injera|teff flour
 Paska Easter bread|yeast,eggs,milk,butter,raisins
 Naan|yogurt,yeast,butter
 Lemonade scones|lemonade,cream
-Best banana bread|banana,eggs,butter
+Banana bread|banana,eggs,butter
 Stovetop rice pudding|rice,milk
 No-bake coconut sweets|coconut,condensed milk
 Rice kheer|rice,milk,pistachios/almonds
@@ -172,7 +172,7 @@ Coconut ladoo|coconut,condensed milk
 Lemon delicious pudding|lemon!,eggs,milk,butter
 Chocolate pudding pots|chocolate,milk/cream,eggs
 Black sticky rice pudding|black rice,coconut milk
-Bread and butter pudding|bread,eggs,milk,butter,raisins
+Bread pudding|bread,eggs,milk,butter,raisins
 Creamy cinnamon rice pudding|rice,milk
 Self-saucing butterscotch pudding|butter,milk,eggs
 Sticky date pudding|dates,eggs,butter,cream
@@ -253,7 +253,7 @@ Vanilla Christmas cookies|butter,eggs
 Soft oatmeal raisin cookies|oats,raisins,butter,eggs
 Ricciarelli almond cookies|almonds,eggs,orange
 Shortbread|butter
-Easy peanut butter cookies|peanut butter,eggs
+Peanut butter cookies|peanut butter,eggs
 White chocolate macadamia cookies|white chocolate,macadamias,butter,eggs
 Gingerbread men|molasses,butter,eggs
 One-bowl vegan chocolate chip cookies|chocolate,coconut oil
@@ -269,7 +269,7 @@ Chin chin|butter,milk,eggs
 Pryaniki spice cookies|honey,eggs,butter
 Anzac biscuits|oats,coconut,butter,golden syrup/honey
 Caramel slice|condensed milk,butter,chocolate,coconut
-Soft snickerdoodle cookies|butter,eggs
+Snickerdoodles|butter,eggs
 The most wonderful gingerbread cookies|molasses,butter,eggs
 Tamales|masa harina,pork,corn husks,dried chiles
 Beef empanadas|ground beef,pie crust,onion,eggs,olives
@@ -418,7 +418,7 @@ Spinach and ricotta rotolo|pasta,spinach,ricotta,tomato,mozzarella
 Pastitsio|pasta,ground beef,tomato,milk,cheese
 Chicken pasta bake|pasta,chicken,cheese,tomato/cream
 Baked mac and cheese|pasta,cheese,milk,butter
-Tuna mornay|tuna,pasta,cheese,milk,peas/corn
+Tuna noodle casserole|tuna,pasta,cheese,milk,peas/corn
 Baked mostaccioli with eggplant|pasta,eggplant,tomato,mozzarella
 Green bean casserole|green beans,mushrooms,milk/cream,onion
 Homemade green bean casserole|green beans,mushrooms,milk/cream,onion
@@ -428,7 +428,7 @@ Portuguese chicken and potato bake|chicken,potato,bell pepper
 Potato bake|potato,cream,cheese
 Scalloped potatoes|potato,milk/cream,cheese,butter
 Chicken cassoulet|chicken,white beans,sausage/bacon,tomato
-Country breakfast casserole|eggs,bread/potato,sausage,cheese,milk
+Breakfast casserole|eggs,bread/potato,sausage,cheese,milk
 Vegetarian enchilada casserole|tortillas,black beans,cheese,tomato,corn
 Crispy eggplant Parmesan|eggplant,tomato,mozzarella,parmesan,breadcrumbs,eggs
 Bobotie|ground beef,eggs,milk,bread,raisins
@@ -456,7 +456,7 @@ Italian wedding soup|ground beef/ground pork,spinach/kale,carrot,pasta,eggs
 Khao soi|chicken,egg noodles,coconut milk,curry paste
 Lasagna soup|pasta,ground beef/sausage,tomato,ricotta,mozzarella
 Tortilla soup|chicken/black beans,tortillas,tomato,corn,avocado
-Amazing chicken tortilla soup|chicken,tortillas,tomato,black beans,corn
+Chicken tortilla soup|chicken,tortillas,tomato,black beans,corn
 Classic tomato soup|tomato,butter,onion,broth
 Salmorejo, chilled tomato soup|tomato,bread,eggs,ham
 Borscht|beet,cabbage,potato,carrot,sour cream
@@ -476,7 +476,7 @@ Moqueca fish stew|fish/shrimp,coconut milk,bell pepper,tomato
 Cioppino seafood stew|fish,shrimp,mussels/clams,tomato,fennel
 Pozole rojo|pork,hominy,dried chiles,cabbage/lettuce
 Beef stroganoff|beef,mushrooms,sour cream,onion,egg noodles/pasta/rice
-Award winning chili|ground beef,kidney beans,tomato,onion
+Classic beef chili|ground beef,kidney beans,tomato,onion
 Pad thai|rice noodles,shrimp/chicken/tofu,eggs,peanuts,bean sprouts
 Mongolian beef noodles|beef,egg noodles,scallions,soy sauce
 Pad woon sen|glass noodles,eggs,chicken/shrimp,cabbage/carrot
@@ -499,7 +499,7 @@ Sesame soba noodles|soba noodles,scallions,carrot/cucumber,soy sauce
 Veggie sesame noodles|egg noodles/pasta,tahini/peanut butter,carrot,cucumber/bell pepper
 Pasta alla Norma|pasta,eggplant,tomato,ricotta
 Creamy Cajun chicken pasta|pasta,chicken,cream,bell pepper,parmesan
-Jo Mama’s world famous spaghetti|pasta,sausage/ground beef,tomato,onion
+Spaghetti with meat sauce|pasta,sausage/ground beef,tomato,onion
 Mole poblano|chicken/turkey,dried chiles,chocolate,almonds/peanuts,tomato
 Baked butter chicken|chicken,tomato,cream,yogurt
 Butter chicken|chicken,tomato,cream,yogurt
@@ -529,17 +529,17 @@ Beef tagine|beef,prunes/dried apricots,almonds,onion
 Moroccan baked chicken with chickpeas|chicken,chickpeas,tomato,olives/lemon!
 Tunisian chicken with couscous|chicken,couscous,chickpeas/tomato
 Chicken Kyiv|chicken,butter,breadcrumbs,eggs,herbs
-Chicken parmigiana|chicken,tomato,mozzarella,breadcrumbs,eggs
+Chicken Parmesan|chicken,tomato,mozzarella,breadcrumbs,eggs
 Japanese Mum’s chicken|chicken,soy sauce,garlic
-Beef bulgogi stir fry|beef,soy sauce,scallions,carrot
-Easy beef and broccoli stir-fry|beef,broccoli,soy sauce
+Beef bulgogi|beef,soy sauce,scallions,carrot
+Beef and broccoli stir-fry|beef,broccoli,soy sauce
 Bourbon chicken|chicken,soy sauce,apple juice/juice
 Korean meatballs|ground beef/ground pork,breadcrumbs,eggs,scallions,soy sauce
 Keftedes|ground beef/ground lamb,bread/breadcrumbs,eggs,herbs
 Kofta kebabs|ground lamb/ground beef,onion,herbs
 Kibbeh|ground lamb/ground beef,bulgur,onion,pine nuts
 Rissoles|ground beef,breadcrumbs,eggs,carrot/zucchini
-Yes, Virginia, there is a great meatloaf|ground beef,breadcrumbs/crackers,eggs,milk
+Classic meatloaf|ground beef,breadcrumbs/crackers,eggs,milk
 Sticky chicken wings|chicken wings,honey,soy sauce
 Crispy Thai pork bites|ground pork,rice paper/cornstarch,herbs
 Chorizo bites|chorizo,honey
@@ -578,7 +578,7 @@ Oysters with mignonette sauce|oysters,shallot
 Oysters with three sauces|oysters,shallot,lime
 Smoked salmon dip|smoked salmon,cream cheese,sour cream,herbs
 Crispy falafel|chickpeas,herbs,onion
-Greek zucchini tots|zucchini,feta,eggs,breadcrumbs
+Zucchini fritters|zucchini,feta,eggs,breadcrumbs
 Pakora|chickpea flour,potato/onion!/spinach/cauliflower
 Crispy Korean pancakes|scallions!,eggs,kimchi/zucchini/shrimp
 Baked tostones|plantain
@@ -611,7 +611,7 @@ Breakfast strata|eggs,bread,milk,cheese,sausage/spinach
 Egg bites|eggs,cottage cheese,cheese
 Frittata, your way|eggs,cheese,milk
 Kuku sabzi|eggs,herbs!,walnuts
-Devilled eggs|eggs,mayonnaise
+Deviled eggs|eggs,mayonnaise
 Eggs Benedict|eggs,english muffins,ham/bacon,butter,lemon
 Scrambled eggs|eggs,butter/milk
 Perfect scrambled eggs|eggs,butter
@@ -621,7 +621,7 @@ Egg sandwich|eggs,bread,mayonnaise
 Chilaquiles|tortillas,eggs,tomato/tomatillos,cheese
 Chorizo and egg breakfast tacos|chorizo,eggs,tortillas,cheese
 Veggie breakfast sandwich|eggs,bread/english muffins,avocado,spinach/tomato
-Pete’s scratch pancakes|eggs,milk,butter
+Buttermilk pancakes|eggs,milk,butter
 Whipped feta dip|feta,yogurt/cream cheese,honey
 Baked feta with harissa chickpeas|feta,chickpeas,tomato
 7-layer dip|refried beans/black beans,avocado,sour cream,cheese,tomato
@@ -636,7 +636,7 @@ Ful mudammas|fava beans,lemon,garlic,tomato
 Hummus|chickpeas,tahini,lemon,garlic
 Baba ganoush|eggplant,tahini,lemon,garlic
 Cranberry sauce|cranberries,orange
-Tzatziki, Greek cucumber yogurt sauce|yogurt,cucumber,garlic,herbs
+Tzatziki|yogurt,cucumber,garlic,herbs
 Fattoush salad|pita,lettuce,tomato,cucumber,radish
 Olivier salad|potato,carrot,peas,pickles,eggs,mayonnaise
 Vinegret beet salad|beet,potato,carrot,pickles/sauerkraut
@@ -645,7 +645,206 @@ Chicken lettuce wraps|ground chicken/chicken,lettuce,water chestnuts/mushrooms,s
 Beef sausage rolls|ground beef,puff pastry,carrot/onion,eggs
 Pork and fennel sausage rolls|ground pork,puff pastry,breadcrumbs,eggs
 Samosas|potato,peas,pie crust/phyllo
-Red red bean stew|black-eyed peas,tomato,plantain,palm oil`
+Red red bean stew|black-eyed peas,tomato,plantain,palm oil
+Southern skillet cornbread|cornmeal,buttermilk,eggs,butter
+Buttermilk biscuits|buttermilk,butter
+Hush puppies|cornmeal,buttermilk,eggs,onion
+Brioche|yeast,eggs,butter,milk
+English muffins|yeast,milk,butter
+Zucchini bread|zucchini,eggs
+Cranberry bread|cranberries,eggs,orange
+Pita bread|yeast
+Banana muffins|banana,eggs,butter
+Blueberry muffins|blueberries,eggs,butter,lemon
+Hot cross buns|yeast,milk,butter,eggs,raisins
+Chocolate babka|yeast,chocolate,butter,eggs,milk
+Glazed donuts|yeast,milk,eggs,butter
+Crusty French bread|yeast
+Blueberry scones|blueberries,butter,cream,eggs
+Apple fritters|apple,eggs,milk,butter
+Fish tacos|fish,tortillas,cabbage,avocado,sour cream,lime
+Pork carnitas|pork,orange,lime,onion,garlic
+Beef burritos|ground beef,tortillas,rice,black beans/refried beans,cheese
+Breakfast burritos|eggs,tortillas,sausage/bacon,cheese,potato
+Philly cheesesteak|beef,bread,cheese,onion
+Reuben sandwich|beef,bread,cheese,sauerkraut
+Grilled cheese sandwich|bread,cheddar,butter
+BLT sandwich|bacon,lettuce,tomato,bread,mayonnaise
+Sloppy Joes|ground beef,bread,onion,tomato,bell pepper
+French dip sliders|beef,bread,cheese,onion,broth
+Cheeseburger sliders|ground beef,bread,cheddar,onion,bacon
+Smash burgers|ground beef,bread,cheese,onion
+Turkey club sandwich|turkey,bacon,bread,lettuce,tomato,mayonnaise
+Corn dogs|sausage,cornmeal,buttermilk,eggs
+Chicken taquitos|chicken,tortillas,cheese
+Veggie quesadillas|tortillas,cheese,bell pepper,onion
+Lobster rolls|crab,bread,mayonnaise,celery,lemon
+Banh mi|pork/tofu,bread,carrot,radish,cucumber,mayonnaise,herbs
+Chicken shawarma|chicken,garlic,lemon,pita,yogurt
+Calzone|yeast,ricotta,mozzarella,sausage
+Chicken and sausage gumbo|chicken,sausage,bell pepper,celery,onion,rice
+Seafood gumbo|shrimp,crab,bell pepper,celery,onion,rice
+New England clam chowder|clams,potato,bacon,celery,onion,cream
+Corn chowder|corn,potato,bacon,onion,cream
+French onion soup|onion,broth,bread,cheese,butter,wine
+Chicken noodle soup|chicken,egg noodles,carrot,celery,onion
+Zuppa Toscana|sausage,potato,kale,bacon,cream,onion
+Loaded potato soup|potato,bacon,cheddar,milk,onion
+Beef stew|beef,potato,carrot,onion,broth
+Wonton soup|dumpling wrappers,ground pork/shrimp,broth,bok choy,ginger
+Miso soup|tofu,scallions
+Ramen|egg noodles,broth,eggs,soy sauce,scallions
+Tom kha gai|chicken,coconut milk,mushrooms,lemongrass,lime,fish sauce
+Gazpacho|tomato,cucumber,bell pepper,onion,garlic,bread
+Irish stew|lamb/beef,potato,carrot,onion
+Lobster bisque|crab,cream,tomato,onion,celery
+Caldo verde|sausage,potato,kale/collard greens,onion
+Sinigang|pork/shrimp/fish,tomato,radish,onion,green beans
+Birria|beef,dried chiles,onion,garlic,tomato
+Brunswick stew|pork/chicken,corn,beans,tomato,potato
+Carrot soup|carrot,onion,broth,cream
+Pasta e fagioli|pasta,white beans,ground beef,tomato,carrot,celery
+Black bean soup|black beans,onion,garlic,bell pepper
+Butternut squash soup|pumpkin,onion,garlic,broth
+Cabbage soup|cabbage,carrot,potato,tomato,onion
+Chicken and sausage jambalaya|chicken,sausage,rice,bell pepper,celery,onion
+Red beans and rice|kidney beans,rice,sausage,bell pepper,celery,onion
+Classic risotto|rice,parmesan,butter,broth,onion,wine
+Arancini|rice,mozzarella,eggs,breadcrumbs,parmesan
+Shrimp fried rice|shrimp,rice,eggs,peas,carrot,soy sauce
+Coconut rice|rice,coconut milk
+Mushroom risotto|rice,mushrooms,parmesan,broth,onion,wine
+Beef plov|beef,rice,carrot,onion,garlic
+Chirashi sushi|rice,fish,avocado,cucumber,soy sauce
+Poke bowl|fish,rice,avocado,cucumber,soy sauce,sesame seeds
+California rolls|rice,crab,avocado,cucumber,sesame seeds
+Spaghetti and meatballs|pasta,ground beef,breadcrumbs,eggs,tomato,parmesan
+Chicken fettuccine Alfredo|pasta,chicken,cream,parmesan,garlic
+Penne alla vodka|pasta,cream,tomato,parmesan,garlic
+Shrimp scampi pasta|pasta,shrimp,butter,garlic,lemon,wine
+Spaghetti carbonara|pasta,eggs,bacon,parmesan
+Pasta Bolognese|pasta,ground beef,tomato,carrot,celery,onion,wine
+Chicken pesto pasta|pasta,chicken,herbs,parmesan,pine nuts,garlic
+Pasta puttanesca|pasta,tomato,olives,anchovies,garlic
+Creamy mac and cheese|pasta,cheddar,milk,butter
+Pasta primavera|pasta,zucchini,bell pepper,broccoli/asparagus,parmesan
+King Ranch chicken casserole|chicken,tortillas,cheddar,bell pepper,tomato,mushrooms
+Tater tot casserole|ground beef,potato,cheddar,mushrooms,onion
+Cheesy hash brown casserole|potato,cheddar,sour cream,onion,butter
+Baked ziti|pasta,ricotta,mozzarella,tomato,ground beef/sausage
+Potatoes au gratin|potato,cream,cheese,garlic
+Stuffed shells|pasta,ricotta,mozzarella,parmesan,tomato,eggs
+Ratatouille|eggplant,zucchini,bell pepper,tomato,onion,garlic
+Chicken and cornbread dressing|cornmeal,chicken,eggs,celery,onion,broth
+Thanksgiving stuffing|bread,celery,onion,butter,broth,eggs
+Southern fried chicken|chicken,buttermilk,eggs,hot sauce
+Chicken fried steak|beef,milk,eggs
+Pot roast|beef,potato,carrot,onion,broth
+Prime rib|beef,garlic,herbs
+Salisbury steak|ground beef,mushrooms,onion,breadcrumbs,eggs,broth
+BBQ ribs|pork,garlic
+Crawfish étouffée|shrimp,butter,bell pepper,celery,onion,rice
+Shrimp and grits|shrimp,cornmeal,bacon,cheddar,butter,scallions
+Southern fried catfish|fish,cornmeal,buttermilk
+Chicken and dumplings|chicken,broth,carrot,celery,onion,milk
+Chicken Marsala|chicken,mushrooms,wine,cream,butter
+Chicken piccata|chicken,lemon,butter,wine
+Chicken cacciatore|chicken,tomato,bell pepper,mushrooms,onion,olives
+Coq au vin|chicken,wine,mushrooms,bacon,carrot,onion
+Kung pao chicken|chicken,peanuts,bell pepper,soy sauce,chili,garlic
+General Tso’s chicken|chicken,cornstarch,soy sauce,garlic,ginger,chili
+Sweet and sour chicken|chicken,pineapple,bell pepper,eggs,cornstarch
+Mongolian beef|beef,soy sauce,garlic,ginger,scallions,cornstarch
+Teriyaki chicken|chicken,soy sauce,honey,garlic,ginger
+Swedish meatballs|ground beef,ground pork,cream,eggs,breadcrumbs,broth
+Pork schnitzel|pork,eggs,breadcrumbs,lemon
+Chicken adobo|chicken,soy sauce,garlic
+Chicken katsu|chicken,eggs,breadcrumbs,cabbage
+Shrimp boil|shrimp,corn,potato,sausage,lemon,butter
+Crab cakes|crab,eggs,mayonnaise,breadcrumbs,lemon
+Pan-seared salmon|salmon,butter,lemon,herbs
+Glazed baked ham|ham,honey,mustard
+Garlic herb lamb chops|lamb,garlic,herbs
+Roast chicken|chicken,lemon,garlic,butter,herbs
+Carne asada|beef,lime,orange,garlic,herbs
+Chicken fajitas|chicken,bell pepper,onion,tortillas,lime
+Thai basil chicken|ground chicken,herbs,chili,garlic,fish sauce
+Braised lamb shanks|lamb,wine,tomato,carrot,onion
+Biscotti|almonds,eggs,butter
+Fudgy brownies|chocolate,cocoa,butter,eggs
+Crispy rice treats|rice,marshmallows,butter
+Rugelach|cream cheese,butter,walnuts,jam
+Raspberry macarons|almond flour,eggs,raspberries,butter
+Coconut macaroons|coconut,eggs
+Red velvet cake|buttermilk,cocoa,eggs,cream cheese,butter
+German chocolate cake|chocolate,buttermilk,eggs,pecans,coconut,evaporated milk
+Mardi Gras king cake|yeast,milk,eggs,butter,pecans
+Classic cheesecake|cream cheese,eggs,graham crackers,sour cream
+Chocolate lava cakes|chocolate,butter,eggs
+Crepe cake|eggs,milk,butter,cream
+Raspberry Swiss roll|eggs,raspberries,cream
+Chocolate layer cake|cocoa,eggs,buttermilk,butter
+Coconut cake|coconut,eggs,butter,coconut milk
+Southern caramel cake|butter,eggs,milk,cream
+Cherry pie|cherries,butter,cornstarch
+Blueberry pie|blueberries,butter,cornstarch,lemon
+Dutch apple pie|apple,butter,pie crust
+Sweet potato pie|sweet potato,eggs,butter,evaporated milk,pie crust
+Buttermilk chess pie|buttermilk,eggs,butter,pie crust
+Banana cream pie|banana,milk,cream,pie crust
+Quiche Lorraine|eggs,bacon,cheese,cream,pie crust
+Fresh fruit tart|milk,eggs,butter,berries
+Southern tomato pie|tomato,cheddar,mayonnaise,pie crust,herbs
+Apple turnovers|apple,puff pastry,butter,eggs
+Apple galette|apple,butter,eggs
+Crème brûlée|cream,eggs
+Baklava|phyllo,walnuts,butter,honey
+Flan|eggs,condensed milk,evaporated milk
+Churros|butter,eggs
+Chocolate éclairs|butter,eggs,cream,chocolate
+Cream puffs|butter,eggs,cream
+Southern banana pudding|banana,milk,eggs,cookies,cream
+Peach cobbler|peach,butter,milk
+Zeppole|ricotta,eggs
+Southern pralines|pecans,butter,cream/evaporated milk
+Chocolate soufflé|chocolate,eggs,butter
+Eton mess|strawberries,cream,eggs
+Chocolate fudge|chocolate,condensed milk,butter
+Affogato|coffee,cream
+French toast|bread,eggs,milk,butter
+Fluffy waffles|eggs,milk,butter
+Crepes|eggs,milk,butter
+Dutch baby pancake|eggs,milk,butter
+Biscuits and gravy|sausage,milk,butter,buttermilk
+Classic omelette|eggs,butter,cheese
+Blueberry pancakes|blueberries,eggs,sour cream,milk
+Huevos rancheros|eggs,tortillas,black beans/refried beans,tomato,cheese
+Spanish potato omelette|eggs,potato,onion
+Mozzarella sticks|mozzarella,breadcrumbs,eggs
+Guacamole|avocado,lime,onion,tomato,herbs
+Pico de gallo|tomato,onion,lime,chili,herbs
+Bruschetta|bread,tomato,garlic,herbs
+Shrimp cocktail|shrimp,lemon,tomato
+Buffalo wings|chicken wings,hot sauce,butter
+Coconut shrimp|shrimp,coconut,breadcrumbs,eggs
+Caprese salad|tomato,mozzarella,herbs
+Caesar salad|lettuce,parmesan,bread,anchovies,lemon
+Cobb salad|chicken,bacon,eggs,avocado,lettuce,tomato
+Greek salad|feta,tomato,cucumber,olives,onion
+Coleslaw|cabbage,carrot,mayonnaise
+Potato salad|potato,eggs,mayonnaise,celery
+Macaroni salad|pasta,mayonnaise,celery,bell pepper
+Fried green tomatoes|tomato,cornmeal,buttermilk,eggs
+Fried okra|cornmeal,buttermilk
+Southern collard greens|collard greens,ham,onion,broth
+Loaded nachos|tortillas,cheese,black beans/beans,jalapeños,tomato
+Muhammara|bell pepper,walnuts,breadcrumbs,pomegranate molasses
+Chicken satay|chicken,peanut butter,coconut milk,soy sauce
+Tabbouleh|bulgur,herbs,tomato,lemon
+Waldorf salad|apple,celery,walnuts,mayonnaise
+Onion rings|onion,buttermilk,eggs,breadcrumbs
+Caponata|eggplant,tomato,celery,olives,onion
+Mexican street corn|corn,mayonnaise,cheese,lime,chili`
     .split('\n')
     .map(l => l.split('|'))
     .map(([t, l]) => [t, l.split(',').map(x => x.split('/'))])

@@ -50,7 +50,7 @@ const WOW = {
   'Chocolate pudding pots': 'Serve it in little glasses and it looks like you planned for days.',
   'Easy soda bread': 'Homemade bread with no yeast and no waiting.',
   'No-knead crusty bread': 'Stir it at night, bake it tomorrow. It cracks like bakery bread.',
-  'Easy beef and broccoli stir-fry': 'Faster than takeout, and you cooked it.',
+  'Beef and broccoli stir-fry': 'Faster than takeout, and you cooked it.',
   'Sumac chicken': 'One pan, a bright pink spice and crispy skin.',
   'Berbere baked potatoes': 'Plain potatoes with an Ethiopian spice mix. People always ask what’s on them.',
   'Apple crisp': 'All the best parts of apple pie, with no crust to roll.',
@@ -58,10 +58,10 @@ const WOW = {
   'Stuffed mushrooms': 'Little bites that look like a party.',
   'Spanish garlic mushrooms': 'A tapas-bar dish with about five ingredients.',
   'Turkish eggs': 'A brunch-menu dish that’s really eggs on yogurt.',
-  'Award winning chili': 'Hard to ruin, and it’s even better the next day.',
-  'Best banana bread': 'One bowl, and the kids can mash.',
+  'Classic beef chili': 'Hard to ruin, and it’s even better the next day.',
+  'Banana bread': 'One bowl, and the kids can mash.',
   'Peruvian chicken with green sauce': 'The sauce is a blender job, and it steals the show.',
-  'Strawberry cobbler': 'Pour, scatter and bake. Serve it warm.'
+  'Peach cobbler': 'Fruit, soft dough and a hot oven. Serve it warm.'
 };
 
 /* Big dishes for expert cooks, and what they test. */
@@ -74,7 +74,7 @@ const PRO = {
   'Chicken cassoulet': 'Slow layering. Give it a whole day.',
   'Har gow shrimp dumplings': 'Thin, see-through wrappers, folded while they’re warm.',
   'Kyiv cake': 'Meringue, buttercream and a steady hand.',
-  'Medovik honey cake': 'Ten thin layers, all the same size.',
+  'Medovik honey cake': 'Thin layers, all the same size.',
   'Bûche de Noël': 'A sponge that rolls without cracking.',
   'Chicken biryani': 'Layers of rice and chicken that finish at the same moment.',
   'Khao soi': 'A curry base from scratch, and two kinds of noodles.',

@@ -36,7 +36,7 @@ const listFor = (id, n) => {
 /* A recipe’s full details, if we may share them. */
 const cardOf = k => {
   const x = item(k);
-  return x?.c || (x?.r?.ing ? fromR(x.r) : null);
+  return x?.c || (x?.r?.ing ? fromR(x.r) : x?.r ? fromCard(x.r) : null);
 };
 
 /* Changes a button’s label for a moment. */

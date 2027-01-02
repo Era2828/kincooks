@@ -118,9 +118,7 @@ const pics = id =>
 /* A recipe card, as seen in every grid. */
 const card = r => {
   const u = pics(r.id).length;
-  return `<article class="rc"><a class="go" href="#recipe-${r.id}">${pic(r)}<div class="in"><h3>${r.t}</h3>${r.w ? `<p class="small">${r.w}</p>` : ''}</div></a><p class="by small">${r.url ? r.who
-          ? `Recipe: <a href="${r.prof}" target="_blank" rel="noopener">${r.who}</a> on <a href="${r.url}" target="_blank" rel="noopener">Food.com</a>`
-          : `${r.b ? 'Photo and recipe' : 'Recipe'}: <a href="${r.url}" target="_blank" rel="noopener">${r.by}</a>` : 'A KinCooks starter'}</p><div class="row"><a class="yours" href="#recipe-${r.id}" data-to="yours">${u ? u + (u === 1 ? ' family photo' : ' family photos') : 'Add your photo'}</a><span class="row" style="padding:0;flex-wrap:nowrap">${keepBtn('r:' + r.id)}<button data-share="${r.id}" aria-label="Share ${esc(r.t)}">Share</button></span></div></article>`;
+  return `<article class="rc"><a class="go" href="#recipe-${r.id}">${pic(r)}<div class="in"><h3>${r.t}</h3>${r.w ? `<p class="small">${r.w}</p>` : ''}</div></a><p class="by small">${r.url ? `Our card, and <a href="${r.url}" target="_blank" rel="noopener">${r.by}’s version</a>` : 'A KinCooks recipe'}</p><div class="row"><a class="yours" href="#recipe-${r.id}" data-to="yours">${u ? u + (u === 1 ? ' family photo' : ' family photos') : 'Add your photo'}</a><span class="row" style="padding:0;flex-wrap:nowrap">${keepBtn('r:' + r.id)}<button data-share="${r.id}" aria-label="Share ${esc(r.t)}">Share</button></span></div></article>`;
 };
 
 /* A card for a recipe from the family recipe box. */
@@ -155,7 +153,7 @@ const browse = (h, p, o = {}) => {
       ['', 'All recipes'],
       ['photo', 'With a photo'],
       ['family', 'Family recipes'],
-      ['cooks', 'From home cooks on Food.com']
+      ['linked', 'With another cook’s version']
     ],
     flt.only
   )}</select></label></div><p id="cnt" role="status" class="cnt"></p><div class="cards grid" id="list"></div><div style="text-align:center;margin-top:26px"><button id="more" class="pri" data-more hidden>Show more recipes</button></div>${o.after || ''}</div>`;

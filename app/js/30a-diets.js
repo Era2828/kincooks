@@ -138,17 +138,17 @@ const SUB = {
 
 /* What USUAL leaves out, by recipe name. */
 const HID = Object.fromEntries(
-  `Lemon delicious pudding,Self-saucing butterscotch pudding,Sticky date pudding,Chocolate self-saucing pudding,Zesty lemon bars,Strawberry cobbler,Blueberry cobbler,Cherry clafoutis,Apple crisp,Mixed berry crisp,Peach crisp,Strawberry rhubarb crisp,Puff puff,Mandazi,Malva pudding,Koeksisters,Syrniki cheese pancakes,Pikelets,Lemonade scones,Caramel slice,Pete’s scratch pancakes,Crispy Korean pancakes,Zucchini slice,Potato latkes,Fried oysters,Green bean casserole,Homemade green bean casserole,Corn casserole,Sweet potato casserole,Moussaka,Chicken Kyiv,Samosas,Baked piroshki,Flour tortillas,Crispy falafel,Chinese deep-fried oysters,Bunny chow,Injera|wheat flour
-Scalloped potatoes,Creamy broccoli soup,Hungarian goulash,Tuna mornay,Baked mac and cheese,Pastitsio,Fish pie,Chicken and leek pie,Queso dip,Curried sausages,Rissoles,Hot corn dip,Easy chicken enchiladas,Moroccan baked chicken with chickpeas|a little flour
+  `Lemon delicious pudding,Self-saucing butterscotch pudding,Sticky date pudding,Chocolate self-saucing pudding,Zesty lemon bars,Strawberry cobbler,Blueberry cobbler,Cherry clafoutis,Apple crisp,Mixed berry crisp,Peach crisp,Strawberry rhubarb crisp,Puff puff,Mandazi,Malva pudding,Koeksisters,Syrniki cheese pancakes,Pikelets,Lemonade scones,Caramel slice,Buttermilk pancakes,Crispy Korean pancakes,Zucchini slice,Potato latkes,Fried oysters,Green bean casserole,Homemade green bean casserole,Corn casserole,Sweet potato casserole,Moussaka,Chicken Kyiv,Samosas,Baked piroshki,Flour tortillas,Crispy falafel,Chinese deep-fried oysters,Bunny chow,Injera|wheat flour
+Scalloped potatoes,Creamy broccoli soup,Hungarian goulash,Tuna noodle casserole,Baked mac and cheese,Pastitsio,Fish pie,Chicken and leek pie,Queso dip,Curried sausages,Rissoles,Hot corn dip,Easy chicken enchiladas,Moroccan baked chicken with chickpeas|a little flour
 Harira,Harira with lamb|a little flour;pasta;broth
 Mushroom soup,Beef stroganoff|a little flour;wine;broth
 Fish chowder,Roast lamb with gravy,Chicken pot pie,Chicken pot pie with biscuits|a little flour;broth;butter
 Roast turkey|a little flour;broth
 Cottage pie,Cottage pie with caramelized onions,Shepherd’s pie,Family meat pie|a little flour;broth;Worcestershire sauce
 Aussie meat pie,Party pies|Worcestershire sauce;a little flour
-Yes, Virginia, there is a great meatloaf,French onion dip|Worcestershire sauce
-Vegetable beef soup,Old-fashioned vegetable beef soup,Award winning chili|broth;Worcestershire sauce
-Minestrone,Minestrone with kale,Pumpkin soup,Lentil soup,Best lentil soup,Leek and potato soup,Pea and ham soup,Classic tomato soup,Tortilla soup,Amazing chicken tortilla soup,Borscht,Borscht with beef,Green borscht,Kapusnyak sauerkraut soup,Rassolnik pickle soup,Lasagna soup,Mujadara,Spanish rice,One-pot Mexican chicken and rice,One-pan Mexican chicken and rice,Portuguese chicken and rice,Party jollof for a crowd,Classic jollof rice,Ghana jollof rice,Jewelled rice pilaf,Middle Eastern rice,Lamb tagine,Beef tagine,Tunisian chicken with couscous,Holubtsi cabbage rolls,Cabbage rolls (gołąbki),Moussaka beef and rice pilaf,Yassa chicken,Pozole rojo|broth
+Classic meatloaf,French onion dip|Worcestershire sauce
+Vegetable beef soup,Old-fashioned vegetable beef soup,Classic beef chili|broth;Worcestershire sauce
+Minestrone,Minestrone with kale,Pumpkin soup,Lentil soup,Best lentil soup,Leek and potato soup,Pea and ham soup,Classic tomato soup,Tortilla soup,Chicken tortilla soup,Borscht,Borscht with beef,Green borscht,Kapusnyak sauerkraut soup,Rassolnik pickle soup,Lasagna soup,Mujadara,Spanish rice,One-pot Mexican chicken and rice,One-pan Mexican chicken and rice,Portuguese chicken and rice,Party jollof for a crowd,Classic jollof rice,Ghana jollof rice,Jewelled rice pilaf,Middle Eastern rice,Lamb tagine,Beef tagine,Tunisian chicken with couscous,Holubtsi cabbage rolls,Cabbage rolls (gołąbki),Moussaka beef and rice pilaf,Yassa chicken,Pozole rojo|broth
 Seafood paella,Cioppino seafood stew,Chicken cassoulet|broth;wine
 Italian wedding soup|broth;breadcrumbs;parmesan
 Shrimp saganaki,Lamb kleftiko,Creamy garlic prawns,French mushroom tart,Gambas al ajillo, Spanish garlic shrimp|wine
@@ -165,7 +165,7 @@ Butter chicken,Baked butter chicken,Chicken tikka masala|cashews
 Creamy Cajun chicken pasta|broth;a little flour
 Chicken satay curry|soy sauce;fish sauce
 Jerk chicken and peach skewers,Peruvian chicken with green sauce,Bourbon chicken|soy sauce
-Chicken lettuce wraps,Easy beef and broccoli stir-fry,Beef bulgogi stir fry|soy sauce;oyster sauce;sesame oil;cooking wine
+Chicken lettuce wraps,Beef and broccoli stir-fry,Beef bulgogi|soy sauce;oyster sauce;sesame oil;cooking wine
 Korean meatballs,Bulgogi chicken tacos,Beef bulgogi rice bowls|sesame oil;sesame seeds
 Singapore noodles,Singapore chicken noodles|soy sauce;cooking wine
 Tamales,Beef tamales,Pork tamales rojos,Tamales de rajas,Chicken tamales with green salsa,Black bean tamales,Sweet corn tamales,Tamales huastecos in banana leaves,Green chili chicken tamales,Pupusas with curtido|lard;broth
@@ -175,10 +175,10 @@ Olivier salad|ham
 Ma’amoul|milk
 Gingerbread men,The most wonderful gingerbread cookies,Healthier gingerbread cookies|wheat flour
 Hazelnut-stuffed cookies|hazelnuts
-Chicken parmigiana,Crispy eggplant Parmesan|wheat flour
+Chicken Parmesan,Crispy eggplant Parmesan|wheat flour
 Tofu shawarma bowls|tahini
 Skordalia garlic dip|almonds
-Tzatziki, Greek cucumber yogurt sauce|lemon
+Tzatziki|lemon
 Escalivada, Catalan roasted vegetables|garlic
 Flatbreads of the world|wheat flour`
     .split('\n')
@@ -221,6 +221,49 @@ const NOFLOUR = new Set([
   'Ham sui gok',
   'Gluten-free crinkle cookies'
 ]);
+const CARDTAGS = ['wheat', 'milk', 'egg', 'nut', 'peanut', 'soy', 'fish', 'shellfish', 'sesame', 'meat', 'pork', 'beef', 'honey', 'alcohol', 'gelatin', 'night', 'corn'],
+  cardMemo = {};
+for (const k of CARDTAGS) HAS['our card: ' + k] = new Set([k]);
+/* What’s in our own recipe card, read from its ingredients. */
+const CARDRE = {
+  wheat: /wheat|(?<!oat |almond )\bflour|bread|baguette|brioche|\bbuns?\b|\brolls?\b|hoagie|toast|pasta|noodle|spaghetti|linguine|fettuccine|tagliatelle|rigatoni|penne|ziti|bucatini|macaroni|ditalini|lasagna|vermicelli|ramen|soba|shells$|pasta shells|gnocchi|cracker|graham|couscous|bulgur|semolina|barley|pastry|phyllo|crust|dough|wrapper|biscuit|muffin|wafer|ladyfinger|cookies|cornflakes|crisp rice cereal|matzo|naan|pita|tortilla|injera|croissant|oats?\b|panko|soy sauce|oyster sauce|hoisin|gochujang|miso|worcestershire|\bbeer\b|seafood boil|hot dogs|empanada rounds|crispy fried onions|french rolls/,
+  milk: /milk|butter|cream|chee[sz]|yogurt|ghee|feta|parmesan|ricotta|mozzarella|cheddar|gruyère|provolone|monterey|cotija|mascarpone|paneer|kefir|pecorino|chocolate|caramel sauce|dulce de leche|tzatziki|ranch|yogurt sauce|biscuits|brioche|pastry|crust/,
+  egg: /\beggs?\b|mayonnaise|meringue|ladyfinger|custard|tartar sauce|rémoulade|ranch|egg noodle|lo mein|fresh ramen|hokkien|brioche|wrapper|ice cream/,
+  nut: /almond|walnut|pecan|cashew|pistachio|hazelnut|macadamia|pine nuts|\bnuts\b|pesto|brazil nut/,
+  peanut: /peanut/,
+  soy: /soy sauce|tofu|miso|edamame|hoisin|oyster sauce|gochujang|teriyaki|kimchi|worcestershire/,
+  fish: /\bfish\b|fish sauce|salmon|tuna|anchov|haddock|catfish|barramundi|dashi|worcestershire|kimchi|caesar/,
+  shellfish: /shrimp|prawn|crab|lobster|clam|mussel|oyster|squid|crayfish|crawfish|kimchi|curry paste|laksa paste|seafood broth|sambal/,
+  sesame: /sesame|tahini|za’atar|hummus/,
+  meat: /chicken|beef|pork|lamb|goat|turkey|bacon|\bham\b|sausage|meat(?!y)|(?<!vegetable )broth|gelatin|lard|chorizo|chouriço|steak|ribs|andouille|prosciutto|pancetta|hot dogs|rib roast/,
+  pork: /pork|bacon|\bham\b|lard|chorizo|chouriço|sausage|prosciutto|pancetta|andouille|hot dogs|carnitas/,
+  beef: /beef|steak|ribeye|sirloin|brisket|short ribs|flank|rib roast/,
+  honey: /honey/,
+  alcohol: /(?<!vinegar.*)\b(wine|beer|rum|brandy|bourbon|vodka|sherry|sake|marsala|ouzo)\b(?! vinegar)|liqueur|cooking wine/,
+  gelatin: /gelatin|marshmallow/,
+  night: /tomato|potato|pepper(?!corn)|chil[ie]|chiles|jalapeño|eggplant|aubergine|paprika|cayenne|salsa|ketchup|harissa|hot sauce|curry powder|tater|hash brown/,
+  corn: /\bcorn|masa|polenta|hominy|grits|tostadas|tortilla chips/
+};
+const cardTags = r => {
+  const c = cardFor(r);
+  if (!c) return [];
+  return (cardMemo[r.t] ??= CARDTAGS.filter(k => c.i.some(x => CARDRE[k].test(cardWords({ i: [x] })))));
+};
+/* Takes out names that only sound like an allergen, like peanut butter (milk) or rice noodles (wheat). */
+const cardWords = c =>
+  c.i
+    .join('; ')
+    .toLowerCase()
+    .replace(/to roll\b|for rolling/g, ' ')
+    .replace(/dairy-free [a-z ]+|plant milk|coconut (milk|cream|sugar)|butter lettuce|butternut|cream of tartar|buttery|oyster or mushroom sauce/g, ' ')
+    .replace(/peanut butter/g, 'peanut')
+    .replace(/(almond|oat|teff|rice|chickpea|gluten-free) flour( blend)?/g, '$1')
+    .replace(/(rice|glass|potato glass) noodles|rice vermicelli|corn tortillas?|corn tostadas/g, m => (/corn/.test(m) ? 'corn' : 'rice'))
+    .replace(/vegetable (broth|shortening)/g, ' ')
+    .replace(/eggplants?/g, 'aubergine')
+    .replace(/peppercorns?|cayenne hot sauce/g, 'chili')
+    .replace(/black pepper|white pepper|sichuan pepper|salt and pepper|\bpepper$|tsp pepper|tbsp pepper/g, ' ')
+    .replace(/wheat starch/g, 'wheat');
 const inside = r => {
   const t = r.t.replace(/&amp;/g, '&'),
     h = [...(HID[t] || [])],
@@ -231,6 +274,9 @@ const inside = r => {
   if (from('China', 'Japan')) h.push('cooking wine');
   if (from('Thailand', 'Vietnam')) h.push('fish sauce', 'soy sauce');
   if (from('Indonesia', 'Malaysia')) h.push('soy sauce', 'dried shrimp');
+  /* Our recipe card counts too. If it uses something this list missed, the dish is left out for that need. */
+  const known = new Set([...h, ...(USUAL[t] || []).flat()].flatMap(x => [...(HAS[x.replace('!', '')] || [])]));
+  for (const k of cardTags(r)) if (!known.has(k)) h.push('our card: ' + k);
   return [...new Set(h)];
 };
 

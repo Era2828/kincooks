@@ -93,7 +93,7 @@ const V = {
   credits() {
     const by = {};
     R.filter(x => x.url).forEach(x => (by[x.by] ??= []).push(x));
-    return `<div class="w sec"><h1>Thank you, cooks</h1><p>KinCooks wouldn’t be much of a table without these people. Every linked recipe belongs to the cook or site that wrote it. Please visit them, leave them a kind comment and buy their cookbooks.</p><div class="g two" style="margin-top:24px;align-items:start"><section class="card"><h2>Recipes</h2><ul class="cred">${Object.entries(
+    return `<div class="w sec"><h1>Thank you, cooks</h1><p>KinCooks wouldn’t be much of a table without these people. Our recipe cards are our own versions, in our own words. These cooks make the same dishes their way, and every linked recipe belongs to the cook or site that wrote it. Please visit them, leave them a kind comment and buy their cookbooks.</p><div class="g two" style="margin-top:24px;align-items:start"><section class="card"><h2>Recipes</h2><ul class="cred">${Object.entries(
       by
     )
       .sort((a, b) => a[0].localeCompare(b[0]))
@@ -105,7 +105,7 @@ const V = {
       .map(x => `<a href="#recipe-${x.id}">${x.t}</a>`)
       .join(
         ', '
-      )}</li></ul><p class="small" style="margin-top:14px">KinCooks isn’t connected to or endorsed by these sites. Is one of these yours, and you’d like it changed or taken down? Just ask.</p></section><section class="card"><h2>Photos</h2><h3 style="margin-top:20px">From Wikimedia Commons</h3><p>Shared by the photographers under the licenses shown. We cropped them to fit, and the cropped versions carry the same license. They show the dish or a close relative, not the exact recipe we link to.</p><ul class="cred">${Object.keys(
+      )}</li></ul><p class="small" style="margin-top:14px">KinCooks isn’t connected to or endorsed by these sites. Is one of these yours, and you’d like it changed or taken down? Just ask.</p></section><section class="card"><h2>Photos</h2><h3 style="margin-top:20px">From Wikimedia Commons</h3><p>Shared by the photographers under the licenses shown. We cropped them to fit, and the cropped versions carry the same license. They show the dish or a close relative, not our exact recipe.</p><ul class="cred">${Object.keys(
       P
     )
       .filter(k => !/^(pexels|wp):/.test(P[k][0]))
@@ -115,7 +115,7 @@ const V = {
       )
       .join(
         ''
-      )}</ul><h3 style="margin-top:20px">From Pexels</h3><p>Used under the Pexels License. They show the dish or a close relative, not the exact recipe we link to.</p><ul class="cred">${Object.keys(
+      )}</ul><h3 style="margin-top:20px">From Pexels</h3><p>Used under the Pexels License. They show the dish or a close relative, not our exact recipe.</p><ul class="cred">${Object.keys(
       P
     )
       .filter(k => P[k][0].startsWith('pexels:'))
@@ -136,17 +136,17 @@ const V = {
     if (!r) return kids ? V.krec() : V.recipes();
     const n = serv[id] || r.s,
       m = n / (r.s || 1);
-    return `<div class="w sec"><a href="#${kids ? 'krec' : 'recipes'}">All recipes</a><div class="rec" style="margin-top:14px"><div class="g"><div>${pic(r, r.b ? 'art tall' : 'art')}<div style="margin-top:8px">${r.b ? `<p class="small">Photo: <a href="${r.url}" target="_blank" rel="noopener">${r.by}</a>, shared under <a href="${SITE[r.id[0]][2]}" target="_blank" rel="noopener">their photo policy</a>.</p>` : P[r.p] ? shot(r.p) : '<p class="small">Our own drawing. Made this one? Yours could be the first photo.</p>'}</div></div><div><h1>${r.t}</h1><p class="small">${r.w ? r.w + ' · ' : ''}<a href="#food-${r.f}">${FOOD[r.f][0]}</a>${r.cs
+    return `<div class="w sec"><a href="#${kids ? 'krec' : 'recipes'}">All recipes</a><div class="rec" style="margin-top:14px"><div class="g"><div>${topCard(r)}<div style="margin-top:8px">${P[r.p] ? shot(r.p) : '<p class="small">Our own drawing. Made this one? Yours could be the first photo.</p>'}</div></div><div><h1>${r.t}</h1><p class="small">${r.w ? r.w + ' · ' : ''}<a href="#food-${r.f}">${FOOD[r.f][0]}</a>${r.cs
       .filter(cuisine)
       .map(c => ` · <a href="#country-${slug(c)}">More from ${c}</a>`)
       .join(
         ''
-      )}${r.e ? ' · ' + EFF[r.e] : ''}${r.time ? ', ' + r.time : ''}</p>${r.d ? `<p style="margin-top:10px">${r.d}</p>` : ''}${kids ? '' : `<p class="stars" style="margin-top:8px">${avg(id)}</p>`}<div class="row" style="margin-top:14px">${keepBtn('r:' + id, 1)}${r.ing ? `<button data-p="shop" data-v="r:${id}">Add to a shopping list</button>` : ''}</div></div>${r.url ? `<a class="btn pri" href="${r.url}" target="_blank" rel="noopener">Get the recipe ${r.who ? 'from' : 'at'} ${r.by}</a><p class="small">Recipe credit: ${r.who ? `<a href="${r.prof}" target="_blank" rel="noopener">${r.who}</a>, a home cook on Food.com` : r.by}, <a href="${r.home || r.url}" target="_blank" rel="noopener">${new URL(r.url).hostname.replace('www.', '')}</a>.${r.pop ? ` Home cooks there gave it ${r.pop[0]} out of 5 across ${r.pop[1]} votes when we looked in December 2026.` : ''}${r.rv ? ` It had ${r.rv.toLocaleString('en-US')} reviews there when we looked in December 2026.` : ''}</p>` : '<p class="small">Recipe credit: the KinCooks kitchen.</p>'}${cardBox('r:' + id)}${kids ? '' : `<div class="card mint"><h3>Send it to someone you love</h3><div class="share" data-sid="${id}">${shareSet(id).html}</div></div>`}</div>
+      )}${r.e ? ' · ' + EFF[r.e] : ''}${r.time ? ', ' + r.time : ''}</p>${r.d ? `<p style="margin-top:10px">${r.d}</p>` : ''}${kids ? '' : `<p class="stars" style="margin-top:8px">${avg(id)}</p>`}<div class="row" style="margin-top:14px">${keepBtn('r:' + id, 1)}<button data-p="shop" data-v="r:${id}">Add to my shopping list</button></div></div>${r.url ? `<div class="card"><h3>Want another cook’s way?</h3><p>${r.by} makes this too. Their recipe lives on their site, with their own photos and tips.</p><a class="btn" style="margin-top:12px" href="${r.url}" target="_blank" rel="noopener">See ${r.by}’s version</a></div>` : ''}<p class="small">Recipe card: the KinCooks kitchen, in our own words.${r.url ? ` ${r.by}’s recipe belongs to them.` : ''}</p>${cardBox('r:' + id)}${kids ? '' : `<div class="card mint"><h3>Send it to someone you love</h3><div class="share" data-sid="${id}">${shareSet(id).html}</div></div>`}</div>
 <div class="g"><section class="card" style="border-color:var(--mango)"><h2>${r.h ? 'A little history' : 'Know the story?'}</h2><p>${r.h || 'Who taught you this dish, and where did it come from? Tell us when you share your version, and we’ll all learn something.'}</p></section>${kids ? '' : yours(r)}${
       r.ing
         ? `<section class="card"><div class="row" style="justify-content:space-between"><h2>What you’ll need</h2><button data-us>${us ? 'Show grams' : 'Show cups'}</button></div><div class="row" style="margin-top:8px"><button data-sv="-1" aria-label="Fewer">−</button><b>${n} ${r.un}</b><button data-sv="1" aria-label="More">+</button>${m !== 1 ? '<button data-sv="0">Reset</button>' : ''}</div><ul class="ing">${r.ing.map(x => `<li><b>${amt(x, m)}</b><span>${x.x}</span></li>`).join('')}</ul><p class="small" style="margin-top:10px"><b>Contains:</b> ${r.al}. Always check your labels.${m > 2 ? ' For big batches, cook in more than one pan and go by how it looks, not only the clock.' : ''}</p></section>
 <section class="card"><h2>Here’s how</h2><ol class="steps">${r.st.map(([t, mn, k], x) => `<li id="st${x}"><div>${t}${mn ? `<br><button data-timer="${mn}" data-label="${esc(r.t)}, step ${x + 1}">Start ${mn} min timer</button>` : ''}${kidTag(k, t, `recipe:${id}:${x}`)}</div></li>`).join('')}</ol><div class="row" style="margin-top:18px">${kids ? '' : `<button class="man" data-divvy="${id}">Divvy up these jobs</button>`}</div></section>`
-        : `<section class="card"><h2>Before you head over</h2><p>This recipe belongs to ${r.who || r.by}, so the full version lives on ${r.who ? 'Food.com' : 'their site'}. Read it all the way through first, then come back for a timer and a helper or two.</p><div class="row" style="margin-top:14px"><a class="btn" href="#timers">Open timers</a><a class="btn" href="#hands">Divvy up jobs</a></div></section>`
+        : `<section class="card"><h2>Cook along</h2><p>Keep the recipe card open on the counter, start a timer for each pot and give everybody a job.</p><div class="row" style="margin-top:14px"><button class="pri" data-tcard="${id}">Open the recipe card</button><a class="btn" href="#timers">Open timers</a><a class="btn" href="#hands">Divvy up jobs</a></div></section>`
     }${kids ? '' : planBox(r) + reviews(id)}</div></div>${versions(r)}</div>`;
   },
 

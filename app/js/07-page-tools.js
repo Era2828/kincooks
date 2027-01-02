@@ -37,8 +37,8 @@ function list() {
       : R.filter(
           r =>
             (!flt.meal || r.m.includes(flt.meal)) &&
-            (!flt.food || r.f === flt.food) &&
-            (flt.only !== 'cooks' || r.who) &&
+            (!flt.food || inFood(r, flt.food)) &&
+            (flt.only !== 'linked' || r.url) &&
             (flt.only !== 'photo' || r.b || P[r.p] || pics(r.id).some(x => !x.v)) &&
             (!c ||
               (c[0] === '@' ? r.cs.some(x => (WORLD[c.slice(1)] || []).includes(x)) : r.cs.includes(c))) &&
@@ -49,15 +49,16 @@ function list() {
                 r.by || 'KinCooks',
                 r.d,
                 r.h,
+                ...(cardFor(r)?.i || []),
                 ...r.cs,
                 ...r.cs.map(cuisine),
                 FOOD[r.f][0],
                 ...r.m
               ].join(' ')
             )
-        ).sort((x, y) => (y.b ? 1 : 0) - (x.b ? 1 : 0) || (P[y.p] ? 1 : 0) - (P[x.p] ? 1 : 0));
+        ).sort((x, y) => (flt.food ? (y.f === flt.food) - (x.f === flt.food) : 0) || (P[y.p] ? 1 : 0) - (P[x.p] ? 1 : 0));
   const fm =
-    flt.only === 'cooks'
+    flt.only === 'linked'
       ? []
       : famIn({ food: flt.food, meal: flt.meal, country: c }).filter(
           x =>

@@ -164,30 +164,30 @@ function drawHome() {
       'F-grilled-peruvian-chicken-with-green-sauce',
       'F-how-to-make-pupusas',
       'F-chicken-korma',
-      'F-grilled-jerk-chicken-and-peach-skewers',
+      's-southern-fried-chicken',
       'F-brazilian-fish-stew-aka-moqueca',
       'F-korean-tacos',
-      'F-berbere-potatoes'
+      'n-swedish-meatballs-recipe'
     ],
-    hApp: ['F-shrimp-ceviche-verde', 'C-7-layer-dip-recipe', 'F-korean-meatballs-recipe', 'F-whipped-feta'],
+    hApp: ['n-classic-bruschetta-recipe', 'F-chicken-satay', 'n-best-guacamole-recipe', 'n-buffalo-wings-recipe'],
     hPie: [
       'F-blackberry-pie',
       'F-rustic-strawberry-galette-with-seeded-rye-crust',
       'F-berry-tart-with-shortbread-crust',
       'C-naturally-sweetened-pecan-pie-recipe',
-      'F-blueberry-cobbler',
+      'F-peach-cobbler',
       'F-tiramisu',
       'F-mini-pavlovas-with-strawberry-rhubarb-mint',
       'F-zesty-lemon-bars'
     ]
   }))
-    $('#' + i).innerHTML = a.map(x => card(rec(x))).join('');
+    $('#' + i).innerHTML = a.map(rec).filter(Boolean).map(card).join('');
   $('#favs').innerHTML = [
     'F-turkish-eggs',
     'C-vegetarian-tortilla-soup',
     'F-spanish-rice',
     'C-thumbprint-cookies-recipe',
-    'F-pan-fried-gnocchi',
+    'n-spaghetti-and-meatballs-recipe',
     'F-vegan-meyer-lemon-coconut-bundt-cake',
     'F-lo-mein',
     'C-vegetarian-enchiladas-recipe',
@@ -196,15 +196,19 @@ function drawHome() {
     'F-chia-pudding',
     'C-healthy-gingerbread-cookies'
   ]
-    .map(x => card(rec(x)))
+    .map(rec)
+    .filter(Boolean)
+    .map(card)
     .join('');
   $('#projects').innerHTML = [
-    'C-baked-mostaccioli',
+    's-chicken-andouille-gumbo',
     'F-sourdough-bread',
     'F-carrot-cake-recipe',
-    'F-mexican-chicken-and-rice'
+    'n-chocolate-babka-recipe'
   ]
-    .map(x => card(rec(x)))
+    .map(rec)
+    .filter(Boolean)
+    .map(card)
     .join('');
 }
 

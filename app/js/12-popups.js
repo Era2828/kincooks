@@ -33,7 +33,7 @@ function keepPop(k, msg = '') {
     on = s.put[k] || [];
   const cs = ST.me.circles,
     can = kids ? kp.share && cs.length && !acctOn() : cs.length,
-    sendable = x.c || x.r?.ing;
+    sendable = x.c || x.r?.ing || (x.r && cardFor(x.r));
   pop(`<h2 id="dlg2T">${x.r ? x.r.t : esc(x.t)}</h2><p class="small" role="status">${esc(msg) || (kids ? 'Where should it live?' : 'Put it wherever makes sense to you. It can live in more than one place.')}</p>
  ${movePick(x)}
  <button data-p="fav" data-v="${esc(k)}" aria-pressed="${!!s.fav[k]}" style="margin:12px 0">${heart(s.fav[k])} ${s.fav[k] ? 'In my favorites' : 'Add to my favorites'}</button>
@@ -44,7 +44,7 @@ function keepPop(k, msg = '') {
  ${sendable && can ? `<h3 style="margin-top:18px">Send it to a circle</h3><form class="g" data-pf="send" data-v="${esc(k)}" style="gap:10px"><label>Who gets it?<select name="c">${cs.map((c, n) => `<option value="${n}">${esc(c.n)}</option>`).join('')}</select></label><label>A little note<input name="note" maxlength="200" placeholder="Grandma would love this one"></label><button class="pri">${kids ? 'Ask my grown-up to send it' : 'Send it'}</button></form>` : ''}
  ${kids || !sendable || !kp.list.length ? '' : `<h3 style="margin-top:18px">Share it with my kids</h3><div class="row">${kp.list.map(q => `<button data-j="tokid" data-v="${q.id}" data-k="${esc(k)}">${esc(q.n)}</button>`).join('')}</div>`}
  ${kids || !sendable ? '' : `<h3 style="margin-top:18px">Send it another way</h3><div class="row"><button data-p="copytext" data-v="${esc(k)}">Copy as text</button><button data-p="copycode" data-v="${esc(k)}">Copy recipe code</button></div><p class="small">Paste the text anywhere. The code goes in someone else’s My Cookbook, under My Circles.</p>`}
- ${kids || sendable ? '' : `<p class="small" style="margin-top:14px">This recipe lives on ${x.r.who ? 'Food.com' : x.r.by + '’s site'}, so share it with its link from the recipe page.</p>`}`);
+ ${kids || sendable ? '' : `<p class="small" style="margin-top:14px">Share this one with its link from the recipe page.</p>`}`);
   const empty = $('[data-p=tolist][data-l=""]', D2());
   if (empty && !empty.textContent) empty.remove();
 }

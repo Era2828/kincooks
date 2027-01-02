@@ -3043,3 +3043,28 @@ span.gup {
 .region[open] summary::after { transform: rotate(-135deg) }
 .region .more { padding: 6px 16px 18px }
 .region .ctry { margin: 12px 0 16px }
+
+/* The recipe card at the top of every recipe page, and its pop-up. */
+.tcard { display: block; width: 100%; padding: 0; border: 2px solid var(--line); border-radius: 22px; overflow: hidden; background: #fff; color: var(--ink); text-align: left; font-weight: 400; cursor: pointer; transition: transform .2s, box-shadow .2s }
+.tcard:hover { transform: translateY(-3px); box-shadow: 0 12px 28px #12352a26; background: #fff }
+.tcard > .art { display: block; width: 100%; border-radius: 0 }
+.tc { display: block; position: relative; padding: 0 20px 18px }
+.tch { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 -20px; padding: 12px 20px; background: var(--green, #1f7a4d); color: #fff }
+.tch b { font-size: 20px; line-height: 1.25 }
+.tch i { font-style: normal; font-size: 15px; font-weight: 700; white-space: nowrap; background: #ffb938; color: #12352a; border-radius: 99px; padding: 4px 12px }
+.tct { display: flex; gap: 26px; padding: 12px 0 10px; border-bottom: 2px solid #d6382b; font-weight: 700 }
+.tct small { display: block; font-size: 14px; font-weight: 400; color: #3d5c50 }
+.tcl { display: block; max-height: 150px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent) }
+.tcl span { display: block; padding: 7px 0; border-bottom: 1px solid #2b5f8a33 }
+.tcg { display: block; margin-top: 6px; padding: 12px; text-align: center; font-weight: 700; color: #fff; background: #d6382b; border-radius: 99px }
+.fcard > .art { width: calc(100% + 2px); max-height: 340px; object-fit: cover; border-radius: 16px; margin-bottom: 16px }
+.fct { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 12px 0; padding: 12px 0; border-block: 2px solid #d6382b }
+.fct dt { font-size: 15px; color: #3d5c50 }
+.fct dd { margin: 0; font-weight: 700 }
+.fci { list-style: none; padding: 0; margin: 8px 0 12px }
+.fci li { border-bottom: 1px solid #2b5f8a33 }
+.fci label { display: flex; gap: 12px; align-items: center; min-height: 44px; font-weight: 400; cursor: pointer }
+.fci input { width: 22px; min-height: 22px; flex: none; margin: 0 }
+.fci input:checked + span { text-decoration: line-through; opacity: .6 }
+.fcard h3 { margin-top: 18px }
+.fcard hr { margin: 20px 0 12px }

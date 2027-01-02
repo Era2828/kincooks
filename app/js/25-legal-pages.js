@@ -106,7 +106,7 @@ Object.assign(V, {
         ],
         [
           'Cooking is at your own risk',
-          `<p>Kitchens have heat, blades, allergens and germs. You’re responsible for your cooking, your kitchen, the people you feed and the children you supervise. Recipes, amounts, conversions, timers, translations and age suggestions are general information, not professional, medical or nutrition advice. We don’t test family recipes or recipes on other sites. Please read <a href="#foodsafety">food safety and allergies</a> and <a href="#safety">kids’ safety</a> before you cook.</p>`
+          `<p>Kitchens have heat, blades, allergens and germs. You’re responsible for your cooking, your kitchen, the people you feed and the children you supervise. Recipes, amounts, conversions, timers, translations and age suggestions are general information, not professional, medical or nutrition advice. Our recipe cards are our own versions, written with help from AI. We haven’t tested every one in a kitchen, and we don’t test family recipes or recipes on other sites. Please read <a href="#foodsafety">food safety and allergies</a> and <a href="#safety">kids’ safety</a> before you cook.</p>`
         ],
         ...(dbOn()
           ? [
@@ -130,7 +130,7 @@ Object.assign(V, {
         ],
         [
           'What belongs to us, and to others',
-          `<p>The KinCooks name, logo, drawings, code and original writing belong to Emily Andres, 910 Design Co. You may use the site and print cards for yourself and your family. Please don’t copy the site, sell it or collect its content with automated tools without written permission. Linked recipes and photos belong to their owners, who are <a href="#credits">credited here</a>. We aren’t connected to or endorsed by them.</p>`
+          `<p>The KinCooks name, logo, drawings, code and original writing belong to Emily Andres, 910 Design Co. You may use the site and print cards for yourself and your family. Please don’t copy the site, sell it or collect its content with automated tools without written permission. Our recipe cards are ours too. Linked recipes and photos belong to their owners, who are <a href="#credits">credited here</a>. We aren’t connected to or endorsed by them.</p>`
         ],
         [
           'Other websites',
@@ -196,7 +196,7 @@ Object.assign(V, {
       [
         [
           'How we use other people’s work',
-          `${bul(['We link to recipes on other sites. We don’t copy their directions or their photos.', 'Each linked recipe names its cook or site and links to the original.', 'Our photos come from Wikimedia Commons and Pexels, under the licenses shown beside them. Pictures made with AI say so.'])}<p>The full list is on the <a href="#credits">thank-you page</a>. Site design, logo, drawings, code and original writing © 2026 Emily Andres, 910 Design Co. All rights reserved.</p>`
+          `${bul(['The ingredients and steps on our recipe cards are our own versions of well-known dishes, in our own words. When we link to another cook’s recipe, we don’t copy their words or their photos. We only link to sites that welcome links.', 'Each linked recipe names its cook or site and links to the original.', 'Our photos come from Wikimedia Commons and Pexels, under the licenses shown beside them. Pictures made with AI say so.'])}<p>The full list is on the <a href="#credits">thank-you page</a>. Site design, logo, drawings, code and original writing © 2026 Emily Andres, 910 Design Co. All rights reserved.</p>`
         ],
         [
           'Ask us to take something down',

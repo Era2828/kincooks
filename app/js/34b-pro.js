@@ -80,7 +80,7 @@ const PRODS = {
       ['You’re cooking three dinners a night', 'Put in everybody’s needs at once and get dishes that work for all of them.', 'pots'],
       ['Gluten-free, nut-free and a vegan walk in', 'Stack as many needs as you like. Every dish has to pass every one.', 'list'],
       ['Guests are coming and you’re nervous', 'Pick the meal and the time of day, and have 10 ideas before you’ve found a pen.', 'serve'],
-      ['The safe list got boring', `Dishes from ${Object.values(WORLD).flat().length} countries, mixed so you don’t get the same cuisine over and over.`, 'globe'],
+      ['The safe list got boring', `Dishes from ${Object.values(WORLD).flat().filter(c => inC(c).length).length} countries, mixed so you don’t get the same cuisine over and over.`, 'globe'],
       ['“I can’t have that one”', 'Easy trades turn a no into a yes, like tamari for soy sauce or cornstarch for flour.', 'swap'],
       ['Hidden ingredients', 'It knows that soy sauce has wheat, and that many tamales have lard.', 'look']
     ],

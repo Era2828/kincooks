@@ -25,7 +25,7 @@ A paper crown with one wish written inside.
 Rinse the lentils and look for tiny stones.
 Ask someone what they hoped for on New Year’s when they were your age.
 ---
-kings | Three Kings Day | Sweet tamales | Arroz con leche; Classic tres leches cake; Hot chocolate fudge cake
+kings | Three Kings Day | Sweet tamales | Arroz con leche; Classic tres leches cake; Churros
 Kept on January 6 across Latin America, Spain and beyond. Children leave out shoes for the Three Kings. In Mexico, whoever finds the tiny figure in the ring-shaped sweet bread brings the tamales on February 2.
 sweet bread, tamales and thick hot chocolate.
 carols, and children whispering about camels.
@@ -52,7 +52,7 @@ A paper heart chain.
 Press jam into the thumbprint cookies.
 Ask how two people in your family met.
 ---
-mardi | Mardi Gras and Pancake Day | Shrimp po’ boys | Pete’s scratch pancakes; Creamy Cajun chicken pasta; Puff puff
+mardi | Mardi Gras and Pancake Day | Shrimp po’ boys | Mardi Gras king cake; Chicken and sausage gumbo; Buttermilk pancakes; Puff puff
 The last big feast before Lent. New Orleans has parades, beads and king cake. In Britain and Ireland, families use up the eggs and milk on pancakes.
 something fried, something sweet, and pancakes for supper.
 brass bands and a kitchen parade with pot lids.
@@ -70,7 +70,7 @@ A crescent moon for the window.
 Put one date on every plate.
 Ask someone about the first time they fasted.
 ---
-patrick | St. Patrick’s Day | Irish soda bread | Shepherd’s pie; Leek and potato soup; Cottage pie
+patrick | St. Patrick’s Day | Irish soda bread | Shepherd’s pie; Irish stew; Leek and potato soup
 March 17 is Ireland’s national day. At home it’s often church, a parade and a good dinner. Irish families in other countries made it louder.
 soda bread with too much butter, and something warm with potatoes.
 fiddles, tin whistles and somebody’s uncle singing.
@@ -106,7 +106,7 @@ A cover for the matzo.
 Look for the hidden matzo.
 Ask what freedom means to the oldest person at the table.
 ---
-easter | Easter | Roast lamb with gravy | Devilled eggs; Homemade carrot cake; Soft dinner rolls; Pavlova
+easter | Easter | Roast lamb with gravy | Glazed baked ham; Hot cross buns; Deviled eggs; Homemade carrot cake; Soft dinner rolls; Pavlova
 Christians celebrate the resurrection of Jesus with church, spring flowers and a big midday meal. Eggs turn up everywhere, dyed, chocolate and hidden in the grass.
 lamb or ham, eggs, soft rolls and carrot cake.
 church bells, then children yelling that they found one.
@@ -115,7 +115,7 @@ Dyed eggs with leaf prints.
 Spread frosting on the carrot cake.
 Ask about the best hiding spot ever used.
 ---
-orthodox | Orthodox Easter | Paska Easter bread | Lamb kleftiko; Spanakopita; Syrniki cheese pancakes
+orthodox | Orthodox Easter | Paska Easter bread | Lamb kleftiko; Spanakopita pie; Syrniki cheese pancakes
 Greek, Ukrainian, Russian, Ethiopian and many other Orthodox families often keep Easter on a different Sunday. There’s a midnight service with candles, a blessed basket of food, and red eggs to crack against each other.
 tall sweet bread, red eggs, cheese, and lamb.
 midnight bells and “Christ is risen” back and forth.
@@ -151,13 +151,13 @@ Cards for the neighbors.
 Pack cookies into boxes.
 Ask who your family shares with, and how that started.
 ---
-juneteenth | Juneteenth | Strawberry cobbler | Classic cornbread; Sticky chicken wings; Peach skillet pie; Red red bean stew
+juneteenth | Juneteenth | Red velvet cake | BBQ ribs; Classic cornbread; Southern collard greens; Red beans and rice; Peach cobbler
 On June 19, 1865, enslaved people in Galveston, Texas, were finally told they were free. Black American families have marked the day ever since, with cookouts, prayer and red food and drink.
 barbecue, greens, cornbread, red drinks and a red dessert.
 gospel, blues, and somebody reading the news of 1865 out loud.
-Plan the cookout and invite elders first. | Shop for berries, wings and greens. | Mix the marinade and make a red drink. | Light the grill early. Eat dessert before it’s all gone.
+Plan the cookout and invite elders first. | Shop for ribs, greens and cream cheese. | Mix the marinade and make a red drink. | Light the grill early. Eat dessert before it’s all gone.
 A Juneteenth flag.
-Stir sugar into the strawberries.
+Swirl on the frosting.
 Ask an elder what they were told about this day growing up.
 ---
 dragon | Dragon Boat Festival | Shanghai pork zongzi | Har gow shrimp dumplings; Black sticky rice pudding
@@ -169,13 +169,13 @@ A paper boat that really floats.
 Hold the string while someone ties.
 Ask whether your family likes them savory or sweet. Expect an argument.
 ---
-july4 | Fourth of July | Blueberry cobbler | Sticky chicken wings; Corn casserole; Homemade ice cream; Potato bake
+july4 | Fourth of July | Blueberry pie | Smash burgers; Potato salad; Mexican street corn; Homemade ice cream
 The United States turned its independence into a backyard holiday: grills, folding chairs, and fireworks when it finally gets dark.
 something off the grill, corn, potato salad, and red, white and blue dessert.
 a marching band somewhere, then the boom.
 Ask everyone to bring one side dish. | Shop early. Buy twice the ice. | Make the cold sides and the ice cream base. | Keep cold food cold and don’t leave it out over two hours, or one if it’s very hot.
 A paper star garland.
-Sprinkle blueberries over the batter.
+Scoop the blueberries into the crust.
 Ask about the best fireworks anyone ever saw.
 ---
 rosh | Rosh Hashanah | Honey cake | Cinnamon apple bread; Cardamom apple cake; Baked apples
@@ -187,7 +187,7 @@ A card with a wish for each person’s year.
 Drizzle the honey.
 Ask what sweet thing happened this past year.
 ---
-moon | Mid-Autumn Festival and Chuseok | Japchae | Galbi short ribs; Pan-fried wontons; Coconut ladoo
+moon | Mid-Autumn Festival and Chuseok | Japchae | Galbi short ribs; Har gow shrimp dumplings; Coconut ladoo
 The full harvest moon brings families home. In China there are mooncakes and lanterns. In Korea it’s Chuseok, with half-moon rice cakes and a table set for the ancestors. Vietnamese children carry star lanterns.
 mooncakes or rice cakes, noodles, fruit and tea.
 crickets, tea being poured, and children running with lanterns.
@@ -205,7 +205,7 @@ A flag in green, white and red.
 Shred the cabbage by hand and squeeze the limes.
 Ask who gives the best “¡Viva!” in the family.
 ---
-halloween | Halloween | Double spice pumpkin bread | Monster cookies; Pumpkin soup; Healthier gingerbread cookies
+halloween | Halloween | Double spice pumpkin bread | Crispy rice treats; Pumpkin soup; Healthier gingerbread cookies
 It grew out of Samhain, an old Celtic night when the year turned dark. Now it’s costumes, pumpkins and a warm supper before anyone gets candy.
 pumpkin soup in mugs, and monster cookies.
 creaky doors, and the bell every two minutes.
@@ -214,7 +214,7 @@ Paper bats for the window.
 Scoop out the pumpkin.
 Ask about the best costume anyone ever made at home.
 ---
-thanks | Thanksgiving | Roast turkey | Pumpkin pie; Cranberry sauce; Homemade green bean casserole; Soft dinner rolls
+thanks | Thanksgiving | Roast turkey | Thanksgiving stuffing; Pumpkin pie; Cranberry sauce; Homemade green bean casserole; Soft dinner rolls
 Families in the United States gather on the fourth Thursday in November. Many Native people mark it as a day of mourning, and some families make room for that story too. Canada has its own Thanksgiving in October.
 turkey, cranberry sauce, green beans, rolls and pie.
 a parade on television and someone asking when we eat.
@@ -223,7 +223,7 @@ A paper leaf for each thing you’re thankful for.
 Snap the green beans.
 Go around the table. One thing each.
 ---
-hanukkah | Hanukkah | Potato latkes | Honey cake; Baked apples; Puff puff
+hanukkah | Hanukkah | Potato latkes | Rugelach; Honey cake; Baked apples; Puff puff
 For eight nights, Jewish families light one more candle than the night before. The oil in the story lasted eight days, so the food is fried in it.
 latkes with applesauce and sour cream, and something fried and sweet.
 blessings, dreidels spinning, and an argument about applesauce.
@@ -232,7 +232,7 @@ A dreidel from folded paper.
 Squeeze the water out of the potatoes.
 Ask which night was always the best one.
 ---
-posadas | Las Posadas | Tamales | Pozole rojo; Mexican wedding cookies; Rice kheer
+posadas | Las Posadas | Tamales | Pozole rojo; Churros; Arroz con leche
 For nine nights before Christmas, families in Mexico and Central America walk from house to house, singing and asking for shelter like Mary and Joseph did. The last door opens to food.
 tamales, hot fruit punch and little buttery cookies.
 the asking-for-shelter song, then a piñata.
@@ -241,7 +241,7 @@ A paper star for the door.
 Dust the cookies with sugar.
 Ask someone about a time a stranger let them in.
 ---
-wigilia | Polish Christmas Eve | Pierogi with potato and cheese | Borscht; Mushroom soup; Cherry vareniki; Cabbage rolls (gołąbki)
+wigilia | Polish Christmas Eve | Potato and cheese pierogi | Borscht; Mushroom soup; Cherry vareniki; Cabbage rolls (gołąbki)
 At Wigilia, nobody eats until the first star is out. The meal is meatless, there are often twelve dishes, and one place is left empty for an unexpected guest. Ukrainian families keep a close cousin of it, called Sviat Vechir.
 beet soup, pierogi, fish, cabbage and poppy seed sweets.
 breaking a thin wafer with each person and wishing them well, then carols.
@@ -259,7 +259,7 @@ Paper snowflakes.
 Decorate the gingerbread men.
 Ask about a Christmas when something went wrong.
 ---
-kwanzaa | Kwanzaa | Maafe peanut stew | Sukuma wiki greens; Party jollof for a crowd; Sweet potato casserole; Classic cornbread
+kwanzaa | Kwanzaa | Maafe peanut stew | Sukuma wiki greens; Classic jollof rice; Sweet potato pie; Classic cornbread
 From December 26 to January 1, Black families across the United States and beyond light seven candles for seven principles, like unity and creativity. The feast is on December 31.
 stews, greens, sweet potatoes, cornbread and fruit.
 drums, and a new word to talk about each night.
